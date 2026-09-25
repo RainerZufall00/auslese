@@ -12,7 +12,6 @@ struct ArticleExtractorTests {
     >
     <head>
       <title>Testartikel</title>
-      <script type="application/ld+json">{"@type":"NewsArticle","isAccessibleForFree":false}</script>
       <script>trackEverything()</script>
     </head>
     <body>
@@ -39,6 +38,13 @@ struct ArticleExtractorTests {
         #expect(!content.contains("trackEverything"))
         #expect(content.contains("https://news.example/bild.jpg"))
         #expect(result.wordCount > 60)
+        #expect(result.isAccessibleForFree == nil)
+    }
+
+    @Test func paywallTeasersAreDiscardedButReported() throws {
+        let paywalled = Self.page.replacingOccurrences(of: "<script>trackEverything()</script>", with: #"<script type="application/ld+json">{"isAccessibleForFree":false}</script>"#)
+        let result = try ArticleExtractor.extract(html: paywalled, url: URL(string: "https://news.example/artikel/1")!)
+        #expect(result.contentHTML == nil)
         #expect(result.isAccessibleForFree == false)
     }
 
@@ -52,7 +58,7 @@ struct ArticleExtractorTests {
         let url = URL(string: "https://news.example/artikel/1")!
         let unrelated = try ArticleExtractor.extract(html: Self.page, url: url, feedText: "Künstliche Intelligenz hackt unkontrolliert Websites und Forscher warnen")
         #expect(unrelated.contentHTML == nil)
-        #expect(unrelated.isAccessibleForFree == false) // Paywall-Auskunft bleibt erhalten
+        #expect(unrelated.isAccessibleForFree == nil)
         let matching = try ArticleExtractor.extract(html: Self.page, url: url, feedText: "Große Überschrift: Ereignis bewegt viele Menschen mit Hintergründen und Einordnung")
         #expect(matching.wordCount > 60)
     }

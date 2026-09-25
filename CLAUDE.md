@@ -20,7 +20,7 @@ Kernprinzipien:
 - WidgetKit – Briefing-Widget
 - GRDB (SQLite) mit FTS5 für Volltextsuche
 - FeedKit zum Parsen von RSS/Atom/JSON Feed
-- Readability-Portierung für den Lesemodus (Kandidaten evaluieren, nur bei Bedarf laden)
+- Readability-Portierung für den Lesemodus (Kandidaten evaluieren, nur bei Bedarf laden) → entschieden: Mozilla Readability.js (unverändert, Apache 2.0) in JavaScriptCore, HTML vorher mit SwiftSoup normalisiert. Keine WebView, kein Seiten-JavaScript, keine Cookies.
 - NaturalLanguage (`NLEmbedding` bzw. `NLContextualEmbedding`, deutsche Unterstützung prüfen) für Embeddings
 - FoundationModels (`LanguageModelSession`, `@Generable`) für Zusammenfassungen
 - BackgroundTasks (`BGAppRefreshTask`, `BGProcessingTask`)
@@ -188,8 +188,9 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 
 ## Offene Punkte
 
-- App-Name
+- App-Name (Platzhalter „Nextgen RSS“ – zentral im Build-Setting `APP_DISPLAY_NAME`; URL-Schema `nextgenrss`, App-Group und Bundle-ID ziehen bei der Umbenennung mit)
 - Ob Foundation Models im Hintergrund zuverlässig nutzbar ist (früh prototypen)
 - ~~Qualität deutscher Embeddings (`NLEmbedding` vs. `NLContextualEmbedding`)~~ → entschieden: `NLContextualEmbedding(script: .latin)`, Mean-Pooling, beim Vergleich um den Korpus-Mittelwert zentriert. Trennt Themen in deutschen Texten deutlich besser als `NLEmbedding` und bildet Deutsch/Englisch in einen Raum ab. Clustering zusätzlich über gemeinsame Schlüsselwörter und ein 36-h-Fenster (siehe `Clusterer`).
 - Modell-Assets lädt iOS bei Bedarf nach; im Simulator klappt das nicht (Sandbox) – dort läuft die App ohne Embeddings wie in Phase 1.
 - Zeitpunkt für CloudKit-Sync und Server-Provider
+- Widget liest einen JSON-Auszug (`WidgetSnapshot`) aus dem App-Group-Container statt der Datenbank – bewusst, um geteilten SQLite-Zugriff zwischen Prozessen zu vermeiden.

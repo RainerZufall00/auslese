@@ -10,6 +10,7 @@ enum SidebarItem: Hashable {
 
 /// Eine Codebasis für iPhone und iPad: Seitenleiste → Liste → Reader.
 struct MainView: View {
+    @Environment(AppModel.self) private var model
     @State private var sidebarSelection: SidebarItem? = .briefing
     @State private var articleSelection: Int64?
     @State private var preferredColumn = NavigationSplitViewColumn.content
@@ -38,7 +39,14 @@ struct MainView: View {
             }
         }
         .onChange(of: sidebarSelection) {
-            articleSelection = nil
+            if model.pendingArticleID == nil { articleSelection = nil }
+        }
+        .onChange(of: model.pendingArticleID, initial: true) { _, id in
+            guard let id else { return }
+            sidebarSelection = .briefing
+            articleSelection = id
+            preferredColumn = .detail
+            model.pendingArticleID = nil
         }
     }
 }
@@ -65,7 +73,7 @@ struct SidebarView: View {
                 }
             }
         }
-        .navigationTitle("Nextgen RSS")
+        .navigationTitle(AppInfo.displayName)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("Quelle hinzufügen", systemImage: "plus") { isAddingSource = true }

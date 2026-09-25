@@ -22,6 +22,9 @@ final class AppModel {
     private let extractor: ArticleExtractor
     private let defaults: UserDefaults
 
+    /// Ein Artikel, den ein Deep Link (z. B. aus dem Widget) öffnen möchte.
+    var pendingArticleID: Int64?
+
     private(set) var isRefreshing = false
     private var needsAnotherRefresh = false
     private(set) var lastRefreshAt: Date?
@@ -91,6 +94,14 @@ final class AppModel {
         static let lastRefresh = "lastRefreshAt"
         static let lastHygiene = "lastHygieneAt"
         static let configuration = "briefingConfiguration"
+    }
+
+    /// `nextgenrss://article/<id>` – vom Widget.
+    func handle(_ url: URL) {
+        guard url.scheme == "nextgenrss", url.host() == "article",
+              let id = url.pathComponents.last.flatMap({ Int64($0) })
+        else { return }
+        pendingArticleID = id
     }
 
     // MARK: - Aktualisieren

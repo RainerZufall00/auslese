@@ -2,6 +2,7 @@ import FeedCore
 import Foundation
 import Intelligence
 import Storage
+import WidgetKit
 
 /// Der Ablauf nach dem Öffnen: Feeds holen → Neues speichern → Briefing (schnell) → Neues klassifizieren
 /// (Embeddings, Cluster, Profil) → Briefing neu sortieren. Das zuletzt gespeicherte Briefing ist währenddessen
@@ -239,6 +240,15 @@ nonisolated struct RefreshPipeline: Sendable {
         )
         let selection = BriefingSelector.select(candidates, configuration: configuration, context: context, now: now)
         try await database.replaceBriefing(with: selection.entries(generatedAt: now))
+        try await updateWidget()
+    }
+
+    /// Schreibt den Auszug fürs Widget; nur bei geändertem Inhalt wird das Widget neu geladen.
+    private func updateWidget() async throws {
+        let snapshot = WidgetSnapshot(briefing: try await database.briefing())
+        if (try? snapshot.write()) == true {
+            await MainActor.run { WidgetCenter.shared.reloadTimelines(ofKind: "BriefingWidget") }
+        }
     }
 
     // MARK: - Pflege

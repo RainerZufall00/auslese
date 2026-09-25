@@ -26,6 +26,8 @@ public enum ArticleExtractionError: Error, Equatable {
 /// Die Skripte werden erst beim ersten Bedarf geladen.
 public struct ArticleExtractor: Sendable {
     static let minimumWordCount = 40
+    /// Metered-Paywalls (z. B. The Verge) liefern trotzdem den vollen Text; darunter ist es nur der Anriss.
+    static let minimumPaywalledWordCount = 250
 
     private let http: any HTTPClient
 
@@ -72,7 +74,10 @@ public struct ArticleExtractor: Sendable {
         // Ohne erkennbaren Artikel liefert Readability den ganzen Seiteninhalt – das ist kein Lesemodus.
         let text = HTMLText.plainText(from: content)
         let wordCount = HTMLText.wordCount(of: text)
+        // Hinter einer harten Paywall bleibt nur der Anriss (oft mit Druck- oder Abo-Hinweisen) – der Feed-Text ist besser.
+        let isTeaserBehindPaywall = accessible == false && wordCount < minimumPaywalledWordCount
         guard wordCount >= minimumWordCount,
+              !isTeaserBehindPaywall,
               try linkDensity(of: content) <= maximumLinkDensity,
               matchesFeedText(text, feedText: feedText)
         else {
