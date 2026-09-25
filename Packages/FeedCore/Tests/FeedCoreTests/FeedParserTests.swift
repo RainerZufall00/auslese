@@ -69,6 +69,15 @@ struct FeedParserTests {
         #expect(item.imageURL == URL(string: "https://x.example/i.jpg"))
     }
 
+    @Test func toleratesFourLetterMonths() throws {
+        let rss = Fixtures.rss
+            .replacingOccurrences(of: "Mon, 21 Sep 2026 08:00:00 +0200", with: "Mon, 21 Sept 2026 08:00:00 +0200")
+        let feed = try FeedParser.parse(Data(rss.utf8), feedURL: feedURL)
+        #expect(feed.items.first?.publishedAt == ISO8601DateFormatter().date(from: "2026-09-21T06:00:00Z"))
+        // Im Text bleibt „Sept“ unangetastet.
+        #expect(FeedParser.normalizingDates(Data("<title>Im Sept 2026</title>".utf8)) == Data("<title>Im Sept 2026</title>".utf8))
+    }
+
     @Test func toleratesWhitespaceBeforeXMLDeclaration() throws {
         let feed = try FeedParser.parse(Data((" \n" + Fixtures.rss).utf8), feedURL: feedURL)
         #expect(feed.items.count == 2)

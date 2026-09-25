@@ -446,6 +446,12 @@
           "feedURL": "https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/index.xml",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "BW24",
+          "feedURL": "https://www.bw24.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
         }
       ]
     },
@@ -501,12 +507,63 @@
       "parent": "bw"
     },
     {
+      "id": "heidelberg",
+      "title": "Heidelberg",
+      "sources": [
+        {
+          "title": "Heidelberg24",
+          "feedURL": "https://www.heidelberg24.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "bw"
+    },
+    {
+      "id": "bodensee",
+      "title": "Bodensee & Hegau",
+      "sources": [
+        {
+          "title": "Wochenblatt",
+          "feedURL": "https://www.wochenblatt-news.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "seemoz",
+          "feedURL": "https://www.seemoz.de/feed/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "bw"
+    },
+    {
+      "id": "oberschwaben",
+      "title": "Oberschwaben & Württembergisches Allgäu",
+      "sources": [
+        {
+          "title": "dieBildschirmzeitung",
+          "feedURL": "https://www.diebildschirmzeitung.de/feed/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "bw"
+    },
+    {
       "id": "by",
       "title": "Bayern",
       "sources": [
         {
           "title": "SZ – Bayern",
           "feedURL": "https://rss.sueddeutsche.de/rss/Bayern",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Merkur – Bayern",
+          "feedURL": "https://www.merkur.de/bayern/rssfeed.rdf",
           "language": "de",
           "role": "interest"
         }
@@ -531,6 +588,185 @@
         {
           "title": "tz",
           "feedURL": "https://www.tz.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Hallo München",
+          "feedURL": "https://www.hallo-muenchen.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "by"
+    },
+    {
+      "id": "muenchen-umland",
+      "title": "Münchner Umland",
+      "sources": [
+        {
+          "title": "Merkur – Landkreis München",
+          "feedURL": "https://www.merkur.de/lokales/muenchen-lk/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Merkur – Dachau",
+          "feedURL": "https://www.merkur.de/lokales/dachau/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Merkur – Erding",
+          "feedURL": "https://www.merkur.de/lokales/erding/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Merkur – Freising",
+          "feedURL": "https://www.merkur.de/lokales/freising/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Merkur – Fürstenfeldbruck",
+          "feedURL": "https://www.merkur.de/lokales/fuerstenfeldbruck/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Merkur – Ebersberg",
+          "feedURL": "https://www.merkur.de/lokales/ebersberg/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Merkur – Starnberg",
+          "feedURL": "https://www.merkur.de/lokales/starnberg/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "by"
+    },
+    {
+      "id": "oberland",
+      "title": "Oberland & Werdenfels",
+      "sources": [
+        {
+          "title": "Merkur – Garmisch-Partenkirchen",
+          "feedURL": "https://www.merkur.de/lokales/garmisch-partenkirchen/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Merkur – Bad Tölz",
+          "feedURL": "https://www.merkur.de/lokales/bad-toelz/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Merkur – Weilheim",
+          "feedURL": "https://www.merkur.de/lokales/weilheim/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Merkur – Geretsried-Wolfratshausen",
+          "feedURL": "https://www.merkur.de/lokales/wolfratshausen/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Kreisbote – Schongau",
+          "feedURL": "https://www.kreisbote.de/lokales/schongau/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "by"
+    },
+    {
+      "id": "chiemgau",
+      "title": "Rosenheim, Chiemgau & Berchtesgadener Land",
+      "sources": [
+        {
+          "title": "OVB online",
+          "feedURL": "https://www.ovb-online.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "chiemgau24",
+          "feedURL": "https://www.chiemgau24.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "mangfall24",
+          "feedURL": "https://www.mangfall24.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "wasserburg24",
+          "feedURL": "https://www.wasserburg24.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "innsalzach24",
+          "feedURL": "https://www.innsalzach24.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "BGland24",
+          "feedURL": "https://www.bgland24.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "by"
+    },
+    {
+      "id": "allgaeu",
+      "title": "Allgäu",
+      "sources": [
+        {
+          "title": "Kreisbote – Kempten",
+          "feedURL": "https://www.kreisbote.de/lokales/kempten/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Kreisbote – Kaufbeuren",
+          "feedURL": "https://www.kreisbote.de/lokales/kaufbeuren/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Kreisbote – Füssen",
+          "feedURL": "https://www.kreisbote.de/lokales/fuessen/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Kreisbote – Memmingen",
+          "feedURL": "https://www.kreisbote.de/lokales/memmingen/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "by"
+    },
+    {
+      "id": "landsberg",
+      "title": "Landsberg am Lech",
+      "sources": [
+        {
+          "title": "Kreisbote – Landsberg",
+          "feedURL": "https://www.kreisbote.de/lokales/landsberg/rssfeed.rdf",
           "language": "de",
           "role": "interest"
         }
@@ -657,6 +893,12 @@
           "feedURL": "https://www.fnp.de/frankfurt/rssfeed.rdf",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "Frankfurter Rundschau – Rhein-Main",
+          "feedURL": "https://www.fr.de/rhein-main/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "he"
@@ -668,6 +910,45 @@
         {
           "title": "op-online.de",
           "feedURL": "https://www.op-online.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "he"
+    },
+    {
+      "id": "nordhessen",
+      "title": "Nordhessen & Kassel",
+      "sources": [
+        {
+          "title": "HNA",
+          "feedURL": "https://www.hna.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "he"
+    },
+    {
+      "id": "osthessen",
+      "title": "Osthessen & Fulda",
+      "sources": [
+        {
+          "title": "Fuldaer Zeitung",
+          "feedURL": "https://www.fuldaerzeitung.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "he"
+    },
+    {
+      "id": "mittelhessen",
+      "title": "Mittelhessen & Gießen",
+      "sources": [
+        {
+          "title": "Gießener Allgemeine",
+          "feedURL": "https://www.giessener-allgemeine.de/rssfeed.rdf",
           "language": "de",
           "role": "interest"
         }
@@ -724,6 +1005,45 @@
         {
           "title": "Neue Presse",
           "feedURL": "https://www.neuepresse.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ni"
+    },
+    {
+      "id": "osnabrueck",
+      "title": "Osnabrück & Emsland",
+      "sources": [
+        {
+          "title": "noz",
+          "feedURL": "https://www.noz.de/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ni"
+    },
+    {
+      "id": "braunschweig",
+      "title": "Braunschweig",
+      "sources": [
+        {
+          "title": "Braunschweiger Zeitung",
+          "feedURL": "https://www.braunschweiger-zeitung.de/braunschweig/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ni"
+    },
+    {
+      "id": "diepholz",
+      "title": "Diepholz, Verden & Nienburg",
+      "sources": [
+        {
+          "title": "Kreiszeitung – Lokales",
+          "feedURL": "https://www.kreiszeitung.de/lokales/rssfeed.rdf",
           "language": "de",
           "role": "interest"
         }
@@ -795,6 +1115,12 @@
           "feedURL": "https://www.waz.de/staedte/essen/rss",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "RUHR24",
+          "feedURL": "https://www.ruhr24.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "nrw"
@@ -832,6 +1158,63 @@
       "parent": "nrw"
     },
     {
+      "id": "suedwestfalen",
+      "title": "Sauerland & Südwestfalen",
+      "sources": [
+        {
+          "title": "Westfalenpost",
+          "feedURL": "https://www.wp.de/rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Iserlohner Kreisanzeiger",
+          "feedURL": "https://www.ikz-online.de/rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "come-on.de (Märkischer Kreis)",
+          "feedURL": "https://www.come-on.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "hellweg",
+      "title": "Soest & Hamm",
+      "sources": [
+        {
+          "title": "Soester Anzeiger",
+          "feedURL": "https://www.soester-anzeiger.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "wa.de (Hamm)",
+          "feedURL": "https://www.wa.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "niederrhein",
+      "title": "Niederrhein",
+      "sources": [
+        {
+          "title": "NRZ",
+          "feedURL": "https://www.nrz.de/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
       "id": "rp",
       "title": "Rheinland-Pfalz",
       "sources": [
@@ -857,12 +1240,31 @@
       "parent": "rp"
     },
     {
+      "id": "trier",
+      "title": "Trier, Eifel & Mosel",
+      "sources": [
+        {
+          "title": "Trierischer Volksfreund",
+          "feedURL": "https://www.volksfreund.de/feed.rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "rp"
+    },
+    {
       "id": "saarland",
       "title": "Saarland",
       "sources": [
         {
           "title": "Saarbrücker Zeitung",
           "feedURL": "https://www.saarbruecker-zeitung.de/feed.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "saarnews",
+          "feedURL": "https://www.saarnews.com/feed/",
           "language": "de",
           "role": "interest"
         }
@@ -975,6 +1377,11 @@
       ]
     },
     {
+      "id": "at",
+      "title": "Österreich",
+      "sources": []
+    },
+    {
       "id": "wien",
       "title": "Wien",
       "sources": [
@@ -984,7 +1391,112 @@
           "language": "de",
           "role": "interest"
         }
-      ]
+      ],
+      "parent": "at"
+    },
+    {
+      "id": "noe",
+      "title": "Niederösterreich",
+      "sources": [
+        {
+          "title": "noe.ORF.at",
+          "feedURL": "https://rss.orf.at/noe.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "at"
+    },
+    {
+      "id": "ooe",
+      "title": "Oberösterreich",
+      "sources": [
+        {
+          "title": "ooe.ORF.at",
+          "feedURL": "https://rss.orf.at/ooe.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "at"
+    },
+    {
+      "id": "salzburg",
+      "title": "Salzburg",
+      "sources": [
+        {
+          "title": "Salzburg.ORF.at",
+          "feedURL": "https://rss.orf.at/salzburg.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "at"
+    },
+    {
+      "id": "tirol",
+      "title": "Tirol",
+      "sources": [
+        {
+          "title": "Tirol.ORF.at",
+          "feedURL": "https://rss.orf.at/tirol.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "at"
+    },
+    {
+      "id": "vorarlberg",
+      "title": "Vorarlberg",
+      "sources": [
+        {
+          "title": "Vorarlberg.ORF.at",
+          "feedURL": "https://rss.orf.at/vorarlberg.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "at"
+    },
+    {
+      "id": "steiermark",
+      "title": "Steiermark",
+      "sources": [
+        {
+          "title": "Steiermark.ORF.at",
+          "feedURL": "https://rss.orf.at/steiermark.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "at"
+    },
+    {
+      "id": "kaernten",
+      "title": "Kärnten",
+      "sources": [
+        {
+          "title": "Kärnten.ORF.at",
+          "feedURL": "https://rss.orf.at/kaernten.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "at"
+    },
+    {
+      "id": "burgenland",
+      "title": "Burgenland",
+      "sources": [
+        {
+          "title": "Burgenland.ORF.at",
+          "feedURL": "https://rss.orf.at/burgenland.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "at"
     },
     {
       "id": "ch",

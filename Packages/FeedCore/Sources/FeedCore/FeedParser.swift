@@ -34,7 +34,7 @@ public enum FeedParser {
     }
 
     public static func parse(_ data: Data, feedURL: URL) throws -> ParsedFeed {
-        let data = trimmingLeadingWhitespace(data)
+        let data = normalizingDates(trimmingLeadingWhitespace(data))
         guard isFeed(data) else { throw FeedParserError.notAFeed }
         let feed = try Feed(data: data)
         switch feed {
@@ -189,6 +189,18 @@ public enum FeedParser {
         let links = links ?? []
         let alternate = links.first { ($0.attributes?.rel ?? "alternate") == "alternate" } ?? links.first
         return resolve(alternate?.attributes?.href, against: base)
+    }
+
+    /// Manche Feeds (z. B. Funke: „Fri, 25 Sept 2026“) schreiben Monate mit vier Buchstaben. FeedKit verwirft dann
+    /// den ganzen Feed – darum werden RFC-822-Daten vorher auf die üblichen drei Buchstaben gebracht.
+    static func normalizingDates(_ data: Data) -> Data {
+        guard var text = String(data: data, encoding: .utf8), text.contains("Sept ") || text.contains("June ") || text.contains("July ") else {
+            return data
+        }
+        text = text.replacing(/(<(?:pubDate|lastBuildDate|dc:date)>[^<]*?\d{1,2} )(Sept|June|July)( \d{4})/) { match in
+            "\(match.1)\(match.2.prefix(3))\(match.3)"
+        }
+        return Data(text.utf8)
     }
 
     /// Manche Server (oft WordPress) liefern Leerraum vor der XML-Deklaration – das ist ungültiges XML.
