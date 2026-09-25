@@ -10,6 +10,8 @@ nonisolated struct RefreshPipeline: Sendable {
     let database: AppDatabase
     let provider: any FeedProvider
     let embedder: any Embedder
+    /// Lesemodus für Vorab-Downloads (respektiert den Datensparmodus).
+    let prefetchExtractor: ArticleExtractor
 
     /// Artikel älter als das hier können durch keine Velocity-Stufe mehr im Briefing landen.
     static let maximumLifetime = Velocity.evergreen.shifted(by: 2).lifetime
@@ -17,6 +19,9 @@ nonisolated struct RefreshPipeline: Sendable {
     static let clusterWindow: TimeInterval = 72 * 3600
     /// Artikel ohne Ablauf, aber jünger als das, werden ebenfalls eingebettet.
     static let embeddingWindow: TimeInterval = 48 * 3600
+    /// Unter dieser Wortzahl liefert der Feed nur einen Anriss – dann lohnt sich der Lesemodus.
+    static let teaserWordCount = 150
+    static let maxPrefetchPerRun = 25
 
     @concurrent
     func refresh(configuration: BriefingConfiguration, embeddingLimit: Int = 400) async throws {
@@ -25,7 +30,42 @@ nonisolated struct RefreshPipeline: Sendable {
         try await rebuildBriefing(configuration: configuration)
         try await classify(limit: embeddingLimit)
         try await rebuildBriefing(configuration: configuration)
+        if try await prefetchFullText() {
+            // Erst die Artikelseite verrät viele Bezahlschranken (SPIEGEL, ZEIT, SZ …).
+            try await rebuildBriefing(configuration: configuration)
+        }
     }
+
+    // MARK: - Lesemodus
+
+    /// Lädt für die Artikel im Briefing den Volltext vorab, wenn der Feed nur einen Anriss liefert.
+    /// So öffnen sie sofort, und Bezahlschranken sind schon im Briefing erkennbar.
+    /// - Returns: Ob sich dabei eine Paywall-Einschätzung geändert hat.
+    @concurrent
+    func prefetchFullText(now: Date = .now) async throws -> Bool {
+        let briefing = try await database.briefing()
+        let ids = (briefing.topStories + briefing.forYou).map(\.id)
+        let pending = Array(try await database.articlesNeedingFullText(among: ids, maxWordCount: Self.teaserWordCount).prefix(Self.maxPrefetchPerRun))
+        let wasPaywalled = Dictionary(uniqueKeysWithValues: pending.compactMap { article in article.id.map { ($0, article.isPaywalled) } })
+
+        var changed = false
+        try await withThrowingTaskGroup(of: (Int64, ExtractedArticle?).self) { group in
+            var queue = pending[...]
+            func startNext() {
+                guard let article = queue.popFirst(), let id = article.id, let url = article.url else { return }
+                let feedText = [article.title, article.excerpt].compactMap { $0 }.joined(separator: " ")
+                group.addTask { (id, try? await prefetchExtractor.extract(from: url, feedText: feedText)) }
+            }
+            for _ in 0..<4 { startNext() }
+            while let (id, result) = try await group.next() {
+                try await database.saveFullText(articleID: id, content: result?.contentHTML, isAccessibleForFree: result?.isAccessibleForFree, at: now)
+                if let free = result?.isAccessibleForFree, !free != wasPaywalled[id] { changed = true }
+                startNext()
+            }
+        }
+        return changed
+    }
+
 
     // MARK: - Speichern
 
@@ -72,7 +112,9 @@ nonisolated struct RefreshPipeline: Sendable {
                     wordCount: item.wordCount,
                     publishedAt: published,
                     fetchedAt: now,
-                    expiresAt: VelocityEstimator.expiresAt(publishedAt: published, base: base, wordCount: item.wordCount, now: now)
+                    expiresAt: VelocityEstimator.expiresAt(publishedAt: published, base: base, wordCount: item.wordCount, now: now),
+                    isSponsored: item.flags.isSponsored,
+                    isPaywalled: item.flags.isPaywalled
                 )
             }
         }
@@ -180,7 +222,8 @@ nonisolated struct RefreshPipeline: Sendable {
                 expiresAt: item.article.expiresAt,
                 vector: raw[id].map { VectorMath.centered($0, mean: mean) },
                 clusterID: item.article.clusterID,
-                clusterSourceCount: item.article.clusterID.flatMap { clusterSizes[$0] } ?? 1
+                clusterSourceCount: item.article.clusterID.flatMap { clusterSizes[$0] } ?? 1,
+                isPaywalled: item.article.isPaywalled && !item.source.hasSubscription
             )
         }
 

@@ -24,6 +24,14 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
     /// Rohes Satz-Embedding (Float32), siehe `EmbeddingCodec`.
     public var embedding: Data?
     public var clusterID: Int64?
+    /// Anzeige, Sponsoring oder Deal-Beitrag – kommt nie ins Briefing.
+    public var isSponsored: Bool
+    /// Nur mit Abo lesbar (aus dem Feed oder von der Artikelseite erkannt).
+    public var isPaywalled: Bool
+    /// Volltext aus dem Lesemodus, falls der Feed nur einen Anriss liefert.
+    public var fullContent: String?
+    /// Wann der Lesemodus es versucht hat – auch bei Misserfolg, damit es nicht ständig neu versucht wird.
+    public var fullTextFetchedAt: Date?
 
     public init(
         id: Int64? = nil,
@@ -42,7 +50,11 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
         readAt: Date? = nil,
         isSaved: Bool = false,
         embedding: Data? = nil,
-        clusterID: Int64? = nil
+        clusterID: Int64? = nil,
+        isSponsored: Bool = false,
+        isPaywalled: Bool = false,
+        fullContent: String? = nil,
+        fullTextFetchedAt: Date? = nil
     ) {
         self.id = id
         self.sourceID = sourceID
@@ -61,7 +73,14 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
         self.isSaved = isSaved
         self.embedding = embedding
         self.clusterID = clusterID
+        self.isSponsored = isSponsored
+        self.isPaywalled = isPaywalled
+        self.fullContent = fullContent
+        self.fullTextFetchedAt = fullTextFetchedAt
     }
+
+    /// Der beste verfügbare Inhalt für den Reader.
+    public var readableContent: String? { fullContent ?? content }
 
     public var isRead: Bool { readAt != nil }
 
@@ -86,6 +105,8 @@ extension Article: FetchableRecord, MutablePersistableRecord {
         public static let isSaved = Column(CodingKeys.isSaved)
         public static let embedding = Column(CodingKeys.embedding)
         public static let clusterID = Column(CodingKeys.clusterID)
+        public static let isSponsored = Column(CodingKeys.isSponsored)
+        public static let fullTextFetchedAt = Column(CodingKeys.fullTextFetchedAt)
     }
 
     public mutating func didInsert(_ inserted: InsertionSuccess) {

@@ -19,6 +19,8 @@ public struct ParsedItem: Sendable, Hashable {
     public var imageURL: URL?
     public var publishedAt: Date?
     public var wordCount: Int
+    /// Werbung / Bezahlartikel, soweit der Feed es verrät.
+    public var flags: ContentFlags
 }
 
 public enum FeedParserError: Error, Equatable {
@@ -84,6 +86,7 @@ public enum FeedParser {
             summaryHTML: item.description ?? content,
             imageURL: image,
             publishedAt: item.pubDate ?? item.dublinCore?.date,
+            categories: (item.categories ?? []).compactMap(\.text) + [item.dublinCore?.subject].compactMap { $0 },
             base: base
         )
     }
@@ -104,6 +107,7 @@ public enum FeedParser {
             summaryHTML: summary ?? content,
             imageURL: entry.media.flatMap(mediaImage),
             publishedAt: entry.published ?? entry.updated,
+            categories: (entry.categories ?? []).compactMap { $0.attributes?.term ?? $0.attributes?.label },
             base: base
         )
     }
@@ -119,6 +123,7 @@ public enum FeedParser {
             summaryHTML: item.summary ?? content,
             imageURL: resolve(item.image ?? item.bannerImage, against: base),
             publishedAt: item.datePublished ?? item.dateModified,
+            categories: item.tags ?? [],
             base: base
         )
     }
@@ -134,6 +139,7 @@ public enum FeedParser {
         summaryHTML: String?,
         imageURL: URL?,
         publishedAt: Date?,
+        categories: [String],
         base: URL
     ) -> ParsedItem? {
         var contentText = contentHTML.map(HTMLText.plainText) ?? ""
@@ -155,7 +161,8 @@ public enum FeedParser {
             excerpt: clean(HTMLText.truncate(summaryText, to: 400)),
             imageURL: imageURL ?? contentHTML.flatMap { HTMLText.firstImageURL(in: $0, relativeTo: base) },
             publishedAt: publishedAt,
-            wordCount: HTMLText.wordCount(of: contentText)
+            wordCount: HTMLText.wordCount(of: contentText),
+            flags: ContentFlags.detect(title: resolvedTitle, categories: categories, url: url)
         )
     }
 

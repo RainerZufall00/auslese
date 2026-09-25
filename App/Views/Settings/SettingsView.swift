@@ -25,6 +25,14 @@ struct SettingsView: View {
                     Text("Alles, was nicht ins Limit passt, findest du gebündelt unter „Weitere“.")
                 }
 
+                Section {
+                    Toggle("Bezahlartikel ausblenden", isOn: $model.configuration.hidePaywalled)
+                } header: {
+                    Text("Inhalte")
+                } footer: {
+                    Text("Artikel hinter einer Bezahlschranke erscheinen dann nicht im Briefing – außer bei Quellen, für die du ein Abo hinterlegt hast. Werbung und Deals kommen nie ins Briefing.")
+                }
+
                 Section("Abonnements") {
                     OPMLImportButton()
                     OPMLExportButton()

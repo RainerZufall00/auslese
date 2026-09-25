@@ -13,6 +13,8 @@ public struct BriefingCandidate: Sendable, Hashable {
     public var clusterID: Int64?
     /// Anzahl Quellen, die über dieselbe Geschichte berichten (mindestens 1).
     public var clusterSourceCount: Int
+    /// Hinter einer Bezahlschranke, für die der Nutzer kein Abo hat.
+    public var isPaywalled: Bool
 
     public init(
         articleID: Int64,
@@ -23,7 +25,8 @@ public struct BriefingCandidate: Sendable, Hashable {
         expiresAt: Date,
         vector: [Float]? = nil,
         clusterID: Int64? = nil,
-        clusterSourceCount: Int = 1
+        clusterSourceCount: Int = 1,
+        isPaywalled: Bool = false
     ) {
         self.articleID = articleID
         self.sourceID = sourceID
@@ -34,6 +37,7 @@ public struct BriefingCandidate: Sendable, Hashable {
         self.vector = vector
         self.clusterID = clusterID
         self.clusterSourceCount = clusterSourceCount
+        self.isPaywalled = isPaywalled
     }
 }
 
@@ -48,19 +52,23 @@ public struct BriefingConfiguration: Sendable, Hashable, Codable {
     public var highlightsTopFraction: Double
     /// Maximale Ähnlichkeit zu bereits gewählten Artikeln in „Für dich“ (Vielfalt-Regel).
     public var diversityThreshold: Float
+    /// Bezahlartikel ohne Abo gar nicht erst ins Briefing nehmen.
+    public var hidePaywalled: Bool
 
     public init(
         topStoriesLimit: Int = 5,
         forYouLimit: Int = 15,
         perSourceLimit: Int = 3,
         highlightsTopFraction: Double = 0.1,
-        diversityThreshold: Float = 0.8
+        diversityThreshold: Float = 0.8,
+        hidePaywalled: Bool = false
     ) {
         self.topStoriesLimit = topStoriesLimit
         self.forYouLimit = forYouLimit
         self.perSourceLimit = perSourceLimit
         self.highlightsTopFraction = highlightsTopFraction
         self.diversityThreshold = diversityThreshold
+        self.hidePaywalled = hidePaywalled
     }
 
     public init(from decoder: any Decoder) throws {
@@ -72,6 +80,7 @@ public struct BriefingConfiguration: Sendable, Hashable, Codable {
         perSourceLimit = try container.decodeIfPresent(Int.self, forKey: .perSourceLimit) ?? defaults.perSourceLimit
         highlightsTopFraction = try container.decodeIfPresent(Double.self, forKey: .highlightsTopFraction) ?? defaults.highlightsTopFraction
         diversityThreshold = try container.decodeIfPresent(Float.self, forKey: .diversityThreshold) ?? defaults.diversityThreshold
+        hidePaywalled = try container.decodeIfPresent(Bool.self, forKey: .hidePaywalled) ?? defaults.hidePaywalled
     }
 
     public static let `default` = BriefingConfiguration()
@@ -192,7 +201,7 @@ public enum BriefingSelector {
         context: Context = Context(),
         now: Date = .now
     ) -> BriefingSelection {
-        let alive = candidates.filter { $0.expiresAt > now }
+        let alive = candidates.filter { $0.expiresAt > now && !(configuration.hidePaywalled && $0.isPaywalled) }
         let ranked = Ranker.rank(alive, signals: context.signals, now: now)
         var usedClusters: Set<Int64> = []
 

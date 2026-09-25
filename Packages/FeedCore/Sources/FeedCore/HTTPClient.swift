@@ -30,8 +30,10 @@ public struct URLSessionHTTPClient: HTTPClient {
         self.session = session
     }
 
-    public static func makeSession() -> URLSession {
+    /// - Parameter respectsLowDataMode: Für Vorab-Downloads, die warten können – im Datensparmodus bleibt es aus.
+    public static func makeSession(respectsLowDataMode: Bool = false) -> URLSession {
         let configuration = URLSessionConfiguration.default
+        configuration.allowsConstrainedNetworkAccess = !respectsLowDataMode
         // Conditional GET übernehmen wir selbst über ETag/Last-Modified.
         configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
         configuration.urlCache = nil

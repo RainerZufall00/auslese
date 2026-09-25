@@ -86,15 +86,38 @@ extension AppDatabase {
         }
     }
 
-    /// Alle Artikel, deren Lebensdauer noch nicht abgelaufen ist.
+    /// Alle Artikel, deren Lebensdauer noch nicht abgelaufen ist. Werbung kommt nie ins Briefing.
     public func briefingCandidates(now: Date = .now) async throws -> [ArticleItem] {
         try await writer.read { db in
             try Article
                 .filter(Article.Columns.expiresAt > now)
+                .filter(Article.Columns.isSponsored == false)
                 .including(required: Article.source)
                 .order(Article.Columns.publishedAt.desc)
                 .asRequest(of: ArticleItem.self)
                 .fetchAll(db)
+        }
+    }
+
+    /// Artikel aus `ids`, für die der Lesemodus sich lohnt: kurzer Feed-Text, noch nie versucht.
+    public func articlesNeedingFullText(among ids: [Int64], maxWordCount: Int) async throws -> [Article] {
+        try await writer.read { db in
+            try Article
+                .filter(ids: ids)
+                .filter(Article.Columns.fullTextFetchedAt == nil)
+                .filter(Column("wordCount") < maxWordCount)
+                .filter(Article.Columns.url != nil)
+                .fetchAll(db)
+        }
+    }
+
+    /// Speichert das Ergebnis des Lesemodus. `isAccessibleForFree` überschreibt die Einschätzung aus dem Feed.
+    public func saveFullText(articleID: Int64, content: String?, isAccessibleForFree: Bool?, at date: Date = .now) async throws {
+        try await writer.write { db in
+            var assignments = [Article.Columns.fullTextFetchedAt.set(to: date)]
+            if let content { assignments.append(Column("fullContent").set(to: content)) }
+            if let isAccessibleForFree { assignments.append(Column("isPaywalled").set(to: !isAccessibleForFree)) }
+            _ = try Article.filter(id: articleID).updateAll(db, assignments)
         }
     }
 

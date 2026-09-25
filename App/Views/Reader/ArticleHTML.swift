@@ -6,10 +6,15 @@ enum ArticleHTML {
     static func render(_ article: Article, source: Source, siblings: [ArticleItem] = []) -> String {
         let date = article.publishedAt.formatted(date: .long, time: .shortened)
         let byline = [article.author, date].compactMap { $0 }.map(escape).joined(separator: " · ")
-        let body = article.content ?? article.excerpt.map { "<p>\(escape($0))</p>" } ?? ""
-        let fallback = article.wordCount < 80 && article.url != nil
-            ? "<p class=\"hint\">\(escape(String(localized: "Der Feed liefert nur einen Anriss. Den vollständigen Artikel öffnest du über „Im Browser öffnen“.")))</p>"
-            : ""
+        let body = article.readableContent ?? article.excerpt.map { "<p>\(escape($0))</p>" } ?? ""
+        let hint: String? = if article.isPaywalled && !source.hasSubscription {
+            String(localized: "Dieser Artikel liegt hinter einer Bezahlschranke. Mit einem Abo liest du ihn vollständig über „Im Browser öffnen“.")
+        } else if article.fullContent == nil && article.wordCount < 80 && article.url != nil {
+            String(localized: "Der Feed liefert nur einen Anriss. Den vollständigen Artikel öffnest du über „Im Browser öffnen“.")
+        } else {
+            nil
+        }
+        let fallback = hint.map { "<p class=\"hint\">\(escape($0))</p>" } ?? ""
         let related = siblings.isEmpty ? "" : """
             <section class="related">
               <h2>\(escape(String(localized: "Auch berichtet von")))</h2>

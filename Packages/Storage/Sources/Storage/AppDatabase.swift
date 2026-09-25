@@ -146,6 +146,19 @@ extension AppDatabase {
             }
         }
 
+        // Werbung, Bezahlschranken, Volltext aus dem Lesemodus.
+        migrator.registerMigration("v3") { db in
+            try db.alter(table: "article") { t in
+                t.add(column: "isSponsored", .boolean).notNull().defaults(to: false)
+                t.add(column: "isPaywalled", .boolean).notNull().defaults(to: false)
+                t.add(column: "fullContent", .text)
+                t.add(column: "fullTextFetchedAt", .datetime)
+            }
+            try db.alter(table: "source") { t in
+                t.add(column: "hasSubscription", .boolean).notNull().defaults(to: false)
+            }
+        }
+
         return migrator
     }
 }

@@ -34,6 +34,12 @@ struct SourceSettingsView: View {
             }
 
             Section {
+                Toggle("Ich habe hier ein Abo", isOn: $source.hasSubscription)
+            } footer: {
+                Text("Bezahlartikel dieser Quelle werden dann nicht gekennzeichnet und nie ausgeblendet. Lesen kannst du sie mit deinem Login über „Im Browser öffnen“.")
+            }
+
+            Section {
                 Picker("Lebensdauer", selection: $source.velocityOverride) {
                     Text("Automatisch – \(Text(source.velocity.title))").tag(Velocity?.none)
                     ForEach(Velocity.allCases, id: \.self) { Text($0.title).tag(Optional($0)) }

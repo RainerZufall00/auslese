@@ -1,0 +1,170 @@
+import Foundation
+import JavaScriptCore
+import SwiftSoup
+
+/// Was der Lesemodus aus der Originalseite gewonnen hat.
+public struct ExtractedArticle: Sendable, Hashable {
+    /// Bereinigtes HTML des Artikelinhalts – `nil`, wenn die Seite nicht lesbar war (Video, Paywall-Anriss, Übersicht).
+    public var contentHTML: String?
+    public var wordCount: Int
+    /// `false` = Bezahlartikel, `true` = frei, `nil` = unbekannt (siehe `PaywallDetector`).
+    public var isAccessibleForFree: Bool?
+}
+
+public enum ArticleExtractionError: Error, Equatable {
+    case httpStatus(Int)
+    /// Die Seite leitet auf eine Cookie-Einwilligung um. Die App stimmt nie selbst zu.
+    case consentRequired
+    case scriptUnavailable
+}
+
+/// Lesemodus: holt die Artikelseite (ohne Cookies, ohne JavaScript der Seite) und extrahiert den Text
+/// mit Mozillas Readability – derselben Bibliothek wie der Lesemodus in Firefox.
+///
+/// Readability braucht ein DOM. Statt einer WebView (die Skripte und Tracker der Seite ausführen würde)
+/// normalisiert SwiftSoup das HTML, und `JSDOMParser` baut daraus ein DOM in JavaScriptCore.
+/// Die Skripte werden erst beim ersten Bedarf geladen.
+public struct ArticleExtractor: Sendable {
+    static let minimumWordCount = 40
+
+    private let http: any HTTPClient
+
+    public init(http: any HTTPClient = URLSessionHTTPClient()) {
+        self.http = http
+    }
+
+    /// - Parameter feedText: Titel und Anriss aus dem Feed. Der extrahierte Text muss dazu passen –
+    ///   sonst war es die falsche Seite (Übersicht, Einwilligung, Fehlerseite) und der Feed-Text bleibt.
+    public func extract(from url: URL, feedText: String? = nil) async throws -> ExtractedArticle {
+        var request = URLRequest(url: url)
+        request.setValue("text/html,application/xhtml+xml;q=0.9,*/*;q=0.5", forHTTPHeaderField: "Accept")
+        // Manche Verlage (z. B. ZEIT) sperren unbekannte Clients aus; die App bleibt über den Zusatz erkennbar.
+        request.setValue(Self.userAgent, forHTTPHeaderField: "User-Agent")
+        let response = try await http.send(request)
+        guard (200..<300).contains(response.statusCode) else {
+            throw ArticleExtractionError.httpStatus(response.statusCode)
+        }
+        if Self.isConsentPage(response.url, requested: url) {
+            throw ArticleExtractionError.consentRequired
+        }
+        let html = Self.decode(response.data, contentType: response.header("Content-Type"))
+        return try Self.extract(html: html, url: response.url, feedText: feedText)
+    }
+
+    static let userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1 NextgenRSS/1.0"
+
+    /// Umleitung auf eine Einwilligungsseite (Golem: `/sonstiges/zustimmung/`, Google: `consent.…`).
+    static func isConsentPage(_ final: URL, requested: URL) -> Bool {
+        guard final.path() != requested.path() || final.host() != requested.host() else { return false }
+        let host = final.host()?.lowercased() ?? ""
+        let path = final.path().lowercased()
+        return host.hasPrefix("consent.") || ["zustimmung", "consent", "/cmp", "privacy-gate", "cookie"].contains { path.contains($0) }
+    }
+
+    /// Reine Extraktion aus vorhandenem HTML (für Tests und bereits geladene Seiten).
+    public static func extract(html: String, url: URL, feedText: String? = nil) throws -> ExtractedArticle {
+        // Die Paywall-Auskunft zählt auch dann, wenn die Seite selbst nicht lesbar ist.
+        let accessible = PaywallDetector.isAccessibleForFree(html: html)
+        let normalized = try normalize(html, url: url)
+        guard let content = try Readability.parse(html: normalized, url: url) else {
+            return ExtractedArticle(contentHTML: nil, wordCount: 0, isAccessibleForFree: accessible)
+        }
+        // Ohne erkennbaren Artikel liefert Readability den ganzen Seiteninhalt – das ist kein Lesemodus.
+        let text = HTMLText.plainText(from: content)
+        let wordCount = HTMLText.wordCount(of: text)
+        guard wordCount >= minimumWordCount,
+              try linkDensity(of: content) <= maximumLinkDensity,
+              matchesFeedText(text, feedText: feedText)
+        else {
+            return ExtractedArticle(contentHTML: nil, wordCount: 0, isAccessibleForFree: accessible)
+        }
+        return ExtractedArticle(contentHTML: content, wordCount: wordCount, isAccessibleForFree: accessible)
+    }
+
+    /// Mehr als die Hälfte Link-Text: eher Navigation oder Linkliste als ein Artikel.
+    static let maximumLinkDensity = 0.5
+
+    static func linkDensity(of html: String) throws -> Double {
+        let document = try SwiftSoup.parseBodyFragment(html)
+        let total = HTMLText.wordCount(of: try document.text())
+        guard total > 0 else { return 1 }
+        let linked = HTMLText.wordCount(of: try document.select("a").text())
+        return Double(linked) / Double(total)
+    }
+
+    /// Mindestens ein Drittel der markanten Wörter aus Titel und Anriss muss im Volltext vorkommen.
+    static func matchesFeedText(_ text: String, feedText: String?) -> Bool {
+        guard let feedText else { return true }
+        let expected = significantWords(feedText)
+        guard expected.count >= 4 else { return true }
+        let found = significantWords(text)
+        return Double(expected.intersection(found).count) / Double(expected.count) >= 1.0 / 3
+    }
+
+    private static func significantWords(_ text: String) -> Set<String> {
+        Set(text.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }).filter { $0.count >= 6 }.map(String.init))
+    }
+
+    /// Echtes HTML ist selten wohlgeformt; `JSDOMParser` erwartet aber sauberes Markup.
+    /// SwiftSoup parst nach HTML5-Regeln und schreibt es in XML-Syntax zurück – dort haben alle Attribute
+    /// einen Wert (`data-x=""`), woran `JSDOMParser` sonst scheitert. Skripte und Styles fliegen dabei raus;
+    /// Readability bräuchte sie ohnehin nicht.
+    static func normalize(_ html: String, url: URL) throws -> String {
+        let document = try SwiftSoup.parse(html, url.absoluteString)
+        // Seitengerüst entfernen: Readability wertet es zwar ab, fällt aber bei dünnen Seiten darauf zurück.
+        try document.select("script, style, noscript, template, iframe, svg, link, nav, footer, aside, form, button, [role=navigation]").remove()
+        // Relative Links und Bilder absolut machen; `JSDOMParser` kennt die Basis-URL nicht zuverlässig.
+        for (selector, attribute) in [("a[href]", "href"), ("img[src]", "src")] {
+            for element in try document.select(selector) {
+                let absolute = try element.absUrl(attribute)
+                if !absolute.isEmpty { try element.attr(attribute, absolute) }
+            }
+        }
+        document.outputSettings().prettyPrint(pretty: false).syntax(syntax: .xml)
+        return try document.outerHtml()
+    }
+
+    static func decode(_ data: Data, contentType: String?) -> String {
+        if let charset = contentType?.lowercased().firstMatch(of: /charset="?([a-z0-9_\-]+)/)?.1 {
+            let encoding = CFStringConvertEncodingToNSStringEncoding(CFStringConvertIANACharSetNameToEncoding(String(charset) as CFString))
+            if encoding != UInt(kCFStringEncodingInvalidId), let text = String(data: data, encoding: String.Encoding(rawValue: encoding)) {
+                return text
+            }
+        }
+        if let text = String(data: data, encoding: .utf8) { return text }
+        return String(data: data, encoding: .isoLatin1) ?? String(decoding: data, as: UTF8.self)
+    }
+}
+
+/// Dünne Hülle um Readability.js in JavaScriptCore.
+enum Readability {
+    /// Die Skripte liegen im Paket und werden nur einmal gelesen – und erst, wenn sie gebraucht werden.
+    private static let scripts: [String]? = {
+        guard let directory = Bundle.module.url(forResource: "Readability", withExtension: nil) else { return nil }
+        return try? ["JSDOMParser.js", "Readability.js"].map {
+            try String(contentsOf: directory.appending(path: $0), encoding: .utf8)
+        }
+    }()
+
+    /// - Returns: Den Artikelinhalt als HTML oder `nil`, wenn die Seite nicht lesbar ist.
+    static func parse(html: String, url: URL) throws -> String? {
+        guard let scripts, let context = JSContext() else { throw ArticleExtractionError.scriptUnavailable }
+        var scriptError: String?
+        context.exceptionHandler = { _, exception in scriptError = exception?.toString() }
+        for script in scripts { context.evaluateScript(script) }
+        guard scriptError == nil else { throw ArticleExtractionError.scriptUnavailable }
+
+        context.setObject(html, forKeyedSubscript: "pageHTML" as NSString)
+        context.setObject(url.absoluteString, forKeyedSubscript: "pageURL" as NSString)
+        let result = context.evaluateScript("""
+            (function () {
+              var doc = new JSDOMParser().parse(pageHTML, pageURL);
+              if (!doc || !doc.documentElement) { return null; }
+              var article = new Readability(doc, { charThreshold: 300 }).parse();
+              return article && article.content ? article.content : null;
+            })()
+            """)
+        guard let result, result.isString else { return nil }
+        return result.toString()
+    }
+}

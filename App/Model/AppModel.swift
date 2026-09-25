@@ -19,6 +19,7 @@ final class AppModel {
     let discovery: FeedDiscovery
     let catalog: Catalog
     private let pipeline: RefreshPipeline
+    private let extractor: ArticleExtractor
     private let defaults: UserDefaults
 
     private(set) var isRefreshing = false
@@ -54,7 +55,13 @@ final class AppModel {
         self.defaults = defaults
         self.provider = LocalProvider(database: database, http: http)
         self.discovery = FeedDiscovery(http: http)
-        self.pipeline = RefreshPipeline(database: database, provider: provider, embedder: ContextualEmbedder())
+        self.extractor = ArticleExtractor(http: http)
+        self.pipeline = RefreshPipeline(
+            database: database,
+            provider: provider,
+            embedder: ContextualEmbedder(),
+            prefetchExtractor: ArticleExtractor(http: URLSessionHTTPClient(session: URLSessionHTTPClient.makeSession(respectsLowDataMode: true)))
+        )
         self.hasCompletedOnboarding = defaults.bool(forKey: Keys.onboarding)
         self.selectedInterests = defaults.stringArray(forKey: Keys.interests) ?? []
         self.selectedRegion = defaults.string(forKey: Keys.region)
@@ -240,6 +247,17 @@ final class AppModel {
     }
 
     /// - Returns: ID der Öffnen-Interaktion, um später die Verweildauer nachzutragen.
+    /// Lesemodus bei Bedarf: Liefert der Feed nur einen Anriss, wird der Volltext von der Artikelseite geholt.
+    /// Das Ergebnis landet in der Datenbank; der Reader aktualisiert sich über die Beobachtung.
+    func loadFullTextIfNeeded(_ article: Article) async {
+        guard let id = article.id, let url = article.url, article.fullTextFetchedAt == nil,
+              article.wordCount < RefreshPipeline.teaserWordCount
+        else { return }
+        let feedText = [article.title, article.excerpt].compactMap { $0 }.joined(separator: " ")
+        let result = try? await extractor.extract(from: url, feedText: feedText)
+        try? await database.saveFullText(articleID: id, content: result?.contentHTML, isAccessibleForFree: result?.isAccessibleForFree)
+    }
+
     func didOpen(_ article: Article) async -> Int64? {
         guard let id = article.id else { return nil }
         try? await provider.markRead([id])

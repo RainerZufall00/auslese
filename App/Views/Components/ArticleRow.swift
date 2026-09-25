@@ -51,7 +51,7 @@ struct ArticleRow: View {
             }
         }
         .padding(.vertical, style == .prominent ? 6 : 2)
-        .opacity(article.isRead ? 0.55 : 1)
+        .opacity(article.isRead || article.isSponsored ? 0.55 : 1)
         .accessibilityElement(children: .combine)
     }
 
@@ -61,6 +61,18 @@ struct ArticleRow: View {
                 .fontWeight(.medium)
             Text("·")
             Text(article.publishedAt, format: .relative(presentation: .named))
+            if article.isPaywalled && !source.hasSubscription {
+                Image(systemName: "lock.fill")
+                    .imageScale(.small)
+                    .accessibilityLabel("Bezahlartikel")
+            }
+            if article.isSponsored {
+                Text("Anzeige")
+                    .font(.caption2.weight(.semibold))
+                    .padding(.horizontal, 5)
+                    .padding(.vertical, 1)
+                    .overlay(Capsule().strokeBorder(.secondary.opacity(0.5)))
+            }
             if article.isSaved {
                 Image(systemName: "bookmark.fill")
                     .accessibilityLabel("Gemerkt")

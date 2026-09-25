@@ -21,6 +21,8 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
     public var consecutiveFailures: Int
     public var failingSince: Date?
     public var createdAt: Date
+    /// Der Nutzer hat hier ein Abo – Bezahlartikel dieser Quelle gelten als lesbar.
+    public var hasSubscription: Bool
 
     public init(
         id: Int64? = nil,
@@ -39,7 +41,8 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
         lastError: String? = nil,
         consecutiveFailures: Int = 0,
         failingSince: Date? = nil,
-        createdAt: Date = .now
+        createdAt: Date = .now,
+        hasSubscription: Bool = false
     ) {
         self.id = id
         self.feedURL = feedURL
@@ -58,6 +61,7 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
         self.consecutiveFailures = consecutiveFailures
         self.failingSince = failingSince
         self.createdAt = createdAt
+        self.hasSubscription = hasSubscription
     }
 
     /// Die tatsächlich verwendete Velocity.

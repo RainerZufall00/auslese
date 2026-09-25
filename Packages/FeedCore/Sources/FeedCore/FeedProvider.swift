@@ -13,6 +13,7 @@ public struct FetchedArticle: Sendable, Hashable {
     public var imageURL: URL?
     public var publishedAt: Date?
     public var wordCount: Int
+    public var flags: ContentFlags
 
     public init(sourceID: Int64, item: ParsedItem) {
         self.sourceID = sourceID
@@ -25,6 +26,7 @@ public struct FetchedArticle: Sendable, Hashable {
         self.imageURL = item.imageURL
         self.publishedAt = item.publishedAt
         self.wordCount = item.wordCount
+        self.flags = item.flags
     }
 }
 
