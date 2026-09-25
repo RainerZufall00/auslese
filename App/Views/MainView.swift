@@ -1,92 +1,151 @@
 import Storage
 import SwiftUI
 
-enum SidebarItem: Hashable {
+enum AppTab: Hashable {
     case briefing
     case saved
-    case archive
-    case source(Int64)
+    case sources
+    case search
 }
 
-/// Eine Codebasis für iPhone und iPad: Seitenleiste → Liste → Reader.
+/// Eine Codebasis für iPhone und iPad: Tabs unten (Liquid Glass), in jedem Tab Liste → Reader.
+/// Auf dem iPad stehen Liste und Reader nebeneinander.
 struct MainView: View {
     @Environment(AppModel.self) private var model
-    @State private var sidebarSelection: SidebarItem? = .briefing
-    @State private var articleSelection: Int64?
-    @State private var preferredColumn = NavigationSplitViewColumn.content
+    @State private var tab = AppTab.briefing
+    @State private var briefingSelection: Int64?
+    @State private var briefingColumn = NavigationSplitViewColumn.sidebar
+    @State private var isShowingSettings = false
 
     var body: some View {
-        NavigationSplitView(preferredCompactColumn: $preferredColumn) {
-            SidebarView(selection: $sidebarSelection)
-        } content: {
-            switch sidebarSelection {
-            case .briefing, nil:
-                BriefingView(selection: $articleSelection)
-            case .saved:
-                ArticleListView(kind: .saved, selection: $articleSelection)
-            case .archive:
-                ArticleListView(kind: .archive, selection: $articleSelection)
-            case .source(let id):
-                ArticleListView(kind: .source(id), selection: $articleSelection)
-                    .id(id)
+        TabView(selection: $tab) {
+            Tab("Briefing", systemImage: "sun.horizon", value: AppTab.briefing) {
+                ControlledReadingSplit(selection: $briefingSelection, preferredColumn: $briefingColumn) { selection in
+                    BriefingView(selection: selection)
+                        .toolbar { settingsButton }
+                }
             }
-        } detail: {
-            if let articleSelection {
-                ReaderView(articleID: articleSelection)
-                    .id(articleSelection)
-            } else {
-                ContentUnavailableView("Kein Artikel ausgewählt", systemImage: "doc.text")
+            Tab("Gemerkt", systemImage: "bookmark", value: AppTab.saved) {
+                ReadingSplit { selection in
+                    ArticleListView(kind: .saved, selection: selection)
+                }
+            }
+            Tab("Quellen", systemImage: "dot.radiowaves.up.forward", value: AppTab.sources) {
+                SourcesTab(settingsButton: settingsButton)
+            }
+            Tab("Archiv", systemImage: "magnifyingglass", value: AppTab.search, role: .search) {
+                ReadingSplit { selection in
+                    ArticleListView(kind: .archive, selection: selection)
+                }
             }
         }
-        .onChange(of: sidebarSelection) {
-            if model.pendingArticleID == nil { articleSelection = nil }
+        .tabBarMinimizeBehavior(.onScrollDown)
+        .sheet(isPresented: $isShowingSettings) {
+            SettingsView()
         }
         .onChange(of: model.pendingArticleID, initial: true) { _, id in
+            // Deep Link aus dem Widget: im Briefing-Tab öffnen.
             guard let id else { return }
-            sidebarSelection = .briefing
-            articleSelection = id
-            preferredColumn = .detail
+            tab = .briefing
+            briefingSelection = id
+            briefingColumn = .detail
             model.pendingArticleID = nil
+        }
+    }
+
+    private var settingsButton: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            Button("Einstellungen", systemImage: "gearshape") { isShowingSettings = true }
         }
     }
 }
 
-struct SidebarView: View {
-    @Environment(AppModel.self) private var model
-    @Binding var selection: SidebarItem?
-    @State private var sources: [Source] = []
-    @State private var isAddingSource = false
-    @State private var isShowingSettings = false
+/// Liste links (bzw. oben im Stapel), Reader rechts – Auswahl von außen gesteuert (für Deep Links).
+private struct ControlledReadingSplit<List: View>: View {
+    @Binding var selection: Int64?
+    @Binding var preferredColumn: NavigationSplitViewColumn
+    @ViewBuilder let list: (Binding<Int64?>) -> List
 
     var body: some View {
-        List(selection: $selection) {
-            Section {
-                Label("Briefing", systemImage: "sun.horizon").tag(SidebarItem.briefing)
-                Label("Gemerkt", systemImage: "bookmark").tag(SidebarItem.saved)
-                Label("Archiv", systemImage: "archivebox").tag(SidebarItem.archive)
+        NavigationSplitView(preferredCompactColumn: $preferredColumn) {
+            list($selection)
+        } detail: {
+            ReaderDetail(articleID: selection)
+        }
+    }
+}
+
+/// Dasselbe mit eigener Auswahl.
+private struct ReadingSplit<List: View>: View {
+    @State private var selection: Int64?
+    @State private var column = NavigationSplitViewColumn.sidebar
+    @ViewBuilder let list: (Binding<Int64?>) -> List
+
+    var body: some View {
+        ControlledReadingSplit(selection: $selection, preferredColumn: $column, list: list)
+    }
+}
+
+private struct ReaderDetail: View {
+    let articleID: Int64?
+
+    var body: some View {
+        if let articleID {
+            ReaderView(articleID: articleID)
+                .id(articleID)
+        } else {
+            ContentUnavailableView("Kein Artikel ausgewählt", systemImage: "doc.text")
+        }
+    }
+}
+
+// MARK: - Quellen
+
+/// Quellen → Artikel der Quelle → Reader.
+private struct SourcesTab<Settings: ToolbarContent>: View {
+    @Environment(AppModel.self) private var model
+    let settingsButton: Settings
+
+    @State private var sources: [Source] = []
+    @State private var sourceSelection: Int64?
+    @State private var articleSelection: Int64?
+    @State private var isAddingSource = false
+
+    var body: some View {
+        NavigationSplitView {
+            List(selection: $sourceSelection) {
+                section("Überblick", role: .overview)
+                section("Deine Quellen", role: .interest)
             }
-            Section("Quellen") {
-                ForEach(sources) { source in
-                    if let id = source.id {
-                        SourceLabel(source: source).tag(SidebarItem.source(id))
+            .navigationTitle("Quellen")
+            .overlay {
+                if sources.isEmpty {
+                    ContentUnavailableView {
+                        Label("Noch keine Quellen", systemImage: "dot.radiowaves.up.forward")
+                    } actions: {
+                        Button("Quelle hinzufügen") { isAddingSource = true }
                     }
                 }
             }
-        }
-        .navigationTitle(AppInfo.displayName)
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Button("Quelle hinzufügen", systemImage: "plus") { isAddingSource = true }
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Quelle hinzufügen", systemImage: "plus") { isAddingSource = true }
+                }
+                settingsButton
             }
-            ToolbarItem(placement: .secondaryAction) {
-                Button("Einstellungen", systemImage: "gearshape") { isShowingSettings = true }
+        } content: {
+            if let sourceSelection {
+                ArticleListView(kind: .source(sourceSelection), selection: $articleSelection)
+                    .id(sourceSelection)
+            } else {
+                ContentUnavailableView("Keine Quelle ausgewählt", systemImage: "dot.radiowaves.up.forward")
             }
+        } detail: {
+            ReaderDetail(articleID: articleSelection)
         }
+        .onChange(of: sourceSelection) { articleSelection = nil }
         .sheet(isPresented: $isAddingSource) {
             AddSourceView()
-        }
-        .sheet(isPresented: $isShowingSettings) {
-            SettingsView()
         }
         .task {
             do {
@@ -96,26 +155,42 @@ struct SidebarView: View {
             } catch {}
         }
     }
+
+    @ViewBuilder
+    private func section(_ title: LocalizedStringKey, role: SourceRole) -> some View {
+        let matching = sources.filter { $0.role == role }
+        if !matching.isEmpty {
+            Section(title) {
+                ForEach(matching) { source in
+                    if let id = source.id {
+                        SourceLabel(source: source).tag(id)
+                    }
+                }
+            }
+        }
+    }
 }
 
 private struct SourceLabel: View {
     let source: Source
 
     var body: some View {
-        Label {
-            HStack {
-                Text(source.title)
-                    .lineLimit(1)
-                Spacer()
-                if let symbol = source.health.symbol, source.health != .stale {
-                    Image(systemName: symbol)
-                        .foregroundStyle(source.health.tint)
-                        .imageScale(.small)
-                        .accessibilityLabel(Text(source.health.title))
-                }
+        HStack {
+            Text(source.title)
+                .lineLimit(1)
+            Spacer()
+            if source.mode == .highlights {
+                Image(systemName: "star")
+                    .foregroundStyle(.secondary)
+                    .imageScale(.small)
+                    .accessibilityLabel("Nur Highlights")
             }
-        } icon: {
-            Image(systemName: source.role == .overview ? "globe" : "dot.radiowaves.up.forward")
+            if let symbol = source.health.symbol, source.health != .stale {
+                Image(systemName: symbol)
+                    .foregroundStyle(source.health.tint)
+                    .imageScale(.small)
+                    .accessibilityLabel(Text(source.health.title))
+            }
         }
     }
 }
