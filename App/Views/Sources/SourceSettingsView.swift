@@ -36,7 +36,7 @@ struct SourceSettingsView: View {
             Section {
                 Toggle("Ich habe hier ein Abo", isOn: $source.hasSubscription)
             } footer: {
-                Text("Bezahlartikel dieser Quelle werden dann nicht gekennzeichnet und nie ausgeblendet. Lesen kannst du sie mit deinem Login über „Im Browser öffnen“.")
+                Text("Bezahlartikel dieser Quelle werden dann nicht gekennzeichnet und nie ausgeblendet. Lesen kannst du sie mit deinem Login über „Original öffnen“.")
             }
 
             Section {

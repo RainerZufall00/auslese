@@ -8,9 +8,9 @@ enum ArticleHTML {
         let byline = [article.author, date].compactMap { $0 }.map(escape).joined(separator: " · ")
         let body = article.readableContent ?? article.excerpt.map { "<p>\(escape($0))</p>" } ?? ""
         let hint: String? = if article.isPaywalled && !source.hasSubscription {
-            String(localized: "Dieser Artikel liegt hinter einer Bezahlschranke. Mit einem Abo liest du ihn vollständig über „Im Browser öffnen“.")
+            String(localized: "Dieser Artikel liegt hinter einer Bezahlschranke. Mit einem Abo liest du ihn vollständig über „Original öffnen“.")
         } else if article.fullContent == nil && article.wordCount < 80 && article.url != nil {
-            String(localized: "Der Feed liefert nur einen Anriss. Den vollständigen Artikel öffnest du über „Im Browser öffnen“.")
+            String(localized: "Der Feed liefert nur einen Anriss. Den vollständigen Artikel öffnest du über „Original öffnen“.")
         } else {
             nil
         }

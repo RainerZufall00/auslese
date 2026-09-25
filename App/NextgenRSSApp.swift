@@ -10,6 +10,7 @@ struct NextgenRSSApp: App {
             RootView()
                 .environment(model)
                 .onOpenURL { model.handle($0) }
+                .inAppBrowserHost()
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {

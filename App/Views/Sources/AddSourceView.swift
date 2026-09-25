@@ -33,6 +33,7 @@ struct AddSourceView: View {
             }
             .navigationTitle("Quelle hinzufügen")
             .navigationBarTitleDisplayMode(.inline)
+            .inAppBrowserHost()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Schließen", systemImage: "xmark", role: .close) { dismiss() }

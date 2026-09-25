@@ -1,9 +1,12 @@
 import Intelligence
 import SwiftUI
+import WebKit
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @State private var isConfirmingBrowserReset = false
+    @State private var browserDataCleared = false
 
     var body: some View {
         @Bindable var model = model
@@ -39,11 +42,34 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Button("Browserdaten löschen", role: .destructive) { isConfirmingBrowserReset = true }
+                        .disabled(browserDataCleared)
+                } header: {
+                    Text("In-App-Browser")
+                } footer: {
+                    Text(browserDataCleared
+                        ? "Cookies, Logins und Cookie-Einstellungen des In-App-Browsers wurden gelöscht."
+                        : "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt keine Cookies.")
+                }
+
+                Section {
                     LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "–")
                 } footer: {
                     Text("Kein Konto, kein Server, kein Tracking. Alle Daten und Auswertungen bleiben auf diesem Gerät.")
                 }
             }
+            .confirmationDialog("Browserdaten löschen?", isPresented: $isConfirmingBrowserReset, titleVisibility: .visible) {
+                Button("Löschen", role: .destructive) {
+                    Task {
+                        let store = WKWebsiteDataStore.default()
+                        await store.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast)
+                        browserDataCleared = true
+                    }
+                }
+            } message: {
+                Text("Du wirst auf Websites abgemeldet, und Cookie-Banner erscheinen wieder.")
+            }
+            .inAppBrowserHost()
             .navigationTitle("Einstellungen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

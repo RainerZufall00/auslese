@@ -78,7 +78,7 @@ struct ReaderView: View {
         let openURL = openURL
         var configuration = WebPage.Configuration()
         configuration.defaultNavigationPreferences.allowsContentJavaScript = false
-        let page = WebPage(configuration: configuration, navigationDecider: ExternalLinkDecider(open: { openURL($0, prefersInApp: true) }))
+        let page = WebPage(configuration: configuration, navigationDecider: ExternalLinkDecider(open: { openURL($0) }))
         self.page = page
         siblings = await model.clusterSiblings(of: item.article)
         render(item)
@@ -120,8 +120,8 @@ struct ReaderView: View {
                 if let url = article.url {
                     ShareLink(item: url)
                         .simultaneousGesture(TapGesture().onEnded { model.didShare(article) })
-                    Button("Im Browser öffnen", systemImage: "safari") {
-                        openURL(url, prefersInApp: true)
+                    Button("Original öffnen", systemImage: "globe") {
+                        openURL(url)
                     }
                 }
             }
@@ -129,7 +129,7 @@ struct ReaderView: View {
     }
 }
 
-/// Der Reader lädt nur den eigenen HTML-Inhalt; angetippte Links öffnen sich im Browser.
+/// Der Reader lädt nur den eigenen HTML-Inhalt; angetippte Links öffnen sich im In-App-Browser.
 private struct ExternalLinkDecider: WebPage.NavigationDeciding {
     let open: @MainActor (URL) -> Void
 

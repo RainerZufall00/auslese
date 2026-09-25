@@ -39,6 +39,7 @@ struct ArticleListView: View {
         .sheet(isPresented: $isEditingSource) {
             if let source {
                 NavigationStack { SourceSettingsView(source: source) }
+                    .inAppBrowserHost()
             }
         }
         .task(id: query) {

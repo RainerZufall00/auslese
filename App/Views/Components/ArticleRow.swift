@@ -151,9 +151,9 @@ struct ArticleContextMenu: View {
             }
             .simultaneousGesture(TapGesture().onEnded { model.didShare(article) })
             Button {
-                openURL(url, prefersInApp: true)
+                openURL(url)
             } label: {
-                Label("Im Browser öffnen", systemImage: "safari")
+                Label("Original öffnen", systemImage: "globe")
             }
         }
     }

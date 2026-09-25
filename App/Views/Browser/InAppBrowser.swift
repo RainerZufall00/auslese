@@ -1,0 +1,144 @@
+import SwiftUI
+import UIKit
+import WebKit
+
+extension View {
+    /// Öffnet alle http(s)-Links dieser Ansicht und ihrer Kinder im In-App-Browser.
+    /// Jede Präsentationsebene (Hauptfenster, Sheets) braucht einen eigenen Host,
+    /// weil ein Sheet nur von der jeweils obersten Ebene aus präsentiert werden kann.
+    func inAppBrowserHost() -> some View {
+        modifier(InAppBrowserHost())
+    }
+}
+
+private struct BrowserTarget: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
+private struct InAppBrowserHost: ViewModifier {
+    @State private var target: BrowserTarget?
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.openURL, OpenURLAction { url in
+                guard url.scheme == "http" || url.scheme == "https" else { return .systemAction }
+                target = BrowserTarget(url: url)
+                return .handled
+            })
+            .sheet(item: $target) { target in
+                InAppBrowser(url: target.url)
+                    .presentationSizing(.page)
+            }
+    }
+}
+
+/// Ein schlichter Browser in der App. Er merkt sich Cookies wie ein normaler Browser –
+/// einmal abgelehnte Cookie-Banner und Logins bleiben also erhalten (löschbar in den Einstellungen).
+/// Mit einem Tipp geht es in den Standardbrowser des Systems.
+struct InAppBrowser: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var page: WebPage
+    private let url: URL
+    private let pageReference: PageReference
+
+    init(url: URL) {
+        self.url = url
+        let reference = PageReference()
+        var configuration = WebPage.Configuration()
+        configuration.websiteDataStore = .default()
+        let page = WebPage(configuration: configuration, navigationDecider: BrowserNavigationDecider(reference: reference))
+        reference.page = page
+        self.pageReference = reference
+        _page = State(initialValue: page)
+    }
+
+    var body: some View {
+        NavigationStack {
+            WebView(page)
+                .ignoresSafeArea(edges: .bottom)
+                .overlay(alignment: .top) {
+                    if page.isLoading {
+                        ProgressView(value: page.estimatedProgress)
+                            .progressViewStyle(.linear)
+                            .tint(.accentColor)
+                    }
+                }
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { toolbar }
+        }
+        .onAppear {
+            if page.url == nil { _ = page.load(URLRequest(url: url)) }
+        }
+    }
+
+    private var currentURL: URL { page.url ?? url }
+
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button("Schließen", systemImage: "xmark", role: .close) { dismiss() }
+        }
+        ToolbarItem(placement: .principal) {
+            VStack(spacing: 0) {
+                Text(page.title.isEmpty ? (currentURL.host() ?? "") : page.title)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                HStack(spacing: 3) {
+                    if currentURL.scheme == "https" {
+                        Image(systemName: "lock.fill").imageScale(.small)
+                    }
+                    Text(currentURL.host() ?? "")
+                }
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+            }
+        }
+        ToolbarItemGroup(placement: .bottomBar) {
+            Button("Zurück", systemImage: "chevron.backward") {
+                if let item = page.backForwardList.backList.last { _ = page.load(item) }
+            }
+            .disabled(page.backForwardList.backList.isEmpty)
+            Button("Vor", systemImage: "chevron.forward") {
+                if let item = page.backForwardList.forwardList.first { _ = page.load(item) }
+            }
+            .disabled(page.backForwardList.forwardList.isEmpty)
+            Spacer()
+            if page.isLoading {
+                Button("Stopp", systemImage: "xmark") { page.stopLoading() }
+            } else {
+                Button("Neu laden", systemImage: "arrow.clockwise") { _ = page.reload() }
+            }
+            ShareLink(item: currentURL)
+            Button("Im Standardbrowser öffnen", systemImage: "safari") {
+                UIApplication.shared.open(currentURL)
+            }
+        }
+    }
+}
+
+/// Verweis auf die Seite für den Navigations-Entscheider (der beim Erzeugen der Seite schon existieren muss).
+@MainActor
+private final class PageReference {
+    weak var page: WebPage?
+}
+
+private struct BrowserNavigationDecider: WebPage.NavigationDeciding {
+    let reference: PageReference
+
+    func decidePolicy(for action: WebPage.NavigationAction, preferences: inout WebPage.NavigationPreferences) async -> WKNavigationActionPolicy {
+        guard let url = action.request.url else { return .allow }
+        // mailto:, tel:, App-Links … übernimmt das System.
+        if let scheme = url.scheme, !["http", "https", "about", "data", "blob"].contains(scheme) {
+            await UIApplication.shared.open(url)
+            return .cancel
+        }
+        // Links, die ein neues Fenster wollen (target="_blank"), im selben Browser öffnen.
+        if action.target == nil {
+            _ = reference.page?.load(action.request)
+            return .cancel
+        }
+        return .allow
+    }
+}
