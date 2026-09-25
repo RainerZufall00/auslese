@@ -34,7 +34,7 @@ public enum FeedParser {
     }
 
     public static func parse(_ data: Data, feedURL: URL) throws -> ParsedFeed {
-        let data = normalizingDates(trimmingLeadingWhitespace(data))
+        let data = normalizingAuthors(normalizingDates(trimmingLeadingWhitespace(data)))
         guard isFeed(data) else { throw FeedParserError.notAFeed }
         let feed = try Feed(data: data)
         switch feed {
@@ -199,6 +199,19 @@ public enum FeedParser {
         }
         text = text.replacing(/(<(?:pubDate|lastBuildDate|dc:date)>[^<]*?\d{1,2} )(Sept|June|July)( \d{4})/) { match in
             "\(match.1)\(match.2.prefix(3))\(match.3)"
+        }
+        return Data(text.utf8)
+    }
+
+    /// Manche Feeds (z. B. Filmstarts) schreiben den Autor als leeres Element mit Attributen:
+    /// `<author name="…" url="…"/>`. FeedKit erwartet Text und verwirft sonst den ganzen Feed.
+    static func normalizingAuthors(_ data: Data) -> Data {
+        guard var text = String(data: data, encoding: .utf8), text.contains("<author "), text.contains("/>") else {
+            return data
+        }
+        text = text.replacing(/<author\s[^>]*?\/>/) { match in
+            let name = match.output.firstMatch(of: /\sname="([^"]*)"/)?.output.1 ?? ""
+            return "<author>\(name)</author>"
         }
         return Data(text.utf8)
     }

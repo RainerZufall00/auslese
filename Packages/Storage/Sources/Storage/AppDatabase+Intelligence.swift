@@ -90,6 +90,20 @@ extension AppDatabase {
         }
     }
 
+    /// Alle Artikel der angegebenen Geschichten, je Cluster nach Erscheinen sortiert – für „Auch bei …“ im Briefing.
+    public func clusterMembers(_ clusterIDs: Set<Int64>) async throws -> [Int64: [ArticleItem]] {
+        guard !clusterIDs.isEmpty else { return [:] }
+        return try await writer.read { db in
+            let items = try Article
+                .filter(clusterIDs.contains(Article.Columns.clusterID))
+                .including(required: Article.source)
+                .order(Article.Columns.publishedAt)
+                .asRequest(of: ArticleItem.self)
+                .fetchAll(db)
+            return Dictionary(grouping: items) { $0.article.clusterID ?? 0 }
+        }
+    }
+
     /// Andere Artikel derselben Geschichte, für „Auch berichtet von“.
     public func clusterSiblings(of articleID: Int64) async throws -> [ArticleItem] {
         try await writer.read { db in

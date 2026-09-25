@@ -147,6 +147,7 @@ final class AppModel {
         repeat {
             needsAnotherRefresh = false
             do {
+                await assignCategories()
                 try? await pipeline.updateInterestSeeds(chosenInterests)
                 try await pipeline.refresh(configuration: configuration, embeddingLimit: inBackground ? 100 : 400)
                 lastRefreshAt = .now
@@ -203,6 +204,32 @@ final class AppModel {
     }
 
     // MARK: - Quellen
+
+    /// Gibt Quellen ohne Thema das Thema aus dem Katalog (auch bestehenden Abos nach einem Update).
+    func assignCategories() async {
+        let catalog = catalog
+        try? await database.assignMissingCategories { catalog.category(forFeedURL: $0) }
+    }
+
+    /// Titel eines Themas für die Oberfläche.
+    func categoryTitle(_ id: String) -> String {
+        if id == Catalog.regionalCategory {
+            return selectedRegion.flatMap { region in catalog.regions.first { $0.id == region }?.title } ?? String(localized: "Lokales")
+        }
+        return catalog.interests.first { $0.id == id }?.title ?? id
+    }
+
+    /// Die Themen der abonnierten Quellen: Lokales zuerst, dann in Katalogreihenfolge.
+    func orderedCategories(of sources: [Source]) -> [String] {
+        let used = Set(sources.compactMap(\.category))
+        let order = [Catalog.regionalCategory] + catalog.interests.map(\.id)
+        return order.filter(used.contains) + used.subtracting(order).sorted()
+    }
+
+    func categorySymbol(_ id: String) -> String {
+        if id == Catalog.regionalCategory { return "mappin.and.ellipse" }
+        return catalog.interests.first { $0.id == id }?.symbol ?? "square.grid.2x2"
+    }
 
     func completeOnboarding(interests: Set<String>, region: String?, sources: [Catalog.CatalogSource]) async {
         for source in sources {
@@ -338,6 +365,10 @@ final class AppModel {
         // Noch nicht eingebettete Artikel zuerst einbetten, damit das Signal nicht wartet.
         try? await pipeline.classify(limit: 50)
         await rebuildBriefing()
+    }
+
+    func storyMembers(_ clusterIDs: Set<Int64>) async -> [Int64: [ArticleItem]] {
+        (try? await database.clusterMembers(clusterIDs)) ?? [:]
     }
 
     func clusterSiblings(of article: Article) async -> [ArticleItem] {

@@ -8,13 +8,15 @@ struct BriefingView: View {
     @State private var briefing: Briefing?
     @State private var suggestions: [HygieneSuggestionItem] = []
     @State private var expandedSources: Set<Int64> = []
+    /// Alle Artikel der Geschichten im Briefing, für „Auch bei …“.
+    @State private var storyMembers: [Int64: [ArticleItem]] = [:]
 
     var body: some View {
         List(selection: $selection) {
             if let briefing {
                 if !briefing.topStories.isEmpty {
                     Section("Das Wichtigste") {
-                        rows(briefing.topStories, style: .prominent)
+                        rows(briefing.topStories, style: .prominent, showsReason: true)
                     }
                 }
 
@@ -28,7 +30,7 @@ struct BriefingView: View {
 
                 if !briefing.forYou.isEmpty {
                     Section("Für dich") {
-                        rows(briefing.forYou, style: .regular)
+                        rows(briefing.forYou, style: .regular, showsReason: true)
                     }
                 }
 
@@ -59,6 +61,10 @@ struct BriefingView: View {
                 }
             } catch {}
         }
+        .task(id: storyKey) {
+            let ids = Set(((briefing?.topStories ?? []) + (briefing?.forYou ?? [])).compactMap(\.article.clusterID))
+            storyMembers = await model.storyMembers(ids)
+        }
         .task {
             do {
                 for try await suggestions in model.database.observePendingHygieneSuggestions() {
@@ -68,15 +74,41 @@ struct BriefingView: View {
         }
     }
 
-    private func rows(_ items: [BriefingItem], style: ArticleRow.Style) -> some View {
+    private func rows(_ items: [BriefingItem], style: ArticleRow.Style, showsReason: Bool = false) -> some View {
         ForEach(items) { item in
-            ArticleRow(article: item.article, source: item.source, style: style, clusterSize: item.briefingEntry.clusterSize)
+            ArticleRow(
+                article: item.article,
+                source: item.source,
+                style: style,
+                clusterSize: item.briefingEntry.clusterSize,
+                reason: showsReason ? item.reason : nil,
+                related: showsReason ? related(to: item) : [],
+                openRelated: { selection = $0 }
+            )
                 .tag(item.id)
                 .onAppear { model.noteImpression(of: item.article) }
                 .contextMenu {
                     ArticleContextMenu(article: item.article, reason: item.reason?.text(sourceTitle: item.source.title))
                 }
         }
+    }
+
+    /// Ändert sich, wenn das Briefing neu berechnet wurde – dann auch die Geschichten neu laden.
+    private var storyKey: [Int64] {
+        guard let briefing else { return [] }
+        return (briefing.topStories + briefing.forYou).compactMap(\.article.clusterID)
+            + [Int64(briefing.generatedAt?.timeIntervalSince1970 ?? 0)]
+    }
+
+    /// Dieselbe Geschichte bei anderen Quellen – pro Quelle nur der neueste Artikel.
+    private func related(to item: BriefingItem) -> [ArticleItem] {
+        guard let clusterID = item.article.clusterID, let members = storyMembers[clusterID] else { return [] }
+        var bySource: [Int64: ArticleItem] = [:]
+        for member in members where member.article.sourceID != item.article.sourceID {
+            if let existing = bySource[member.article.sourceID], existing.article.publishedAt >= member.article.publishedAt { continue }
+            bySource[member.article.sourceID] = member
+        }
+        return bySource.values.sorted { $0.source.title.localizedCaseInsensitiveCompare($1.source.title) == .orderedAscending }
     }
 
     private var subtitle: Text {

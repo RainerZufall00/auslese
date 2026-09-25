@@ -21,4 +21,17 @@ extension BriefingReason {
         case .highlight: Text("Herausragend bei \(sourceTitle)")
         }
     }
+
+    /// Symbol, das den Grund auf einen Blick zeigt.
+    var symbol: String {
+        switch self {
+        case .sourcesReporting: "square.stack"
+        case .overview: "newspaper"
+        case .matchesInterest: "sparkles"
+        case .matchesReading: "book"
+        case .frequentlyRead: "heart"
+        case .fresh: "clock"
+        case .highlight: "star"
+        }
+    }
 }

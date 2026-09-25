@@ -4,6 +4,7 @@ import Testing
 
 /// Prüft alle Katalog-Feeds gegen das echte Netz. Nur bei Bedarf:
 /// `LIVE_FEEDS=1 swift test --filter LiveCatalogTests`
+/// Mit `LIVE_FEEDS=/pfad/urls.txt` (eine Feed-URL pro Zeile) nur diese Feeds.
 @Suite(.enabled(if: ProcessInfo.processInfo.environment["LIVE_FEEDS"] != nil))
 struct LiveCatalogTests {
     static let catalogURL = URL(fileURLWithPath: #filePath)
@@ -14,7 +15,11 @@ struct LiveCatalogTests {
     static var sources: [Catalog.CatalogSource] {
         let catalog = try! Catalog.load(from: catalogURL)
         let regional = catalog.regions.flatMap(\.sources)
-        return catalog.sources(for: Set(catalog.interests.map(\.id))) + regional
+        let all = catalog.sources(for: Set(catalog.interests.map(\.id))) + regional
+        guard let path = ProcessInfo.processInfo.environment["LIVE_FEEDS"],
+              let list = try? String(contentsOfFile: path, encoding: .utf8) else { return all }
+        let wanted = Set(list.split(whereSeparator: \.isNewline).map { String($0).trimmingCharacters(in: .whitespaces) })
+        return all.filter { wanted.contains($0.feedURL.absoluteString) }
     }
 
     @Test(arguments: sources)

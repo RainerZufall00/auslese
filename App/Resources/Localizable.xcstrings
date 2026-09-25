@@ -29,8 +29,28 @@
     "%lld neue Quellen importiert." : {
 
     },
+    "%lld Quellen · gesichert %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld Quellen · gesichert %2$@"
+          }
+        }
+      }
+    },
     "%lld Quellen berichten" : {
 
+    },
+    "%lld Quellen hinzugefügt, %lld aktualisiert." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld Quellen hinzugefügt, %2$lld aktualisiert."
+          }
+        }
+      }
     },
     "%lld Storys" : {
 
@@ -102,6 +122,12 @@
 
     },
     "Aus der Region %@" : {
+
+    },
+    "Aus iCloud wiederherstellen" : {
+
+    },
+    "Aus iCloud wiederherstellen?" : {
 
     },
     "Automatisch – %@" : {
@@ -209,6 +235,9 @@
     "Feed" : {
 
     },
+    "Fehlende Quellen werden hinzugefügt, vorhandene übernehmen die gesicherten Einstellungen. Es wird nichts gelöscht." : {
+
+    },
     "Fertig" : {
 
     },
@@ -230,16 +259,25 @@
     "Gerade gibt es nichts Neues" : {
 
     },
+    "Gesichert werden deine Quellen mit ihren Einstellungen, Interessen, Region und das gelernte Interessenprofil – Ende-zu-Ende-verschlüsselt in deiner privaten iCloud. Weder Apple noch jemand anderes kann es lesen. Artikel werden nicht gesichert." : {
+
+    },
     "Herausragend bei %@" : {
 
     },
     "Ich habe hier ein Abo" : {
 
     },
+    "iCloud" : {
+
+    },
     "Im Briefing" : {
 
     },
     "Im Standardbrowser öffnen" : {
+
+    },
+    "In iCloud sichern" : {
 
     },
     "In Ordnung" : {
@@ -257,6 +295,9 @@
     "Jetzt aktualisieren" : {
 
     },
+    "Jetzt sichern" : {
+
+    },
     "Kein Artikel ausgewählt" : {
 
     },
@@ -267,6 +308,9 @@
 
     },
     "Kein Ungelesen-Zähler" : {
+
+    },
+    "Keine Quelle ausgewählt" : {
 
     },
     "Lebensdauer" : {
@@ -315,6 +359,9 @@
 
     },
     "Noch keine Artikel" : {
+
+    },
+    "Noch keine Quellen" : {
 
     },
     "Normal" : {
@@ -431,6 +478,9 @@
     "Wie lange Artikel im Briefing bleiben, bevor sie still ins Archiv wandern. Automatisch geschätzt aus der Veröffentlichungsfrequenz; lange Texte leben länger." : {
 
     },
+    "Wiederherstellen" : {
+
+    },
     "Wiederholt nicht erreichbar" : {
 
     },
@@ -444,6 +494,9 @@
 
     },
     "Zuletzt abgerufen" : {
+
+    },
+    "Zuletzt gesichert %@." : {
 
     },
     "Zuletzt nicht erreichbar" : {

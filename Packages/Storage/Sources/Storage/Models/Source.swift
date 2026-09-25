@@ -23,6 +23,8 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
     public var createdAt: Date
     /// Der Nutzer hat hier ein Abo – Bezahlartikel dieser Quelle gelten als lesbar.
     public var hasSubscription: Bool
+    /// Thema der Quelle (ID einer Katalog-Kategorie, `regional` für Lokales), `nil` = ohne Thema.
+    public var category: String?
 
     public init(
         id: Int64? = nil,
@@ -42,7 +44,8 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
         consecutiveFailures: Int = 0,
         failingSince: Date? = nil,
         createdAt: Date = .now,
-        hasSubscription: Bool = false
+        hasSubscription: Bool = false,
+        category: String? = nil
     ) {
         self.id = id
         self.feedURL = feedURL
@@ -62,6 +65,7 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
         self.failingSince = failingSince
         self.createdAt = createdAt
         self.hasSubscription = hasSubscription
+        self.category = category
     }
 
     /// Die tatsächlich verwendete Velocity.
@@ -77,6 +81,7 @@ extension Source: FetchableRecord, MutablePersistableRecord {
         public static let feedURL = Column(CodingKeys.feedURL)
         public static let title = Column(CodingKeys.title)
         public static let role = Column(CodingKeys.role)
+        public static let category = Column(CodingKeys.category)
     }
 
     public mutating func didInsert(_ inserted: InsertionSuccess) {

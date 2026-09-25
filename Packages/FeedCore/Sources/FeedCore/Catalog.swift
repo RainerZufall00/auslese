@@ -32,6 +32,8 @@ public struct Catalog: Codable, Sendable, Hashable {
     public struct Interest: Codable, Sendable, Hashable, Identifiable {
         public var id: String
         public var title: String
+        /// Oberbegriff, unter dem die Kachel im Onboarding steht („Technik“, „Wissen“ …).
+        public var group: String?
         /// SF-Symbol für die Kachel.
         public var symbol: String?
         /// Beschreibender Text – sein Embedding ist der Kaltstart fürs Interessenprofil.
@@ -82,6 +84,34 @@ public struct Catalog: Codable, Sendable, Hashable {
         while let region = current, visited.insert(region.id).inserted {
             result += region.sources.filter { seen.insert($0.feedURL).inserted }
             current = region.parent.flatMap { parent in regions.first { $0.id == parent } }
+        }
+        return result
+    }
+
+    /// Thema für Quellen aus dem Regionalteil.
+    public static let regionalCategory = "regional"
+
+    /// Das Thema einer Quelle: die erste Kategorie, in der ihr Feed vorkommt, sonst `regional`, sonst `nil`.
+    public func category(forFeedURL url: URL) -> String? {
+        if let interest = interests.first(where: { $0.sources.contains { $0.feedURL == url } }) {
+            return interest.id
+        }
+        if regions.contains(where: { $0.sources.contains { $0.feedURL == url } }) {
+            return Self.regionalCategory
+        }
+        return nil
+    }
+
+    /// Kategorien gruppiert nach Oberbegriff, in Katalogreihenfolge.
+    public var interestGroups: [(title: String, interests: [Interest])] {
+        var result: [(title: String, interests: [Interest])] = []
+        for interest in interests {
+            let title = interest.group ?? ""
+            if let index = result.firstIndex(where: { $0.title == title }) {
+                result[index].interests.append(interest)
+            } else {
+                result.append((title, [interest]))
+            }
         }
         return result
     }

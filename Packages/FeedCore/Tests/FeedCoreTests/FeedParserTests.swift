@@ -78,6 +78,19 @@ struct FeedParserTests {
         #expect(FeedParser.normalizingDates(Data("<title>Im Sept 2026</title>".utf8)) == Data("<title>Im Sept 2026</title>".utf8))
     }
 
+    @Test func toleratesAuthorsWithAttributes() throws {
+        let rss = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel><title>Film</title><link>https://x.example</link>
+        <item><title>Neuer Trailer</title><link>https://x.example/1</link>
+        <author type="Person" name="Björn Becher" url="https://x.example/autor/23/"/>
+        <pubDate>Fri, 25 Sep 2026 08:00:00 +0200</pubDate></item>
+        </channel></rss>
+        """
+        let feed = try FeedParser.parse(Data(rss.utf8), feedURL: feedURL)
+        #expect(feed.items.map(\.title) == ["Neuer Trailer"])
+    }
+
     @Test func toleratesWhitespaceBeforeXMLDeclaration() throws {
         let feed = try FeedParser.parse(Data((" \n" + Fixtures.rss).utf8), feedURL: feedURL)
         #expect(feed.items.count == 2)

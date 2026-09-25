@@ -1,12 +1,14 @@
 import Storage
 import SwiftUI
 
-/// Chronologische Listen: gemerkte Artikel, das Archiv (mit Volltextsuche) und einzelne Quellen.
+/// Chronologische Listen: gemerkte Artikel, das Archiv (mit Volltextsuche), einzelne Quellen und Themen.
 struct ArticleListView: View {
     enum Kind: Hashable {
         case saved
         case archive
         case source(Int64)
+        /// Alle Quellen eines Themas, mit Filter nach Quelle.
+        case category(String)
     }
 
     @Environment(AppModel.self) private var model
@@ -16,10 +18,16 @@ struct ArticleListView: View {
     @State private var source: Source?
     @State private var query = ""
     @State private var isEditingSource = false
+    @State private var sourceFilter: Int64?
 
     var body: some View {
         List(selection: $selection) {
-            ForEach(items) { item in
+            if case .category = kind, topicSources.count > 1 {
+                SourceFilterBar(sources: topicSources, selection: $sourceFilter)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+            }
+            ForEach(visibleItems) { item in
                 ArticleRow(article: item.article, source: item.source)
                     .tag(item.id)
                     .contextMenu { ArticleContextMenu(article: item.article) }
@@ -62,11 +70,25 @@ struct ArticleListView: View {
         }
     }
 
+    /// Die Quellen des Themas, alphabetisch – für die Filterleiste.
+    private var topicSources: [Source] {
+        var seen: Set<Int64> = []
+        return items.map(\.source)
+            .filter { $0.id.map { seen.insert($0).inserted } ?? false }
+            .sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+    }
+
+    private var visibleItems: [ArticleItem] {
+        guard let sourceFilter else { return items }
+        return items.filter { $0.article.sourceID == sourceFilter }
+    }
+
     private var observation: DatabaseObservation<[ArticleItem]> {
         switch kind {
         case .saved: model.database.observeSavedArticles()
         case .archive: model.database.observeArchive(matching: query.isEmpty ? nil : query)
         case .source(let id): model.database.observeArticles(sourceID: id)
+        case .category(let id): model.database.observeArticles(category: id)
         }
     }
 
@@ -75,6 +97,7 @@ struct ArticleListView: View {
         case .saved: String(localized: "Gemerkt")
         case .archive: String(localized: "Archiv")
         case .source: source?.title ?? ""
+        case .category(let id): model.categoryTitle(id)
         }
     }
 
@@ -90,9 +113,45 @@ struct ArticleListView: View {
                 )
             case .archive where !query.isEmpty:
                 ContentUnavailableView.search(text: query)
-            case .archive, .source:
+            case .archive, .source, .category:
                 ContentUnavailableView("Noch keine Artikel", systemImage: "tray")
             }
+        }
+    }
+}
+
+/// „Alle · heise · Golem · t3n“ – grenzt ein Thema auf eine Quelle ein.
+private struct SourceFilterBar: View {
+    let sources: [Source]
+    @Binding var selection: Int64?
+
+    var body: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                chip(Text("Alle"), isSelected: selection == nil) { selection = nil }
+                ForEach(sources) { source in
+                    chip(Text(verbatim: source.title), isSelected: selection == source.id) {
+                        selection = selection == source.id ? nil : source.id
+                    }
+                }
+            }
+            .padding(.horizontal)
+        }
+        .scrollIndicators(.hidden)
+    }
+
+    @ViewBuilder
+    private func chip(_ title: Text, isSelected: Bool, action: @escaping () -> Void) -> some View {
+        if isSelected {
+            Button(action: action) { title.lineLimit(1) }
+                .buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule)
+                .controlSize(.small)
+        } else {
+            Button(action: action) { title.lineLimit(1) }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .controlSize(.small)
         }
     }
 }

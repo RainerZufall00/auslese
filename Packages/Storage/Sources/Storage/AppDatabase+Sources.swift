@@ -32,7 +32,7 @@ extension AppDatabase {
     /// Schreibt nur die vom Nutzer einstellbaren Felder zurück.
     public func updateSettings(of source: Source) async throws {
         try await writer.write { db in
-            try source.update(db, columns: ["title", "role", "mode", "velocityOverride", "hasSubscription"])
+            try source.update(db, columns: ["title", "role", "mode", "velocityOverride", "hasSubscription", "category"])
         }
     }
 
@@ -45,6 +45,16 @@ extension AppDatabase {
                 "siteURL", "etag", "lastModified", "lastFetchedAt", "health",
                 "lastError", "consecutiveFailures", "failingSince",
             ])
+        }
+    }
+
+    /// Ordnet Quellen ohne Thema eins zu (z. B. aus dem Katalog); vorhandene Zuordnungen bleiben unberührt.
+    public func assignMissingCategories(_ categoryForFeedURL: @Sendable (URL) -> String?) async throws {
+        try await writer.write { db in
+            for source in try Source.filter(Source.Columns.category == nil).fetchAll(db) {
+                guard let id = source.id, let category = categoryForFeedURL(source.feedURL) else { continue }
+                _ = try Source.filter(id: id).updateAll(db, Source.Columns.category.set(to: category))
+            }
         }
     }
 

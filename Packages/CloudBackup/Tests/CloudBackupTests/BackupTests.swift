@@ -15,6 +15,7 @@ struct BackupTests {
         heise.mode = .highlights
         heise.velocityOverride = .essay
         heise.hasSubscription = true
+        heise.category = "tech"
         let payload = BackupPayload(
             createdAt: now,
             sources: [heise],
@@ -26,6 +27,7 @@ struct BackupTests {
         let decoded = try BackupPayload.decode(try payload.encoded())
         #expect(decoded == payload)
         #expect(decoded.sources.first?.hasSubscription == true)
+        #expect(decoded.sources.first?.category == "tech")
     }
 
     @Test func restoreAddsMissingAndUpdatesExistingSources() async throws {

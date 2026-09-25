@@ -63,7 +63,7 @@ protocol FeedProvider {
 
 ## Datenmodell (Entwurf)
 
-- **Source**: id, feedURL, siteURL, title, role (`overview` | `interest`), velocity, velocityOverride, mode (`normal` | `highlights`), etag, lastModified, lastFetchedAt, health (`healthy` | `stale` | `warning` | `error`)
+- **Source**: id, feedURL, siteURL, title, role (`overview` | `interest`), category (Katalog-Kategorie bzw. `regional`, optional), velocity, velocityOverride, mode (`normal` | `highlights`), etag, lastModified, lastFetchedAt, health (`healthy` | `stale` | `warning` | `error`)
 - **Article**: id, sourceID, guid, url, title, excerpt, content, publishedAt, fetchedAt, expiresAt, embedding (Blob), clusterID, isSaved
 - **Cluster**: id, representativeArticleID, sourceCount, createdAt, summary (optional)
 - **Interaction**: articleID, type (`impression` | `open` | `readComplete` | `save` | `share` | `moreLikeThis` | `lessLikeThis`), dwellSeconds, timestamp
@@ -154,6 +154,8 @@ Anzeige als gelegentliche „Aufräumen“-Karte im Briefing mit Ein-Tipp-Aktion
 
 ### Katalog
 
+Themen-Kategorien mit Oberbegriff (`group`), dazu Regionen. Jede Quelle bekommt beim Abonnieren ihr Thema aus dem Katalog (`Source.category`); darüber lässt sich im Briefing nach Themen stöbern. Im Onboarding sind je Thema nur die ersten Quellen vorausgewählt (deutsche zuerst). Neue Katalog-Feeds vorher prüfen: `LIVE_FEEDS=urls.txt swift test --filter LiveCatalogTests` im FeedCore-Package.
+
 Liegt als `catalog.json` im App-Bundle (nicht im Code), damit später ohne Umbau eine Online-Version nachgeladen werden kann. Schema-Entwurf:
 
 ```json
@@ -163,6 +165,7 @@ Liegt als `catalog.json` im App-Bundle (nicht im Code), damit später ohne Umbau
     {
       "id": "selfhosting",
       "title": "Self-Hosting",
+      "group": "Technik",
       "sources": [
         { "title": "…", "feedURL": "https://…", "language": "de", "role": "interest" }
       ]

@@ -15,6 +15,7 @@ public struct BackupPayload: Codable, Sendable, Hashable {
         public var mode: SourceMode
         public var velocityOverride: Velocity?
         public var hasSubscription: Bool
+        public var category: String?
     }
 
     public var version: Int
@@ -45,7 +46,8 @@ public struct BackupPayload: Codable, Sendable, Hashable {
                 role: source.role,
                 mode: source.mode,
                 velocityOverride: source.velocityOverride,
-                hasSubscription: source.hasSubscription
+                hasSubscription: source.hasSubscription,
+                category: source.category
             )
         }
         self.interests = interests
@@ -93,6 +95,7 @@ extension AppDatabase {
                 source.mode = entry.mode
                 source.velocityOverride = entry.velocityOverride
                 source.hasSubscription = entry.hasSubscription
+                source.category = entry.category ?? source.category
                 try await updateSettings(of: source)
                 summary.updatedSources += 1
             } else {
@@ -104,7 +107,8 @@ extension AppDatabase {
                     velocityOverride: entry.velocityOverride,
                     mode: entry.mode,
                     createdAt: now,
-                    hasSubscription: entry.hasSubscription
+                    hasSubscription: entry.hasSubscription,
+                    category: entry.category
                 ))
                 summary.addedSources += 1
             }

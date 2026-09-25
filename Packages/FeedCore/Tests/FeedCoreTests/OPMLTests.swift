@@ -61,6 +61,34 @@ struct CatalogTests {
         #expect(catalog.regions.isEmpty) // „regions“ ist optional
     }
 
+    @Test func categoryAndGroups() throws {
+        let json = """
+        {
+          "version": 1,
+          "interests": [
+            { "id": "tech", "title": "Tech", "group": "Technik", "sources": [
+              { "title": "heise", "feedURL": "https://heise.example/feed", "language": "de", "role": "overview" }
+            ]},
+            { "id": "news", "title": "Nachrichten", "group": "Nachrichten", "sources": [] },
+            { "id": "apple", "title": "Apple", "group": "Technik", "sources": [
+              { "title": "heise", "feedURL": "https://heise.example/feed", "language": "de", "role": "overview" }
+            ]}
+          ],
+          "regions": [
+            { "id": "bw", "title": "BW", "sources": [
+              { "title": "SWR", "feedURL": "https://swr.example/bw", "language": "de", "role": "interest" }
+            ]}
+          ]
+        }
+        """
+        let catalog = try Catalog.decode(Data(json.utf8))
+        #expect(catalog.category(forFeedURL: URL(string: "https://heise.example/feed")!) == "tech")
+        #expect(catalog.category(forFeedURL: URL(string: "https://swr.example/bw")!) == Catalog.regionalCategory)
+        #expect(catalog.category(forFeedURL: URL(string: "https://other.example/feed")!) == nil)
+        #expect(catalog.interestGroups.map(\.title) == ["Technik", "Nachrichten"])
+        #expect(catalog.interestGroups[0].interests.map(\.id) == ["tech", "apple"])
+    }
+
     @Test func regionIncludesParentSources() throws {
         let json = """
         {

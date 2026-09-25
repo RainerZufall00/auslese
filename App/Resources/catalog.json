@@ -4,6 +4,7 @@
     {
       "id": "news",
       "title": "Nachrichten",
+      "group": "Nachrichten & Gesellschaft",
       "symbol": "newspaper",
       "keywords": "Nachrichten aus Deutschland: Politik, Bundesregierung, Bundestag, Wahlen, Parteien, Gesellschaft, Justiz",
       "sources": [
@@ -36,15 +37,82 @@
           "feedURL": "https://www.deutschlandfunk.de/nachrichten-100.rss",
           "language": "de",
           "role": "overview"
+        },
+        {
+          "title": "taz",
+          "feedURL": "https://taz.de/!p4608;rss/",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "WELT",
+          "feedURL": "https://www.welt.de/feeds/latest.rss",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "n-tv",
+          "feedURL": "https://www.n-tv.de/rss",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "ZDFheute",
+          "feedURL": "https://www.zdf.de/rss/zdf/nachrichten",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "stern",
+          "feedURL": "https://www.stern.de/feed/standard/alle-nachrichten/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Frankfurter Rundschau",
+          "feedURL": "https://www.fr.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "CORRECTIV",
+          "feedURL": "https://correctiv.org/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "ORF News",
+          "feedURL": "https://rss.orf.at/news.xml",
+          "language": "de",
+          "role": "interest"
         }
       ]
     },
     {
       "id": "international",
       "title": "International",
+      "group": "Nachrichten & Gesellschaft",
       "symbol": "globe.europe.africa",
       "keywords": "Internationale Politik, Weltgeschehen, Außenpolitik, Konflikte, Diplomatie, Vereinte Nationen, Europa, USA",
       "sources": [
+        {
+          "title": "NZZ",
+          "feedURL": "https://www.nzz.ch/recent.rss",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "DER STANDARD",
+          "feedURL": "https://www.derstandard.at/rss",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "DW",
+          "feedURL": "https://rss.dw.com/rdf/rss-de-all",
+          "language": "de",
+          "role": "interest"
+        },
         {
           "title": "BBC News – World",
           "feedURL": "https://feeds.bbci.co.uk/news/world/rss.xml",
@@ -58,22 +126,308 @@
           "role": "overview"
         },
         {
-          "title": "NZZ",
-          "feedURL": "https://www.nzz.ch/recent.rss",
+          "title": "New York Times – World",
+          "feedURL": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "DW English",
+          "feedURL": "https://rss.dw.com/rdf/rss-en-all",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "NPR News",
+          "feedURL": "https://feeds.npr.org/1001/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Washington Post – World",
+          "feedURL": "https://feeds.washingtonpost.com/rss/world",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "euronews",
+          "feedURL": "https://www.euronews.com/rss",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Wirtschaft",
+      "group": "Nachrichten & Gesellschaft",
+      "symbol": "chart.line.uptrend.xyaxis",
+      "keywords": "Wirtschaft und Finanzen: Unternehmen, Börse, Konjunktur, Arbeitsmarkt, Inflation, Zinsen, Handel",
+      "sources": [
+        {
+          "title": "tagesschau – Wirtschaft",
+          "feedURL": "https://www.tagesschau.de/wirtschaft/index~rss2.xml",
           "language": "de",
           "role": "overview"
         },
         {
-          "title": "DER STANDARD",
-          "feedURL": "https://www.derstandard.at/rss",
+          "title": "Handelsblatt",
+          "feedURL": "https://www.handelsblatt.com/contentexport/feed/schlagzeilen",
           "language": "de",
           "role": "overview"
+        },
+        {
+          "title": "WirtschaftsWoche",
+          "feedURL": "https://www.wiwo.de/contentexport/feed/rss/schlagzeilen",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "manager magazin",
+          "feedURL": "https://www.manager-magazin.de/news/index.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Capital",
+          "feedURL": "https://www.capital.de/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "deutsche-startups.de",
+          "feedURL": "https://www.deutsche-startups.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Makronom",
+          "feedURL": "https://makronom.de/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Gründerszene",
+          "feedURL": "https://www.businessinsider.de/gruenderszene/feed/",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Geld & Finanzen",
+      "group": "Nachrichten & Gesellschaft",
+      "symbol": "eurosign.circle",
+      "keywords": "Geld, Finanzen, Geldanlage, ETFs, Aktien, Sparen, Rente, Banken, Versicherungen, Verbraucher",
+      "sources": [
+        {
+          "title": "Madame Moneypenny",
+          "feedURL": "https://madamemoneypenny.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Zendepot",
+          "feedURL": "https://zendepot.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Finanz-Heldinnen",
+          "feedURL": "https://www.finanz-heldinnen.de/feed/",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "title": "Recht",
+      "group": "Nachrichten & Gesellschaft",
+      "symbol": "building.columns",
+      "keywords": "Recht, Gerichte, Urteile, Bundesverfassungsgericht, Gesetze, Juristen, Verfassung",
+      "sources": [
+        {
+          "title": "Verfassungsblog",
+          "feedURL": "https://verfassungsblog.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Rechtslupe",
+          "feedURL": "https://www.rechtslupe.de/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "CR-online Blog",
+          "feedURL": "https://www.cr-online.de/blog/feed/",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Medien",
+      "group": "Nachrichten & Gesellschaft",
+      "symbol": "megaphone",
+      "keywords": "Medien und Journalismus: Presse, Fernsehen, Medienkritik, Pressefreiheit",
+      "sources": [
+        {
+          "title": "Übermedien",
+          "feedURL": "https://uebermedien.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "BILDblog",
+          "feedURL": "https://www.bildblog.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "turi2",
+          "feedURL": "https://www.turi2.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Medieninsider",
+          "feedURL": "https://www.medieninsider.com/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Nieman Lab",
+          "feedURL": "https://www.niemanlab.org/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Press Gazette",
+          "feedURL": "https://pressgazette.co.uk/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "longreads",
+      "title": "Reportagen & Essays",
+      "group": "Nachrichten & Gesellschaft",
+      "symbol": "text.book.closed",
+      "keywords": "Reportagen, Essays, lange Texte, Hintergründe, Analysen, Debatten, Gesellschaft, Philosophie",
+      "sources": [
+        {
+          "title": "Merkur",
+          "feedURL": "https://www.merkur-zeitschrift.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Krautreporter",
+          "feedURL": "https://krautreporter.de/feeds.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Longreads",
+          "feedURL": "https://longreads.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Noema",
+          "feedURL": "https://www.noemamag.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "title": "Klima & Energie",
+      "group": "Nachrichten & Gesellschaft",
+      "symbol": "leaf",
+      "keywords": "Klimawandel, Klimaschutz, Energiewende, erneuerbare Energien, Solar, Windkraft, Umwelt, Nachhaltigkeit",
+      "sources": [
+        {
+          "title": "pv magazine",
+          "feedURL": "https://www.pv-magazine.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "taz – Öko",
+          "feedURL": "https://taz.de/!p4610;rss/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "klimareporter°",
+          "feedURL": "https://www.klimareporter.de/?format=feed&type=rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Carbon Brief",
+          "feedURL": "https://www.carbonbrief.org/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Clean Energy Wire",
+          "feedURL": "https://www.cleanenergywire.org/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Canary Media",
+          "feedURL": "https://www.canarymedia.com/rss.rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Grist",
+          "feedURL": "https://grist.org/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "satire",
+      "title": "Satire",
+      "group": "Nachrichten & Gesellschaft",
+      "symbol": "face.smiling",
+      "keywords": "Satire, Humor, Parodie, Glosse",
+      "sources": [
+        {
+          "title": "Der Postillon",
+          "feedURL": "https://www.der-postillon.com/feeds/posts/default",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "TITANIC",
+          "feedURL": "https://www.titanic-magazin.de/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Die Tagespresse",
+          "feedURL": "https://dietagespresse.com/feed/",
+          "language": "de",
+          "role": "interest"
         }
       ]
     },
     {
       "id": "tech",
       "title": "Tech",
+      "group": "Technik",
       "symbol": "cpu",
       "keywords": "Technik und Digitales: Smartphones, Computer, Software, Internet, Künstliche Intelligenz, Datenschutz, Netzpolitik",
       "sources": [
@@ -108,6 +462,18 @@
           "role": "interest"
         },
         {
+          "title": "Caschys Blog",
+          "feedURL": "https://stadt-bremerhaven.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Tarnkappe",
+          "feedURL": "https://tarnkappe.info/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
           "title": "The Verge",
           "feedURL": "https://www.theverge.com/rss/index.xml",
           "language": "en",
@@ -118,15 +484,313 @@
           "feedURL": "https://feeds.arstechnica.com/arstechnica/index",
           "language": "en",
           "role": "interest"
+        },
+        {
+          "title": "Engadget",
+          "feedURL": "https://www.engadget.com/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "404 Media",
+          "feedURL": "https://www.404media.co/rss/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Techmeme",
+          "feedURL": "https://www.techmeme.com/feed.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Stratechery",
+          "feedURL": "https://stratechery.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "Künstliche Intelligenz",
+      "group": "Technik",
+      "symbol": "brain",
+      "keywords": "Künstliche Intelligenz, KI-Modelle, Sprachmodelle, Machine Learning, ChatGPT, neuronale Netze, KI-Forschung",
+      "sources": [
+        {
+          "title": "THE DECODER",
+          "feedURL": "https://the-decoder.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Simon Willison",
+          "feedURL": "https://simonwillison.net/atom/everything/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Import AI",
+          "feedURL": "https://importai.substack.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "One Useful Thing",
+          "feedURL": "https://www.oneusefulthing.org/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Ahead of AI",
+          "feedURL": "https://magazine.sebastianraschka.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Hugging Face Blog",
+          "feedURL": "https://huggingface.co/blog/feed.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Gradient",
+          "feedURL": "https://thegradient.pub/rss/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Interconnects",
+          "feedURL": "https://www.interconnects.ai/feed",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "apple",
+      "title": "Apple",
+      "group": "Technik",
+      "symbol": "apple.logo",
+      "keywords": "Apple: iPhone, iPad, Mac, Apple Watch, iOS, macOS, Apps und Zubehör",
+      "sources": [
+        {
+          "title": "iphone-ticker.de",
+          "feedURL": "https://www.iphone-ticker.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Macwelt",
+          "feedURL": "https://www.macwelt.de/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Macerkopf",
+          "feedURL": "https://www.macerkopf.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Apfelpage",
+          "feedURL": "https://www.apfelpage.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "iFun",
+          "feedURL": "https://www.ifun.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Apfeltalk",
+          "feedURL": "https://www.apfeltalk.de/magazin/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "9to5Mac",
+          "feedURL": "https://9to5mac.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "MacRumors",
+          "feedURL": "https://feeds.macrumors.com/MacRumors-All",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Daring Fireball",
+          "feedURL": "https://daringfireball.net/feeds/main",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "MacStories",
+          "feedURL": "https://www.macstories.net/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "AppleInsider",
+          "feedURL": "https://appleinsider.com/rss/news/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Six Colors",
+          "feedURL": "https://sixcolors.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Michael Tsai",
+          "feedURL": "https://mjtsai.com/blog/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "android",
+      "title": "Android",
+      "group": "Technik",
+      "symbol": "smartphone",
+      "keywords": "Android-Smartphones, Google Pixel, Samsung Galaxy, Apps, Tablets, Wearables",
+      "sources": [
+        {
+          "title": "mobiFlip",
+          "feedURL": "https://www.mobiflip.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Android Authority",
+          "feedURL": "https://www.androidauthority.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "9to5Google",
+          "feedURL": "https://9to5google.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "pc",
+      "title": "PC & Windows",
+      "group": "Technik",
+      "symbol": "desktopcomputer",
+      "keywords": "PC-Hardware, Windows, Grafikkarten, Prozessoren, Gaming-PCs, Treiber, Microsoft",
+      "sources": [
+        {
+          "title": "WinFuture",
+          "feedURL": "https://static.winfuture.de/feeds/WinFuture-News-rss2.0.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Dr. Windows",
+          "feedURL": "https://www.drwindows.de/news/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Deskmodder",
+          "feedURL": "https://www.deskmodder.de/blog/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Borns IT- und Windows-Blog",
+          "feedURL": "https://www.borncity.com/blog/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Hardwareluxx",
+          "feedURL": "https://www.hardwareluxx.de/hwl.feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Tom's Hardware",
+          "feedURL": "https://www.tomshardware.com/feeds/all",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Windows Central",
+          "feedURL": "https://www.windowscentral.com/feeds.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "title": "Linux & Open Source",
+      "group": "Technik",
+      "symbol": "terminal",
+      "keywords": "Linux, Distributionen, Ubuntu, Debian, Kernel, Open-Source-Software, freie Software",
+      "sources": [
+        {
+          "title": "linuxnews.de",
+          "feedURL": "https://linuxnews.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "GNU/Linux.ch",
+          "feedURL": "https://gnulinux.ch/rss.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Phoronix",
+          "feedURL": "https://www.phoronix.com/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "OMG! Ubuntu",
+          "feedURL": "https://www.omgubuntu.co.uk/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "It's FOSS News",
+          "feedURL": "https://news.itsfoss.com/rss/",
+          "language": "en",
+          "role": "interest"
         }
       ]
     },
     {
       "id": "selfhosting",
       "title": "Self-Hosting",
+      "group": "Technik",
       "symbol": "server.rack",
       "keywords": "Self-Hosting und Homelab: eigener Server, Docker, Proxmox, Nextcloud, Raspberry Pi, Open-Source-Software, NAS, Backup",
       "sources": [
+        {
+          "title": "Kuketz IT-Security Blog",
+          "feedURL": "https://www.kuketz-blog.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Proxmox News",
+          "feedURL": "https://www.proxmox.com/en/about/company-details/press-releases?format=feed",
+          "language": "en",
+          "role": "interest"
+        },
         {
           "title": "selfh.st",
           "feedURL": "https://selfh.st/rss/",
@@ -152,46 +816,128 @@
           "role": "interest"
         },
         {
-          "title": "Kuketz IT-Security Blog",
-          "feedURL": "https://www.kuketz-blog.de/feed/",
-          "language": "de",
+          "title": "r/homelab",
+          "feedURL": "https://www.reddit.com/r/homelab/.rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Tailscale Blog",
+          "feedURL": "https://tailscale.com/blog/index.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "ServeTheHome",
+          "feedURL": "https://www.servethehome.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Christian Lempa (YouTube)",
+          "feedURL": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZNhwA1B5YqiY1nLzmM0ZRg",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Techno Tim (YouTube)",
+          "feedURL": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOk-gHyjcWZNj3Br4oxwh0A",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Nextcloud Blog",
+          "feedURL": "https://nextcloud.com/feed/",
+          "language": "en",
           "role": "interest"
         }
       ]
     },
     {
-      "id": "apple",
-      "title": "Apple",
-      "symbol": "apple.logo",
-      "keywords": "Apple: iPhone, iPad, Mac, Apple Watch, iOS, macOS, Apps und Zubehör",
+      "id": "smarthome",
+      "title": "Smart Home",
+      "group": "Technik",
+      "symbol": "house",
+      "keywords": "Smart Home, Heimautomatisierung, Home Assistant, HomeKit, Matter, smarte Lampen, Thermostate, Sensoren",
       "sources": [
         {
-          "title": "iphone-ticker.de",
-          "feedURL": "https://www.iphone-ticker.de/feed/",
+          "title": "home&smart",
+          "feedURL": "https://www.homeandsmart.de/feed",
           "language": "de",
           "role": "interest"
         },
         {
-          "title": "Macwelt",
-          "feedURL": "https://www.macwelt.de/feed",
+          "title": "iDomiX",
+          "feedURL": "https://www.idomix.de/feed",
           "language": "de",
           "role": "interest"
         },
         {
-          "title": "9to5Mac",
-          "feedURL": "https://9to5mac.com/feed/",
+          "title": "Home Assistant",
+          "feedURL": "https://www.home-assistant.io/atom.xml",
           "language": "en",
           "role": "interest"
         },
         {
-          "title": "MacRumors",
-          "feedURL": "https://feeds.macrumors.com/MacRumors-All",
+          "title": "The Ambient",
+          "feedURL": "https://www.the-ambient.com/rss",
           "language": "en",
           "role": "interest"
         },
         {
-          "title": "Daring Fireball",
-          "feedURL": "https://daringfireball.net/feeds/main",
+          "title": "Matter Alpha",
+          "feedURL": "https://www.matteralpha.com/feed",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "IT-Sicherheit",
+      "group": "Technik",
+      "symbol": "lock.shield",
+      "keywords": "IT-Sicherheit, Sicherheitslücken, Hackerangriffe, Malware, Ransomware, Datenschutz, Passwörter, Updates",
+      "sources": [
+        {
+          "title": "Dr. Datenschutz",
+          "feedURL": "https://www.dr-datenschutz.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Krebs on Security",
+          "feedURL": "https://krebsonsecurity.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Schneier on Security",
+          "feedURL": "https://www.schneier.com/feed/atom/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Hacker News",
+          "feedURL": "https://feeds.feedburner.com/TheHackersNews",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Troy Hunt",
+          "feedURL": "https://www.troyhunt.com/rss/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Record",
+          "feedURL": "https://therecord.media/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Risky Business News",
+          "feedURL": "https://news.risky.biz/rss/",
           "language": "en",
           "role": "interest"
         }
@@ -200,6 +946,7 @@
     {
       "id": "development",
       "title": "Entwicklung",
+      "group": "Technik",
       "symbol": "chevron.left.forwardslash.chevron.right",
       "keywords": "Softwareentwicklung: Programmieren, Swift, Webentwicklung, JavaScript, CSS, Open Source, Entwickler-Tools",
       "sources": [
@@ -226,12 +973,160 @@
           "feedURL": "https://css-tricks.com/feed/",
           "language": "en",
           "role": "interest"
+        },
+        {
+          "title": "Hacking with Swift",
+          "feedURL": "https://www.hackingwithswift.com/articles/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Martin Fowler",
+          "feedURL": "https://martinfowler.com/feed.atom",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The GitHub Blog",
+          "feedURL": "https://github.blog/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Julia Evans",
+          "feedURL": "https://jvns.ca/atom.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Josh W. Comeau",
+          "feedURL": "https://www.joshwcomeau.com/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Lobsters",
+          "feedURL": "https://lobste.rs/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Donny Wals",
+          "feedURL": "https://www.donnywals.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "SwiftLee",
+          "feedURL": "https://www.avanderlee.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "InfoQ",
+          "feedURL": "https://feed.infoq.com/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Stack Overflow Blog",
+          "feedURL": "https://stackoverflow.blog/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Jake Archibald",
+          "feedURL": "https://jakearchibald.com/posts.rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Swift.org",
+          "feedURL": "https://www.swift.org/atom.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "group": "Technik",
+      "symbol": "paintpalette",
+      "keywords": "Design und Architektur: Gestaltung, Innenarchitektur, Produktdesign, Typografie",
+      "sources": [
+        {
+          "title": "PAGE",
+          "feedURL": "https://page-online.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Designtagebuch",
+          "feedURL": "https://www.designtagebuch.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Dezeen",
+          "feedURL": "https://www.dezeen.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Smashing Magazine",
+          "feedURL": "https://www.smashingmagazine.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Creative Bloq",
+          "feedURL": "https://www.creativebloq.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "designboom",
+          "feedURL": "https://www.designboom.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Colossal",
+          "feedURL": "https://www.thisiscolossal.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Nielsen Norman Group",
+          "feedURL": "https://www.nngroup.com/feed/rss/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Sidebar",
+          "feedURL": "https://sidebar.io/feed.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "A List Apart",
+          "feedURL": "https://alistapart.com/main/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "It's Nice That",
+          "feedURL": "http://feeds2.feedburner.com/itsnicethat/SlXC",
+          "language": "en",
+          "role": "interest"
         }
       ]
     },
     {
       "id": "science",
       "title": "Wissenschaft",
+      "group": "Wissen",
       "symbol": "atom",
       "keywords": "Wissenschaft und Forschung: Physik, Biologie, Medizin, Klima, Weltraum, Astronomie, Studien",
       "sources": [
@@ -254,6 +1149,18 @@
           "role": "interest"
         },
         {
+          "title": "wissenschaft.de",
+          "feedURL": "https://www.wissenschaft.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Welt der Physik",
+          "feedURL": "https://www.weltderphysik.de/rss.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
           "title": "Quanta Magazine",
           "feedURL": "https://www.quantamagazine.org/feed/",
           "language": "en",
@@ -264,37 +1171,467 @@
           "feedURL": "https://www.sciencedaily.com/rss/all.xml",
           "language": "en",
           "role": "interest"
+        },
+        {
+          "title": "Phys.org",
+          "feedURL": "https://phys.org/rss-feed/",
+          "language": "en",
+          "role": "interest"
         }
       ]
     },
     {
-      "id": "business",
-      "title": "Wirtschaft",
-      "symbol": "chart.line.uptrend.xyaxis",
-      "keywords": "Wirtschaft und Finanzen: Unternehmen, Börse, Konjunktur, Arbeitsmarkt, Inflation, Zinsen, Handel",
+      "id": "space",
+      "title": "Weltraum",
+      "group": "Wissen",
+      "symbol": "moon.stars",
+      "keywords": "Raumfahrt, Astronomie, Raketen, Satelliten, NASA, ESA, Planeten, Mond, Mars, Teleskope",
       "sources": [
         {
-          "title": "tagesschau – Wirtschaft",
-          "feedURL": "https://www.tagesschau.de/wirtschaft/index~rss2.xml",
-          "language": "de",
-          "role": "overview"
+          "title": "Spaceflight Now",
+          "feedURL": "https://spaceflightnow.com/feed/",
+          "language": "en",
+          "role": "interest"
         },
         {
-          "title": "Handelsblatt",
-          "feedURL": "https://www.handelsblatt.com/contentexport/feed/schlagzeilen",
-          "language": "de",
-          "role": "overview"
+          "title": "NASA",
+          "feedURL": "https://www.nasa.gov/news-release/feed/",
+          "language": "en",
+          "role": "interest"
         },
         {
-          "title": "WirtschaftsWoche",
-          "feedURL": "https://www.wiwo.de/contentexport/feed/rss/schlagzeilen",
+          "title": "Universe Today",
+          "feedURL": "https://www.universetoday.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "ESA",
+          "feedURL": "https://www.esa.int/rssfeed/Our_Activities/Space_Science",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Ars Technica – Space",
+          "feedURL": "https://feeds.arstechnica.com/arstechnica/science",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Planetary Society",
+          "feedURL": "https://www.planetary.org/rss/articles",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Gesundheit",
+      "group": "Wissen",
+      "symbol": "heart.text.square",
+      "keywords": "Gesundheit, Medizin, Krankheiten, Studien, Ernährung, Prävention, Gesundheitspolitik",
+      "sources": [
+        {
+          "title": "Medizin transparent",
+          "feedURL": "https://www.medizin-transparent.at/feed/",
           "language": "de",
           "role": "interest"
         },
         {
-          "title": "manager magazin",
-          "feedURL": "https://www.manager-magazin.de/news/index.rss",
+          "title": "Science-Based Medicine",
+          "feedURL": "https://sciencebasedmedicine.org/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "KFF Health News",
+          "feedURL": "https://kffhealthnews.org/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Geschichte",
+      "group": "Wissen",
+      "symbol": "scroll",
+      "keywords": "Geschichte, Archäologie, Historiker, Mittelalter, Antike, Zeitgeschichte, Weltkriege",
+      "sources": [
+        {
+          "title": "Geschichte der Gegenwart",
+          "feedURL": "https://geschichtedergegenwart.ch/feed/",
           "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Historisch denken",
+          "feedURL": "https://historischdenken.hypotheses.org/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Archaeologik",
+          "feedURL": "https://archaeologik.blogspot.com/feeds/posts/default",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Smithsonian – History",
+          "feedURL": "https://www.smithsonianmag.com/rss/history/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "title": "Kultur",
+      "group": "Kultur & Unterhaltung",
+      "symbol": "theatermasks",
+      "keywords": "Kultur, Feuilleton, Kunst, Theater, Ausstellungen, Museen, Debatten",
+      "sources": [
+        {
+          "title": "SZ Kultur",
+          "feedURL": "https://rss.sueddeutsche.de/rss/Kultur",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Monopol",
+          "feedURL": "https://www.monopol-magazin.de/rss.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "nachtkritik.de",
+          "feedURL": "https://nachtkritik.de/?format=feed&type=rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "taz Kultur",
+          "feedURL": "https://taz.de/!p4639;rss/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Perlentaucher",
+          "feedURL": "https://www.perlentaucher.de/index.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Hyperallergic",
+          "feedURL": "https://hyperallergic.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "books",
+      "title": "Bücher",
+      "group": "Kultur & Unterhaltung",
+      "symbol": "book",
+      "keywords": "Bücher, Literatur, Romane, Autorinnen und Autoren, Rezensionen, Lesen, Buchmarkt",
+      "sources": [
+        {
+          "title": "54books",
+          "feedURL": "https://www.54books.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Literaturcafé",
+          "feedURL": "https://www.literaturcafe.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "lesenmitlinks",
+          "feedURL": "https://lesenmitlinks.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Literary Hub",
+          "feedURL": "https://lithub.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Book Riot",
+          "feedURL": "https://bookriot.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "title": "Film & Serien",
+      "group": "Kultur & Unterhaltung",
+      "symbol": "film",
+      "keywords": "Filme, Kino, Serien, Streaming, Netflix, Fernsehen, Schauspieler, Regie, Kritiken",
+      "sources": [
+        {
+          "title": "Filmstarts",
+          "feedURL": "https://www.filmstarts.de/rss/nachrichten.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Serienjunkies",
+          "feedURL": "https://www.serienjunkies.de/rss/news.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "moviepilot",
+          "feedURL": "https://www.moviepilot.de/rss/news",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "DWDL.de",
+          "feedURL": "https://www.dwdl.de/rss/allethemen.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Filmdienst",
+          "feedURL": "https://www.filmdienst.de/rss/magazin",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "/Film",
+          "feedURL": "https://www.slashfilm.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "title": "Musik",
+      "group": "Kultur & Unterhaltung",
+      "symbol": "music.note",
+      "keywords": "Musik, Alben, Bands, Konzerte, Festivals, Rock, Pop, Hip-Hop, Klassik",
+      "sources": [
+        {
+          "title": "VISIONS",
+          "feedURL": "https://www.visions.de/rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "VAN Magazin (Klassik)",
+          "feedURL": "https://van-magazin.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "laut.de",
+          "feedURL": "https://laut.de/_feeds/news/rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Stereogum",
+          "feedURL": "https://stereogum.com/feed",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "games",
+      "title": "Games",
+      "group": "Kultur & Unterhaltung",
+      "symbol": "gamecontroller",
+      "keywords": "Videospiele und Gaming: Konsolen, PC-Spiele, Nintendo, PlayStation, Xbox, Spieletests",
+      "sources": [
+        {
+          "title": "GameStar",
+          "feedURL": "https://www.gamestar.de/news/rss/news.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "GamePro",
+          "feedURL": "https://www.gamepro.de/rss/gamepro.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "PlayStation Blog",
+          "feedURL": "https://blog.de.playstation.com/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Xbox Wire",
+          "feedURL": "https://news.xbox.com/de-de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Eurogamer",
+          "feedURL": "https://www.eurogamer.net/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Rock Paper Shotgun",
+          "feedURL": "https://www.rockpapershotgun.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Polygon",
+          "feedURL": "https://www.polygon.com/rss/index.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Nintendo Life",
+          "feedURL": "https://www.nintendolife.com/feeds/latest",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Kotaku",
+          "feedURL": "https://kotaku.com/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "VGC",
+          "feedURL": "https://www.videogameschronicle.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GameSpot",
+          "feedURL": "https://www.gamespot.com/feeds/news/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "IGN",
+          "feedURL": "https://feeds.ign.com/ign/all",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "boardgames",
+      "title": "Brettspiele",
+      "group": "Kultur & Unterhaltung",
+      "symbol": "dice",
+      "keywords": "Brettspiele, Gesellschaftsspiele, Kartenspiele, Spielregeln, Spiel des Jahres",
+      "sources": [
+        {
+          "title": "Spiel des Jahres",
+          "feedURL": "https://www.spiel-des-jahres.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Brettspielbox",
+          "feedURL": "https://www.brettspielbox.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Cliquenabend",
+          "feedURL": "https://www.cliquenabend.de/feed.rsshealth|i|en|The BMJ|https://www.bmj.com/rss/recent.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Shut Up & Sit Down",
+          "feedURL": "https://www.shutupandsitdown.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "BoardGameWire",
+          "feedURL": "https://boardgamewire.com/index.php/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "title": "Fotografie",
+      "group": "Kultur & Unterhaltung",
+      "symbol": "camera",
+      "keywords": "Fotografie, Kameras, Objektive, Bildbearbeitung, Fotografen, Fotos",
+      "sources": [
+        {
+          "title": "fotoMAGAZIN",
+          "feedURL": "https://www.fotomagazin.de/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "DOCMA",
+          "feedURL": "https://www.docma.info/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Photografix",
+          "feedURL": "https://www.photografix-magazin.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "fotointern",
+          "feedURL": "https://www.fotointern.ch/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "PetaPixel",
+          "feedURL": "https://petapixel.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "DPReview",
+          "feedURL": "https://www.dpreview.com/feeds/news.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Fstoppers",
+          "feedURL": "https://fstoppers.com/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Fuji Rumors",
+          "feedURL": "https://www.fujirumors.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Leica Rumors",
+          "feedURL": "https://leicarumors.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Amateur Photographer",
+          "feedURL": "https://www.amateurphotographer.com/feed",
+          "language": "en",
           "role": "interest"
         }
       ]
@@ -302,6 +1639,7 @@
     {
       "id": "sports",
       "title": "Sport",
+      "group": "Freizeit & Alltag",
       "symbol": "sportscourt",
       "keywords": "Sport: Fußball, Bundesliga, Nationalmannschaft, Tennis, Formel 1, Olympia, Spielberichte",
       "sources": [
@@ -328,36 +1666,226 @@
           "feedURL": "https://www.spiegel.de/sport/index.rss",
           "language": "de",
           "role": "interest"
-        }
-      ]
-    },
-    {
-      "id": "games",
-      "title": "Games",
-      "symbol": "gamecontroller",
-      "keywords": "Videospiele und Gaming: Konsolen, PC-Spiele, Nintendo, PlayStation, Xbox, Spieletests",
-      "sources": [
+        },
         {
-          "title": "GameStar",
-          "feedURL": "https://www.gamestar.de/news/rss/news.rss",
+          "title": "SZ Sport",
+          "feedURL": "https://rss.sueddeutsche.de/rss/Sport",
           "language": "de",
           "role": "interest"
         },
         {
-          "title": "Eurogamer",
-          "feedURL": "https://www.eurogamer.net/feed",
+          "title": "Transfermarkt",
+          "feedURL": "https://www.transfermarkt.de/rss/news",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "BBC Sport",
+          "feedURL": "https://feeds.bbci.co.uk/sport/rss.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "motorsport",
+      "title": "Motorsport",
+      "group": "Freizeit & Alltag",
+      "symbol": "flag.checkered",
+      "keywords": "Motorsport, Formel 1, Rennen, Grand Prix, MotoGP, Rennfahrer, Teams",
+      "sources": [
+        {
+          "title": "formel1.de",
+          "feedURL": "https://www.formel1.de/rss/news/feed.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Motorsport.com",
+          "feedURL": "https://de.motorsport.com/rss/all/news/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "The Race",
+          "feedURL": "https://www.the-race.com/feed/",
           "language": "en",
           "role": "interest"
         },
         {
-          "title": "Rock Paper Shotgun",
-          "feedURL": "https://www.rockpapershotgun.com/feed",
+          "title": "Autosport",
+          "feedURL": "https://www.autosport.com/rss/feed/all",
           "language": "en",
           "role": "interest"
         },
         {
-          "title": "Polygon",
-          "feedURL": "https://www.polygon.com/rss/index.xml",
+          "title": "RaceFans",
+          "feedURL": "https://www.racefans.net/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "mobility",
+      "title": "Auto & Mobilität",
+      "group": "Freizeit & Alltag",
+      "symbol": "car",
+      "keywords": "Autos, Elektroautos, Verkehr, Bahn, Mobilität, Verkehrswende, Laden, Tesla",
+      "sources": [
+        {
+          "title": "AUTO BILD",
+          "feedURL": "https://www.autobild.de/rss/22590661.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Zukunft Mobilität",
+          "feedURL": "https://www.zukunft-mobilitaet.net/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "InsideEVs Deutschland",
+          "feedURL": "https://insideevs.de/rss/news/all/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "ecomento",
+          "feedURL": "https://ecomento.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Golem Auto",
+          "feedURL": "https://rss.golem.de/rss.php?tp=auto&feed=RSS2.0",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Bahnblogstelle",
+          "feedURL": "https://bahnblogstelle.com/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Zughalt",
+          "feedURL": "https://www.zughalt.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Electrek",
+          "feedURL": "https://electrek.co/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Jalopnik",
+          "feedURL": "https://jalopnik.com/rss",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "bike",
+      "title": "Fahrrad",
+      "group": "Freizeit & Alltag",
+      "symbol": "bicycle",
+      "keywords": "Fahrrad, Radfahren, Mountainbike, Rennrad, E-Bike, Pedelec, Radsport, Radwege",
+      "sources": [
+        {
+          "title": "Velomotion",
+          "feedURL": "https://www.velomotion.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "MTB-News",
+          "feedURL": "https://www.mtb-news.de/news/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Rennrad-News",
+          "feedURL": "https://www.rennrad-news.de/news/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "eMTB-News",
+          "feedURL": "https://www.emtb-news.de/news/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Pedelec-Elektro-Fahrrad",
+          "feedURL": "https://www.pedelec-elektro-fahrrad.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "road.cc",
+          "feedURL": "https://road.cc/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Cycling Weekly",
+          "feedURL": "https://www.cyclingweekly.com/feeds.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "title": "Reisen",
+      "group": "Freizeit & Alltag",
+      "symbol": "airplane",
+      "keywords": "Reisen, Urlaub, Reiseziele, Flüge, Hotels, Städtereisen, Backpacking, Fernweh",
+      "sources": [
+        {
+          "title": "Travelbook",
+          "feedURL": "https://www.travelbook.de/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Reisevergnügen",
+          "feedURL": "https://www.reisevergnuegen.com/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Weltwunderer",
+          "feedURL": "https://weltwunderer.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "PASSENGER X",
+          "feedURL": "https://www.passenger-x.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "22places",
+          "feedURL": "https://www.22places.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "The Points Guy",
+          "feedURL": "https://thepointsguy.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Nomadic Matt",
+          "feedURL": "https://www.nomadicmatt.com/feed/",
           "language": "en",
           "role": "interest"
         }
@@ -366,12 +1894,43 @@
     {
       "id": "cooking",
       "title": "Kochen",
+      "group": "Freizeit & Alltag",
       "symbol": "fork.knife",
       "keywords": "Kochen und Rezepte: Backen, vegetarisch, schnelle Gerichte, Zutaten, Küche",
       "sources": [
         {
           "title": "Chefkoch – Rezept des Tages",
           "feedURL": "https://www.chefkoch.de/rss/rezept-des-tages.php",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Kochkarussell",
+          "feedURL": "https://kochkarussell.com/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Emmikochteinfach",
+          "feedURL": "https://emmikochteinfach.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Deutschland is(s)t vegan",
+          "feedURL": "https://www.deutschlandistvegan.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Gaumenfreundin",
+          "feedURL": "https://www.gaumenfreundin.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Ploetzblog (Brot)",
+          "feedURL": "https://www.ploetzblog.de/feed/",
           "language": "de",
           "role": "interest"
         },
@@ -392,44 +1951,127 @@
           "feedURL": "https://www.101cookbooks.com/feed",
           "language": "en",
           "role": "interest"
+        },
+        {
+          "title": "Sally's Baking Addiction",
+          "feedURL": "https://sallysbakingaddiction.com/feed/",
+          "language": "en",
+          "role": "interest"
         }
       ]
     },
     {
-      "id": "media",
-      "title": "Medien",
-      "symbol": "megaphone",
-      "keywords": "Medien und Journalismus: Presse, Fernsehen, Medienkritik, Pressefreiheit",
+      "id": "garden",
+      "title": "Garten & Wohnen",
+      "group": "Freizeit & Alltag",
+      "symbol": "tree",
+      "keywords": "Garten, Pflanzen, Gemüse anbauen, Balkon, Wohnen, Einrichtung, Deko",
       "sources": [
         {
-          "title": "Übermedien",
-          "feedURL": "https://uebermedien.de/feed/",
+          "title": "Plantura",
+          "feedURL": "https://www.plantura.garden/feed",
           "language": "de",
           "role": "interest"
         },
         {
-          "title": "BILDblog",
-          "feedURL": "https://www.bildblog.de/feed/",
+          "title": "Gartenjournal",
+          "feedURL": "https://www.gartenjournal.net/feed",
           "language": "de",
           "role": "interest"
-        }
-      ]
-    },
-    {
-      "id": "design",
-      "title": "Design",
-      "symbol": "paintpalette",
-      "keywords": "Design und Architektur: Gestaltung, Innenarchitektur, Produktdesign, Typografie",
-      "sources": [
+        },
         {
-          "title": "Dezeen",
-          "feedURL": "https://www.dezeen.com/feed/",
+          "title": "Wurzelwerk",
+          "feedURL": "https://wurzelwerk.net/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Apartment Therapy",
+          "feedURL": "https://www.apartmenttherapy.com/main.rss",
           "language": "en",
           "role": "interest"
         },
         {
-          "title": "Smashing Magazine",
-          "feedURL": "https://www.smashingmagazine.com/feed/",
+          "title": "Gardenista",
+          "feedURL": "https://www.gardenista.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Familie",
+      "group": "Freizeit & Alltag",
+      "symbol": "figure.2.and.child.holdinghands",
+      "keywords": "Familie, Kinder, Eltern, Erziehung, Schwangerschaft, Baby, Alltag mit Kindern",
+      "sources": [
+        {
+          "title": "Das Nuf",
+          "feedURL": "https://dasnuf.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Stadt Land Mama",
+          "feedURL": "https://www.stadtlandmama.de/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Echte Mamas",
+          "feedURL": "https://www.echtemamas.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Papa-Blog Daddylicious",
+          "feedURL": "https://www.daddylicious.de/feed/",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "diy",
+      "title": "Maker & DIY",
+      "group": "Freizeit & Alltag",
+      "symbol": "wrench.and.screwdriver",
+      "keywords": "Selbermachen, Basteln, Elektronik, Raspberry Pi, Arduino, 3D-Druck, Heimwerken",
+      "sources": [
+        {
+          "title": "3Druck.com",
+          "feedURL": "https://3druck.com/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Hackaday",
+          "feedURL": "https://hackaday.com/blog/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Make:",
+          "feedURL": "https://makezine.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Adafruit",
+          "feedURL": "https://blog.adafruit.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Raspberry Pi",
+          "feedURL": "https://www.raspberrypi.com/news/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Printables Blog",
+          "feedURL": "https://blog.prusa3d.com/feed/",
           "language": "en",
           "role": "interest"
         }

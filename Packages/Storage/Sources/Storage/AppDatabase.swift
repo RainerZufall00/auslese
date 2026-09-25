@@ -159,6 +159,12 @@ extension AppDatabase {
             }
         }
 
+        migrator.registerMigration("v4") { db in
+            try db.alter(table: "source") { t in
+                t.add(column: "category", .text)
+            }
+        }
+
         return migrator
     }
 }

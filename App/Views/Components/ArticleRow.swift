@@ -1,3 +1,4 @@
+import Intelligence
 import Storage
 import SwiftUI
 
@@ -14,6 +15,11 @@ struct ArticleRow: View {
     var style: Style = .regular
     /// Anzahl Quellen, die über dieselbe Geschichte berichten.
     var clusterSize: Int = 1
+    /// „Warum sehe ich das?“ – direkt unter dem Artikel, nur im Briefing.
+    var reason: BriefingReason?
+    /// Dieselbe Geschichte bei anderen Quellen, je Quelle ein Artikel.
+    var related: [ArticleItem] = []
+    var openRelated: (Int64) -> Void = { _ in }
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -29,7 +35,19 @@ struct ArticleRow: View {
                         .foregroundStyle(.secondary)
                         .lineLimit(style == .prominent ? 3 : 2)
                 }
-                if clusterSize > 1 {
+                if let reason {
+                    Label {
+                        reason.text(sourceTitle: source.title)
+                    } icon: {
+                        Image(systemName: reason.symbol).foregroundStyle(.tint)
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 2)
+                }
+                if !related.isEmpty {
+                    RelatedSources(items: related, open: openRelated)
+                } else if reason == nil, clusterSize > 1 {
                     Label {
                         if clusterSize == 2 {
                             Text("+1 Quelle")
@@ -89,6 +107,38 @@ struct ArticleRow: View {
         case .regular: .headline
         case .compact: .subheadline.weight(.medium)
         }
+    }
+}
+
+/// „Auch bei: SPIEGEL · ZEIT · heise“ – ein Tipp öffnet den Artikel der jeweiligen Quelle.
+private struct RelatedSources: View {
+    let items: [ArticleItem]
+    let open: (Int64) -> Void
+
+    var body: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 6) {
+                Text("Auch bei")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                ForEach(items) { item in
+                    Button {
+                        open(item.id)
+                    } label: {
+                        Text(item.source.title)
+                            .font(.caption.weight(.medium))
+                            .lineLimit(1)
+                    }
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.capsule)
+                    .controlSize(.mini)
+                    .accessibilityHint(Text(item.article.title))
+                }
+            }
+        }
+        .scrollIndicators(.hidden)
+        .scrollClipDisabled()
+        .padding(.top, 2)
     }
 }
 

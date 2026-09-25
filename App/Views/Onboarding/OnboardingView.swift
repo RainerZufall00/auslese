@@ -143,13 +143,24 @@ private struct InterestsStep: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal)
 
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
-                ForEach(model.catalog.interests) { interest in
-                    InterestTile(interest: interest, isSelected: selection.contains(interest.id)) {
-                        if selection.contains(interest.id) {
-                            selection.remove(interest.id)
-                        } else {
-                            selection.insert(interest.id)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 10)], alignment: .leading, spacing: 10) {
+                ForEach(model.catalog.interestGroups, id: \.title) { group in
+                    Section {
+                        ForEach(group.interests) { interest in
+                            InterestTile(interest: interest, isSelected: selection.contains(interest.id)) {
+                                if selection.contains(interest.id) {
+                                    selection.remove(interest.id)
+                                } else {
+                                    selection.insert(interest.id)
+                                }
+                            }
+                        }
+                    } header: {
+                        if !group.title.isEmpty {
+                            Text(group.title)
+                                .font(.title3.bold())
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.top, 12)
                         }
                     }
                 }
@@ -175,18 +186,22 @@ private struct InterestTile: View {
 
     var body: some View {
         Button(action: toggle) {
-            VStack(spacing: 10) {
+            VStack(spacing: 8) {
                 Image(systemName: interest.symbol ?? "square.grid.2x2")
-                    .font(.title)
-                    .frame(height: 36)
+                    .font(.title2)
+                    .frame(height: 30)
                 Text(interest.title)
-                    .font(.headline)
+                    .font(.subheadline.weight(.semibold))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
             }
-            .frame(maxWidth: .infinity, minHeight: 100)
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity, minHeight: 88)
             .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
             .background(
                 isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.fill.tertiary),
-                in: .rect(cornerRadius: 18)
+                in: .rect(cornerRadius: 16)
             )
         }
         .buttonStyle(.plain)
@@ -269,6 +284,8 @@ private struct RegionRow: View {
 }
 
 private struct SourcesStep: View {
+    static let preselectedPerInterest = 4
+
     @Environment(AppModel.self) private var model
     let interests: Set<String>
     let regionID: String?
@@ -323,7 +340,17 @@ private struct SourcesStep: View {
                         }
                     }
                 } header: {
-                    Label(group.interest.title, systemImage: group.interest.symbol ?? "square.grid.2x2")
+                    HStack {
+                        Label(group.interest.title, systemImage: group.interest.symbol ?? "square.grid.2x2")
+                        Spacer()
+                        let urls = Set(group.sources.map(\.feedURL))
+                        if urls.isSubset(of: selected) {
+                            Button("Keine") { selected.subtract(urls) }
+                        } else {
+                            Button("Alle") { selected.formUnion(urls) }
+                        }
+                    }
+                    .font(.subheadline)
                 }
             }
 
@@ -352,7 +379,9 @@ private struct SourcesStep: View {
         }
         .onAppear {
             if selected.isEmpty {
-                selected = Set(allSources.map(\.feedURL))
+                // Vorausgewählt: die Region und je Thema die ersten Quellen – der Rest ist ein Tipp entfernt.
+                let featured = suggestions.flatMap { $0.sources.prefix(Self.preselectedPerInterest) }
+                selected = Set((regionalSources + featured).map(\.feedURL))
             }
         }
     }

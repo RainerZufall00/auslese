@@ -14,12 +14,7 @@ struct AddSourceView: View {
 
                 Section {
                     NavigationLink {
-                        CatalogBrowserView(
-                            title: "Katalog",
-                            groups: model.catalog.interests.map {
-                                CatalogGroup(id: $0.id, title: $0.title, symbol: $0.symbol ?? "square.grid.2x2", sources: $0.sources)
-                            }
-                        )
+                        CatalogIndexView()
                     } label: {
                         Label("Aus dem Katalog", systemImage: "books.vertical")
                     }
@@ -157,16 +152,72 @@ struct CatalogGroup: Identifiable {
     var sources: [Catalog.CatalogSource]
 }
 
+extension CatalogGroup {
+    init(_ interest: Catalog.Interest) {
+        self.init(id: interest.id, title: interest.title, symbol: interest.symbol ?? "square.grid.2x2", sources: interest.sources)
+    }
+}
+
+/// Der Katalog nach Themen – und eine Suche über alle Quellen.
+struct CatalogIndexView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        List {
+            Section {
+                NavigationLink {
+                    CatalogBrowserView(title: "Alle Quellen", groups: model.catalog.interests.map(CatalogGroup.init), isSearchable: true)
+                } label: {
+                    Label("Alle Quellen durchsuchen", systemImage: "magnifyingglass")
+                }
+            }
+            ForEach(model.catalog.interestGroups, id: \.title) { group in
+                Section(group.title) {
+                    ForEach(group.interests) { interest in
+                        NavigationLink {
+                            CatalogBrowserView(title: interest.title, groups: [CatalogGroup(interest)])
+                        } label: {
+                            LabeledContent {
+                                Text("\(interest.sources.count)")
+                            } label: {
+                                Label(interest.title, systemImage: interest.symbol ?? "square.grid.2x2")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .navigationTitle("Katalog")
+    }
+}
+
 struct CatalogBrowserView: View {
     @Environment(AppModel.self) private var model
     let title: String
     let groups: [CatalogGroup]
+    var isSearchable = false
     @State private var subscribed: Set<URL> = []
     @State private var working: URL?
+    @State private var query = ""
+
+    /// Bei einer Suche nur passende Quellen, jede nur einmal.
+    private var visibleGroups: [CatalogGroup] {
+        let query = query.trimmingCharacters(in: .whitespaces)
+        guard !query.isEmpty else { return groups }
+        var seen: Set<URL> = []
+        return groups.compactMap { group in
+            var group = group
+            group.sources = group.sources.filter {
+                ($0.title.localizedStandardContains(query) || ($0.feedURL.host() ?? "").localizedStandardContains(query))
+                    && seen.insert($0.feedURL).inserted
+            }
+            return group.sources.isEmpty ? nil : group
+        }
+    }
 
     var body: some View {
         List {
-            ForEach(groups) { group in
+            ForEach(visibleGroups) { group in
                 Section {
                     ForEach(group.sources) { source in
                         HStack {
@@ -192,6 +243,12 @@ struct CatalogBrowserView: View {
             }
         }
         .navigationTitle(title)
+        .modifier(CatalogSearch(isEnabled: isSearchable, query: $query))
+        .overlay {
+            if visibleGroups.isEmpty, !query.isEmpty {
+                ContentUnavailableView.search(text: query)
+            }
+        }
         .task {
             do {
                 for try await sources in model.database.observeSources() {
@@ -206,6 +263,19 @@ struct CatalogBrowserView: View {
         Task {
             try? await model.subscribe(to: source.feedURL, title: source.title, role: source.role)
             working = nil
+        }
+    }
+}
+
+private struct CatalogSearch: ViewModifier {
+    let isEnabled: Bool
+    @Binding var query: String
+
+    func body(content: Content) -> some View {
+        if isEnabled {
+            content.searchable(text: $query, prompt: "Name oder Website")
+        } else {
+            content
         }
     }
 }

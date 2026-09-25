@@ -1,3 +1,4 @@
+import FeedCore
 import Storage
 import SwiftUI
 
@@ -15,6 +16,19 @@ struct SourceSettingsView: View {
         Form {
             Section {
                 TextField("Name", text: $source.title)
+                Picker("Thema", selection: $source.category) {
+                    Text("Ohne Thema").tag(String?.none)
+                    Text(model.categoryTitle(Catalog.regionalCategory)).tag(Optional(Catalog.regionalCategory))
+                    ForEach(model.catalog.interestGroups, id: \.title) { group in
+                        Section(group.title) {
+                            ForEach(group.interests) { interest in
+                                Text(interest.title).tag(Optional(interest.id))
+                            }
+                        }
+                    }
+                }
+            } footer: {
+                Text("Über das Thema findest du die Quelle beim Stöbern nach Themen im Briefing.")
             }
 
             Section {
