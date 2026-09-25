@@ -1,0 +1,317 @@
+import Foundation
+import Storage
+
+public struct BriefingCandidate: Sendable, Hashable {
+    public var articleID: Int64
+    public var sourceID: Int64
+    public var role: SourceRole
+    public var mode: SourceMode
+    public var publishedAt: Date
+    public var expiresAt: Date
+    /// Zentriertes, normiertes Embedding (fehlt, solange der Artikel noch nicht eingebettet ist).
+    public var vector: [Float]?
+    public var clusterID: Int64?
+    /// Anzahl Quellen, die über dieselbe Geschichte berichten (mindestens 1).
+    public var clusterSourceCount: Int
+
+    public init(
+        articleID: Int64,
+        sourceID: Int64,
+        role: SourceRole,
+        mode: SourceMode,
+        publishedAt: Date,
+        expiresAt: Date,
+        vector: [Float]? = nil,
+        clusterID: Int64? = nil,
+        clusterSourceCount: Int = 1
+    ) {
+        self.articleID = articleID
+        self.sourceID = sourceID
+        self.role = role
+        self.mode = mode
+        self.publishedAt = publishedAt
+        self.expiresAt = expiresAt
+        self.vector = vector
+        self.clusterID = clusterID
+        self.clusterSourceCount = clusterSourceCount
+    }
+}
+
+public struct BriefingConfiguration: Sendable, Hashable, Codable {
+    /// „Das Wichtigste“: 3–5 Storys.
+    public var topStoriesLimit: Int
+    /// „Für dich“: Standard 15, einstellbar.
+    public var forYouLimit: Int
+    /// Höchstens so viele Artikel pro Quelle in „Für dich“.
+    public var perSourceLimit: Int
+    /// Quellen im Modus „Nur Highlights“ kommen nur mit einem Score in diesem oberen Anteil ins Briefing.
+    public var highlightsTopFraction: Double
+    /// Maximale Ähnlichkeit zu bereits gewählten Artikeln in „Für dich“ (Vielfalt-Regel).
+    public var diversityThreshold: Float
+
+    public init(
+        topStoriesLimit: Int = 5,
+        forYouLimit: Int = 15,
+        perSourceLimit: Int = 3,
+        highlightsTopFraction: Double = 0.1,
+        diversityThreshold: Float = 0.8
+    ) {
+        self.topStoriesLimit = topStoriesLimit
+        self.forYouLimit = forYouLimit
+        self.perSourceLimit = perSourceLimit
+        self.highlightsTopFraction = highlightsTopFraction
+        self.diversityThreshold = diversityThreshold
+    }
+
+    public init(from decoder: any Decoder) throws {
+        // Gespeicherte Einstellungen aus Phase 1 enthalten die neuen Felder noch nicht.
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let defaults = BriefingConfiguration()
+        topStoriesLimit = try container.decodeIfPresent(Int.self, forKey: .topStoriesLimit) ?? defaults.topStoriesLimit
+        forYouLimit = try container.decodeIfPresent(Int.self, forKey: .forYouLimit) ?? defaults.forYouLimit
+        perSourceLimit = try container.decodeIfPresent(Int.self, forKey: .perSourceLimit) ?? defaults.perSourceLimit
+        highlightsTopFraction = try container.decodeIfPresent(Double.self, forKey: .highlightsTopFraction) ?? defaults.highlightsTopFraction
+        diversityThreshold = try container.decodeIfPresent(Float.self, forKey: .diversityThreshold) ?? defaults.diversityThreshold
+    }
+
+    public static let `default` = BriefingConfiguration()
+}
+
+/// „Warum sehe ich das?“
+public enum BriefingReason: Sendable, Hashable {
+    /// „5 Quellen berichten“
+    case sourcesReporting(Int)
+    /// Aus einer Überblicksquelle.
+    case overview
+    /// „Passt zu Self-Hosting“
+    case matchesInterest(String)
+    /// Ähnlich zu dem, was du liest (ohne passende Interessen-Kachel).
+    case matchesReading
+    /// Diese Quelle liest du oft.
+    case frequentlyRead
+    /// Gerade erschienen.
+    case fresh
+    /// Quelle im Modus „Nur Highlights“, dieser Artikel ist herausragend.
+    case highlight
+
+    public var kind: String {
+        switch self {
+        case .sourcesReporting: "sourcesReporting"
+        case .overview: "overview"
+        case .matchesInterest: "matchesInterest"
+        case .matchesReading: "matchesReading"
+        case .frequentlyRead: "frequentlyRead"
+        case .fresh: "fresh"
+        case .highlight: "highlight"
+        }
+    }
+
+    public var value: String? {
+        switch self {
+        case .sourcesReporting(let count): String(count)
+        case .matchesInterest(let title): title
+        default: nil
+        }
+    }
+
+    public init?(kind: String?, value: String?) {
+        switch kind {
+        case "sourcesReporting": self = .sourcesReporting(value.flatMap(Int.init) ?? 2)
+        case "overview": self = .overview
+        case "matchesInterest": self = value.map(BriefingReason.matchesInterest) ?? .matchesReading
+        case "matchesReading": self = .matchesReading
+        case "frequentlyRead": self = .frequentlyRead
+        case "fresh": self = .fresh
+        case "highlight": self = .highlight
+        default: return nil
+        }
+    }
+}
+
+public struct BriefingPick: Sendable, Hashable {
+    public var articleID: Int64
+    public var reason: BriefingReason?
+    public var clusterSize: Int
+
+    public init(articleID: Int64, reason: BriefingReason? = nil, clusterSize: Int = 1) {
+        self.articleID = articleID
+        self.reason = reason
+        self.clusterSize = clusterSize
+    }
+}
+
+public struct BriefingSelection: Sendable, Hashable {
+    public var topStories: [BriefingPick]
+    public var forYou: [BriefingPick]
+    public var more: [BriefingPick]
+
+    public init(topStories: [BriefingPick] = [], forYou: [BriefingPick] = [], more: [BriefingPick] = []) {
+        self.topStories = topStories
+        self.forYou = forYou
+        self.more = more
+    }
+
+    public func entries(generatedAt: Date) -> [BriefingEntry] {
+        let sections: [(BriefingSection, [BriefingPick])] = [(.topStories, topStories), (.forYou, forYou), (.more, more)]
+        return sections
+            .flatMap { section, picks in picks.map { (section, $0) } }
+            .enumerated()
+            .map { position, pair in
+                BriefingEntry(
+                    section: pair.0,
+                    position: position,
+                    articleID: pair.1.articleID,
+                    generatedAt: generatedAt,
+                    reasonKind: pair.1.reason?.kind,
+                    reasonValue: pair.1.reason?.value,
+                    clusterSize: pair.1.clusterSize
+                )
+            }
+    }
+}
+
+/// Stellt das Briefing zusammen – eine reine Funktion über gerankte Kandidaten.
+public enum BriefingSelector {
+    public struct Context: Sendable {
+        public var signals: Ranker.Signals
+        /// Zentrierte Embeddings der Interessen-Kacheln, für Begründungen wie „Passt zu Tech“.
+        public var interestSeeds: [(title: String, vector: [Float])]
+
+        public init(signals: Ranker.Signals = Ranker.Signals(), interestSeeds: [(title: String, vector: [Float])] = []) {
+            self.signals = signals
+            self.interestSeeds = interestSeeds
+        }
+    }
+
+    /// Unter dieser Ähnlichkeit gilt eine Interessen-Kachel nicht als passende Begründung.
+    static let seedMatchThreshold: Float = 0.2
+
+    public static func select(
+        _ candidates: [BriefingCandidate],
+        configuration: BriefingConfiguration = .default,
+        context: Context = Context(),
+        now: Date = .now
+    ) -> BriefingSelection {
+        let alive = candidates.filter { $0.expiresAt > now }
+        let ranked = Ranker.rank(alive, signals: context.signals, now: now)
+        var usedClusters: Set<Int64> = []
+
+        // „Das Wichtigste“: Geschichten mit mindestens einem Artikel aus einer Überblicksquelle,
+        // sortiert nach Wichtigkeit (Quellen im Cluster), dann Frische – bewusst nicht nach Interesse.
+        let overviewStories = Dictionary(grouping: alive.filter { $0.role == .overview }, by: storyKey)
+            .values
+            .compactMap { members in members.max { $0.publishedAt < $1.publishedAt } }
+            .sorted { ($0.clusterSourceCount, $0.publishedAt, $0.articleID) > ($1.clusterSourceCount, $1.publishedAt, $1.articleID) }
+        let overviewSourceCount = Set(overviewStories.map(\.sourceID)).count
+        let topStoriesPerSource = overviewSourceCount == 0
+            ? 0
+            : Int((Double(configuration.topStoriesLimit) / Double(overviewSourceCount)).rounded(.up))
+
+        var topStories: [BriefingPick] = []
+        var topCountBySource: [Int64: Int] = [:]
+        for story in overviewStories where topStories.count < configuration.topStoriesLimit {
+            guard topCountBySource[story.sourceID, default: 0] < topStoriesPerSource else { continue }
+            topCountBySource[story.sourceID, default: 0] += 1
+            if let clusterID = story.clusterID { usedClusters.insert(clusterID) }
+            topStories.append(BriefingPick(
+                articleID: story.articleID,
+                reason: story.clusterSourceCount > 1 ? .sourcesReporting(story.clusterSourceCount) : .overview,
+                clusterSize: story.clusterSourceCount
+            ))
+        }
+
+        // „Für dich“: bester verbleibender Kandidat, der alle Regeln erfüllt.
+        let taken = Set(topStories.map(\.articleID))
+        let highlightsThreshold = quantile(ranked.map(\.score), 1 - configuration.highlightsTopFraction)
+        let means = meanComponents(ranked)
+        var forYou: [BriefingPick] = []
+        // Vielfalt auch gegenüber „Das Wichtigste“: dieselbe Geschichte soll nicht zweimal oben stehen.
+        var chosenVectors: [[Float]] = alive.filter { taken.contains($0.articleID) }.compactMap(\.vector)
+        var countBySource: [Int64: Int] = [:]
+
+        for scored in ranked where forYou.count < configuration.forYouLimit {
+            let candidate = scored.candidate
+            guard !taken.contains(candidate.articleID) else { continue }
+            if let clusterID = candidate.clusterID, usedClusters.contains(clusterID) { continue }
+            guard countBySource[candidate.sourceID, default: 0] < configuration.perSourceLimit else { continue }
+            if candidate.mode == .highlights, scored.score < highlightsThreshold { continue }
+            if let vector = candidate.vector,
+               chosenVectors.contains(where: { VectorMath.dot($0, vector) >= configuration.diversityThreshold }) {
+                continue
+            }
+
+            countBySource[candidate.sourceID, default: 0] += 1
+            if let clusterID = candidate.clusterID { usedClusters.insert(clusterID) }
+            if let vector = candidate.vector { chosenVectors.append(vector) }
+            forYou.append(BriefingPick(
+                articleID: candidate.articleID,
+                reason: candidate.mode == .highlights ? .highlight : reason(for: scored, means: means, context: context),
+                clusterSize: candidate.clusterSourceCount
+            ))
+        }
+
+        // „Weitere“: alles andere nach Score – ohne Geschwister bereits gezeigter Geschichten („+N Quellen“).
+        let chosen = taken.union(forYou.map(\.articleID))
+        let more = ranked
+            .map(\.candidate)
+            .filter { !chosen.contains($0.articleID) }
+            .filter { candidate in candidate.clusterID.map { !usedClusters.contains($0) } ?? true }
+            .map { BriefingPick(articleID: $0.articleID, clusterSize: $0.clusterSourceCount) }
+
+        return BriefingSelection(topStories: topStories, forYou: forYou, more: more)
+    }
+
+    private enum StoryKey: Hashable {
+        case cluster(Int64)
+        case article(Int64)
+    }
+
+    private static func storyKey(_ candidate: BriefingCandidate) -> StoryKey {
+        candidate.clusterID.map(StoryKey.cluster) ?? .article(candidate.articleID)
+    }
+
+    /// Die Begründung ist der Bestandteil, in dem der Artikel am stärksten über dem Durchschnitt liegt.
+    static func reason(for scored: ScoredCandidate, means: ScoreComponents, context: Context) -> BriefingReason {
+        let w = context.signals.weights
+        let c = scored.components
+        var options: [(Double, BriefingReason)] = [
+            (w.freshness * (c.freshness - means.freshness), .fresh),
+        ]
+        if context.signals.profile != nil, let vector = scored.candidate.vector {
+            options.append((w.interest * (c.interest - means.interest), interestReason(vector, seeds: context.interestSeeds)))
+        }
+        if context.signals.sourceAffinity[scored.candidate.sourceID] != nil {
+            options.append((w.source * (c.source - means.source), .frequentlyRead))
+        }
+        if scored.candidate.clusterSourceCount > 1 {
+            options.append((w.importance * (c.importance - means.importance), .sourcesReporting(scored.candidate.clusterSourceCount)))
+        }
+        return options.max { $0.0 < $1.0 }?.1 ?? .fresh
+    }
+
+    static func interestReason(_ vector: [Float], seeds: [(title: String, vector: [Float])]) -> BriefingReason {
+        let best = seeds
+            .map { ($0.title, VectorMath.dot($0.vector, vector)) }
+            .max { $0.1 < $1.1 }
+        guard let best, best.1 >= seedMatchThreshold else { return .matchesReading }
+        return .matchesInterest(best.0)
+    }
+
+    static func meanComponents(_ ranked: [ScoredCandidate]) -> ScoreComponents {
+        guard !ranked.isEmpty else { return ScoreComponents(interest: 0, source: 0, freshness: 0, importance: 0) }
+        let n = Double(ranked.count)
+        return ScoreComponents(
+            interest: ranked.map(\.components.interest).reduce(0, +) / n,
+            source: ranked.map(\.components.source).reduce(0, +) / n,
+            freshness: ranked.map(\.components.freshness).reduce(0, +) / n,
+            importance: ranked.map(\.components.importance).reduce(0, +) / n
+        )
+    }
+
+    static func quantile(_ values: [Double], _ q: Double) -> Double {
+        guard !values.isEmpty else { return 0 }
+        let sorted = values.sorted()
+        let index = Int((Double(sorted.count - 1) * min(max(q, 0), 1)).rounded())
+        return sorted[index]
+    }
+}

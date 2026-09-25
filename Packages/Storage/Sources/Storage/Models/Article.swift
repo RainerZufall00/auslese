@@ -1,0 +1,102 @@
+import Foundation
+import GRDB
+
+public struct Article: Codable, Sendable, Hashable, Identifiable {
+    public var id: Int64?
+    public var sourceID: Int64
+    /// Eindeutig pro Quelle (GUID, sonst URL).
+    public var guid: String
+    public var url: URL?
+    public var title: String
+    public var author: String?
+    /// Reiner Text, gekürzt – für Listen und Volltextsuche.
+    public var excerpt: String?
+    /// HTML aus dem Feed.
+    public var content: String?
+    public var imageURL: URL?
+    public var wordCount: Int
+    public var publishedAt: Date
+    public var fetchedAt: Date
+    /// Danach altert der Artikel still ins Archiv.
+    public var expiresAt: Date
+    public var readAt: Date?
+    public var isSaved: Bool
+    /// Rohes Satz-Embedding (Float32), siehe `EmbeddingCodec`.
+    public var embedding: Data?
+    public var clusterID: Int64?
+
+    public init(
+        id: Int64? = nil,
+        sourceID: Int64,
+        guid: String,
+        url: URL? = nil,
+        title: String,
+        author: String? = nil,
+        excerpt: String? = nil,
+        content: String? = nil,
+        imageURL: URL? = nil,
+        wordCount: Int = 0,
+        publishedAt: Date,
+        fetchedAt: Date = .now,
+        expiresAt: Date,
+        readAt: Date? = nil,
+        isSaved: Bool = false,
+        embedding: Data? = nil,
+        clusterID: Int64? = nil
+    ) {
+        self.id = id
+        self.sourceID = sourceID
+        self.guid = guid
+        self.url = url
+        self.title = title
+        self.author = author
+        self.excerpt = excerpt
+        self.content = content
+        self.imageURL = imageURL
+        self.wordCount = wordCount
+        self.publishedAt = publishedAt
+        self.fetchedAt = fetchedAt
+        self.expiresAt = expiresAt
+        self.readAt = readAt
+        self.isSaved = isSaved
+        self.embedding = embedding
+        self.clusterID = clusterID
+    }
+
+    public var isRead: Bool { readAt != nil }
+
+    /// Der Text, aus dem das Embedding berechnet wird.
+    public var embeddingText: String {
+        [title, excerpt.map { String($0.prefix(300)) }].compactMap { $0 }.joined(separator: ". ")
+    }
+}
+
+extension Article: FetchableRecord, MutablePersistableRecord {
+    public static let databaseTableName = "article"
+    public static let source = belongsTo(Source.self)
+
+    public enum Columns {
+        public static let id = Column(CodingKeys.id)
+        public static let sourceID = Column(CodingKeys.sourceID)
+        public static let guid = Column(CodingKeys.guid)
+        public static let url = Column(CodingKeys.url)
+        public static let publishedAt = Column(CodingKeys.publishedAt)
+        public static let expiresAt = Column(CodingKeys.expiresAt)
+        public static let readAt = Column(CodingKeys.readAt)
+        public static let isSaved = Column(CodingKeys.isSaved)
+        public static let embedding = Column(CodingKeys.embedding)
+        public static let clusterID = Column(CodingKeys.clusterID)
+    }
+
+    public mutating func didInsert(_ inserted: InsertionSuccess) {
+        id = inserted.rowID
+    }
+}
+
+/// Ein Artikel zusammen mit seiner Quelle, wie ihn Listen anzeigen.
+public struct ArticleItem: Decodable, FetchableRecord, Sendable, Hashable, Identifiable {
+    public var article: Article
+    public var source: Source
+
+    public var id: Int64 { article.id ?? 0 }
+}

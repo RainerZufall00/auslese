@@ -1,0 +1,195 @@
+# RSS-Reader für iOS/iPadOS – Projektkontext
+
+## Vision
+
+Ein kostenloser, leichtgewichtiger RSS-Reader für iPhone und iPad, der gegen die Nachrichtenflut hilft.
+Statt einer Inbox mit Ungelesen-Zähler gibt es ein tägliches, begrenztes **Briefing**.
+Alle Intelligenz läuft **on-device**: kein Backend, kein Account, keine Serverkosten, keine Daten verlassen das Gerät.
+
+Kernprinzipien:
+- Kein Ungelesen-Zähler, keine Badges. Artikel altern still ins Archiv.
+- Begrenzte, abwechslungsreiche Auswahl statt Vollständigkeit.
+- Die App schlägt vor, der Nutzer entscheidet (nie automatisch entfolgen oder löschen).
+- Transparenz: Jeder Artikel im Briefing kann zeigen, warum er dort ist.
+- Modernes, ruhiges Design. Die Oberfläche bleibt simpel, die Komplexität liegt unter der Haube.
+
+## Tech-Stack
+
+- Swift, SwiftUI, Mindestversion iOS/iPadOS 26 (wegen Foundation Models)
+- `NavigationSplitView` – eine Codebasis für iPhone und iPad
+- WidgetKit – Briefing-Widget
+- GRDB (SQLite) mit FTS5 für Volltextsuche
+- FeedKit zum Parsen von RSS/Atom/JSON Feed
+- Readability-Portierung für den Lesemodus (Kandidaten evaluieren, nur bei Bedarf laden)
+- NaturalLanguage (`NLEmbedding` bzw. `NLContextualEmbedding`, deutsche Unterstützung prüfen) für Embeddings
+- FoundationModels (`LanguageModelSession`, `@Generable`) für Zusammenfassungen
+- BackgroundTasks (`BGAppRefreshTask`, `BGProcessingTask`)
+- Später: CloudKit (`CKSyncEngine`) für Sync von Abos und Lesestatus
+- Tests mit Swift Testing
+- Keine Analytics- oder Tracking-SDKs
+- UI-Texte auf Deutsch über String Catalog
+
+Aktuelle Versionen der Abhängigkeiten vor der Einbindung prüfen.
+
+## Modulstruktur (lokale Swift Packages)
+
+```
+App/            SwiftUI-App, Views, ViewModels, Onboarding
+Widget/         WidgetKit-Extension
+Packages/
+  FeedCore/     FeedProvider-Protokoll, Fetching, Parsing, Feed-Discovery
+  Storage/      GRDB-Datenbank, Schema, Migrationen, Repositories
+  Intelligence/ Embeddings, Clustering, Ranking, Briefing-Auswahl, Hygiene, Zusammenfassungen
+```
+
+Abhängigkeiten nur nach unten: App → Intelligence/FeedCore → Storage. Die UI weiß nicht, woher Artikel kommen.
+
+## FeedProvider-Abstraktion
+
+Alle Artikelquellen stecken hinter einem Protokoll, zum Beispiel:
+
+```swift
+protocol FeedProvider {
+    func refresh() async throws -> [FetchedArticle]
+    func subscribe(to url: URL) async throws -> Source
+    func unsubscribe(_ source: Source) async throws
+    func markRead(_ articleIDs: [Article.ID]) async throws
+}
+```
+
+- `LocalProvider` (Phase 1): Die App fragt jeden Feed selbst ab. Parallel, mit Conditional GET (ETag/Last-Modified).
+- Später optional `FreshRSSProvider` (Google-Reader-API) und `MinifluxProvider`: Ein selbst gehosteter Server holt die Feeds rund um die Uhr, die App fragt nur „was ist neu?“.
+
+## Datenmodell (Entwurf)
+
+- **Source**: id, feedURL, siteURL, title, role (`overview` | `interest`), velocity, velocityOverride, mode (`normal` | `highlights`), etag, lastModified, lastFetchedAt, health (`healthy` | `stale` | `warning` | `error`)
+- **Article**: id, sourceID, guid, url, title, excerpt, content, publishedAt, fetchedAt, expiresAt, embedding (Blob), clusterID, isSaved
+- **Cluster**: id, representativeArticleID, sourceCount, createdAt, summary (optional)
+- **Interaction**: articleID, type (`impression` | `open` | `readComplete` | `save` | `share` | `moreLikeThis` | `lessLikeThis`), dwellSeconds, timestamp
+- **InterestProfile**: Embedding-Vektor, updatedAt
+
+Duplikate beim Speichern über `guid` bzw. `url` pro Quelle vermeiden.
+
+## Ablauf beim Öffnen der App
+
+Es darf nie ein leerer Bildschirm entstehen.
+
+1. **Sofort anzeigen**: Das letzte Briefing aus der Datenbank laden.
+2. **Feeds holen**: Parallel, nur Änderungen (Conditional GET).
+3. **Neues klassifizieren**: Nur Artikel ohne Embedding verarbeiten (inkrementell), dann Clustering.
+4. **Briefing sortieren**: Ranking und Auswahl neu berechnen, die UI aktualisiert sich leise.
+5. **Zusammenfassen**: Zusammenfassungen pro Cluster nach und nach nachladen.
+
+Zusätzlich: `BGAppRefreshTask` für gelegentliches Fetching und `BGProcessingTask` nachts am Ladekabel, um das Briefing vorzubereiten.
+**Früh testen**, ob Foundation Models im Hintergrund zuverlässig läuft.
+
+## Briefing-Engine
+
+### Struktur des Briefings
+
+- **„Das Wichtigste“** (3–5 Storys): aus Quellen mit Rolle `overview`, sortiert nach Wichtigkeit (Anzahl Quellen im Cluster), **nicht** nach persönlichem Interesse.
+- **„Für dich“** (Standard-Limit 15, einstellbar): persönliches Ranking.
+- **„Weitere“**: alles, was nicht ins Limit passt, sortiert und pro Quelle gebündelt („heise: 18 weitere“). Läuft nach Ablauf der Lebensdauer still ab.
+
+### Ranking
+
+Das Ranking ist **eine reine Funktion** im Intelligence-Package: Artikel und Signale rein, sortierte Liste raus. Isoliert testbar und austauschbar.
+
+Startformel (Gewichte sind Startwerte, später mit echten Daten tunen):
+
+```swift
+score = 0.45 * interesse      // Kosinus-Ähnlichkeit Artikel-Embedding vs. Interessenprofil
+      + 0.25 * quelle         // (opens + 1) / (impressions + 2)
+      + 0.20 * frische        // exponentieller Abfall, abhängig von der Velocity
+      + 0.10 * wichtigkeit    // min(clusterQuellenAnzahl / 5, 1)
+```
+
+- **Interessenprofil**: gleitender Mittelwert der Embeddings gelesener Artikel. Kaltstart über die Embeddings der im Onboarding gewählten Interessen.
+- **Signal-Gewichtung**: Eine Impression ohne Klick zählt bei `Breaking`/`News` kaum negativ (die Überschrift reicht oft), bei Artikeln und Essays normal.
+- **Vergessen**: Signale verlieren mit der Zeit an Gewicht, die Quellen-Affinität driftet Richtung neutral.
+
+### Auswahlregeln für „Für dich“
+
+Schrittweise auffüllen, jeweils den besten verbleibenden Kandidaten nehmen, der alle Regeln erfüllt:
+- Maximal 2–3 Artikel pro Quelle.
+- Pro Cluster nur eine Karte (mit Hinweis „+N Quellen“).
+- Neue Artikel müssen sich thematisch (Embedding-Abstand) von bereits gewählten unterscheiden.
+- 1–2 **Entdeckungs-Slots** für niedrig bewertete Quellen, damit keine Filterblase entsteht.
+- Quellen im Modus `highlights` nur bei sehr hohem Score.
+
+### „Warum sehe ich das?“
+
+Jeder Briefing-Eintrag speichert einen kurzen Grund, z. B. „Passt zu Self-Hosting“ oder „5 Quellen berichten“.
+
+## Velocity (Lebensdauer)
+
+Fünf Stufen: Breaking (3 h), News (8 h), Artikel (18 h), Essay (3 Tage), Evergreen (7 Tage).
+
+- **Startwert pro Quelle** aus der Posting-Frequenz der Feed-Historie.
+- **Korrektur pro Artikel** über die Textlänge (langer Hintergrundtext auf einer News-Seite lebt länger).
+- Optional (Phase 3): lokales LLM klassifiziert anhand von Titel und erstem Absatz.
+- Manuelle Überschreibung pro Quelle möglich.
+- Die Velocity steuert das Altern in „Weitere“ und den Frische-Faktor im Ranking.
+
+## Quellen-Hygiene
+
+Wöchentliche Auswertung pro Quelle über die letzten 30 Tage:
+- Oft gezeigt, nie geöffnet → „Entfolgen?“
+- Viele Artikel, selten gelesen → „Nur Highlights?“
+- 90 Tage nichts Neues oder dauerhafte Fehler → „Entfernen?“
+- Stark abgesunkene `overview`-Quelle → „Als Überblick behalten oder entfolgen?“
+
+Anzeige als gelegentliche „Aufräumen“-Karte im Briefing mit Ein-Tipp-Aktionen. **Niemals automatisch entfernen.**
+
+## Onboarding
+
+- Interessen per Kacheln wählen (Tech, Self-Hosting, Nachrichten, Kochen …).
+- Passende Quellen-Bundles aus dem Katalog vorschlagen, jede Quelle mit Rolle.
+- Beliebige URL einfügen → Feed automatisch finden:
+  - `<link rel="alternate">` im HTML
+  - gängige Pfade (`/feed`, `/rss`, `/atom.xml`, `/index.xml`)
+  - YouTube-Kanäle, Mastodon-/Bluesky-Profile, Subreddits auf ihre RSS-URLs abbilden
+- OPML-Import und -Export.
+
+### Katalog
+
+Liegt als `catalog.json` im App-Bundle (nicht im Code), damit später ohne Umbau eine Online-Version nachgeladen werden kann. Schema-Entwurf:
+
+```json
+{
+  "version": 1,
+  "interests": [
+    {
+      "id": "selfhosting",
+      "title": "Self-Hosting",
+      "sources": [
+        { "title": "…", "feedURL": "https://…", "language": "de", "role": "interest" }
+      ]
+    }
+  ]
+}
+```
+
+## Umsetzungsphasen
+
+Jede Phase ist für sich nutzbar. Nicht vorgreifen.
+
+1. **Ohne KI**: Datenbank, LocalProvider, Onboarding mit Katalog und Feed-Discovery, Feed-Liste und Reader, chronologisches Briefing mit Quellen-Limit, Velocity aus Posting-Frequenz, Überblick-Bereich, Hygiene über einfache Zähler, Interaction-Logging.
+2. **Embeddings**: Clustering, Interessenprofil, Ranking-Formel, Vielfalt-Regel, „Warum sehe ich das?“.
+3. **Lokales LLM**: Cluster-Zusammenfassungen, nächtliche Vorbereitung per `BGProcessingTask`, optional Velocity-Klassifizierung. Fallback ohne Apple Intelligence: nur Überschriften.
+4. **Feintuning**: Gewichte, Signal-Vergessen, Entdeckungs-Slots, Widget-Feinschliff, CloudKit-Sync, optional FreshRSS/Miniflux-Provider.
+
+## Konventionen
+
+- Geschäftslogik (Ranking, Auswahl, Velocity, Hygiene) als reine, getestete Funktionen ohne UI- oder Datenbankabhängigkeit.
+- Netzwerk nur im FeedCore-Package.
+- Alles Rechenintensive inkrementell: nur neue oder geänderte Daten verarbeiten.
+- Keine Daten verlassen das Gerät (außer später optionaler Sync über CloudKit oder den eigenen Server).
+
+## Offene Punkte
+
+- App-Name
+- Ob Foundation Models im Hintergrund zuverlässig nutzbar ist (früh prototypen)
+- ~~Qualität deutscher Embeddings (`NLEmbedding` vs. `NLContextualEmbedding`)~~ → entschieden: `NLContextualEmbedding(script: .latin)`, Mean-Pooling, beim Vergleich um den Korpus-Mittelwert zentriert. Trennt Themen in deutschen Texten deutlich besser als `NLEmbedding` und bildet Deutsch/Englisch in einen Raum ab. Clustering zusätzlich über gemeinsame Schlüsselwörter und ein 36-h-Fenster (siehe `Clusterer`).
+- Modell-Assets lädt iOS bei Bedarf nach; im Simulator klappt das nicht (Sandbox) – dort läuft die App ohne Embeddings wie in Phase 1.
+- Zeitpunkt für CloudKit-Sync und Server-Provider

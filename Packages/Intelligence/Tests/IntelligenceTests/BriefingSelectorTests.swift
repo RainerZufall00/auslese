@@ -1,0 +1,167 @@
+import Foundation
+import Storage
+import Testing
+@testable import Intelligence
+
+struct BriefingSelectorTests {
+    let now = Date(timeIntervalSince1970: 1_800_000_000)
+    private var nextID: Int64 = 0
+
+    /// Erzeugt Kandidaten mit aufsteigender ID; kleinerer `ageMinutes` = neuer.
+    private mutating func candidate(
+        source: Int64,
+        role: SourceRole = .interest,
+        mode: SourceMode = .normal,
+        ageMinutes: Double,
+        expired: Bool = false,
+        vector: [Float]? = nil,
+        cluster: Int64? = nil,
+        clusterSources: Int = 1
+    ) -> BriefingCandidate {
+        nextID += 1
+        let published = now.addingTimeInterval(-ageMinutes * 60)
+        return BriefingCandidate(
+            articleID: nextID,
+            sourceID: source,
+            role: role,
+            mode: mode,
+            publishedAt: published,
+            expiresAt: expired ? now.addingTimeInterval(-1) : published.addingTimeInterval(8 * 3600),
+            vector: vector.map(VectorMath.normalized),
+            clusterID: cluster,
+            clusterSourceCount: clusterSources
+        )
+    }
+
+    // MARK: Ohne Signale: chronologisch mit Quellen-Limit (Verhalten aus Phase 1)
+
+    @Test mutating func forYouIsChronologicalWithSourceLimit() {
+        let candidates = (0..<5).map { candidate(source: 1, ageMinutes: Double($0)) }
+            + [candidate(source: 2, ageMinutes: 10)]
+        let selection = BriefingSelector.select(candidates, configuration: .init(forYouLimit: 15, perSourceLimit: 3), now: now)
+        #expect(selection.topStories.isEmpty)
+        #expect(selection.forYou.map(\.articleID) == [1, 2, 3, 6])
+        #expect(selection.more.map(\.articleID) == [4, 5])
+    }
+
+    @Test mutating func forYouRespectsLimit() {
+        let candidates = (0..<10).map { candidate(source: Int64($0), ageMinutes: Double($0)) }
+        let selection = BriefingSelector.select(candidates, configuration: .init(forYouLimit: 4), now: now)
+        #expect(selection.forYou.map(\.articleID) == [1, 2, 3, 4])
+        #expect(selection.more.map(\.articleID) == [5, 6, 7, 8, 9, 10])
+    }
+
+    @Test mutating func topStoriesComeOnlyFromOverviewSourcesAndAreSpread() {
+        let busy = (0..<6).map { candidate(source: 1, role: .overview, ageMinutes: Double($0)) }
+        let quiet = [candidate(source: 2, role: .overview, ageMinutes: 30)]
+        let personal = [candidate(source: 3, ageMinutes: 0.5)]
+        let selection = BriefingSelector.select(busy + quiet + personal, configuration: .init(topStoriesLimit: 5), now: now)
+        #expect(selection.topStories.map(\.articleID) == [1, 2, 3, 7])
+        #expect(selection.forYou.first?.articleID == 8)
+        #expect(selection.topStories.allSatisfy { $0.reason == .overview })
+    }
+
+    @Test mutating func expiredArticlesAreDropped() {
+        let candidates = [candidate(source: 1, ageMinutes: 1, expired: true), candidate(source: 1, ageMinutes: 2)]
+        let selection = BriefingSelector.select(candidates, now: now)
+        #expect(selection.forYou.map(\.articleID) == [2])
+        #expect(selection.more.isEmpty)
+    }
+
+    // MARK: Cluster
+
+    @Test mutating func topStoriesAreSortedByImportanceNotRecency() {
+        let fresh = candidate(source: 1, role: .overview, ageMinutes: 1)
+        let big = candidate(source: 2, role: .overview, ageMinutes: 120, cluster: 7, clusterSources: 5)
+        let selection = BriefingSelector.select([fresh, big], now: now)
+        #expect(selection.topStories.map(\.articleID) == [big.articleID, fresh.articleID])
+        #expect(selection.topStories.first?.reason == .sourcesReporting(5))
+        #expect(selection.topStories.first?.clusterSize == 5)
+    }
+
+    @Test mutating func oneCardPerCluster() {
+        let overview = candidate(source: 1, role: .overview, ageMinutes: 5, cluster: 9, clusterSources: 3)
+        let sibling = candidate(source: 2, ageMinutes: 1, cluster: 9, clusterSources: 3)
+        let a = candidate(source: 3, ageMinutes: 2, cluster: 4, clusterSources: 2)
+        let b = candidate(source: 4, ageMinutes: 3, cluster: 4, clusterSources: 2)
+        let selection = BriefingSelector.select([overview, sibling, a, b], now: now)
+        #expect(selection.topStories.map(\.articleID) == [overview.articleID])
+        #expect(selection.forYou.map(\.articleID) == [a.articleID])
+        // Geschwister gezeigter Geschichten tauchen auch in „Weitere“ nicht erneut auf.
+        #expect(selection.more.isEmpty)
+    }
+
+    // MARK: Interesse, Vielfalt, Highlights
+
+    @Test mutating func interestReordersForYou() {
+        let dull = candidate(source: 1, ageMinutes: 1, vector: [0, 1])
+        let match = candidate(source: 2, ageMinutes: 60, vector: [1, 0])
+        let context = BriefingSelector.Context(
+            signals: Ranker.Signals(profile: [1, 0]),
+            interestSeeds: [(title: "Self-Hosting", vector: [1, 0])]
+        )
+        let selection = BriefingSelector.select([dull, match], context: context, now: now)
+        #expect(selection.forYou.map(\.articleID) == [match.articleID, dull.articleID])
+        #expect(selection.forYou.first?.reason == .matchesInterest("Self-Hosting"))
+    }
+
+    @Test mutating func diversityRuleSkipsNearDuplicates() {
+        let first = candidate(source: 1, ageMinutes: 1, vector: [1, 0])
+        let twin = candidate(source: 2, ageMinutes: 2, vector: [0.99, 0.05])
+        let other = candidate(source: 3, ageMinutes: 3, vector: [0, 1])
+        let selection = BriefingSelector.select([first, twin, other], now: now)
+        #expect(selection.forYou.map(\.articleID) == [first.articleID, other.articleID])
+        #expect(selection.more.map(\.articleID) == [twin.articleID])
+    }
+
+    @Test mutating func diversityAlsoConsidersTopStories() {
+        let top = candidate(source: 1, role: .overview, ageMinutes: 1, vector: [1, 0])
+        let echo = candidate(source: 2, ageMinutes: 2, vector: [0.98, 0.1])
+        let other = candidate(source: 3, ageMinutes: 3, vector: [0, 1])
+        let selection = BriefingSelector.select([top, echo, other], now: now)
+        #expect(selection.topStories.map(\.articleID) == [top.articleID])
+        #expect(selection.forYou.map(\.articleID) == [other.articleID])
+    }
+
+    @Test mutating func highlightsSourcesNeedAVeryHighScore() {
+        let ordinary = (0..<9).map { candidate(source: Int64($0 + 10), ageMinutes: Double($0 + 1)) }
+        let highlightTop = candidate(source: 1, mode: .highlights, ageMinutes: 0)
+        let highlightLate = candidate(source: 1, mode: .highlights, ageMinutes: 30)
+        let selection = BriefingSelector.select(ordinary + [highlightTop, highlightLate], now: now)
+        #expect(selection.forYou.contains { $0.articleID == highlightTop.articleID && $0.reason == .highlight })
+        #expect(!selection.forYou.contains { $0.articleID == highlightLate.articleID })
+    }
+
+    @Test mutating func frequentlyReadSourceIsExplained() {
+        let loved = candidate(source: 1, ageMinutes: 30)
+        let other = candidate(source: 2, ageMinutes: 30)
+        let context = BriefingSelector.Context(signals: Ranker.Signals(sourceAffinity: [1: 0.9, 2: 0.2]))
+        let selection = BriefingSelector.select([loved, other], context: context, now: now)
+        #expect(selection.forYou.first?.articleID == loved.articleID)
+        #expect(selection.forYou.first?.reason == .frequentlyRead)
+    }
+
+    // MARK: Speicherung
+
+    @Test func entriesCarryReasonsAndPositions() {
+        let selection = BriefingSelection(
+            topStories: [BriefingPick(articleID: 10, reason: .sourcesReporting(4), clusterSize: 4)],
+            forYou: [BriefingPick(articleID: 20, reason: .matchesInterest("Tech")), BriefingPick(articleID: 30)],
+            more: [BriefingPick(articleID: 40)]
+        )
+        let entries = selection.entries(generatedAt: now)
+        #expect(entries.map(\.position) == [0, 1, 2, 3])
+        #expect(entries.map(\.section) == [.topStories, .forYou, .forYou, .more])
+        #expect(entries[0].clusterSize == 4)
+        #expect(BriefingReason(kind: entries[0].reasonKind, value: entries[0].reasonValue) == .sourcesReporting(4))
+        #expect(BriefingReason(kind: entries[1].reasonKind, value: entries[1].reasonValue) == .matchesInterest("Tech"))
+        #expect(BriefingReason(kind: entries[2].reasonKind, value: entries[2].reasonValue) == nil)
+    }
+
+    @Test func configurationDecodesPhaseOneSettings() throws {
+        let old = #"{"topStoriesLimit":4,"forYouLimit":20,"perSourceLimit":2,"highlightsPerSourceLimit":1}"#
+        let configuration = try JSONDecoder().decode(BriefingConfiguration.self, from: Data(old.utf8))
+        #expect(configuration.forYouLimit == 20)
+        #expect(configuration.diversityThreshold == BriefingConfiguration.default.diversityThreshold)
+    }
+}

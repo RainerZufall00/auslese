@@ -1,0 +1,37 @@
+import Foundation
+import GRDB
+
+extension AppDatabase {
+    /// Ersetzt das gespeicherte Briefing vollständig (atomar, Beobachter sehen nie einen Zwischenstand).
+    public func replaceBriefing(with entries: [BriefingEntry]) async throws {
+        try await writer.write { db in
+            try BriefingEntry.deleteAll(db)
+            for entry in entries {
+                try entry.insert(db)
+            }
+        }
+    }
+
+    public func observeBriefing() -> DatabaseObservation<Briefing> {
+        observe { db in try Self.fetchBriefing(db) }
+    }
+
+    public func briefing() async throws -> Briefing {
+        try await writer.read { db in try Self.fetchBriefing(db) }
+    }
+
+    private static func fetchBriefing(_ db: Database) throws -> Briefing {
+        let items = try BriefingEntry
+            .including(required: BriefingEntry.article.including(required: Article.source))
+            .order(BriefingEntry.Columns.position)
+            .asRequest(of: BriefingItem.self)
+            .fetchAll(db)
+        let bySection = Dictionary(grouping: items, by: \.section)
+        return Briefing(
+            generatedAt: items.first?.briefingEntry.generatedAt,
+            topStories: bySection[.topStories] ?? [],
+            forYou: bySection[.forYou] ?? [],
+            more: bySection[.more] ?? []
+        )
+    }
+}

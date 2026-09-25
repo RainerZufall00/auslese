@@ -1,0 +1,163 @@
+import Foundation
+import GRDB
+
+extension AppDatabase {
+    /// Speichert nur Artikel, die pro Quelle weder über `guid` noch über `url` bekannt sind.
+    /// - Returns: Die tatsächlich neu gespeicherten Artikel.
+    @discardableResult
+    public func insertNewArticles(_ articles: [Article]) async throws -> [Article] {
+        try await writer.write { db in
+            var inserted: [Article] = []
+            for var article in articles {
+                var sameIdentity = Article.Columns.guid == article.guid
+                if let url = article.url {
+                    sameIdentity = sameIdentity || Article.Columns.url == url
+                }
+                let isDuplicate = try !Article
+                    .filter(Article.Columns.sourceID == article.sourceID)
+                    .filter(sameIdentity)
+                    .isEmpty(db)
+                if isDuplicate { continue }
+                try article.insert(db)
+                inserted.append(article)
+            }
+
+            let newestBySource = Dictionary(grouping: inserted, by: \.sourceID)
+                .mapValues { $0.map(\.publishedAt).max()! }
+            for (sourceID, newest) in newestBySource {
+                guard var source = try Source.fetchOne(db, id: sourceID) else { continue }
+                if source.lastNewArticleAt.map({ $0 < newest }) ?? true {
+                    source.lastNewArticleAt = newest
+                    try source.update(db)
+                }
+            }
+            return inserted
+        }
+    }
+
+    /// Veröffentlichungsdaten der neuesten Artikel einer Quelle, für die Velocity-Schätzung.
+    public func recentPublishDates(sourceID: Int64, limit: Int = 50) async throws -> [Date] {
+        try await writer.read { db in
+            try Date.fetchAll(
+                db,
+                Article
+                    .select(Article.Columns.publishedAt)
+                    .filter(Article.Columns.sourceID == sourceID)
+                    .order(Article.Columns.publishedAt.desc)
+                    .limit(limit)
+            )
+        }
+    }
+
+    public func articles(sourceID: Int64, publishedSince date: Date) async throws -> [Article] {
+        try await writer.read { db in
+            try Article
+                .filter(Article.Columns.sourceID == sourceID)
+                .filter(Article.Columns.publishedAt >= date)
+                .fetchAll(db)
+        }
+    }
+
+    public func updateExpiry(_ expiryByArticleID: [Int64: Date]) async throws {
+        try await writer.write { db in
+            for (id, expiresAt) in expiryByArticleID {
+                _ = try Article.filter(id: id).updateAll(db, Article.Columns.expiresAt.set(to: expiresAt))
+            }
+        }
+    }
+
+    public func article(id: Int64) async throws -> ArticleItem? {
+        try await writer.read { db in
+            try Article
+                .filter(id: id)
+                .including(required: Article.source)
+                .asRequest(of: ArticleItem.self)
+                .fetchOne(db)
+        }
+    }
+
+    public func observeArticle(id: Int64) -> DatabaseObservation<ArticleItem?> {
+        observe { db in
+            try Article
+                .filter(id: id)
+                .including(required: Article.source)
+                .asRequest(of: ArticleItem.self)
+                .fetchOne(db)
+        }
+    }
+
+    /// Alle Artikel, deren Lebensdauer noch nicht abgelaufen ist.
+    public func briefingCandidates(now: Date = .now) async throws -> [ArticleItem] {
+        try await writer.read { db in
+            try Article
+                .filter(Article.Columns.expiresAt > now)
+                .including(required: Article.source)
+                .order(Article.Columns.publishedAt.desc)
+                .asRequest(of: ArticleItem.self)
+                .fetchAll(db)
+        }
+    }
+
+    public func markRead(_ articleIDs: [Int64], at date: Date = .now) async throws {
+        try await writer.write { db in
+            _ = try Article
+                .filter(ids: articleIDs)
+                .filter(Article.Columns.readAt == nil)
+                .updateAll(db, Article.Columns.readAt.set(to: date))
+        }
+    }
+
+    public func setSaved(_ isSaved: Bool, articleID: Int64) async throws {
+        try await writer.write { db in
+            _ = try Article
+                .filter(id: articleID)
+                .updateAll(db, Article.Columns.isSaved.set(to: isSaved))
+        }
+    }
+
+    public func observeArticles(sourceID: Int64, limit: Int = 300) -> DatabaseObservation<[ArticleItem]> {
+        observe { db in
+            try Article
+                .filter(Article.Columns.sourceID == sourceID)
+                .including(required: Article.source)
+                .order(Article.Columns.publishedAt.desc)
+                .limit(limit)
+                .asRequest(of: ArticleItem.self)
+                .fetchAll(db)
+        }
+    }
+
+    public func observeSavedArticles() -> DatabaseObservation<[ArticleItem]> {
+        observe { db in
+            try Article
+                .filter(Article.Columns.isSaved == true)
+                .including(required: Article.source)
+                .order(Article.Columns.publishedAt.desc)
+                .asRequest(of: ArticleItem.self)
+                .fetchAll(db)
+        }
+    }
+
+    /// Alle Artikel, neueste zuerst. Mit Suchbegriff über den Volltextindex (Präfixsuche auf allen Wörtern).
+    public func observeArchive(matching query: String? = nil, limit: Int = 500) -> DatabaseObservation<[ArticleItem]> {
+        let pattern = query.flatMap { FTS5Pattern(matchingAllPrefixesIn: $0) }
+        return observe { db in
+            var request = Article.all()
+            if let pattern {
+                let matches = SQLRequest<Int64>(
+                    sql: "SELECT rowid FROM articleFTS WHERE articleFTS MATCH ?",
+                    arguments: [pattern]
+                )
+                request = request.filter(matches.contains(Article.Columns.id))
+            } else if query?.isEmpty == false {
+                return []
+            }
+            return try request
+                .including(required: Article.source)
+                .order(Article.Columns.publishedAt.desc)
+                .limit(limit)
+                .asRequest(of: ArticleItem.self)
+                .fetchAll(db)
+        }
+    }
+}

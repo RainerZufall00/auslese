@@ -1,0 +1,97 @@
+import Foundation
+import Storage
+
+/// Der Quellen-Katalog fürs Onboarding. Liegt als `catalog.json` im App-Bundle,
+/// damit später ohne Umbau eine Online-Version nachgeladen werden kann.
+public struct Catalog: Codable, Sendable, Hashable {
+    public var version: Int
+    public var interests: [Interest]
+    /// Lokale Quellen. Eine Stadt verweist über `parent` auf ihr Bundesland (bzw. Land).
+    public var regions: [Region]
+
+    public init(version: Int, interests: [Interest], regions: [Region] = []) {
+        self.version = version
+        self.interests = interests
+        self.regions = regions
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        version = try container.decode(Int.self, forKey: .version)
+        interests = try container.decode([Interest].self, forKey: .interests)
+        regions = try container.decodeIfPresent([Region].self, forKey: .regions) ?? []
+    }
+
+    public struct Region: Codable, Sendable, Hashable, Identifiable {
+        public var id: String
+        public var title: String
+        public var parent: String?
+        public var sources: [CatalogSource]
+    }
+
+    public struct Interest: Codable, Sendable, Hashable, Identifiable {
+        public var id: String
+        public var title: String
+        /// SF-Symbol für die Kachel.
+        public var symbol: String?
+        /// Beschreibender Text – sein Embedding ist der Kaltstart fürs Interessenprofil.
+        public var keywords: String?
+        public var sources: [CatalogSource]
+
+        /// Text, aus dem das Embedding dieses Interesses entsteht.
+        public var seedText: String {
+            keywords ?? title
+        }
+    }
+
+    public struct CatalogSource: Codable, Sendable, Hashable, Identifiable {
+        public var title: String
+        public var feedURL: URL
+        public var siteURL: URL?
+        public var language: String
+        public var role: SourceRole
+
+        public var id: URL { feedURL }
+    }
+
+    public static let empty = Catalog(version: 0, interests: [])
+
+    public static func load(from url: URL) throws -> Catalog {
+        try decode(Data(contentsOf: url))
+    }
+
+    public static func decode(_ data: Data) throws -> Catalog {
+        try JSONDecoder().decode(Catalog.self, from: data)
+    }
+
+    /// Regionen ohne übergeordnete Region (Bundesländer, Länder, Stadtstaaten).
+    public var topLevelRegions: [Region] {
+        regions.filter { $0.parent == nil }
+    }
+
+    public func subregions(of region: Region) -> [Region] {
+        regions.filter { $0.parent == region.id }
+    }
+
+    /// Quellen einer Region samt der übergeordneten Regionen – die Stadt zuerst, dann das Land.
+    public func sources(forRegion regionID: String) -> [CatalogSource] {
+        var seen: Set<URL> = []
+        var visited: Set<String> = []
+        var result: [CatalogSource] = []
+        var current = regions.first { $0.id == regionID }
+        while let region = current, visited.insert(region.id).inserted {
+            result += region.sources.filter { seen.insert($0.feedURL).inserted }
+            current = region.parent.flatMap { parent in regions.first { $0.id == parent } }
+        }
+        return result
+    }
+
+    /// Quellen der gewählten Interessen, ohne Duplikate, in Katalogreihenfolge.
+    public func sources(for interestIDs: Set<String>) -> [CatalogSource] {
+        var seen: Set<URL> = []
+        return interests
+            .filter { interestIDs.contains($0.id) }
+            .flatMap(\.sources)
+            .filter { seen.insert($0.feedURL).inserted }
+    }
+}

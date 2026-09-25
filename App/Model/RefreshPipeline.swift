@@ -1,0 +1,235 @@
+import FeedCore
+import Foundation
+import Intelligence
+import Storage
+
+/// Der Ablauf nach dem Öffnen: Feeds holen → Neues speichern → Briefing (schnell) → Neues klassifizieren
+/// (Embeddings, Cluster, Profil) → Briefing neu sortieren. Das zuletzt gespeicherte Briefing ist währenddessen
+/// sichtbar; die UI aktualisiert sich leise über Beobachtung.
+nonisolated struct RefreshPipeline: Sendable {
+    let database: AppDatabase
+    let provider: any FeedProvider
+    let embedder: any Embedder
+
+    /// Artikel älter als das hier können durch keine Velocity-Stufe mehr im Briefing landen.
+    static let maximumLifetime = Velocity.evergreen.shifted(by: 2).lifetime
+    /// Neue Artikel werden gegen dieses Fenster geclustert.
+    static let clusterWindow: TimeInterval = 72 * 3600
+    /// Artikel ohne Ablauf, aber jünger als das, werden ebenfalls eingebettet.
+    static let embeddingWindow: TimeInterval = 48 * 3600
+
+    @concurrent
+    func refresh(configuration: BriefingConfiguration, embeddingLimit: Int = 400) async throws {
+        let fetched = try await provider.refresh()
+        try await store(fetched)
+        try await rebuildBriefing(configuration: configuration)
+        try await classify(limit: embeddingLimit)
+        try await rebuildBriefing(configuration: configuration)
+    }
+
+    // MARK: - Speichern
+
+    /// Schätzt die Velocity der betroffenen Quellen neu und speichert nur unbekannte Artikel.
+    @concurrent
+    func store(_ fetched: [FetchedArticle], now: Date = .now) async throws {
+        guard !fetched.isEmpty else { return }
+        let sources = Dictionary(uniqueKeysWithValues: try await database.sources().compactMap { source in
+            source.id.map { ($0, source) }
+        })
+
+        var articles: [Article] = []
+        var reestimated: [Source] = []
+        for (sourceID, items) in Dictionary(grouping: fetched, by: \.sourceID) {
+            guard let source = sources[sourceID] else { continue }
+
+            // Startwert aus der Posting-Frequenz: Feed-Historie plus bereits Gespeichertes.
+            let known = try await database.recentPublishDates(sourceID: sourceID)
+            let history = Set(known + items.compactMap(\.publishedAt).map { min($0, now) })
+            let recent = Array(history.sorted(by: >).prefix(50))
+            var velocity = source.velocity
+            if let estimate = VelocityEstimator.estimate(publishDates: recent), estimate != source.velocity {
+                try await database.updateVelocity(estimate, sourceID: sourceID)
+                velocity = estimate
+                if source.velocityOverride == nil {
+                    var updated = source
+                    updated.velocity = estimate
+                    reestimated.append(updated)
+                }
+            }
+            let base = source.velocityOverride ?? velocity
+
+            articles += items.map { item in
+                let published = min(item.publishedAt ?? now, now)
+                return Article(
+                    sourceID: sourceID,
+                    guid: item.guid,
+                    url: item.url,
+                    title: item.title,
+                    author: item.author,
+                    excerpt: item.excerpt,
+                    content: item.contentHTML,
+                    imageURL: item.imageURL,
+                    wordCount: item.wordCount,
+                    publishedAt: published,
+                    fetchedAt: now,
+                    expiresAt: VelocityEstimator.expiresAt(publishedAt: published, base: base, wordCount: item.wordCount, now: now)
+                )
+            }
+        }
+        try await database.insertNewArticles(articles)
+        // Hat sich die Einschätzung geändert, altern auch die bereits gespeicherten Artikel nach der neuen Stufe.
+        for source in reestimated {
+            try await recomputeExpiry(for: source, now: now)
+        }
+    }
+
+    // MARK: - Klassifizieren (inkrementell)
+
+    /// Bettet nur Artikel ohne Embedding ein, clustert sie gegen die letzten Tage und lernt aus neuen Interaktionen.
+    @concurrent
+    func classify(limit: Int = 400, now: Date = .now) async throws {
+        let pending = try await database.articlesNeedingEmbedding(since: now.addingTimeInterval(-Self.embeddingWindow), now: now, limit: limit)
+        var embeddedIDs: Set<Int64> = []
+        for batch in pending.chunked(into: 50) {
+            try Task.checkCancellation()
+            let vectors = await embedder.embed(batch.map(\.text))
+            var result: [Int64: [Float]] = [:]
+            for (item, vector) in zip(batch, vectors) {
+                if let vector { result[item.articleID] = vector }
+            }
+            try await database.saveEmbeddings(result)
+            embeddedIDs.formUnion(result.keys)
+        }
+
+        if !embeddedIDs.isEmpty {
+            try await cluster(newIDs: embeddedIDs, now: now)
+        }
+        try await learnProfile(now: now)
+    }
+
+    private func cluster(newIDs: Set<Int64>, now: Date) async throws {
+        let window = try await database.embeddedArticles(since: now.addingTimeInterval(-Self.clusterWindow))
+        let mean = VectorMath.mean(window.map(\.vector))
+        let items = window.map { article in
+            Clusterer.Item(
+                id: article.id,
+                publishedAt: article.publishedAt,
+                vector: VectorMath.centered(article.vector, mean: mean),
+                stems: Keywords.stems(article.title + " " + (article.excerpt?.prefix(200) ?? "")),
+                clusterID: article.clusterID
+            )
+        }
+        let new = items.filter { newIDs.contains($0.id) && $0.clusterID == nil }
+        let existing = items.filter { !newIDs.contains($0.id) }
+        let plan = Clusterer.plan(new: new, existing: existing)
+        guard !plan.joins.isEmpty || !plan.newClusters.isEmpty else { return }
+        try await database.applyClusters(joins: plan.joins, newClusters: plan.newClusters, now: now)
+    }
+
+    /// Schreibt das Interessenprofil mit allen neuen Signalen fort (gleitender Mittelwert).
+    @concurrent
+    func learnProfile(now: Date = .now) async throws {
+        let stored = try await database.interestProfile()
+        var vector = stored?.vector
+        if vector == nil {
+            vector = ProfileLearner.coldStart(seeds: try await database.interestSeeds().map(\.vector))
+        }
+        var lastID = stored?.lastInteractionID ?? 0
+        let (items, _) = try await database.profileInteractions(after: lastID, types: ProfileLearner.learningTypes)
+        for item in items {
+            if let weight = ProfileLearner.weight(for: item.interaction.type) {
+                vector = ProfileLearner.updated(vector, with: item.vector, weight: weight)
+            }
+            lastID = item.interaction.id ?? lastID
+        }
+        guard let vector, stored == nil || !items.isEmpty else { return }
+        try await database.saveInterestProfile(InterestProfile(vector: vector, lastInteractionID: lastID, updatedAt: now))
+    }
+
+    /// Embeddings der gewählten Interessen – Kaltstart fürs Profil und Grundlage für „Passt zu …“.
+    @concurrent
+    func updateInterestSeeds(_ interests: [Catalog.Interest]) async throws {
+        let existing = Set(try await database.interestSeeds().map(\.id))
+        guard existing != Set(interests.map(\.id)) else { return }
+        let vectors = await embedder.embed(interests.map(\.seedText))
+        let seeds = zip(interests, vectors).compactMap { interest, vector in
+            vector.map { InterestSeed(id: interest.id, title: interest.title, vector: $0) }
+        }
+        try await database.replaceInterestSeeds(seeds)
+    }
+
+    // MARK: - Briefing
+
+    @concurrent
+    func rebuildBriefing(configuration: BriefingConfiguration, now: Date = .now) async throws {
+        let items = try await database.briefingCandidates(now: now)
+        let clusterSizes = try await database.clusterSourceCounts(Set(items.compactMap(\.article.clusterID)))
+        let raw: [Int64: [Float]] = Dictionary(uniqueKeysWithValues: items.compactMap { item in
+            guard let id = item.article.id, let data = item.article.embedding else { return nil }
+            return (id, EmbeddingCodec.decode(data))
+        })
+        let mean = VectorMath.mean(Array(raw.values))
+        let candidates = items.compactMap { item -> BriefingCandidate? in
+            guard let id = item.article.id, let sourceID = item.source.id else { return nil }
+            return BriefingCandidate(
+                articleID: id,
+                sourceID: sourceID,
+                role: item.source.role,
+                mode: item.source.mode,
+                publishedAt: item.article.publishedAt,
+                expiresAt: item.article.expiresAt,
+                vector: raw[id].map { VectorMath.centered($0, mean: mean) },
+                clusterID: item.article.clusterID,
+                clusterSourceCount: item.article.clusterID.flatMap { clusterSizes[$0] } ?? 1
+            )
+        }
+
+        let profile = try await database.interestProfile().map { VectorMath.centered($0.vector, mean: mean) }
+        let seeds = try await database.interestSeeds().map { (title: $0.title, vector: VectorMath.centered($0.vector, mean: mean)) }
+        let affinity = Dictionary(uniqueKeysWithValues: try await database.sourceStats(now: now).compactMap { stat in
+            stat.source.id.map { ($0, SourceAffinity.score(opens: stat.opens, impressions: stat.impressions, velocity: stat.source.effectiveVelocity)) }
+        })
+
+        let context = BriefingSelector.Context(
+            signals: Ranker.Signals(profile: profile, sourceAffinity: affinity),
+            interestSeeds: seeds
+        )
+        let selection = BriefingSelector.select(candidates, configuration: configuration, context: context, now: now)
+        try await database.replaceBriefing(with: selection.entries(generatedAt: now))
+    }
+
+    // MARK: - Pflege
+
+    /// Nach einer geänderten Velocity (geschätzt oder manuell) altern die jüngeren Artikel der Quelle nach der neuen Stufe.
+    @concurrent
+    func recomputeExpiry(for source: Source, now: Date = .now) async throws {
+        guard let sourceID = source.id else { return }
+        let recent = try await database.articles(sourceID: sourceID, publishedSince: now.addingTimeInterval(-Self.maximumLifetime))
+        var expiry: [Int64: Date] = [:]
+        for article in recent {
+            guard let id = article.id else { continue }
+            expiry[id] = VelocityEstimator.expiresAt(
+                publishedAt: article.publishedAt,
+                base: source.effectiveVelocity,
+                wordCount: article.wordCount,
+                now: now
+            )
+        }
+        try await database.updateExpiry(expiry)
+    }
+
+    /// Wöchentliche Quellen-Hygiene. Vorschläge, die in den letzten 90 Tagen schon kamen, wiederholen sich nicht.
+    @concurrent
+    func runHygiene(now: Date = .now) async throws {
+        let stats = try await database.sourceStats(now: now)
+        let recent = try await database.hygieneKeys(createdSince: now.addingTimeInterval(-90 * 86400))
+        let suggestions = HygieneEvaluator.evaluate(stats, excluding: recent, now: now)
+        try await database.insertHygieneSuggestions(suggestions)
+    }
+}
+
+private extension Array {
+    nonisolated func chunked(into size: Int) -> [ArraySlice<Element>] {
+        stride(from: 0, to: count, by: size).map { self[$0..<Swift.min($0 + size, count)] }
+    }
+}

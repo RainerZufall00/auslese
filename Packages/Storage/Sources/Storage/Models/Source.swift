@@ -1,0 +1,81 @@
+import Foundation
+import GRDB
+
+public struct Source: Codable, Sendable, Hashable, Identifiable {
+    public var id: Int64?
+    public var feedURL: URL
+    public var siteURL: URL?
+    public var title: String
+    public var role: SourceRole
+    /// Aus der Posting-Frequenz geschätzt.
+    public var velocity: Velocity
+    /// Manuelle Überschreibung durch den Nutzer.
+    public var velocityOverride: Velocity?
+    public var mode: SourceMode
+    public var etag: String?
+    public var lastModified: String?
+    public var lastFetchedAt: Date?
+    public var lastNewArticleAt: Date?
+    public var health: SourceHealth
+    public var lastError: String?
+    public var consecutiveFailures: Int
+    public var failingSince: Date?
+    public var createdAt: Date
+
+    public init(
+        id: Int64? = nil,
+        feedURL: URL,
+        siteURL: URL? = nil,
+        title: String,
+        role: SourceRole = .interest,
+        velocity: Velocity = .article,
+        velocityOverride: Velocity? = nil,
+        mode: SourceMode = .normal,
+        etag: String? = nil,
+        lastModified: String? = nil,
+        lastFetchedAt: Date? = nil,
+        lastNewArticleAt: Date? = nil,
+        health: SourceHealth = .healthy,
+        lastError: String? = nil,
+        consecutiveFailures: Int = 0,
+        failingSince: Date? = nil,
+        createdAt: Date = .now
+    ) {
+        self.id = id
+        self.feedURL = feedURL
+        self.siteURL = siteURL
+        self.title = title
+        self.role = role
+        self.velocity = velocity
+        self.velocityOverride = velocityOverride
+        self.mode = mode
+        self.etag = etag
+        self.lastModified = lastModified
+        self.lastFetchedAt = lastFetchedAt
+        self.lastNewArticleAt = lastNewArticleAt
+        self.health = health
+        self.lastError = lastError
+        self.consecutiveFailures = consecutiveFailures
+        self.failingSince = failingSince
+        self.createdAt = createdAt
+    }
+
+    /// Die tatsächlich verwendete Velocity.
+    public var effectiveVelocity: Velocity { velocityOverride ?? velocity }
+}
+
+extension Source: FetchableRecord, MutablePersistableRecord {
+    public static let databaseTableName = "source"
+    public static let articles = hasMany(Article.self)
+
+    public enum Columns {
+        public static let id = Column(CodingKeys.id)
+        public static let feedURL = Column(CodingKeys.feedURL)
+        public static let title = Column(CodingKeys.title)
+        public static let role = Column(CodingKeys.role)
+    }
+
+    public mutating func didInsert(_ inserted: InsertionSuccess) {
+        id = inserted.rowID
+    }
+}

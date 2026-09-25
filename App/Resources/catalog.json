@@ -1,0 +1,1021 @@
+{
+  "version": 1,
+  "interests": [
+    {
+      "id": "news",
+      "title": "Nachrichten",
+      "symbol": "newspaper",
+      "keywords": "Nachrichten aus Deutschland: Politik, Bundesregierung, Bundestag, Wahlen, Parteien, Gesellschaft, Justiz",
+      "sources": [
+        {
+          "title": "tagesschau",
+          "feedURL": "https://www.tagesschau.de/index~rss2.xml",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "DER SPIEGEL",
+          "feedURL": "https://www.spiegel.de/schlagzeilen/index.rss",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "ZEIT ONLINE",
+          "feedURL": "https://newsfeed.zeit.de/index",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "Süddeutsche Zeitung",
+          "feedURL": "https://rss.sueddeutsche.de/rss/Topthemen",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "Deutschlandfunk",
+          "feedURL": "https://www.deutschlandfunk.de/nachrichten-100.rss",
+          "language": "de",
+          "role": "overview"
+        }
+      ]
+    },
+    {
+      "id": "international",
+      "title": "International",
+      "symbol": "globe.europe.africa",
+      "keywords": "Internationale Politik, Weltgeschehen, Außenpolitik, Konflikte, Diplomatie, Vereinte Nationen, Europa, USA",
+      "sources": [
+        {
+          "title": "BBC News – World",
+          "feedURL": "https://feeds.bbci.co.uk/news/world/rss.xml",
+          "language": "en",
+          "role": "overview"
+        },
+        {
+          "title": "The Guardian – World",
+          "feedURL": "https://www.theguardian.com/world/rss",
+          "language": "en",
+          "role": "overview"
+        },
+        {
+          "title": "NZZ",
+          "feedURL": "https://www.nzz.ch/recent.rss",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "DER STANDARD",
+          "feedURL": "https://www.derstandard.at/rss",
+          "language": "de",
+          "role": "overview"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "title": "Tech",
+      "symbol": "cpu",
+      "keywords": "Technik und Digitales: Smartphones, Computer, Software, Internet, Künstliche Intelligenz, Datenschutz, Netzpolitik",
+      "sources": [
+        {
+          "title": "heise online",
+          "feedURL": "https://www.heise.de/rss/heise-atom.xml",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "Golem.de",
+          "feedURL": "https://rss.golem.de/rss.php?feed=RSS2.0",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "t3n",
+          "feedURL": "https://t3n.de/rss.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "netzpolitik.org",
+          "feedURL": "https://netzpolitik.org/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "ComputerBase",
+          "feedURL": "https://www.computerbase.de/rss/news.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "The Verge",
+          "feedURL": "https://www.theverge.com/rss/index.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Ars Technica",
+          "feedURL": "https://feeds.arstechnica.com/arstechnica/index",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "selfhosting",
+      "title": "Self-Hosting",
+      "symbol": "server.rack",
+      "keywords": "Self-Hosting und Homelab: eigener Server, Docker, Proxmox, Nextcloud, Raspberry Pi, Open-Source-Software, NAS, Backup",
+      "sources": [
+        {
+          "title": "selfh.st",
+          "feedURL": "https://selfh.st/rss/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "r/selfhosted",
+          "feedURL": "https://www.reddit.com/r/selfhosted/.rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "noted",
+          "feedURL": "https://noted.lol/rss/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Jeff Geerling",
+          "feedURL": "https://www.jeffgeerling.com/blog.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Kuketz IT-Security Blog",
+          "feedURL": "https://www.kuketz-blog.de/feed/",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "apple",
+      "title": "Apple",
+      "symbol": "apple.logo",
+      "keywords": "Apple: iPhone, iPad, Mac, Apple Watch, iOS, macOS, Apps und Zubehör",
+      "sources": [
+        {
+          "title": "iphone-ticker.de",
+          "feedURL": "https://www.iphone-ticker.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Macwelt",
+          "feedURL": "https://www.macwelt.de/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "9to5Mac",
+          "feedURL": "https://9to5mac.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "MacRumors",
+          "feedURL": "https://feeds.macrumors.com/MacRumors-All",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Daring Fireball",
+          "feedURL": "https://daringfireball.net/feeds/main",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "title": "Entwicklung",
+      "symbol": "chevron.left.forwardslash.chevron.right",
+      "keywords": "Softwareentwicklung: Programmieren, Swift, Webentwicklung, JavaScript, CSS, Open Source, Entwickler-Tools",
+      "sources": [
+        {
+          "title": "Hacker News",
+          "feedURL": "https://hnrss.org/frontpage",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Swift by Sundell",
+          "feedURL": "https://www.swiftbysundell.com/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Smashing Magazine",
+          "feedURL": "https://www.smashingmagazine.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "CSS-Tricks",
+          "feedURL": "https://css-tricks.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "title": "Wissenschaft",
+      "symbol": "atom",
+      "keywords": "Wissenschaft und Forschung: Physik, Biologie, Medizin, Klima, Weltraum, Astronomie, Studien",
+      "sources": [
+        {
+          "title": "Spektrum.de",
+          "feedURL": "https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "scinexx",
+          "feedURL": "https://www.scinexx.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "DER STANDARD – Wissenschaft",
+          "feedURL": "https://www.derstandard.at/rss/wissenschaft",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Quanta Magazine",
+          "feedURL": "https://www.quantamagazine.org/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "ScienceDaily",
+          "feedURL": "https://www.sciencedaily.com/rss/all.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Wirtschaft",
+      "symbol": "chart.line.uptrend.xyaxis",
+      "keywords": "Wirtschaft und Finanzen: Unternehmen, Börse, Konjunktur, Arbeitsmarkt, Inflation, Zinsen, Handel",
+      "sources": [
+        {
+          "title": "tagesschau – Wirtschaft",
+          "feedURL": "https://www.tagesschau.de/wirtschaft/index~rss2.xml",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "Handelsblatt",
+          "feedURL": "https://www.handelsblatt.com/contentexport/feed/schlagzeilen",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "WirtschaftsWoche",
+          "feedURL": "https://www.wiwo.de/contentexport/feed/rss/schlagzeilen",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "manager magazin",
+          "feedURL": "https://www.manager-magazin.de/news/index.rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "title": "Sport",
+      "symbol": "sportscourt",
+      "keywords": "Sport: Fußball, Bundesliga, Nationalmannschaft, Tennis, Formel 1, Olympia, Spielberichte",
+      "sources": [
+        {
+          "title": "sportschau",
+          "feedURL": "https://www.sportschau.de/index~rss2.xml",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "kicker",
+          "feedURL": "https://newsfeed.kicker.de/news/aktuell",
+          "language": "de",
+          "role": "overview"
+        },
+        {
+          "title": "11FREUNDE",
+          "feedURL": "https://www.11freunde.de/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "SPIEGEL Sport",
+          "feedURL": "https://www.spiegel.de/sport/index.rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "games",
+      "title": "Games",
+      "symbol": "gamecontroller",
+      "keywords": "Videospiele und Gaming: Konsolen, PC-Spiele, Nintendo, PlayStation, Xbox, Spieletests",
+      "sources": [
+        {
+          "title": "GameStar",
+          "feedURL": "https://www.gamestar.de/news/rss/news.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Eurogamer",
+          "feedURL": "https://www.eurogamer.net/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Rock Paper Shotgun",
+          "feedURL": "https://www.rockpapershotgun.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Polygon",
+          "feedURL": "https://www.polygon.com/rss/index.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "cooking",
+      "title": "Kochen",
+      "symbol": "fork.knife",
+      "keywords": "Kochen und Rezepte: Backen, vegetarisch, schnelle Gerichte, Zutaten, Küche",
+      "sources": [
+        {
+          "title": "Chefkoch – Rezept des Tages",
+          "feedURL": "https://www.chefkoch.de/rss/rezept-des-tages.php",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Smitten Kitchen",
+          "feedURL": "https://smittenkitchen.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Budget Bytes",
+          "feedURL": "https://www.budgetbytes.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "101 Cookbooks",
+          "feedURL": "https://www.101cookbooks.com/feed",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Medien",
+      "symbol": "megaphone",
+      "keywords": "Medien und Journalismus: Presse, Fernsehen, Medienkritik, Pressefreiheit",
+      "sources": [
+        {
+          "title": "Übermedien",
+          "feedURL": "https://uebermedien.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "BILDblog",
+          "feedURL": "https://www.bildblog.de/feed/",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "symbol": "paintpalette",
+      "keywords": "Design und Architektur: Gestaltung, Innenarchitektur, Produktdesign, Typografie",
+      "sources": [
+        {
+          "title": "Dezeen",
+          "feedURL": "https://www.dezeen.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Smashing Magazine",
+          "feedURL": "https://www.smashingmagazine.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "bw",
+      "title": "Baden-Württemberg",
+      "sources": [
+        {
+          "title": "SWR Aktuell Baden-Württemberg",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/index.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "stuttgart",
+      "title": "Stuttgart",
+      "sources": [
+        {
+          "title": "SWR Aktuell Studio Stuttgart",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/stuttgart/index.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "bw"
+    },
+    {
+      "id": "karlsruhe",
+      "title": "Karlsruhe",
+      "sources": [
+        {
+          "title": "SWR Aktuell Studio Karlsruhe",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/karlsruhe/index.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "ka-news",
+          "feedURL": "https://www.ka-news.de/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "bw"
+    },
+    {
+      "id": "mannheim",
+      "title": "Mannheim",
+      "sources": [
+        {
+          "title": "SWR Aktuell Studio Mannheim-Ludwigshafen",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/mannheim/index.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Mannheimer Morgen",
+          "feedURL": "https://www.mannheimer-morgen.de/rss/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "bw"
+    },
+    {
+      "id": "by",
+      "title": "Bayern",
+      "sources": [
+        {
+          "title": "SZ – Bayern",
+          "feedURL": "https://rss.sueddeutsche.de/rss/Bayern",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "muenchen",
+      "title": "München",
+      "sources": [
+        {
+          "title": "SZ – München",
+          "feedURL": "https://rss.sueddeutsche.de/rss/Muenchen",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Merkur – München",
+          "feedURL": "https://www.merkur.de/lokales/muenchen/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "tz",
+          "feedURL": "https://www.tz.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "by"
+    },
+    {
+      "id": "nuernberg",
+      "title": "Nürnberg",
+      "sources": [
+        {
+          "title": "nordbayern.de",
+          "feedURL": "https://www.nordbayern.de/?isRss=true",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "by"
+    },
+    {
+      "id": "augsburg",
+      "title": "Augsburg",
+      "sources": [
+        {
+          "title": "Augsburger Allgemeine",
+          "feedURL": "https://www.augsburger-allgemeine.de/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "by"
+    },
+    {
+      "id": "berlin",
+      "title": "Berlin & Brandenburg",
+      "sources": [
+        {
+          "title": "rbb24",
+          "feedURL": "https://www.rbb24.de/index.xml/feed=rss.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Tagesspiegel – Berlin",
+          "feedURL": "https://www.tagesspiegel.de/contentexport/feed/berlin",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Berliner Zeitung",
+          "feedURL": "https://www.berliner-zeitung.de/feed.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "potsdam",
+      "title": "Potsdam",
+      "sources": [
+        {
+          "title": "Märkische Allgemeine",
+          "feedURL": "https://www.maz-online.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "berlin"
+    },
+    {
+      "id": "bremen",
+      "title": "Bremen",
+      "sources": [
+        {
+          "title": "buten un binnen",
+          "feedURL": "https://www.butenunbinnen.de/feed/rss/neuste-inhalte100.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "hamburg",
+      "title": "Hamburg",
+      "sources": [
+        {
+          "title": "NDR – Hamburg",
+          "feedURL": "https://www.ndr.de/nachrichten/hamburg/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "MOPO",
+          "feedURL": "https://www.mopo.de/?lab_viewport=rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "he",
+      "title": "Hessen",
+      "sources": [
+        {
+          "title": "hessenschau",
+          "feedURL": "https://www.hessenschau.de/index.rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "frankfurt",
+      "title": "Frankfurt am Main",
+      "sources": [
+        {
+          "title": "Frankfurter Rundschau – Frankfurt",
+          "feedURL": "https://www.fr.de/frankfurt/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Frankfurter Neue Presse – Frankfurt",
+          "feedURL": "https://www.fnp.de/frankfurt/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "he"
+    },
+    {
+      "id": "offenbach",
+      "title": "Offenbach",
+      "sources": [
+        {
+          "title": "op-online.de",
+          "feedURL": "https://www.op-online.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "he"
+    },
+    {
+      "id": "mv",
+      "title": "Mecklenburg-Vorpommern",
+      "sources": [
+        {
+          "title": "NDR – Mecklenburg-Vorpommern",
+          "feedURL": "https://www.ndr.de/nachrichten/mecklenburg-vorpommern/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "rostock",
+      "title": "Rostock",
+      "sources": [
+        {
+          "title": "Ostsee-Zeitung",
+          "feedURL": "https://www.ostsee-zeitung.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "mv"
+    },
+    {
+      "id": "ni",
+      "title": "Niedersachsen",
+      "sources": [
+        {
+          "title": "NDR – Niedersachsen",
+          "feedURL": "https://www.ndr.de/nachrichten/niedersachsen/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "hannover",
+      "title": "Hannover",
+      "sources": [
+        {
+          "title": "HAZ",
+          "feedURL": "https://www.haz.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Neue Presse",
+          "feedURL": "https://www.neuepresse.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ni"
+    },
+    {
+      "id": "nrw",
+      "title": "Nordrhein-Westfalen",
+      "sources": [
+        {
+          "title": "WDR – Nachrichten",
+          "feedURL": "https://www1.wdr.de/nachrichten/uebersicht-nachrichten-100.feed",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "koeln",
+      "title": "Köln",
+      "sources": [
+        {
+          "title": "WDR – Köln",
+          "feedURL": "https://www1.wdr.de/nrw/koeln/uebersicht-koeln-100.feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "RP Online – Köln",
+          "feedURL": "https://www.rp-online.de/nrw/staedte/koeln/feed.rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "duesseldorf",
+      "title": "Düsseldorf",
+      "sources": [
+        {
+          "title": "WDR – Düsseldorf",
+          "feedURL": "https://www1.wdr.de/nrw/duesseldorf/uebersicht-duesseldorf-100.feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "RP Online – Düsseldorf",
+          "feedURL": "https://rp-online.de/nrw/staedte/duesseldorf/feed.rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "ruhrgebiet",
+      "title": "Ruhrgebiet",
+      "sources": [
+        {
+          "title": "WDR – Ruhrgebiet",
+          "feedURL": "https://www1.wdr.de/nrw/ruhrgebiet/uebersicht-ruhrgebiet-100.feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "WAZ – Essen",
+          "feedURL": "https://www.waz.de/staedte/essen/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "bonn",
+      "title": "Bonn",
+      "sources": [
+        {
+          "title": "General-Anzeiger Bonn",
+          "feedURL": "https://www.general-anzeiger-bonn.de/feed.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "WDR – Rheinland",
+          "feedURL": "https://www1.wdr.de/nrw/rheinland/uebersicht-rheinland-100.feed",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "aachen",
+      "title": "Aachen",
+      "sources": [
+        {
+          "title": "Aachener Zeitung",
+          "feedURL": "https://www.aachener-zeitung.de/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "rp",
+      "title": "Rheinland-Pfalz",
+      "sources": [
+        {
+          "title": "SWR Aktuell Rheinland-Pfalz",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/rheinland-pfalz/index.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "mainz",
+      "title": "Mainz",
+      "sources": [
+        {
+          "title": "SWR Aktuell Studio Mainz",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/rheinland-pfalz/mainz/index.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "rp"
+    },
+    {
+      "id": "saarland",
+      "title": "Saarland",
+      "sources": [
+        {
+          "title": "Saarbrücker Zeitung",
+          "feedURL": "https://www.saarbruecker-zeitung.de/feed.rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "sn",
+      "title": "Sachsen",
+      "sources": [
+        {
+          "title": "MDR – Sachsen",
+          "feedURL": "https://www.mdr.de/nachrichten/sachsen/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "leipzig",
+      "title": "Leipzig",
+      "sources": [
+        {
+          "title": "LVZ",
+          "feedURL": "https://www.lvz.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "sn"
+    },
+    {
+      "id": "dresden",
+      "title": "Dresden",
+      "sources": [
+        {
+          "title": "DNN",
+          "feedURL": "https://www.dnn.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "sn"
+    },
+    {
+      "id": "chemnitz",
+      "title": "Chemnitz",
+      "sources": [
+        {
+          "title": "Freie Presse – Chemnitz",
+          "feedURL": "https://www.freiepresse.de/rss/rss_chemnitz.php",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "sn"
+    },
+    {
+      "id": "st",
+      "title": "Sachsen-Anhalt",
+      "sources": [
+        {
+          "title": "MDR – Sachsen-Anhalt",
+          "feedURL": "https://www.mdr.de/nachrichten/sachsen-anhalt/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "sh",
+      "title": "Schleswig-Holstein",
+      "sources": [
+        {
+          "title": "NDR – Schleswig-Holstein",
+          "feedURL": "https://www.ndr.de/nachrichten/schleswig-holstein/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "shz",
+          "feedURL": "https://www.shz.de/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "kiel",
+      "title": "Kiel",
+      "sources": [
+        {
+          "title": "Kieler Nachrichten",
+          "feedURL": "https://www.kn-online.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "sh"
+    },
+    {
+      "id": "th",
+      "title": "Thüringen",
+      "sources": [
+        {
+          "title": "MDR – Thüringen",
+          "feedURL": "https://www.mdr.de/nachrichten/thueringen/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "wien",
+      "title": "Wien",
+      "sources": [
+        {
+          "title": "wien.ORF.at",
+          "feedURL": "https://rss.orf.at/wien.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ch",
+      "title": "Schweiz",
+      "sources": [
+        {
+          "title": "SRF – Schweiz",
+          "feedURL": "https://www.srf.ch/news/bnf/rss/1890",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "zuerich",
+      "title": "Zürich",
+      "sources": [
+        {
+          "title": "NZZ – Zürich",
+          "feedURL": "https://www.nzz.ch/zuerich.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Tages-Anzeiger – Zürich",
+          "feedURL": "https://www.tagesanzeiger.ch/zuerich/rss.html",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ch"
+    }
+  ]
+}

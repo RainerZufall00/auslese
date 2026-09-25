@@ -1,0 +1,71 @@
+import Foundation
+import GRDB
+
+extension AppDatabase {
+    public func sources() async throws -> [Source] {
+        try await writer.read { db in
+            try Source.order(Source.Columns.title.collating(.localizedCaseInsensitiveCompare)).fetchAll(db)
+        }
+    }
+
+    public func source(id: Int64) async throws -> Source? {
+        try await writer.read { db in try Source.fetchOne(db, id: id) }
+    }
+
+    /// Legt eine Quelle an. Existiert die Feed-URL bereits, wird die vorhandene Quelle zurückgegeben.
+    @discardableResult
+    public func insertSource(_ source: Source) async throws -> Source {
+        try await writer.write { db in
+            if let existing = try Source.filter(Source.Columns.feedURL == source.feedURL).fetchOne(db) {
+                return existing
+            }
+            var source = source
+            try source.insert(db)
+            return source
+        }
+    }
+
+    public func updateSource(_ source: Source) async throws {
+        try await writer.write { db in try source.update(db) }
+    }
+
+    /// Schreibt nur die vom Nutzer einstellbaren Felder zurück.
+    public func updateSettings(of source: Source) async throws {
+        try await writer.write { db in
+            try source.update(db, columns: ["title", "role", "mode", "velocityOverride"])
+        }
+    }
+
+    /// Schreibt nur den Abrufstatus zurück, damit parallele Änderungen des Nutzers (Rolle, Titel …) erhalten bleiben.
+    /// Ist die Quelle inzwischen entfolgt, passiert nichts.
+    public func updateFetchState(of source: Source) async throws {
+        try await writer.write { db in
+            guard let id = source.id, try Source.exists(db, id: id) else { return }
+            try source.update(db, columns: [
+                "siteURL", "etag", "lastModified", "lastFetchedAt", "health",
+                "lastError", "consecutiveFailures", "failingSince",
+            ])
+        }
+    }
+
+    public func updateVelocity(_ velocity: Velocity, sourceID: Int64) async throws {
+        try await writer.write { db in
+            _ = try Source.filter(id: sourceID).updateAll(db, Column("velocity").set(to: velocity))
+        }
+    }
+
+    /// Entfernt eine Quelle samt ihrer Artikel. Nur auf ausdrücklichen Wunsch des Nutzers aufrufen.
+    public func deleteSource(id: Int64) async throws {
+        _ = try await writer.write { db in try Source.deleteOne(db, id: id) }
+    }
+
+    public func observeSources() -> DatabaseObservation<[Source]> {
+        observe { db in
+            try Source.order(Source.Columns.title.collating(.localizedCaseInsensitiveCompare)).fetchAll(db)
+        }
+    }
+
+    public func observeSource(id: Int64) -> DatabaseObservation<Source?> {
+        observe { db in try Source.fetchOne(db, id: id) }
+    }
+}

@@ -1,0 +1,113 @@
+import Storage
+import SwiftUI
+
+struct SourceSettingsView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var source: Source
+    @State private var isConfirmingUnfollow = false
+
+    init(source: Source) {
+        _source = State(initialValue: source)
+    }
+
+    var body: some View {
+        Form {
+            Section {
+                TextField("Name", text: $source.title)
+            }
+
+            Section {
+                Picker("Rolle", selection: $source.role) {
+                    ForEach(SourceRole.allCases, id: \.self) { Text($0.title).tag($0) }
+                }
+            } footer: {
+                Text(source.role.explanation)
+            }
+
+            Section {
+                Picker("Im Briefing", selection: $source.mode) {
+                    ForEach(SourceMode.allCases, id: \.self) { Text($0.title).tag($0) }
+                }
+            } footer: {
+                Text("Bei „Nur Highlights“ erscheint höchstens ein Artikel dieser Quelle in „Für dich“.")
+            }
+
+            Section {
+                Picker("Lebensdauer", selection: $source.velocityOverride) {
+                    Text("Automatisch – \(Text(source.velocity.title))").tag(Velocity?.none)
+                    ForEach(Velocity.allCases, id: \.self) { Text($0.title).tag(Optional($0)) }
+                }
+            } footer: {
+                Text("Wie lange Artikel im Briefing bleiben, bevor sie still ins Archiv wandern. Automatisch geschätzt aus der Veröffentlichungsfrequenz; lange Texte leben länger.")
+            }
+
+            Section("Status") {
+                LabeledContent("Zustand") {
+                    HStack(spacing: 4) {
+                        if let symbol = source.health.symbol {
+                            Image(systemName: symbol).foregroundStyle(source.health.tint)
+                        }
+                        Text(source.health.title)
+                    }
+                }
+                if let lastFetchedAt = source.lastFetchedAt {
+                    LabeledContent("Zuletzt abgerufen") {
+                        Text(lastFetchedAt, format: .relative(presentation: .named))
+                    }
+                }
+                if let lastNewArticleAt = source.lastNewArticleAt {
+                    LabeledContent("Neuester Artikel") {
+                        Text(lastNewArticleAt, format: .relative(presentation: .named))
+                    }
+                }
+                if let lastError = source.lastError {
+                    LabeledContent("Letzter Fehler", value: lastError)
+                }
+            }
+
+            Section("Adressen") {
+                if let siteURL = source.siteURL {
+                    Link(destination: siteURL) {
+                        LabeledContent("Website", value: siteURL.host() ?? siteURL.absoluteString)
+                    }
+                }
+                LabeledContent("Feed") {
+                    Text(source.feedURL.absoluteString)
+                        .textSelection(.enabled)
+                        .lineLimit(2)
+                        .truncationMode(.middle)
+                }
+            }
+
+            Section {
+                Button("Entfolgen", role: .destructive) { isConfirmingUnfollow = true }
+            }
+        }
+        .navigationTitle(source.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Fertig", systemImage: "checkmark") {
+                    Task {
+                        await model.update(source)
+                        dismiss()
+                    }
+                }
+            }
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Abbrechen", systemImage: "xmark", role: .cancel) { dismiss() }
+            }
+        }
+        .confirmationDialog("\(source.title) entfolgen?", isPresented: $isConfirmingUnfollow, titleVisibility: .visible) {
+            Button("Entfolgen", role: .destructive) {
+                Task {
+                    await model.unsubscribe(source)
+                    dismiss()
+                }
+            }
+        } message: {
+            Text("Die Artikel dieser Quelle werden entfernt. Gemerkte Artikel gehen dabei ebenfalls verloren.")
+        }
+    }
+}
