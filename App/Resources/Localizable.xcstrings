@@ -1,7 +1,460 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "·" : {
 
+    },
+    "%@ · Stand %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · Stand %2$@"
+          }
+        }
+      }
+    },
+    "%@ entfolgen?" : {
+
+    },
+    "%@ hat lange nichts Neues veröffentlicht oder ist nicht mehr erreichbar. Entfernen?" : {
+
+    },
+    "%@ liefert viele Artikel, die du selten liest. Nur noch Highlights zeigen?" : {
+
+    },
+    "%lld Artikel" : {
+
+    },
+    "%lld neue Quellen importiert." : {
+
+    },
+    "%lld Quellen berichten" : {
+
+    },
+    "%lld Storys" : {
+
+    },
+    "%lld weitere" : {
+
+    },
+    "+%lld Quellen" : {
+
+    },
+    "+1 Quelle" : {
+
+    },
+    "Abbrechen" : {
+
+    },
+    "Abonnements" : {
+
+    },
+    "Abonnieren" : {
+
+    },
+    "Abonniert" : {
+
+    },
+    "Adressen" : {
+
+    },
+    "Ähnlich zu dem, was du liest" : {
+
+    },
+    "Aktuell bei %@, einer deiner Überblicksquellen" : {
+
+    },
+    "Alles bleibt auf dem Gerät" : {
+
+    },
+    "Alles, was nicht ins Limit passt, findest du gebündelt unter „Weitere“." : {
+
+    },
+    "Als Überblick behalten" : {
+
+    },
+    "Als Überblicksquelle" : {
+
+    },
+    "Anzeige" : {
+
+    },
+    "Archiv" : {
+
+    },
+    "Artikel (18 Std.)" : {
+
+    },
+    "Artikel altern still ins Archiv, statt sich anzustauen." : {
+
+    },
+    "Artikel hinter einer Bezahlschranke erscheinen dann nicht im Briefing – außer bei Quellen, für die du ein Abo hinterlegt hast. Werbung und Deals kommen nie ins Briefing." : {
+
+    },
+    "Auch berichtet von" : {
+
+    },
+    "Aufräumen" : {
+
+    },
+    "Aus dem Katalog" : {
+
+    },
+    "Aus der Region %@" : {
+
+    },
+    "Automatisch – %@" : {
+
+    },
+    "Begrenzt statt vollständig" : {
+
+    },
+    "Behalten" : {
+
+    },
+    "Bei „Nur Highlights“ erscheint höchstens ein Artikel dieser Quelle in „Für dich“." : {
+
+    },
+    "Bezahlartikel" : {
+
+    },
+    "Bezahlartikel ausblenden" : {
+
+    },
+    "Bezahlartikel dieser Quelle werden dann nicht gekennzeichnet und nie ausgeblendet. Lesen kannst du sie mit deinem Login über „Original öffnen“." : {
+
+    },
+    "Briefing" : {
+
+    },
+    "Briefing starten" : {
+
+    },
+    "Browserdaten löschen" : {
+
+    },
+    "Browserdaten löschen?" : {
+
+    },
+    "Cookies, Logins und Cookie-Einstellungen des In-App-Browsers wurden gelöscht." : {
+
+    },
+    "Dann schlagen wir dir auch lokale Nachrichten vor. Die Auswahl bleibt auf deinem Gerät." : {
+
+    },
+    "Das Wichtigste" : {
+
+    },
+    "Das Wichtigste und eine Auswahl für dich. Der Rest wartet gebündelt." : {
+
+    },
+    "Dein Briefing statt endloser Liste" : {
+
+    },
+    "Dein Briefing wird vorbereitet" : {
+
+    },
+    "Deine Quellen" : {
+
+    },
+    "Der Feed liefert nur einen Anriss. Den vollständigen Artikel öffnest du über „Original öffnen“." : {
+
+    },
+    "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt keine Cookies." : {
+
+    },
+    "Die App sucht selbst nach dem passenden Feed – auch für YouTube-Kanäle, Mastodon- und Bluesky-Profile oder Subreddits." : {
+
+    },
+    "Die Artikel dieser Quelle werden entfernt. Gemerkte Artikel gehen dabei ebenfalls verloren." : {
+
+    },
+    "Dieser Artikel liegt hinter einer Bezahlschranke. Mit einem Abo liest du ihn vollständig über „Original öffnen“." : {
+
+    },
+    "Du liest %@ kaum noch. Als Überblick behalten oder entfolgen?" : {
+
+    },
+    "Du liest %@ oft" : {
+
+    },
+    "Du siehst oft Artikel von %@, öffnest aber keine. Entfolgen?" : {
+
+    },
+    "Du wirst auf Websites abgemeldet, und Cookie-Banner erscheinen wieder." : {
+
+    },
+    "Eigene Quelle" : {
+
+    },
+    "Eilmeldung (3 Std.)" : {
+
+    },
+    "Eine ruhige, begrenzte Auswahl aus deinen Quellen – jeden Tag neu." : {
+
+    },
+    "Einstellungen" : {
+
+    },
+    "Entfernen" : {
+
+    },
+    "Entfolgen" : {
+
+    },
+    "Essay (3 Tage)" : {
+
+    },
+    "Feed" : {
+
+    },
+    "Fertig" : {
+
+    },
+    "Für dich" : {
+
+    },
+    "Gefunden" : {
+
+    },
+    "Gemerkt" : {
+
+    },
+    "Gemerkte Artikel bleiben hier, auch wenn sie aus dem Briefing verschwinden." : {
+
+    },
+    "Gerade erschienen" : {
+
+    },
+    "Gerade gibt es nichts Neues" : {
+
+    },
+    "Herausragend bei %@" : {
+
+    },
+    "Ich habe hier ein Abo" : {
+
+    },
+    "Im Briefing" : {
+
+    },
+    "Im Standardbrowser öffnen" : {
+
+    },
+    "In Ordnung" : {
+
+    },
+    "In-App-Browser" : {
+
+    },
+    "Inhalte" : {
+
+    },
+    "Interesse" : {
+
+    },
+    "Jetzt aktualisieren" : {
+
+    },
+    "Kein Artikel ausgewählt" : {
+
+    },
+    "Kein Konto, kein Server, kein Tracking." : {
+
+    },
+    "Kein Konto, kein Server, kein Tracking. Alle Daten und Auswertungen bleiben auf diesem Gerät." : {
+
+    },
+    "Kein Ungelesen-Zähler" : {
+
+    },
+    "Lebensdauer" : {
+
+    },
+    "Letzter Fehler" : {
+
+    },
+    "Liefert „Das Wichtigste“ – sortiert nach Wichtigkeit, nicht nach deinem Interesse." : {
+
+    },
+    "Liefert Artikel für „Für dich“." : {
+
+    },
+    "Los geht’s" : {
+
+    },
+    "Löschen" : {
+
+    },
+    "Mehr davon" : {
+
+    },
+    "Merken" : {
+
+    },
+    "Nachricht (8 Std.)" : {
+
+    },
+    "Name" : {
+
+    },
+    "Neu laden" : {
+
+    },
+    "Neue Artikel erscheinen hier, sobald deine Quellen etwas veröffentlichen. Ältere findest du im Archiv." : {
+
+    },
+    "Neuester Artikel" : {
+
+    },
+    "Nicht mehr merken" : {
+
+    },
+    "Nichts gemerkt" : {
+
+    },
+    "Noch keine Artikel" : {
+
+    },
+    "Normal" : {
+
+    },
+    "Nur Highlights" : {
+
+    },
+    "Ohne Auswahl weiter" : {
+
+    },
+    "OK" : {
+
+    },
+    "OPML exportieren" : {
+
+    },
+    "OPML importieren" : {
+
+    },
+    "OPML-Import" : {
+
+    },
+    "Original öffnen" : {
+
+    },
+    "Passt zu %@" : {
+
+    },
+    "Pro Quelle höchstens" : {
+
+    },
+    "Quelle bearbeiten" : {
+
+    },
+    "Quelle hinzufügen" : {
+
+    },
+    "Quellen" : {
+
+    },
+    "Regionale Quellen" : {
+
+    },
+    "Rolle" : {
+
+    },
+    "Schließen" : {
+
+    },
+    "Seit Langem nichts Neues" : {
+
+    },
+    "Stadt oder Bundesland" : {
+
+    },
+    "Status" : {
+
+    },
+    "Stopp" : {
+
+    },
+    "Suchen" : {
+
+    },
+    "Teilen" : {
+
+    },
+    "Titel, Autor, Text" : {
+
+    },
+    "Überblick" : {
+
+    },
+    "Überblicksquellen liefern „Das Wichtigste“, alle anderen deine persönliche Auswahl. Das kannst du später jederzeit ändern." : {
+
+    },
+    "Überspringen" : {
+
+    },
+    "Version" : {
+
+    },
+    "Volltext wird geladen …" : {
+
+    },
+    "Vor" : {
+
+    },
+    "Wähle ein paar Themen. Passende Quellen schlagen wir dir gleich vor." : {
+
+    },
+    "Warum sehe ich das?" : {
+
+    },
+    "Was interessiert dich?" : {
+
+    },
+    "Website" : {
+
+    },
+    "Website, Feed, YouTube, Mastodon …" : {
+
+    },
+    "Weiter" : {
+
+    },
+    "Weitere" : {
+
+    },
+    "Weniger davon" : {
+
+    },
+    "Wie lange Artikel im Briefing bleiben, bevor sie still ins Archiv wandern. Automatisch geschätzt aus der Veröffentlichungsfrequenz; lange Texte leben länger." : {
+
+    },
+    "Wiederholt nicht erreichbar" : {
+
+    },
+    "Wird aktualisiert …" : {
+
+    },
+    "Wo wohnst du?" : {
+
+    },
+    "Zeitlos (7 Tage)" : {
+
+    },
+    "Zuletzt abgerufen" : {
+
+    },
+    "Zuletzt nicht erreichbar" : {
+
+    },
+    "Zurück" : {
+
+    },
+    "Zustand" : {
+
+    }
   },
   "version" : "1.0"
 }

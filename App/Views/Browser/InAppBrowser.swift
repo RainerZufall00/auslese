@@ -70,6 +70,19 @@ struct InAppBrowser: View {
         .onAppear {
             if page.url == nil { _ = page.load(URLRequest(url: url)) }
         }
+        .task {
+            // Wurde der Web-Prozess beendet (Speicherdruck, Hintergrund), die Seite neu laden statt leer zu bleiben.
+            while !Task.isCancelled {
+                do {
+                    for try await _ in page.navigations {}
+                    try? await Task.sleep(for: .seconds(1))
+                } catch WebPage.NavigationError.webContentProcessTerminated {
+                    _ = page.load(URLRequest(url: currentURL))
+                } catch {
+                    try? await Task.sleep(for: .seconds(1))
+                }
+            }
+        }
     }
 
     private var currentURL: URL { page.url ?? url }

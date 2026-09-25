@@ -1,3 +1,4 @@
+import FeedCore
 import Storage
 import SwiftUI
 import WebKit
@@ -15,6 +16,14 @@ struct ReaderView: View {
     @State private var siblings: [ArticleItem] = []
     @State private var renderedKey: RenderKey?
     @State private var isLoadingFullText = false
+    /// Hat die WebView den Inhalt schon einmal gezeigt? Bis dahin eine Ladeanzeige statt einer weißen Fläche.
+    @State private var hasRendered = false
+    /// Die WebView hat nicht rechtzeitig gerendert – dann zeigt der Reader den Text nativ.
+    @State private var usesTextFallback = false
+    @State private var renderGeneration = 0
+
+    /// Spätestens dann soll der Artikel lesbar sein, notfalls ohne WebView.
+    private static let renderTimeout: Duration = .seconds(8)
 
     /// Was sich ändern kann, während der Reader offen ist – dann wird neu gerendert.
     private struct RenderKey: Equatable {
@@ -24,7 +33,9 @@ struct ReaderView: View {
 
     var body: some View {
         Group {
-            if let page {
+            if usesTextFallback, let item {
+                TextFallbackView(item: item)
+            } else if let page {
                 WebView(page)
                     .webViewOnScrollGeometryChange(for: Bool.self) { geometry in
                         geometry.contentSize.height > 0
@@ -33,8 +44,29 @@ struct ReaderView: View {
                         if isAtEnd { reachedEnd = true }
                     }
                     .ignoresSafeArea(edges: .bottom)
+                    .overlay {
+                        if !hasRendered {
+                            ProgressView()
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .background(.background)
+                        }
+                    }
             } else {
                 ProgressView()
+            }
+        }
+        .task(id: page == nil) {
+            // WebKit beendet Web-Prozesse bei Speicherdruck oder im Hintergrund; danach bliebe die Ansicht leer.
+            guard let page else { return }
+            while !Task.isCancelled {
+                do {
+                    for try await _ in page.navigations {}
+                    try? await Task.sleep(for: .seconds(1))
+                } catch WebPage.NavigationError.webContentProcessTerminated {
+                    if let item { render(item) }
+                } catch {
+                    try? await Task.sleep(for: .seconds(1))
+                }
             }
         }
         .overlay(alignment: .bottom) {
@@ -100,8 +132,24 @@ struct ReaderView: View {
     private func render(_ item: ArticleItem) {
         guard let page else { return }
         let baseURL = item.article.url ?? item.source.siteURL ?? URL(string: "about:blank")!
-        _ = page.load(html: ArticleHTML.render(item.article, source: item.source, siblings: siblings), baseURL: baseURL)
+        let events = page.load(html: ArticleHTML.render(item.article, source: item.source, siblings: siblings), baseURL: baseURL)
         renderedKey = renderKey(for: item)
+        renderGeneration += 1
+        let generation = renderGeneration
+
+        Task {
+            do {
+                for try await event in events where event == .committed || event == .finished {
+                    hasRendered = true
+                }
+            } catch {
+                if generation == renderGeneration, !hasRendered { usesTextFallback = true }
+            }
+        }
+        Task {
+            try? await Task.sleep(for: Self.renderTimeout)
+            if generation == renderGeneration, !hasRendered { usesTextFallback = true }
+        }
     }
 
     @ToolbarContentBuilder
@@ -126,6 +174,43 @@ struct ReaderView: View {
                 }
             }
         }
+    }
+}
+
+/// Notfall-Darstellung ohne WebView: derselbe Artikel als schlichter Text.
+private struct TextFallbackView: View {
+    let item: ArticleItem
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(item.source.title.uppercased())
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tint)
+                Text(item.article.title)
+                    .font(.title2.bold())
+                Text(item.article.publishedAt, format: .dateTime.day().month(.wide).year().hour().minute())
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Text(bodyText)
+                    .font(.body)
+                    .lineSpacing(4)
+                    .textSelection(.enabled)
+            }
+            .frame(maxWidth: 680, alignment: .leading)
+            .padding()
+        }
+    }
+
+    private var bodyText: String {
+        let html = item.article.readableContent ?? item.article.excerpt ?? ""
+        // Absätze erhalten, bevor die Tags verschwinden.
+        let withBreaks = html.replacing(/(?i)<\/(p|h[1-6]|li|blockquote)>|<br\s*\/?>/, with: "\n\n")
+        return withBreaks
+            .components(separatedBy: "\n\n")
+            .map(HTMLText.plainText)
+            .filter { !$0.isEmpty }
+            .joined(separator: "\n\n")
     }
 }
 
