@@ -1,0 +1,118 @@
+import Foundation
+import Storage
+
+/// Alles, was sich nach einem Gerätewechsel nicht von selbst wiederherstellt:
+/// Quellen mit ihren Einstellungen, gewählte Interessen und Region, Briefing-Einstellungen und das gelernte Profil.
+/// Artikel gehören nicht dazu – die kommen ohnehin neu aus den Feeds.
+public struct BackupPayload: Codable, Sendable, Hashable {
+    public static let currentVersion = 1
+
+    public struct SourceEntry: Codable, Sendable, Hashable {
+        public var feedURL: URL
+        public var siteURL: URL?
+        public var title: String
+        public var role: SourceRole
+        public var mode: SourceMode
+        public var velocityOverride: Velocity?
+        public var hasSubscription: Bool
+    }
+
+    public var version: Int
+    public var createdAt: Date
+    public var sources: [SourceEntry]
+    public var interests: [String]
+    public var region: String?
+    /// Briefing-Einstellungen, von der App als JSON kodiert (dieses Paket kennt ihren Typ nicht).
+    public var briefingConfiguration: Data?
+    /// Das gelernte Interessenprofil (Embedding), damit die Personalisierung nicht bei null beginnt.
+    public var interestProfile: [Float]?
+
+    public init(
+        createdAt: Date = .now,
+        sources: [Source],
+        interests: [String],
+        region: String?,
+        briefingConfiguration: Data?,
+        interestProfile: [Float]?
+    ) {
+        self.version = Self.currentVersion
+        self.createdAt = createdAt
+        self.sources = sources.map { source in
+            SourceEntry(
+                feedURL: source.feedURL,
+                siteURL: source.siteURL,
+                title: source.title,
+                role: source.role,
+                mode: source.mode,
+                velocityOverride: source.velocityOverride,
+                hasSubscription: source.hasSubscription
+            )
+        }
+        self.interests = interests
+        self.region = region
+        self.briefingConfiguration = briefingConfiguration
+        self.interestProfile = interestProfile
+    }
+
+    public func encoded() throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        return try encoder.encode(self)
+    }
+
+    public static func decode(_ data: Data) throws -> BackupPayload {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return try decoder.decode(BackupPayload.self, from: data)
+    }
+}
+
+/// Ergebnis einer Wiederherstellung.
+public struct RestoreSummary: Sendable, Hashable {
+    public var addedSources: Int
+    public var updatedSources: Int
+
+    public init(addedSources: Int, updatedSources: Int) {
+        self.addedSources = addedSources
+        self.updatedSources = updatedSources
+    }
+}
+
+extension AppDatabase {
+    /// Stellt Quellen aus einem Backup wieder her. Vorhandene Quellen bleiben erhalten und übernehmen die
+    /// gesicherten Einstellungen; es wird nie etwas gelöscht. Das Profil wird nur übernommen, wenn noch keins existiert.
+    @discardableResult
+    public func restore(_ payload: BackupPayload, now: Date = .now) async throws -> RestoreSummary {
+        let existing = Dictionary(uniqueKeysWithValues: try await sources().map { ($0.feedURL, $0) })
+        var summary = RestoreSummary(addedSources: 0, updatedSources: 0)
+
+        for entry in payload.sources {
+            if var source = existing[entry.feedURL] {
+                source.title = entry.title
+                source.role = entry.role
+                source.mode = entry.mode
+                source.velocityOverride = entry.velocityOverride
+                source.hasSubscription = entry.hasSubscription
+                try await updateSettings(of: source)
+                summary.updatedSources += 1
+            } else {
+                try await insertSource(Source(
+                    feedURL: entry.feedURL,
+                    siteURL: entry.siteURL,
+                    title: entry.title,
+                    role: entry.role,
+                    velocityOverride: entry.velocityOverride,
+                    mode: entry.mode,
+                    createdAt: now,
+                    hasSubscription: entry.hasSubscription
+                ))
+                summary.addedSources += 1
+            }
+        }
+
+        if let vector = payload.interestProfile, try await interestProfile() == nil {
+            try await saveInterestProfile(InterestProfile(vector: vector, lastInteractionID: 0, updatedAt: now))
+        }
+        return summary
+    }
+}

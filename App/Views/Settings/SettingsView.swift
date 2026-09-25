@@ -1,3 +1,4 @@
+import CloudBackup
 import Intelligence
 import SwiftUI
 import WebKit
@@ -6,6 +7,9 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var isConfirmingBrowserReset = false
+    @State private var isConfirmingRestore = false
+    @State private var isWorkingOnBackup = false
+    @State private var restoreResult: String?
     @State private var browserDataCleared = false
 
     var body: some View {
@@ -34,6 +38,33 @@ struct SettingsView: View {
                     Text("Inhalte")
                 } footer: {
                     Text("Artikel hinter einer Bezahlschranke erscheinen dann nicht im Briefing – außer bei Quellen, für die du ein Abo hinterlegt hast. Werbung und Deals kommen nie ins Briefing.")
+                }
+
+                Section {
+                    Toggle("In iCloud sichern", isOn: $model.isBackupEnabled)
+                    if model.isBackupEnabled {
+                        Button("Jetzt sichern") {
+                            isWorkingOnBackup = true
+                            Task {
+                                await model.backupNow()
+                                isWorkingOnBackup = false
+                            }
+                        }
+                        .disabled(isWorkingOnBackup)
+                    }
+                    Button("Aus iCloud wiederherstellen") { isConfirmingRestore = true }
+                        .disabled(isWorkingOnBackup)
+                } header: {
+                    Text("iCloud")
+                } footer: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        if let error = model.backupError {
+                            Text(error).foregroundStyle(.red)
+                        } else if let last = model.lastBackupAt, model.isBackupEnabled {
+                            Text("Zuletzt gesichert \(last, format: .relative(presentation: .named)).")
+                        }
+                        Text("Gesichert werden deine Quellen mit ihren Einstellungen, Interessen, Region und das gelernte Interessenprofil – Ende-zu-Ende-verschlüsselt in deiner privaten iCloud. Weder Apple noch jemand anderes kann es lesen. Artikel werden nicht gesichert.")
+                    }
                 }
 
                 Section("Abonnements") {
@@ -68,6 +99,27 @@ struct SettingsView: View {
                 }
             } message: {
                 Text("Du wirst auf Websites abgemeldet, und Cookie-Banner erscheinen wieder.")
+            }
+            .confirmationDialog("Aus iCloud wiederherstellen?", isPresented: $isConfirmingRestore, titleVisibility: .visible) {
+                Button("Wiederherstellen") {
+                    isWorkingOnBackup = true
+                    Task {
+                        do {
+                            let summary = try await model.restoreFromBackup()
+                            restoreResult = String(localized: "\(summary.addedSources) Quellen hinzugefügt, \(summary.updatedSources) aktualisiert.")
+                        } catch {
+                            restoreResult = error.localizedDescription
+                        }
+                        isWorkingOnBackup = false
+                    }
+                }
+            } message: {
+                Text("Fehlende Quellen werden hinzugefügt, vorhandene übernehmen die gesicherten Einstellungen. Es wird nichts gelöscht.")
+            }
+            .alert("iCloud", isPresented: Binding { restoreResult != nil } set: { if !$0 { restoreResult = nil } }) {
+                Button("OK") { restoreResult = nil }
+            } message: {
+                Text(restoreResult ?? "")
             }
             .inAppBrowserHost()
             .navigationTitle("Einstellungen")

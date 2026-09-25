@@ -1,0 +1,73 @@
+import CloudBackup
+import Foundation
+import Intelligence
+import Storage
+
+/// iCloud-Backup: ein Ende-zu-Ende-verschlüsselter Datensatz in der privaten iCloud-Datenbank.
+extension AppModel {
+    /// Kurz gebündelt, damit mehrere Änderungen hintereinander nur eine Sicherung auslösen.
+    func scheduleBackup(immediately: Bool = false) {
+        guard isBackupEnabled, hasCompletedOnboarding else { return }
+        backupTask?.cancel()
+        backupTask = Task {
+            if !immediately {
+                try? await Task.sleep(for: .seconds(5))
+                guard !Task.isCancelled else { return }
+            }
+            await backupNow()
+        }
+    }
+
+    func backupNow() async {
+        do {
+            let payload = BackupPayload(
+                sources: try await database.sources(),
+                interests: selectedInterests,
+                region: selectedRegion,
+                briefingConfiguration: try? JSONEncoder().encode(configuration),
+                interestProfile: try await database.interestProfile()?.vector
+            )
+            try await backupStore.save(payload)
+            lastBackupAt = .now
+            defaults.set(lastBackupAt, forKey: Keys.lastBackup)
+            backupError = nil
+        } catch {
+            backupError = error.localizedDescription
+        }
+    }
+
+    /// Ein vorhandenes Backup, für das Angebot „Aus iCloud wiederherstellen“. `nil`, wenn keins da ist
+    /// oder iCloud nicht verfügbar ist.
+    func availableBackup() async -> (sourceCount: Int, savedAt: Date)? {
+        guard await backupStore.isAvailable(),
+              let backup = try? await backupStore.load()
+        else { return nil }
+        return (backup.payload.sources.count, backup.savedAt)
+    }
+
+    /// Stellt Quellen und Einstellungen wieder her. Vorhandenes bleibt erhalten, es wird nichts gelöscht.
+    /// Danach ist das Onboarding abgeschlossen und das Backup eingeschaltet.
+    @discardableResult
+    func restoreFromBackup() async throws -> RestoreSummary {
+        guard let backup = try await backupStore.load() else { return RestoreSummary(addedSources: 0, updatedSources: 0) }
+        let payload = backup.payload
+        let summary = try await database.restore(payload)
+
+        selectedInterests = Array(Set(selectedInterests).union(payload.interests)).sorted()
+        defaults.set(selectedInterests, forKey: Keys.interests)
+        if selectedRegion == nil, let region = payload.region {
+            selectedRegion = region
+            defaults.set(region, forKey: Keys.region)
+        }
+        if let data = payload.briefingConfiguration,
+           let restored = try? JSONDecoder().decode(BriefingConfiguration.self, from: data) {
+            configuration = restored
+        }
+
+        hasCompletedOnboarding = true
+        isBackupEnabled = true
+        lastBackupAt = backup.savedAt
+        await refresh()
+        return summary
+    }
+}

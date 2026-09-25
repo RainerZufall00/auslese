@@ -40,6 +40,7 @@ Packages/
   FeedCore/     FeedProvider-Protokoll, Fetching, Parsing, Feed-Discovery
   Storage/      GRDB-Datenbank, Schema, Migrationen, Repositories
   Intelligence/ Embeddings, Clustering, Ranking, Briefing-Auswahl, Hygiene, Zusammenfassungen
+  CloudBackup/  Verschlüsseltes iCloud-Backup von Quellen, Interessen, Region, Einstellungen und Profil
 ```
 
 Abhängigkeiten nur nach unten: App → Intelligence/FeedCore → Storage. Die UI weiß nicht, woher Artikel kommen.
@@ -193,4 +194,5 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 - ~~Qualität deutscher Embeddings (`NLEmbedding` vs. `NLContextualEmbedding`)~~ → entschieden: `NLContextualEmbedding(script: .latin)`, Mean-Pooling, beim Vergleich um den Korpus-Mittelwert zentriert. Trennt Themen in deutschen Texten deutlich besser als `NLEmbedding` und bildet Deutsch/Englisch in einen Raum ab. Clustering zusätzlich über gemeinsame Schlüsselwörter und ein 36-h-Fenster (siehe `Clusterer`).
 - Modell-Assets lädt iOS bei Bedarf nach; im Simulator klappt das nicht (Sandbox) – dort läuft die App ohne Embeddings wie in Phase 1.
 - Zeitpunkt für CloudKit-Sync und Server-Provider
+- iCloud-Backup (ein Datensatz `Backup` in der privaten DB, Inhalt in `encryptedValues`) braucht ein Team, die iCloud-Capability und den Container `iCloud.app.nextgenrss.NextgenRSS`. Wiederherstellen ergänzt nur, löscht nie.
 - Widget liest einen JSON-Auszug (`WidgetSnapshot`) aus dem App-Group-Container statt der Datenbank – bewusst, um geteilten SQLite-Zugriff zwischen Prozessen zu vermeiden.

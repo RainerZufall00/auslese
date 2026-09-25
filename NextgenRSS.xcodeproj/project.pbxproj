@@ -10,6 +10,7 @@
 		A10000000000000000000001 /* FeedCore in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000001 /* FeedCore */; };
 		A10000000000000000000002 /* Intelligence in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000002 /* Intelligence */; };
 		A10000000000000000000003 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000003 /* Storage */; };
+		A10000000000000000000004 /* CloudBackup in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000004 /* CloudBackup */; };
 		B10000000000000000000001 /* BriefingWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* BriefingWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B10000000000000000000002 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = B40000000000000000000001 /* Storage */; };
 /* End PBXBuildFile section */
@@ -92,6 +93,7 @@
 				A10000000000000000000001 /* FeedCore in Frameworks */,
 				A10000000000000000000002 /* Intelligence in Frameworks */,
 				A10000000000000000000003 /* Storage in Frameworks */,
+				A10000000000000000000004 /* CloudBackup in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -150,6 +152,7 @@
 				A40000000000000000000001 /* FeedCore */,
 				A40000000000000000000002 /* Intelligence */,
 				A40000000000000000000003 /* Storage */,
+				A40000000000000000000004 /* CloudBackup */,
 			);
 			productName = NextgenRSS;
 			productReference = A20000000000000000000001 /* NextgenRSS.app */;
@@ -209,6 +212,7 @@
 				AD0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/FeedCore" */,
 				AD0000000000000000000002 /* XCLocalSwiftPackageReference "Packages/Intelligence" */,
 				AD0000000000000000000003 /* XCLocalSwiftPackageReference "Packages/Storage" */,
+				AD0000000000000000000004 /* XCLocalSwiftPackageReference "Packages/CloudBackup" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A50000000000000000000002 /* Products */;
@@ -524,6 +528,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Storage;
 		};
+		AD0000000000000000000004 /* XCLocalSwiftPackageReference "Packages/CloudBackup" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CloudBackup;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -538,6 +546,10 @@
 		A40000000000000000000003 /* Storage */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Storage;
+		};
+		A40000000000000000000004 /* CloudBackup */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CloudBackup;
 		};
 		B40000000000000000000001 /* Storage */ = {
 			isa = XCSwiftPackageProductDependency;

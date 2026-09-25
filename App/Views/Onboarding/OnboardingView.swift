@@ -31,7 +31,11 @@ struct OnboardingView: View {
 }
 
 private struct WelcomeStep: View {
+    @Environment(AppModel.self) private var model
     let next: () -> Void
+    @State private var backup: (sourceCount: Int, savedAt: Date)?
+    @State private var isRestoring = false
+    @State private var restoreError: String?
 
     var body: some View {
         VStack(spacing: 32) {
@@ -55,14 +59,52 @@ private struct WelcomeStep: View {
             }
             .frame(maxWidth: 440)
             Spacer()
-            Button(action: next) {
-                Text("Los geht’s").frame(maxWidth: 360)
+            VStack(spacing: 12) {
+                Button(action: next) {
+                    Text("Los geht’s").frame(maxWidth: 360)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+
+                if let backup {
+                    Button(action: restore) {
+                        VStack(spacing: 2) {
+                            if isRestoring {
+                                ProgressView()
+                            } else {
+                                Label("Aus iCloud wiederherstellen", systemImage: "icloud.and.arrow.down")
+                                Text("\(backup.sourceCount) Quellen · gesichert \(backup.savedAt, format: .relative(presentation: .named))")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .frame(maxWidth: 360)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .disabled(isRestoring)
+                }
+                if let restoreError {
+                    Text(restoreError).font(.footnote).foregroundStyle(.red).multilineTextAlignment(.center)
+                }
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
         }
         .padding(24)
         .toolbar(.hidden, for: .navigationBar)
+        .task { backup = await model.availableBackup() }
+    }
+
+    private func restore() {
+        isRestoring = true
+        restoreError = nil
+        Task {
+            do {
+                try await model.restoreFromBackup()
+            } catch {
+                restoreError = error.localizedDescription
+            }
+            isRestoring = false
+        }
     }
 }
 

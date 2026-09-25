@@ -1,4 +1,5 @@
 import BackgroundTasks
+import CloudBackup
 import FeedCore
 import Foundation
 import Intelligence
@@ -20,7 +21,8 @@ final class AppModel {
     let catalog: Catalog
     private let pipeline: RefreshPipeline
     private let extractor: ArticleExtractor
-    private let defaults: UserDefaults
+    let defaults: UserDefaults
+    let backupStore: any BackupStore
 
     /// Ein Artikel, den ein Deep Link (z. B. aus dem Widget) öffnen möchte.
     var pendingArticleID: Int64?
@@ -35,9 +37,9 @@ final class AppModel {
     }
 
     /// Im Onboarding gewählte Interessen – Kaltstart fürs Interessenprofil (Phase 2).
-    private(set) var selectedInterests: [String]
+    var selectedInterests: [String]
     /// Im Onboarding gewählte Region für lokale Quellen.
-    private(set) var selectedRegion: String?
+    var selectedRegion: String?
 
     var configuration: BriefingConfiguration {
         didSet {
@@ -46,16 +48,39 @@ final class AppModel {
                 defaults.set(data, forKey: Keys.configuration)
             }
             Task { await rebuildBriefing() }
+            scheduleBackup()
         }
     }
+
+    // MARK: iCloud-Backup (siehe AppModel+Backup)
+
+    /// Opt-in: Quellen und Einstellungen verschlüsselt in der eigenen iCloud sichern.
+    var isBackupEnabled: Bool {
+        didSet {
+            defaults.set(isBackupEnabled, forKey: Keys.backupEnabled)
+            if isBackupEnabled { scheduleBackup(immediately: true) }
+        }
+    }
+    var lastBackupAt: Date?
+    var backupError: String?
+    var backupTask: Task<Void, Never>?
 
     private var pendingImpressions: [Int64: Int64] = [:]
     private var impressionFlush: Task<Void, Never>?
 
-    init(database: AppDatabase, catalog: Catalog, http: any HTTPClient = URLSessionHTTPClient(), defaults: UserDefaults = .standard) {
+    init(
+        database: AppDatabase,
+        catalog: Catalog,
+        http: any HTTPClient = URLSessionHTTPClient(),
+        backupStore: any BackupStore = CloudKitBackupStore(containerIdentifier: AppModel.iCloudContainer),
+        defaults: UserDefaults = .standard
+    ) {
         self.database = database
         self.catalog = catalog
         self.defaults = defaults
+        self.backupStore = backupStore
+        self.isBackupEnabled = defaults.bool(forKey: Keys.backupEnabled)
+        self.lastBackupAt = defaults.object(forKey: Keys.lastBackup) as? Date
         self.provider = LocalProvider(database: database, http: http)
         self.discovery = FeedDiscovery(http: http)
         self.extractor = ArticleExtractor(http: http)
@@ -87,7 +112,11 @@ final class AppModel {
         return AppModel(database: database, catalog: catalog)
     }
 
-    private enum Keys {
+    static let iCloudContainer = "iCloud.app.nextgenrss.NextgenRSS"
+
+    enum Keys {
+        static let backupEnabled = "isBackupEnabled"
+        static let lastBackup = "lastBackupAt"
         static let onboarding = "hasCompletedOnboarding"
         static let interests = "selectedInterests"
         static let region = "selectedRegion"
@@ -130,6 +159,8 @@ final class AppModel {
             }
         } while needsAnotherRefresh
         await runHygieneIfDue()
+        // Das Profil lernt beim Lesen dazu – höchstens einmal am Tag mitsichern.
+        if lastBackupAt.map({ Date.now.timeIntervalSince($0) > 86400 }) ?? true { scheduleBackup() }
     }
 
     /// Beim Öffnen: Feeds nur bei Bedarf holen, das Briefing aber immer auffrischen, damit Abgelaufenes still verschwindet.
@@ -182,16 +213,19 @@ final class AppModel {
         selectedRegion = region
         defaults.set(region, forKey: Keys.region)
         hasCompletedOnboarding = true
+        scheduleBackup()
         await refresh()
     }
 
     func subscribe(to feedURL: URL, title: String?, role: SourceRole) async throws {
         _ = try await provider.subscribe(to: feedURL, title: title, role: role)
+        scheduleBackup()
         await refresh()
     }
 
     func unsubscribe(_ source: Source) async {
         try? await provider.unsubscribe(source)
+        scheduleBackup()
         await rebuildBriefing()
     }
 
@@ -202,6 +236,7 @@ final class AppModel {
         if previous?.effectiveVelocity != source.effectiveVelocity {
             try? await pipeline.recomputeExpiry(for: source)
         }
+        scheduleBackup()
         await rebuildBriefing()
     }
 
@@ -213,7 +248,10 @@ final class AppModel {
         for outline in new {
             _ = try await provider.subscribe(to: outline.feedURL, title: outline.title, role: .interest)
         }
-        if !new.isEmpty { await refresh() }
+        if !new.isEmpty {
+            scheduleBackup()
+            await refresh()
+        }
         return new.count
     }
 
