@@ -1,4 +1,3 @@
-#if DEBUG
 import Intelligence
 import SwiftUI
 
@@ -106,4 +105,3 @@ private struct ResultRow: View {
         return "\(size) · erstes Wort \(first) · fertig \(String(format: "%.1f s", result.totalTime))\(background)"
     }
 }
-#endif

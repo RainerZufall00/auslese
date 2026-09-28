@@ -1,4 +1,3 @@
-#if DEBUG
 import BackgroundTasks
 import FeedCore
 import Foundation
@@ -8,7 +7,8 @@ import Storage
 import UIKit
 
 /// Phase 3, Schritt 0: Misst, wie schnell und zuverlässig das On-Device-Modell Artikel zusammenfasst –
-/// im Vordergrund, mit der App im Hintergrund und in einem `BGProcessingTask`. Nur in Debug-Builds.
+/// im Vordergrund, mit der App im Hintergrund und in einem `BGProcessingTask`.
+/// Sichtbar nur in Debug- und TestFlight-Builds (siehe `TestBuild`).
 @Observable
 @MainActor
 final class ModelProbe {
@@ -50,7 +50,7 @@ final class ModelProbe {
         var note: String?
     }
 
-    static let taskIdentifier = (Bundle.main.bundleIdentifier ?? "app.nextgenrss.NextgenRSS") + ".modelprobe"
+    static let taskIdentifier = (Bundle.main.bundleIdentifier ?? "app.auslese.Auslese") + ".modelprobe"
     private static let storageKey = "debug.modelProbe.runs"
 
     let summarizer = FoundationModelSummarizer()
@@ -285,4 +285,3 @@ private extension Duration {
         Double(components.seconds) + Double(components.attoseconds) / 1e18
     }
 }
-#endif

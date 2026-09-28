@@ -183,7 +183,7 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 3. **Lokales LLM**: Cluster-Zusammenfassungen, nächtliche Vorbereitung per `BGProcessingTask`, optional Velocity-Klassifizierung. Fallback ohne Apple Intelligence: nur Überschriften.
    - Entschieden: Zusammenfassungen immer auf Deutsch (auch bei englischen Artikeln), 2–3 Sätze Fließtext, im Reader automatisch oben („Kurz gesagt“), Hinweis „Automatisch erstellt · kann Fehler enthalten“, abschaltbar.
    - Nur `SystemLanguageModel` on-device mit `guardrails: .permissiveContentTransformations`; kein Private Cloud Compute. Teaser unter 120 Wörtern und Bezahlartikel ohne Volltext werden nicht zusammengefasst.
-   - Schritt 0 (Messung): Debug-Builds → Einstellungen → Entwicklung → „KI-Test“ (Vordergrund, App im Hintergrund, `BGProcessingTask`). Im Simulator meldet das Modell „verfügbar“, jede Anfrage scheitert aber – nur auf echten Geräten messen.
+   - Schritt 0 (Messung): Debug- und TestFlight-Builds → Einstellungen → Entwicklung → „KI-Test“ (Vordergrund, App im Hintergrund, `BGProcessingTask`). Im Simulator meldet das Modell „verfügbar“, jede Anfrage scheitert aber – nur auf echten Geräten messen.
 4. **Feintuning**: Gewichte, Signal-Vergessen, Entdeckungs-Slots, Widget-Feinschliff, CloudKit-Sync, optional FreshRSS/Miniflux-Provider.
 
 ## Konventionen
@@ -195,10 +195,10 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 
 ## Offene Punkte
 
-- App-Name (Platzhalter „Nextgen RSS“ – zentral im Build-Setting `APP_DISPLAY_NAME`; URL-Schema `nextgenrss`, App-Group und Bundle-ID ziehen bei der Umbenennung mit)
+- ~~App-Name~~ → „Auslese“ (Build-Setting `APP_DISPLAY_NAME`). Bundle-ID `app.auslese.Auslese`, Widget `app.auslese.Auslese.BriefingWidget`, App-Group `group.app.auslese.Auslese`, iCloud-Container `iCloud.app.auslese.Auslese`, URL-Schema `auslese`. Keine Markenanmeldung geplant.
 - Ob Foundation Models im Hintergrund zuverlässig nutzbar ist (früh prototypen)
 - ~~Qualität deutscher Embeddings (`NLEmbedding` vs. `NLContextualEmbedding`)~~ → entschieden: `NLContextualEmbedding(script: .latin)`, Mean-Pooling, beim Vergleich um den Korpus-Mittelwert zentriert. Trennt Themen in deutschen Texten deutlich besser als `NLEmbedding` und bildet Deutsch/Englisch in einen Raum ab. Clustering zusätzlich über gemeinsame Schlüsselwörter und ein 36-h-Fenster (siehe `Clusterer`).
 - Modell-Assets lädt iOS bei Bedarf nach; im Simulator klappt das nicht (Sandbox) – dort läuft die App ohne Embeddings wie in Phase 1.
 - Zeitpunkt für CloudKit-Sync und Server-Provider
-- iCloud-Backup (ein Datensatz `Backup` in der privaten DB, Inhalt in `encryptedValues`) braucht ein Team, die iCloud-Capability und den Container `iCloud.app.nextgenrss.NextgenRSS`. Wiederherstellen ergänzt nur, löscht nie.
+- iCloud-Backup (ein Datensatz `Backup` in der privaten DB, Inhalt in `encryptedValues`) braucht ein Team, die iCloud-Capability und den Container `iCloud.app.auslese.Auslese`. Wiederherstellen ergänzt nur, löscht nie.
 - Widget liest einen JSON-Auszug (`WidgetSnapshot`) aus dem App-Group-Container statt der Datenbank – bewusst, um geteilten SQLite-Zugriff zwischen Prozessen zu vermeiden.

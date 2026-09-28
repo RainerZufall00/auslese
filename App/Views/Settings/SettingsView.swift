@@ -7,6 +7,7 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var isConfirmingBrowserReset = false
+    @State private var isTestBuild = false
     @State private var isConfirmingRestore = false
     @State private var isWorkingOnBackup = false
     @State private var restoreResult: String?
@@ -83,11 +84,11 @@ struct SettingsView: View {
                         : "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt keine Cookies.")
                 }
 
-                #if DEBUG
-                Section("Entwicklung") {
-                    NavigationLink("KI-Test", destination: ModelProbeView())
+                if isTestBuild {
+                    Section("Entwicklung") {
+                        NavigationLink("KI-Test", destination: ModelProbeView())
+                    }
                 }
-                #endif
 
                 Section {
                     LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "–")
@@ -128,6 +129,7 @@ struct SettingsView: View {
                 Text(restoreResult ?? "")
             }
             .inAppBrowserHost()
+            .task { isTestBuild = await TestBuild.isActive() }
             .navigationTitle("Einstellungen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

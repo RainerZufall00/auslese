@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.developer.icloud-container-identifiers</key>
 	<array>
-		<string>iCloud.app.nextgenrss.NextgenRSS</string>
+		<string>iCloud.app.auslese.Auslese</string>
 	</array>
 	<key>com.apple.developer.icloud-services</key>
 	<array>
@@ -12,7 +12,7 @@
 	</array>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.app.nextgenrss.NextgenRSS</string>
+		<string>group.app.auslese.Auslese</string>
 	</array>
 </dict>
 </plist>

@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A60000000000000000000001"
-               BuildableName = "NextgenRSS.app"
-               BlueprintName = "NextgenRSS"
-               ReferencedContainer = "container:NextgenRSS.xcodeproj">
+               BuildableName = "Auslese.app"
+               BlueprintName = "Auslese"
+               ReferencedContainer = "container:Auslese.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -75,9 +75,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A60000000000000000000001"
-            BuildableName = "NextgenRSS.app"
-            BlueprintName = "NextgenRSS"
-            ReferencedContainer = "container:NextgenRSS.xcodeproj">
+            BuildableName = "Auslese.app"
+            BlueprintName = "Auslese"
+            ReferencedContainer = "container:Auslese.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -92,9 +92,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A60000000000000000000001"
-            BuildableName = "NextgenRSS.app"
-            BlueprintName = "NextgenRSS"
-            ReferencedContainer = "container:NextgenRSS.xcodeproj">
+            BuildableName = "Auslese.app"
+            BlueprintName = "Auslese"
+            ReferencedContainer = "container:Auslese.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

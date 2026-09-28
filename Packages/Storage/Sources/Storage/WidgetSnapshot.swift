@@ -40,7 +40,7 @@ public struct WidgetSnapshot: Codable, Sendable, Hashable {
         Array((topStories + forYou).prefix(limit))
     }
 
-    public static let appGroup = "group.app.nextgenrss.NextgenRSS"
+    public static let appGroup = "group.app.auslese.Auslese"
     static let fileName = "widget-briefing.json"
 
     public static var defaultURL: URL? {

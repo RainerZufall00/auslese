@@ -43,7 +43,7 @@ public struct URLSessionHTTPClient: HTTPClient {
         configuration.httpCookieAcceptPolicy = .never
         configuration.timeoutIntervalForRequest = 20
         configuration.httpMaximumConnectionsPerHost = 2
-        configuration.httpAdditionalHeaders = ["User-Agent": "NextgenRSS/1.0 (iOS; +on-device RSS reader)"]
+        configuration.httpAdditionalHeaders = ["User-Agent": "Auslese/1.0 (iOS; +on-device news reader)"]
         return URLSession(configuration: configuration)
     }
 

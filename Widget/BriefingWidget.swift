@@ -51,7 +51,7 @@ private let accent = Color(red: 0.23, green: 0.44, blue: 0.56)
 
 enum DeepLink {
     static func article(_ id: Int64) -> URL {
-        URL(string: "nextgenrss://article/\(id)")!
+        URL(string: "auslese://article/\(id)")!
     }
 }
 

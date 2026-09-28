@@ -10,7 +10,7 @@ import Storage
 /// und lösen Aktionen über dieses Modell aus.
 @Observable
 final class AppModel {
-    static let backgroundRefreshIdentifier = (Bundle.main.bundleIdentifier ?? "NextgenRSS") + ".refresh"
+    static let backgroundRefreshIdentifier = (Bundle.main.bundleIdentifier ?? "Auslese") + ".refresh"
     /// Beim Öffnen wird nur neu geladen, wenn der letzte Abruf länger her ist.
     static let refreshInterval: TimeInterval = 15 * 60
     static let hygieneInterval: TimeInterval = 7 * 86400
@@ -99,7 +99,7 @@ final class AppModel {
     }
 
     static func live() -> AppModel {
-        let url = URL.applicationSupportDirectory.appending(path: "Database/nextgen.sqlite")
+        let url = URL.applicationSupportDirectory.appending(path: "Database/auslese.sqlite")
         let database: AppDatabase
         do {
             database = try AppDatabase.onDisk(at: url)
@@ -112,7 +112,7 @@ final class AppModel {
         return AppModel(database: database, catalog: catalog)
     }
 
-    static let iCloudContainer = "iCloud.app.nextgenrss.NextgenRSS"
+    static let iCloudContainer = "iCloud.app.auslese.Auslese"
 
     enum Keys {
         static let backupEnabled = "isBackupEnabled"
@@ -125,9 +125,9 @@ final class AppModel {
         static let configuration = "briefingConfiguration"
     }
 
-    /// `nextgenrss://article/<id>` – vom Widget.
+    /// `auslese://article/<id>` – vom Widget.
     func handle(_ url: URL) {
-        guard url.scheme == "nextgenrss", url.host() == "article",
+        guard url.scheme == "auslese", url.host() == "article",
               let id = url.pathComponents.last.flatMap({ Int64($0) })
         else { return }
         pendingArticleID = id
