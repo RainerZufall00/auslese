@@ -27,7 +27,8 @@ public struct FoundationModelSummarizer: Summarizer {
         }
     }
 
-    public var contextSize: Int { model.contextSize }
+    /// iOS 27.0 meldet hier teils 0 – dann gilt das bekannte Kontextfenster von 4.096 Tokens.
+    public var contextSize: Int { model.contextSize > 0 ? model.contextSize : 4_096 }
 
     public var supportsGerman: Bool {
         model.supportedLanguages.contains { $0.languageCode?.identifier == "de" }
@@ -77,6 +78,10 @@ public struct FoundationModelSummarizer: Summarizer {
             case .timeout: SummaryFailure.timeout
             default: SummaryFailure.other(error.localizedDescription)
             }
+        }
+        // iOS 27 meldet eine nicht geladene Sicherheitsprüfung nur als verschachtelten NSError.
+        if String(describing: error).contains("SensitiveContentAnalysis") {
+            return SummaryFailure.safetyCheckUnavailable
         }
         guard let error = error as? LanguageModelSession.GenerationError else {
             return SummaryFailure.other(String(describing: error))

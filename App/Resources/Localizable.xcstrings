@@ -4,6 +4,16 @@
     "·" : {
 
     },
+    "%@ · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
     "%@ · Stand %@" : {
       "localizations" : {
         "de" : {
@@ -21,6 +31,9 @@
 
     },
     "%@ liefert viele Artikel, die du selten liest. Nur noch Highlights zeigen?" : {
+
+    },
+    "%lld" : {
 
     },
     "%lld Artikel" : {
@@ -64,6 +77,9 @@
     "+1 Quelle" : {
 
     },
+    "10 Artikel zusammenfassen" : {
+
+    },
     "Abbrechen" : {
 
     },
@@ -82,7 +98,10 @@
     "Ähnlich zu dem, was du liest" : {
 
     },
-    "Aktuell bei %@, einer deiner Überblicksquellen" : {
+    "Alle" : {
+
+    },
+    "Alle Quellen durchsuchen" : {
 
     },
     "Alles bleibt auf dem Gerät" : {
@@ -95,6 +114,9 @@
 
     },
     "Als Überblicksquelle" : {
+
+    },
+    "Ansicht" : {
 
     },
     "Anzeige" : {
@@ -112,10 +134,16 @@
     "Artikel hinter einer Bezahlschranke erscheinen dann nicht im Briefing – außer bei Quellen, für die du ein Abo hinterlegt hast. Werbung und Deals kommen nie ins Briefing." : {
 
     },
+    "Auch bei" : {
+
+    },
     "Auch berichtet von" : {
 
     },
     "Aufräumen" : {
+
+    },
+    "Aus deinen Überblicksquellen" : {
 
     },
     "Aus dem Katalog" : {
@@ -149,6 +177,9 @@
 
     },
     "Bezahlartikel dieser Quelle werden dann nicht gekennzeichnet und nie ausgeblendet. Lesen kannst du sie mit deinem Login über „Original öffnen“." : {
+
+    },
+    "BGProcessingTask einplanen" : {
 
     },
     "Briefing" : {
@@ -190,6 +221,9 @@
     "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt keine Cookies." : {
 
     },
+    "Deutsch" : {
+
+    },
     "Die App sucht selbst nach dem passenden Feed – auch für YouTube-Kanäle, Mastodon- und Bluesky-Profile oder Subreddits." : {
 
     },
@@ -227,6 +261,12 @@
 
     },
     "Entfolgen" : {
+
+    },
+    "Entwicklung" : {
+
+    },
+    "Ergebnisse löschen" : {
 
     },
     "Essay (3 Tage)" : {
@@ -298,6 +338,9 @@
     "Jetzt sichern" : {
 
     },
+    "Katalog" : {
+
+    },
     "Kein Artikel ausgewählt" : {
 
     },
@@ -310,8 +353,27 @@
     "Kein Ungelesen-Zähler" : {
 
     },
+    "Keine" : {
+
+    },
     "Keine Quelle ausgewählt" : {
 
+    },
+    "KI-Test" : {
+
+    },
+    "Kontextfenster" : {
+
+    },
+    "Läuft – %lld von %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Läuft – %1$lld von %2$lld"
+          }
+        }
+      }
     },
     "Lebensdauer" : {
 
@@ -323,6 +385,9 @@
 
     },
     "Liefert Artikel für „Für dich“." : {
+
+    },
+    "Lokales" : {
 
     },
     "Los geht’s" : {
@@ -337,10 +402,19 @@
     "Merken" : {
 
     },
+    "Mit App im Hintergrund (5 Artikel)" : {
+
+    },
+    "Modell" : {
+
+    },
     "Nachricht (8 Std.)" : {
 
     },
     "Name" : {
+
+    },
+    "Name oder Website" : {
 
     },
     "Neu laden" : {
@@ -371,6 +445,9 @@
 
     },
     "Ohne Auswahl weiter" : {
+
+    },
+    "Ohne Thema" : {
 
     },
     "OK" : {
@@ -415,6 +492,9 @@
     "Seit Langem nichts Neues" : {
 
     },
+    "Sofort auslösen: In Xcode pausieren und in der Konsole eingeben:" : {
+
+    },
     "Stadt oder Bundesland" : {
 
     },
@@ -430,10 +510,25 @@
     "Teilen" : {
 
     },
+    "Test" : {
+
+    },
+    "Thema" : {
+
+    },
+    "Themen" : {
+
+    },
     "Titel, Autor, Text" : {
 
     },
+    "Über das Thema findest du die Quelle beim Stöbern nach Themen im Briefing." : {
+
+    },
     "Überblick" : {
+
+    },
+    "Überblicksquelle" : {
 
     },
     "Überblicksquellen liefern „Das Wichtigste“, alle anderen deine persönliche Auswahl. Das kannst du später jederzeit ändern." : {

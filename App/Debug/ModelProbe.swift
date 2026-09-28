@@ -52,6 +52,7 @@ final class ModelProbe {
 
     static let taskIdentifier = (Bundle.main.bundleIdentifier ?? "app.auslese.Auslese") + ".modelprobe"
     private static let storageKey = "debug.modelProbe.runs"
+    private static let scheduledKey = "debug.modelProbe.scheduledAt"
 
     let summarizer = FoundationModelSummarizer()
     private let database: AppDatabase
@@ -61,11 +62,14 @@ final class ModelProbe {
     private(set) var isRunning = false
     private(set) var progress = (done: 0, total: 0)
     private(set) var liveText = ""
-    private(set) var processingTaskScheduledAt: Date?
+    private(set) var processingTaskScheduledAt: Date? {
+        didSet { defaults.set(processingTaskScheduledAt, forKey: Self.scheduledKey) }
+    }
 
     init(database: AppDatabase, defaults: UserDefaults = .standard) {
         self.database = database
         self.defaults = defaults
+        self.processingTaskScheduledAt = defaults.object(forKey: Self.scheduledKey) as? Date
         if let data = defaults.data(forKey: Self.storageKey),
            let runs = try? JSONDecoder().decode([Run].self, from: data) {
             self.runs = runs
@@ -171,6 +175,7 @@ final class ModelProbe {
                     return
                 }
                 let work = Task {
+                    self.processingTaskScheduledAt = nil
                     await self.run(.processingTask, count: 10)
                     task.setTaskCompleted(success: true)
                 }

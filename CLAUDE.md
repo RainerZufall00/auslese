@@ -184,6 +184,7 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
    - Entschieden: Zusammenfassungen immer auf Deutsch (auch bei englischen Artikeln), 2–3 Sätze Fließtext, im Reader automatisch oben („Kurz gesagt“), Hinweis „Automatisch erstellt · kann Fehler enthalten“, abschaltbar.
    - Nur `SystemLanguageModel` on-device mit `guardrails: .permissiveContentTransformations`; kein Private Cloud Compute. Teaser unter 120 Wörtern und Bezahlartikel ohne Volltext werden nicht zusammengefasst.
    - Schritt 0 (Messung): Debug- und TestFlight-Builds → Einstellungen → Entwicklung → „KI-Test“ (Vordergrund, App im Hintergrund, `BGProcessingTask`). Im Simulator meldet das Modell „verfügbar“, jede Anfrage scheitert aber – nur auf echten Geräten messen.
+   - Messung 28.09.2026, iPhone 15 Pro, iOS 27.0: Vordergrund Median 2,4 s bis zum ersten Wort, 5,4 s bis fertig; Qualität gut. Rund 1 von 5 Artikeln scheitert (Guardrail-Fehlalarm, Ablehnung eines englischen KI-Newsletters) → still auf den Teaser zurückfallen. Mit der App im Hintergrund: nach 1–2 Anfragen „rateLimited“ bzw. Sicherheitsprüfung nicht geladen → Vorab-Zusammenfassen nur im Vordergrund oder per `BGProcessingTask` (noch ungetestet). `contextSize` meldet unter iOS 27.0 fälschlich 0.
 4. **Feintuning**: Gewichte, Signal-Vergessen, Entdeckungs-Slots, Widget-Feinschliff, CloudKit-Sync, optional FreshRSS/Miniflux-Provider.
 
 ## Konventionen

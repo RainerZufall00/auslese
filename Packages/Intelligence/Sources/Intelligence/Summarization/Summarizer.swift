@@ -22,6 +22,8 @@ public enum SummarizerStatus: Sendable, Hashable {
 public enum SummaryFailure: Error, Sendable, Hashable {
     /// Die Schutzmechanismen des Modells haben den Inhalt abgelehnt.
     case guardrail
+    /// Die Sicherheitsprüfung des Modells war nicht geladen (z. B. im Hintergrund).
+    case safetyCheckUnavailable
     case refusal
     case contextTooLong
     /// Zu viele Anfragen – im Hintergrund drosselt iOS das Modell.
@@ -36,6 +38,7 @@ public enum SummaryFailure: Error, Sendable, Hashable {
     public var label: String {
         switch self {
         case .guardrail: "Guardrail"
+        case .safetyCheckUnavailable: "Sicherheitsprüfung nicht verfügbar"
         case .refusal: "Abgelehnt"
         case .contextTooLong: "Zu lang"
         case .rateLimited: "Gedrosselt"

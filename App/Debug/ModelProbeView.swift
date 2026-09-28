@@ -25,7 +25,7 @@ struct ModelProbeView: View {
                 Button("BGProcessingTask einplanen", systemImage: "clock.arrow.circlepath") {
                     do {
                         try probe.scheduleProcessingTask()
-                        message = "Eingeplant. iOS startet ihn frühestens in einer Minute, meist erst, wenn das iPhone ruht und lädt."
+                        message = nil
                     } catch {
                         message = "Einplanen fehlgeschlagen: \(error.localizedDescription)"
                     }
@@ -35,10 +35,17 @@ struct ModelProbeView: View {
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
                     if let message { Text(message).foregroundStyle(.primary) }
-                    Text("Sofort auslösen: In Xcode pausieren und in der Konsole eingeben:")
+                    if let scheduled = probe.processingTaskScheduledAt {
+                        Text("BGProcessingTask eingeplant am \(scheduled.formatted(date: .abbreviated, time: .shortened)). Das Ergebnis erscheint unten, sobald iOS ihn gestartet hat.")
+                            .foregroundStyle(.primary)
+                    }
+                    Text("BGProcessingTask: Nach dem Einplanen die App schließen und das iPhone über Nacht gesperrt ans Ladekabel legen. Wann und ob der Task läuft, entscheidet iOS.")
+                    #if DEBUG
+                    Text("Sofort auslösen (aus Xcode gestartet): App in den Hintergrund, in Xcode pausieren und in der Konsole eingeben:")
                     Text(verbatim: "e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWithIdentifier:@\"\(ModelProbe.taskIdentifier)\"]")
                         .font(.caption.monospaced())
                         .textSelection(.enabled)
+                    #endif
                 }
             }
             .disabled(probe.isRunning || !probe.summarizer.status.isAvailable)
