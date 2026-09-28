@@ -111,34 +111,93 @@ struct ArticleRow: View {
 }
 
 /// „Auch bei: SPIEGEL · ZEIT · heise“ – ein Tipp öffnet den Artikel der jeweiligen Quelle.
+/// Die Chips brechen um statt seitlich zu scrollen: In einer antippbaren Listenzeile
+/// kämen sich Wischen und Antippen sonst in die Quere.
 private struct RelatedSources: View {
+    static let maxChips = 5
+
     let items: [ArticleItem]
     let open: (Int64) -> Void
 
     var body: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 6) {
-                Text("Auch bei")
+        FlowLayout(spacing: 6) {
+            Text("Auch bei")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .frame(minHeight: 22)
+            ForEach(items.prefix(Self.maxChips)) { item in
+                Button {
+                    open(item.id)
+                } label: {
+                    Text(item.source.title)
+                        .font(.caption.weight(.medium))
+                        .lineLimit(1)
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .controlSize(.mini)
+                .accessibilityHint(Text(item.article.title))
+            }
+            if items.count > Self.maxChips {
+                Text("+\(items.count - Self.maxChips)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                ForEach(items) { item in
-                    Button {
-                        open(item.id)
-                    } label: {
-                        Text(item.source.title)
-                            .font(.caption.weight(.medium))
-                            .lineLimit(1)
-                    }
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.capsule)
-                    .controlSize(.mini)
-                    .accessibilityHint(Text(item.article.title))
-                }
+                    .frame(minHeight: 22)
             }
         }
-        .scrollIndicators(.hidden)
-        .scrollClipDisabled()
         .padding(.top, 2)
+    }
+}
+
+/// Ordnet Ansichten nebeneinander an und bricht um, wenn die Zeile voll ist.
+struct FlowLayout: Layout {
+    var spacing: CGFloat = 6
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let rows = arrange(subviews, width: proposal.width ?? .infinity)
+        let width = rows.map { $0.width }.max() ?? 0
+        let height = rows.map(\.height).reduce(0, +) + spacing * CGFloat(max(rows.count - 1, 0))
+        return CGSize(width: min(width, proposal.width ?? width), height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in arrange(subviews, width: bounds.width) {
+            var x = bounds.minX
+            for (index, size) in zip(row.indices, row.sizes) {
+                subviews[index].place(
+                    at: CGPoint(x: x, y: y + (row.height - size.height) / 2),
+                    proposal: ProposedViewSize(size)
+                )
+                x += size.width + spacing
+            }
+            y += row.height + spacing
+        }
+    }
+
+    private struct Row {
+        var indices: [Int] = []
+        var sizes: [CGSize] = []
+        var width: CGFloat = 0
+        var height: CGFloat = 0
+    }
+
+    private func arrange(_ subviews: Subviews, width: CGFloat) -> [Row] {
+        var rows: [Row] = [Row()]
+        for index in subviews.indices {
+            let size = subviews[index].sizeThatFits(ProposedViewSize(width: width, height: nil))
+            let needed = rows[rows.count - 1].indices.isEmpty ? size.width : rows[rows.count - 1].width + spacing + size.width
+            if needed > width, !rows[rows.count - 1].indices.isEmpty {
+                rows.append(Row())
+            }
+            var row = rows[rows.count - 1]
+            row.width += (row.indices.isEmpty ? 0 : spacing) + size.width
+            row.height = max(row.height, size.height)
+            row.indices.append(index)
+            row.sizes.append(size)
+            rows[rows.count - 1] = row
+        }
+        return rows.filter { !$0.indices.isEmpty }
     }
 }
 

@@ -15,27 +15,44 @@ struct BriefingView: View {
         List(selection: $selection) {
             if let briefing {
                 if !briefing.topStories.isEmpty {
-                    Section("Das Wichtigste") {
+                    Section {
                         rows(briefing.topStories, style: .prominent, showsReason: true)
+                            .listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 16, leading: 30, bottom: 16, trailing: 30))
+                            .listRowBackground(TopStoryCard())
+                    } header: {
+                        BriefingSectionHeader(
+                            title: "Das Wichtigste",
+                            subtitle: "Worüber deine Überblicksquellen gerade berichten",
+                            systemImage: "newspaper"
+                        )
                     }
                 }
 
                 if !suggestions.isEmpty {
-                    Section("Aufräumen") {
+                    Section {
                         ForEach(suggestions) { item in
                             HygieneSuggestionRow(item: item)
                         }
+                    } header: {
+                        BriefingSectionHeader(title: "Aufräumen", systemImage: "checklist")
                     }
                 }
 
                 if !briefing.forYou.isEmpty {
-                    Section("Für dich") {
+                    Section {
                         rows(briefing.forYou, style: .regular, showsReason: true)
+                    } header: {
+                        BriefingSectionHeader(
+                            title: "Für dich",
+                            subtitle: "Ausgewählt nach dem, was dich interessiert",
+                            systemImage: "sparkles"
+                        )
                     }
                 }
 
                 if !briefing.more.isEmpty {
-                    Section("Weitere") {
+                    Section {
                         ForEach(groupedBySource(briefing.more), id: \.source.id) { group in
                             DisclosureGroup(isExpanded: expansion(for: group.source)) {
                                 rows(group.items, style: .compact)
@@ -45,6 +62,8 @@ struct BriefingView: View {
                                 }
                             }
                         }
+                    } header: {
+                        BriefingSectionHeader(title: "Weitere", subtitle: "Der Rest, nach Quelle gebündelt", systemImage: "tray")
                     }
                 }
             }
@@ -169,5 +188,41 @@ struct BriefingView: View {
             groups[id]?.items.append(item)
         }
         return order.compactMap { groups[$0] }
+    }
+}
+
+/// Abschnittsüberschrift mit Symbol und einer Zeile Erklärung – damit die Bereiche klar unterscheidbar sind.
+private struct BriefingSectionHeader: View {
+    let title: LocalizedStringKey
+    var subtitle: LocalizedStringKey?
+    let systemImage: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Label {
+                Text(title).foregroundStyle(Color.primary)
+            } icon: {
+                Image(systemName: systemImage).foregroundStyle(.tint)
+            }
+            .font(.title3.weight(.bold))
+            if let subtitle {
+                Text(subtitle)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .textCase(nil)
+        .padding(.top, 10)
+        .padding(.bottom, 4)
+    }
+}
+
+/// Hinterlegte Karte für „Das Wichtigste“.
+private struct TopStoryCard: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: 20, style: .continuous)
+            .fill(.tint.opacity(0.08))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
     }
 }
