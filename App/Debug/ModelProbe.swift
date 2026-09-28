@@ -50,9 +50,33 @@ final class ModelProbe {
         var note: String?
     }
 
+    /// Was „Kurz gesagt“ im Reader gemacht hat – zum Nachvollziehen auf dem Gerät.
+    struct ReaderEntry: Codable, Identifiable, Hashable {
+        var id = UUID()
+        var date: Date
+        var source: String
+        var title: String
+        var outcome: String
+    }
+
     static let taskIdentifier = (Bundle.main.bundleIdentifier ?? "app.auslese.Auslese") + ".modelprobe"
     private static let storageKey = "debug.modelProbe.runs"
     private static let scheduledKey = "debug.modelProbe.scheduledAt"
+    private static let readerLogKey = "debug.modelProbe.readerLog"
+
+    private(set) var readerLog: [ReaderEntry] = []
+
+    func logReader(source: String, title: String, outcome: String) {
+        let entry = ReaderEntry(date: .now, source: source, title: title, outcome: outcome)
+        // Derselbe Artikel gerade eben: Eintrag ersetzen (z. B. „Zu wenig Text“ → „Erstellt in 4,2 s“).
+        if let first = readerLog.first, first.source == source, first.title == title, Date.now.timeIntervalSince(first.date) < 120 {
+            readerLog[0] = entry
+        } else {
+            readerLog.insert(entry, at: 0)
+        }
+        readerLog = Array(readerLog.prefix(30))
+        if let data = try? JSONEncoder().encode(readerLog) { defaults.set(data, forKey: Self.readerLogKey) }
+    }
 
     let summarizer = FoundationModelSummarizer()
     private let database: AppDatabase
@@ -70,6 +94,10 @@ final class ModelProbe {
         self.database = database
         self.defaults = defaults
         self.processingTaskScheduledAt = defaults.object(forKey: Self.scheduledKey) as? Date
+        if let data = defaults.data(forKey: Self.readerLogKey),
+           let log = try? JSONDecoder().decode([ReaderEntry].self, from: data) {
+            self.readerLog = log
+        }
         if let data = defaults.data(forKey: Self.storageKey),
            let runs = try? JSONDecoder().decode([Run].self, from: data) {
             self.runs = runs
@@ -198,7 +226,9 @@ final class ModelProbe {
 
     func clear() {
         runs = []
+        readerLog = []
         defaults.removeObject(forKey: Self.storageKey)
+        defaults.removeObject(forKey: Self.readerLogKey)
     }
 
     private func store(_ run: Run) {
@@ -242,6 +272,12 @@ final class ModelProbe {
                 lines.append("  " + (result.failure.map { "FEHLER: \($0)" } ?? result.summary ?? ""))
             }
             lines.append("")
+        }
+        if !readerLog.isEmpty {
+            lines.append("## Kurz gesagt im Reader")
+            for entry in readerLog {
+                lines.append("- \(entry.date.formatted(date: .omitted, time: .shortened)) \(entry.source): \(entry.title) → \(entry.outcome)")
+            }
         }
         return lines.joined(separator: "\n")
     }

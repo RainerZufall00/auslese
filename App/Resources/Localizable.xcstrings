@@ -4,6 +4,9 @@
     "·" : {
 
     },
+    "„Kurz gesagt“ im Artikel" : {
+
+    },
     "%@ · %@" : {
       "localizations" : {
         "de" : {
@@ -71,6 +74,9 @@
     "%lld weitere" : {
 
     },
+    "+%lld" : {
+
+    },
     "+%lld Quellen" : {
 
     },
@@ -122,6 +128,9 @@
     "Anzeige" : {
 
     },
+    "Apple Intelligence lädt das Sprachmodell noch – danach geht es los." : {
+
+    },
     "Archiv" : {
 
     },
@@ -158,7 +167,13 @@
     "Aus iCloud wiederherstellen?" : {
 
     },
+    "Ausgewählt nach dem, was dich interessiert" : {
+
+    },
     "Automatisch – %@" : {
+
+    },
+    "Automatisch erstellt · kann Fehler enthalten" : {
 
     },
     "Begrenzt statt vollständig" : {
@@ -203,6 +218,9 @@
     "Cookies, Logins und Cookie-Einstellungen des In-App-Browsers wurden gelöscht." : {
 
     },
+    "Dafür muss Apple Intelligence in den Systemeinstellungen eingeschaltet sein." : {
+
+    },
     "Dann schlagen wir dir auch lokale Nachrichten vor. Die Auswahl bleibt auf deinem Gerät." : {
 
     },
@@ -227,6 +245,9 @@
     "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt keine Cookies." : {
 
     },
+    "Der Rest, nach Quelle gebündelt" : {
+
+    },
     "Deutsch" : {
 
     },
@@ -237,6 +258,9 @@
 
     },
     "Dieser Artikel liegt hinter einer Bezahlschranke. Mit einem Abo liest du ihn vollständig über „Original öffnen“." : {
+
+    },
+    "Dieses Gerät unterstützt Apple Intelligence nicht." : {
 
     },
     "Du liest %@ kaum noch. Als Überblick behalten oder entfolgen?" : {
@@ -371,6 +395,9 @@
     "Kontextfenster" : {
 
     },
+    "Kurz gesagt" : {
+
+    },
     "Läuft – %lld von %lld" : {
       "localizations" : {
         "de" : {
@@ -448,6 +475,9 @@
 
     },
     "Nur Highlights" : {
+
+    },
+    "Oben im Artikel erscheinen zwei, drei Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät." : {
 
     },
     "Ohne Auswahl weiter" : {
@@ -588,6 +618,9 @@
     "Wo wohnst du?" : {
 
     },
+    "Worüber deine Überblicksquellen gerade berichten" : {
+
+    },
     "Zeitlos (7 Tage)" : {
 
     },
@@ -601,6 +634,9 @@
 
     },
     "Zurück" : {
+
+    },
+    "Zusammenfassungen" : {
 
     },
     "Zustand" : {

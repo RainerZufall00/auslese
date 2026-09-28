@@ -13,14 +13,30 @@ extension AppModel {
         return FoundationModelSummarizer()
     }
 
-    /// Ob für diesen Artikel eine Zusammenfassung entstehen kann – und aus welchem Text.
-    func summaryInput(for item: ArticleItem) -> SummaryInput? {
+    /// Ob für diesen Artikel eine Zusammenfassung entstehen kann – und wenn nicht, warum.
+    enum SummaryCheck {
+        case ready(SummaryInput)
+        case skipped(String)
+    }
+
+    func summaryCheck(for item: ArticleItem) -> SummaryCheck {
         let article = item.article
-        guard summariesEnabled, summarizer.status.isAvailable,
-              article.summary == nil, article.summaryAttemptedAt == nil, !article.isNonArticle,
-              let html = article.readableContent
-        else { return nil }
-        return SummaryInput.make(title: article.title, paragraphs: HTMLText.paragraphs(from: html))
+        if !summariesEnabled { return .skipped(String(localized: "In den Einstellungen ausgeschaltet")) }
+        if !summarizer.status.isAvailable { return .skipped(String(localized: "Modell nicht verfügbar")) }
+        if article.summary != nil { return .skipped(String(localized: "Gespeicherte Zusammenfassung")) }
+        if article.summaryAttemptedAt != nil { return .skipped(String(localized: "Früher abgelehnt")) }
+        if article.isNonArticle { return .skipped(String(localized: "Kein eigener Artikel")) }
+        guard let html = article.readableContent else { return .skipped(String(localized: "Kein Text")) }
+        let paragraphs = HTMLText.paragraphs(from: html)
+        guard let input = SummaryInput.make(title: article.title, paragraphs: paragraphs) else {
+            let words = paragraphs.reduce(0) { $0 + HTMLText.wordCount(of: $1) }
+            return .skipped(String(localized: "Zu wenig Text (\(words) Wörter)"))
+        }
+        return .ready(input)
+    }
+
+    func summaryInput(for item: ArticleItem) -> SummaryInput? {
+        if case .ready(let input) = summaryCheck(for: item) { input } else { nil }
     }
 
     /// Streamt die Zusammenfassung und speichert sie am Ende. Dauerhafte Fehlschläge (Guardrail, Ablehnung …)

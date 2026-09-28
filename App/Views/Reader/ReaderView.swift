@@ -1,4 +1,5 @@
 import FeedCore
+import Intelligence
 import Storage
 import SwiftUI
 import WebKit
@@ -6,6 +7,7 @@ import WebKit
 struct ReaderView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
+    @Environment(ModelProbe.self) private var probe
     let articleID: Int64
 
     @State private var item: ArticleItem?
@@ -26,6 +28,11 @@ struct ReaderView: View {
     /// dann bliebe es bei der Ladeanzeige. Die Arbeit endet erst, wenn der Reader wirklich verschwindet.
     @State private var work = ReaderWork()
     @State private var summaryState = SummaryState.idle
+    /// Enthält die zuletzt gerenderte Seite den „Kurz gesagt“-Block?
+    @State private var renderedWithSummary = false
+    @State private var summaryLogged = false
+    /// Solange der Reader startet (inkl. Volltext), wird noch nicht über „Kurz gesagt“ entschieden.
+    @State private var isPreparing = true
 
     /// „Kurz gesagt“ während der Reader offen ist.
     private enum SummaryState: Equatable {
@@ -50,6 +57,7 @@ struct ReaderView: View {
                 TextFallbackView(item: item)
             } else if let page {
                 WebView(page)
+                    .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
                     .webViewOnScrollGeometryChange(for: Bool.self) { geometry in
                         geometry.contentSize.height > 0
                             && geometry.visibleRect.maxY >= geometry.contentSize.height - 80
@@ -90,10 +98,13 @@ struct ReaderView: View {
                         self.item = item
                         guard let item else { continue }
                         if isFirst {
-                            await start(with: item)
-                        } else if renderKey(for: item) != renderedKey {
+                            // Nicht abwarten: Sonst kämen Änderungen (z. B. der frisch geladene Volltext)
+                            // erst an, wenn die Entscheidung über „Kurz gesagt“ schon gefallen ist.
+                            work.add { await start(with: item) }
+                        } else if page != nil, renderKey(for: item) != renderedKey {
                             render(item)
                         }
+                        summarizeIfReady()
                     }
                 } catch {}
             }
@@ -127,7 +138,7 @@ struct ReaderView: View {
             }
         }
         siblings = await model.clusterSiblings(of: item.article)
-        render(item)
+        render(self.item ?? item)
         openedAt = .now
         openInteractionID = await model.didOpen(item.article)
 
@@ -136,16 +147,47 @@ struct ReaderView: View {
             isLoadingFullText = true
             await model.loadFullTextIfNeeded(item.article)
             isLoadingFullText = false
+            // Den neuen Stand direkt holen – die Beobachtung meldet ihn erst einen Moment später.
+            if let fresh = try? await model.database.article(id: articleID) {
+                self.item = fresh
+                if renderKey(for: fresh) != renderedKey { render(fresh) }
+            }
         }
 
         // Erst danach zusammenfassen: Mit dem Volltext wird die Zusammenfassung besser.
-        await summarize()
+        isPreparing = false
+        summarizeIfReady()
+    }
+
+    /// Startet „Kurz gesagt“, sobald der Artikel so weit ist – oder vermerkt einmal, warum nicht.
+    private func summarizeIfReady() {
+        guard summaryState == .idle, !isPreparing, page != nil, let item else { return }
+        switch model.summaryCheck(for: item) {
+        case .skipped(let reason):
+            logSummary(item, reason)
+        case .ready:
+            summaryState = .streaming(nil)
+            if !renderedWithSummary { render(item) } // Platzhalter zeigen
+            work.add { await summarize(item) }
+        }
+    }
+
+    /// Ein Eintrag pro geöffnetem Artikel; ein Ergebnis (fertig oder Fehler) darf einen früheren Eintrag ersetzen.
+    private func logSummary(_ item: ArticleItem, isResult: Bool = false, _ outcome: String) {
+        guard !summaryLogged || isResult else { return }
+        summaryLogged = true
+        probe.logReader(source: item.source.title, title: item.article.title, outcome: outcome)
     }
 
     /// Streamt „Kurz gesagt“ in die bereits angezeigte Seite, ohne sie neu zu laden.
-    private func summarize() async {
-        guard summaryState == .idle, let item, let stream = model.streamSummary(for: item) else { return }
-        summaryState = .streaming(nil)
+    private func summarize(_ item: ArticleItem) async {
+        guard let stream = model.streamSummary(for: item) else {
+            summaryState = .failed
+            _ = try? await page?.callJavaScript(ArticleHTML.removeSummaryScript, contentWorld: .defaultClient)
+            return
+        }
+        let clock = ContinuousClock()
+        let start = clock.now
         var latest: String?
         do {
             for try await partial in stream {
@@ -153,11 +195,16 @@ struct ReaderView: View {
                 summaryState = .streaming(partial)
                 _ = try? await page?.callJavaScript(ArticleHTML.updateSummaryScript, arguments: ["summary": partial], contentWorld: .defaultClient)
             }
-            if let latest { summaryState = .done(latest) } else { throw CancellationError() }
+            guard let latest else { throw CancellationError() }
+            summaryState = .done(latest)
+            logSummary(item, isResult: true, String(localized: "Erstellt in \((clock.now - start).formatted(.units(allowed: [.seconds], fractionalPart: .show(length: 1))))"))
         } catch {
-            // Kein Fehlerhinweis: Dann gibt es eben nur den Artikel.
+            // Kein Fehlerhinweis im Artikel: Dann gibt es eben nur den Text.
             summaryState = .failed
             _ = try? await page?.callJavaScript(ArticleHTML.removeSummaryScript, contentWorld: .defaultClient)
+            if !(error is CancellationError) {
+                logSummary(item, isResult: true, "Fehler: " + ((error as? SummaryFailure)?.label ?? error.localizedDescription))
+            }
         }
     }
 
@@ -178,7 +225,12 @@ struct ReaderView: View {
     private func render(_ item: ArticleItem) {
         guard let page else { return }
         let baseURL = item.article.url ?? item.source.siteURL ?? URL(string: "about:blank")!
-        let events = page.load(html: ArticleHTML.render(item.article, source: item.source, siblings: siblings, summary: summaryBlock(for: item)), baseURL: baseURL)
+        let summary = summaryBlock(for: item)
+        renderedWithSummary = summary != .none
+        if case .text = summary, !summaryLogged, item.article.summary != nil {
+            logSummary(item, String(localized: "Gespeicherte Zusammenfassung"))
+        }
+        let events = page.load(html: ArticleHTML.render(item.article, source: item.source, siblings: siblings, summary: summary), baseURL: baseURL)
         renderedKey = renderKey(for: item)
         renderGeneration += 1
         let generation = renderGeneration

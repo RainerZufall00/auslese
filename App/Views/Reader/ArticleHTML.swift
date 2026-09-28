@@ -35,7 +35,7 @@ enum ArticleHTML {
         <html lang="de">
         <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: http: data:; media-src https:; style-src 'unsafe-inline'; frame-src https:">
         <style>\(css)</style>
         </head>
@@ -98,7 +98,13 @@ enum ArticleHTML {
     private static let css = """
     :root { color-scheme: light dark; --accent: #3B6F8F; --muted: #6b6b70; }
     @media (prefers-color-scheme: dark) { :root { --accent: #7FB3D5; --muted: #98989f; } }
-    html { -webkit-text-size-adjust: 100%; }
+    /* Nichts darf breiter sein als der Bildschirm – sonst wackelt die Seite seitlich, und dahinter
+       erscheint ein dunkler Rand. Canvas färbt auch die Fläche hinter der Seite passend ein. */
+    html { -webkit-text-size-adjust: 100%; background: Canvas; overflow-x: hidden; overscroll-behavior-x: none; }
+    body { background: Canvas; overflow-x: hidden; }
+    *, *::before, *::after { box-sizing: border-box; max-width: 100%; }
+    img[align], img[hspace], img[vspace] { float: none; margin: 0 0 0.6em; }
+    p, li, a, h1, h2, h3 { overflow-wrap: anywhere; }
     body {
       font: -apple-system-body;
       font-family: -apple-system, system-ui;

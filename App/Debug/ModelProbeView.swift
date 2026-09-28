@@ -59,6 +59,21 @@ struct ModelProbeView: View {
                 }
             }
 
+            if !probe.readerLog.isEmpty {
+                Section("„Kurz gesagt“ im Reader") {
+                    ForEach(probe.readerLog) { entry in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("\(entry.source) · \(entry.title)")
+                                .font(.footnote.weight(.semibold))
+                                .lineLimit(2)
+                            Text("\(entry.date.formatted(date: .omitted, time: .shortened)) · \(entry.outcome)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+
             ForEach(probe.runs) { run in
                 Section {
                     Text(ModelProbe.statistics(for: run)).font(.subheadline.weight(.semibold))
