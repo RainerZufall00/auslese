@@ -165,6 +165,23 @@ extension AppDatabase {
             }
         }
 
+        migrator.registerMigration("v5") { db in
+            try db.alter(table: "article") { t in
+                t.add(column: "isNonArticle", .boolean).notNull().defaults(to: false)
+                t.add(column: "summary", .text)
+                t.add(column: "summaryAttemptedAt", .datetime)
+            }
+            // Bestehende Sendungen und Übersichten mit wiederkehrendem Titel gleich mit erkennen.
+            try db.execute(sql: """
+                UPDATE article SET isNonArticle = 1
+                WHERE wordCount < 30 AND EXISTS (
+                    SELECT 1 FROM article other
+                    WHERE other.sourceID = article.sourceID AND other.id != article.id
+                      AND lower(other.title) = lower(article.title)
+                )
+                """)
+        }
+
         return migrator
     }
 }

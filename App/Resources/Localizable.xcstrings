@@ -179,7 +179,13 @@
     "Bezahlartikel dieser Quelle werden dann nicht gekennzeichnet und nie ausgeblendet. Lesen kannst du sie mit deinem Login über „Original öffnen“." : {
 
     },
+    "BGProcessingTask eingeplant am %@. Das Ergebnis erscheint unten, sobald iOS ihn gestartet hat." : {
+
+    },
     "BGProcessingTask einplanen" : {
+
+    },
+    "BGProcessingTask: Nach dem Einplanen die App schließen und das iPhone über Nacht gesperrt ans Ladekabel legen. Wann und ob der Task läuft, entscheidet iOS." : {
 
     },
     "Briefing" : {
@@ -490,9 +496,6 @@
 
     },
     "Seit Langem nichts Neues" : {
-
-    },
-    "Sofort auslösen: In Xcode pausieren und in der Konsole eingeben:" : {
 
     },
     "Stadt oder Bundesland" : {

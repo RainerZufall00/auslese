@@ -8,13 +8,17 @@ public struct ContentFlags: Sendable, Hashable {
     public var isSponsored: Bool
     /// Nur mit Abo lesbar.
     public var isPaywalled: Bool
+    /// Kein eigener Artikel: Sendung, Video oder Ticker-Übersicht mit kaum Text.
+    public var isNonArticle: Bool
 
-    public init(isSponsored: Bool = false, isPaywalled: Bool = false) {
+    public init(isSponsored: Bool = false, isPaywalled: Bool = false, isNonArticle: Bool = false) {
         self.isSponsored = isSponsored
         self.isPaywalled = isPaywalled
+        self.isNonArticle = isNonArticle
     }
 
-    public static func detect(title: String, categories: [String] = [], url: URL? = nil) -> ContentFlags {
+    /// - Parameter wordCount: Länge des Feed-Texts; ohne Angabe wird „kein Artikel“ nicht geprüft.
+    public static func detect(title: String, categories: [String] = [], url: URL? = nil, wordCount: Int? = nil) -> ContentFlags {
         let title = title.trimmingCharacters(in: .whitespaces).lowercased()
         let categories = Set(categories.map { $0.trimmingCharacters(in: .whitespaces).lowercased() })
         let path = url?.path().lowercased() ?? ""
@@ -27,8 +31,32 @@ public struct ContentFlags: Sendable, Hashable {
             || !categories.isDisjoint(with: paywallCategories)
             || paywallPathFragments.contains { path.contains($0) }
 
-        return ContentFlags(isSponsored: isSponsored, isPaywalled: isPaywalled)
+        let isNonArticle = wordCount.map { nonArticle(title: title, path: path, wordCount: $0) } ?? false
+
+        return ContentFlags(isSponsored: isSponsored, isPaywalled: isPaywalled, isNonArticle: isNonArticle)
     }
+
+    // MARK: - Kein Artikel
+
+    /// Einträge mit kaum Text, die auf eine Sendung, ein Video oder eine Übersicht zeigen
+    /// (ZDFheute „Schlagzeilen“, tagesschau „tagesthemen“) – der Lesemodus fände dort nichts.
+    /// Wiederkehrende Titel erkennt zusätzlich die Datenbank beim Speichern.
+    static func nonArticle(title: String, path: String, wordCount: Int) -> Bool {
+        guard wordCount < 30 else { return false }
+        if nonArticlePathFragments.contains(where: { path.contains($0) }) { return true }
+        // Rubrik- oder Startseite statt Artikel: „/pressemitteilungen/“, „/“ – ohne Slug mit Bindestrich oder Kennung.
+        let segments = path.split(separator: "/")
+        if segments.count <= 1, !(segments.first?.contains { $0 == "-" || $0.isNumber } ?? false), !path.isEmpty {
+            return true
+        }
+        // Ein, zwei Wörter sind keine Schlagzeile, sondern der Name einer Rubrik oder Sendung.
+        return title.split(whereSeparator: \.isWhitespace).count <= 2
+    }
+
+    static let nonArticlePathFragments = [
+        "/newsticker/", "/video-", "/videos/", "/sendung", "/sendungen/", "/podcast/", "/audio-",
+        "_in_100_sekunden", "/livestream",
+    ]
 
     // MARK: - Werbung
 

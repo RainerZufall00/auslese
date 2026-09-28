@@ -115,7 +115,8 @@ nonisolated struct RefreshPipeline: Sendable {
                     fetchedAt: now,
                     expiresAt: VelocityEstimator.expiresAt(publishedAt: published, base: base, wordCount: item.wordCount, now: now),
                     isSponsored: item.flags.isSponsored,
-                    isPaywalled: item.flags.isPaywalled
+                    isPaywalled: item.flags.isPaywalled,
+                    isNonArticle: item.flags.isNonArticle
                 )
             }
         }

@@ -10,6 +10,8 @@ public struct SummaryInput: Sendable, Hashable {
 
     /// Darunter lohnt keine Zusammenfassung – das wäre nur der Teaser in anderen Worten.
     public static let minimumWords = 120
+    /// Kürzere Absätze sind meist Navigation, Bildnachweise oder Zeitstempel.
+    static let minimumParagraphWords = 5
     /// Grob 2.000–2.500 Tokens deutscher Text; lässt Platz für Anweisungen und Antwort.
     public static let characterBudget = 7_000
 
@@ -20,9 +22,12 @@ public struct SummaryInput: Sendable, Hashable {
 
     /// Bereitet Titel und Absätze auf; `nil`, wenn der Text zu kurz ist.
     public static func make(title: String, paragraphs: [String], characterBudget: Int = characterBudget) -> SummaryInput? {
+        let normalizedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        // Brotkrumen („Startseite“, „Verbraucher“), „Stand: …“-Zeilen und der wiederholte Titel lenken das Modell nur ab.
         let cleaned = paragraphs
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
+            .filter { $0.split(whereSeparator: \.isWhitespace).count >= minimumParagraphWords }
+            .filter { $0.lowercased() != normalizedTitle }
         let words = cleaned.reduce(0) { $0 + $1.split(whereSeparator: \.isWhitespace).count }
         guard words >= minimumWords else { return nil }
         return SummaryInput(title: title.trimmingCharacters(in: .whitespacesAndNewlines), paragraphs: cleaned)

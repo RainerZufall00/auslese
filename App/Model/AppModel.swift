@@ -23,6 +23,7 @@ final class AppModel {
     private let extractor: ArticleExtractor
     let defaults: UserDefaults
     let backupStore: any BackupStore
+    let summarizer: any Summarizer
 
     /// Ein Artikel, den ein Deep Link (z. B. aus dem Widget) öffnen möchte.
     var pendingArticleID: Int64?
@@ -65,6 +66,11 @@ final class AppModel {
     var backupError: String?
     var backupTask: Task<Void, Never>?
 
+    /// „Kurz gesagt“ im Reader (Phase 3). Standardmäßig an, wenn Apple Intelligence verfügbar ist.
+    var summariesEnabled: Bool {
+        didSet { defaults.set(summariesEnabled, forKey: Keys.summaries) }
+    }
+
     private var pendingImpressions: [Int64: Int64] = [:]
     private var impressionFlush: Task<Void, Never>?
 
@@ -73,12 +79,15 @@ final class AppModel {
         catalog: Catalog,
         http: any HTTPClient = URLSessionHTTPClient(),
         backupStore: any BackupStore = CloudKitBackupStore(containerIdentifier: AppModel.iCloudContainer),
+        summarizer: any Summarizer = AppModel.defaultSummarizer(),
         defaults: UserDefaults = .standard
     ) {
         self.database = database
         self.catalog = catalog
         self.defaults = defaults
         self.backupStore = backupStore
+        self.summarizer = summarizer
+        self.summariesEnabled = defaults.object(forKey: Keys.summaries) as? Bool ?? true
         self.isBackupEnabled = defaults.bool(forKey: Keys.backupEnabled)
         self.lastBackupAt = defaults.object(forKey: Keys.lastBackup) as? Date
         self.provider = LocalProvider(database: database, http: http)
@@ -115,6 +124,7 @@ final class AppModel {
     static let iCloudContainer = "iCloud.app.auslese.Auslese"
 
     enum Keys {
+        static let summaries = "summariesEnabled"
         static let backupEnabled = "isBackupEnabled"
         static let lastBackup = "lastBackupAt"
         static let onboarding = "hasCompletedOnboarding"

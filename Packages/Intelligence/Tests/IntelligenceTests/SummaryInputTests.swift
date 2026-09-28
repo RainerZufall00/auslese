@@ -19,6 +19,15 @@ struct SummaryInputTests {
         #expect(input.paragraphs[0].hasPrefix("Wort1 "))
     }
 
+    @Test func dropsBoilerplate() throws {
+        // So liefert der Lesemodus manche Seiten (Frankfurter Rundschau): Brotkrumen, Titel, Stand.
+        let input = try #require(SummaryInput.make(title: "Bußgeld-Chaos in Kassel", paragraphs: [
+            "Startseite", "Verbraucher", "Bußgeld-Chaos in Kassel", "Stand: 28.09.2026, 15:44 Uhr", words(130),
+        ]))
+        #expect(input.paragraphs.count == 1)
+        #expect(input.paragraphs[0].hasPrefix("Wort1 "))
+    }
+
     @Test func keepsLeadingParagraphsWithinBudget() throws {
         let paragraphs = (1...10).map { words(40, prefix: "A\($0)x") }
         let input = try #require(SummaryInput.make(title: "T", paragraphs: paragraphs, characterBudget: 1_000))

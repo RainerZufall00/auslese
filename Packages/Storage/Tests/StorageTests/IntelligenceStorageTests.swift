@@ -90,4 +90,19 @@ struct IntelligenceStorageTests {
         #expect(item.briefingEntry.reasonValue == "Tech")
         #expect(item.briefingEntry.clusterSize == 3)
     }
+
+    @Test func recurringShortTitlesAreNotArticles() async throws {
+        let source = try await db.insertSource(Source(feedURL: URL(string: "https://ts.example/feed")!, title: "tagesschau", createdAt: now))
+        func show(_ guid: String, _ title: String, words: Int = 6) -> Article {
+            Article(sourceID: source.id!, guid: guid, title: title, wordCount: words, publishedAt: now, fetchedAt: now,
+                    expiresAt: now.addingTimeInterval(3600))
+        }
+        try await db.insertNewArticles([show("a", "tagesschau in 100 Sekunden"), show("n", "Spahn tritt zurück")])
+        try await db.insertNewArticles([show("b", "Tagesschau in 100 Sekunden"), show("m", "Spahn tritt zurück", words: 400)])
+
+        let candidates = try await db.briefingCandidates(now: now)
+        #expect(candidates.map(\.article.guid).sorted() == ["m", "n"]) // Sendungen fallen raus, beide Male
+        #expect(try await db.saveSummary(articleID: candidates[0].id, summary: "Kurz.", at: now) == ())
+        #expect(try await db.article(id: candidates[0].id)?.article.summary == "Kurz.")
+    }
 }

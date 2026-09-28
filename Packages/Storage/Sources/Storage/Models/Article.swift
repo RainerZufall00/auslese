@@ -32,6 +32,12 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
     public var fullContent: String?
     /// Wann der Lesemodus es versucht hat – auch bei Misserfolg, damit es nicht ständig neu versucht wird.
     public var fullTextFetchedAt: Date?
+    /// Kein eigener Artikel, sondern eine Sendung, ein Video oder eine Ticker-Übersicht – kommt nicht ins Briefing.
+    public var isNonArticle: Bool
+    /// „Kurz gesagt“ – vom On-Device-Modell erzeugt.
+    public var summary: String?
+    /// Wann eine Zusammenfassung versucht wurde – auch bei Misserfolg, damit es nicht ständig neu versucht wird.
+    public var summaryAttemptedAt: Date?
 
     public init(
         id: Int64? = nil,
@@ -54,7 +60,10 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
         isSponsored: Bool = false,
         isPaywalled: Bool = false,
         fullContent: String? = nil,
-        fullTextFetchedAt: Date? = nil
+        fullTextFetchedAt: Date? = nil,
+        isNonArticle: Bool = false,
+        summary: String? = nil,
+        summaryAttemptedAt: Date? = nil
     ) {
         self.id = id
         self.sourceID = sourceID
@@ -77,7 +86,13 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
         self.isPaywalled = isPaywalled
         self.fullContent = fullContent
         self.fullTextFetchedAt = fullTextFetchedAt
+        self.isNonArticle = isNonArticle
+        self.summary = summary
+        self.summaryAttemptedAt = summaryAttemptedAt
     }
+
+    /// Bis zu dieser Textlänge kann ein Eintrag als „kein eigener Artikel“ gelten.
+    public static let nonArticleMaxWords = 30
 
     /// Der beste verfügbare Inhalt für den Reader.
     public var readableContent: String? { fullContent ?? content }
@@ -107,6 +122,8 @@ extension Article: FetchableRecord, MutablePersistableRecord {
         public static let clusterID = Column(CodingKeys.clusterID)
         public static let isSponsored = Column(CodingKeys.isSponsored)
         public static let fullTextFetchedAt = Column(CodingKeys.fullTextFetchedAt)
+        public static let isNonArticle = Column(CodingKeys.isNonArticle)
+        public static let title = Column(CodingKeys.title)
     }
 
     public mutating func didInsert(_ inserted: InsertionSuccess) {

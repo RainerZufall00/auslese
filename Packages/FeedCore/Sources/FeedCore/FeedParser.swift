@@ -162,7 +162,12 @@ public enum FeedParser {
             imageURL: imageURL ?? contentHTML.flatMap { HTMLText.firstImageURL(in: $0, relativeTo: base) },
             publishedAt: publishedAt,
             wordCount: HTMLText.wordCount(of: contentText),
-            flags: ContentFlags.detect(title: resolvedTitle, categories: categories, url: url)
+            flags: ContentFlags.detect(
+                title: resolvedTitle,
+                categories: categories,
+                url: url,
+                wordCount: max(HTMLText.wordCount(of: contentText), HTMLText.wordCount(of: summaryText))
+            )
         )
     }
 

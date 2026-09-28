@@ -3,7 +3,15 @@ import Storage
 
 /// Rendert einen Artikel als ruhige, lesbare HTML-Seite mit Systemschrift und Dark Mode.
 enum ArticleHTML {
-    static func render(_ article: Article, source: Source, siblings: [ArticleItem] = []) -> String {
+    /// „Kurz gesagt“ oben im Artikel.
+    enum Summary: Equatable {
+        case none
+        /// Wird gerade erzeugt – mit dem bisherigen Text oder, solange noch keiner da ist, einer Ladeanimation.
+        case pending(String?)
+        case text(String)
+    }
+
+    static func render(_ article: Article, source: Source, siblings: [ArticleItem] = [], summary: Summary = .none) -> String {
         let date = article.publishedAt.formatted(date: .long, time: .shortened)
         let byline = [article.author, date].compactMap { $0 }.map(escape).joined(separator: " · ")
         let body = article.readableContent ?? article.excerpt.map { "<p>\(escape($0))</p>" } ?? ""
@@ -37,6 +45,7 @@ enum ArticleHTML {
           <h1>\(escape(article.title))</h1>
           <p class="byline">\(byline)</p>
         </header>
+        \(summaryBlock(summary))
         <article>\(body)</article>
         \(fallback)
         \(related)
@@ -44,6 +53,33 @@ enum ArticleHTML {
         </html>
         """
     }
+
+    private static func summaryBlock(_ summary: Summary) -> String {
+        let text: String
+        let isPending: Bool
+        switch summary {
+        case .none: return ""
+        case .pending(nil): (text, isPending) = ("<span class=\"line\"></span><span class=\"line\"></span><span class=\"line short\"></span>", true)
+        case .pending(let partial?): (text, isPending) = (escape(partial), false)
+        case .text(let summary): (text, isPending) = (escape(summary), false)
+        }
+        return """
+            <section id="summary" class="summary\(isPending ? " pending" : "")">
+              <p class="summary-label">\(escape(String(localized: "Kurz gesagt")))</p>
+              <p id="summary-text">\(text)</p>
+              <p class="summary-note">\(escape(String(localized: "Automatisch erstellt · kann Fehler enthalten")))</p>
+            </section>
+            """
+    }
+
+    /// Aktualisiert den Text von „Kurz gesagt“ ohne Neuladen der Seite (läuft in der App-eigenen JavaScript-Welt).
+    static let updateSummaryScript = """
+        const block = document.getElementById('summary');
+        const text = document.getElementById('summary-text');
+        if (block && text) { text.textContent = summary; block.classList.remove('pending'); }
+        """
+
+    static let removeSummaryScript = "document.getElementById('summary')?.remove();"
 
     private static func relatedItem(_ item: ArticleItem) -> String {
         let label = "<span class=\"source\">\(escape(item.source.title))</span> \(escape(item.article.title))"
@@ -86,6 +122,16 @@ enum ArticleHTML {
     pre { overflow-x: auto; padding: 12px; border-radius: 8px; background: rgba(127,127,127,0.12); }
     table { border-collapse: collapse; display: block; overflow-x: auto; }
     td, th { border: 1px solid rgba(127,127,127,0.3); padding: 4px 8px; }
+    .summary { background: rgba(59,111,143,0.08); border-radius: 14px; padding: 14px 16px; margin: 0 0 1.6em; }
+    @media (prefers-color-scheme: dark) { .summary { background: rgba(127,179,213,0.12); } }
+    .summary-label { color: var(--accent); font-weight: 600; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 0.4em; }
+    #summary-text { margin: 0; line-height: 1.5; }
+    .summary-note { color: var(--muted); font-size: 0.75em; margin: 0.6em 0 0; }
+    .summary .line { display: block; height: 0.8em; margin: 0.45em 0; border-radius: 4px;
+      background: linear-gradient(90deg, rgba(127,127,127,0.12), rgba(127,127,127,0.28), rgba(127,127,127,0.12));
+      background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; }
+    .summary .line.short { width: 60%; }
+    @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
     .hint { color: var(--muted); font-size: 0.9em; font-style: italic; margin-top: 2em; }
     .related { margin-top: 2.5em; border-top: 1px solid rgba(127,127,127,0.25); padding-top: 1em; }
     .related h2 { font-size: 0.95em; color: var(--muted); margin: 0 0 0.6em; }

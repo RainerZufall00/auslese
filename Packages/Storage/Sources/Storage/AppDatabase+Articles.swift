@@ -18,6 +18,16 @@ extension AppDatabase {
                     .filter(sameIdentity)
                     .isEmpty(db)
                 if isDuplicate { continue }
+                // Derselbe kurze Titel immer wieder („tagesschau in 100 Sekunden“, „Presseschau“): eine Sendung, kein Artikel.
+                if article.wordCount < Article.nonArticleMaxWords {
+                    let sameTitle = Article
+                        .filter(Article.Columns.sourceID == article.sourceID)
+                        .filter(Article.Columns.title.lowercased == article.title.lowercased())
+                    if try !sameTitle.isEmpty(db) {
+                        article.isNonArticle = true
+                        _ = try sameTitle.updateAll(db, Article.Columns.isNonArticle.set(to: true))
+                    }
+                }
                 try article.insert(db)
                 inserted.append(article)
             }
@@ -99,12 +109,13 @@ extension AppDatabase {
         }
     }
 
-    /// Alle Artikel, deren Lebensdauer noch nicht abgelaufen ist. Werbung kommt nie ins Briefing.
+    /// Alle Artikel, deren Lebensdauer noch nicht abgelaufen ist. Werbung, Sendungen und Übersichten kommen nie ins Briefing.
     public func briefingCandidates(now: Date = .now) async throws -> [ArticleItem] {
         try await writer.read { db in
             try Article
                 .filter(Article.Columns.expiresAt > now)
                 .filter(Article.Columns.isSponsored == false)
+                .filter(Article.Columns.isNonArticle == false)
                 .including(required: Article.source)
                 .order(Article.Columns.publishedAt.desc)
                 .asRequest(of: ArticleItem.self)
@@ -140,6 +151,15 @@ extension AppDatabase {
                 .filter(ids: articleIDs)
                 .filter(Article.Columns.readAt == nil)
                 .updateAll(db, Article.Columns.readAt.set(to: date))
+        }
+    }
+
+    /// Speichert eine Zusammenfassung – oder `nil`, wenn es nicht geklappt hat (dann wird es nicht erneut versucht).
+    public func saveSummary(articleID: Int64, summary: String?, at date: Date = .now) async throws {
+        try await writer.write { db in
+            _ = try Article.filter(id: articleID).updateAll(db,
+                Column("summary").set(to: summary),
+                Column("summaryAttemptedAt").set(to: date))
         }
     }
 

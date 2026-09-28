@@ -25,6 +25,15 @@ struct ReaderView: View {
     /// die Tasks des Readers beim Wechsel zum nächsten Artikel teils sofort ab, ohne sie neu zu starten –
     /// dann bliebe es bei der Ladeanzeige. Die Arbeit endet erst, wenn der Reader wirklich verschwindet.
     @State private var work = ReaderWork()
+    @State private var summaryState = SummaryState.idle
+
+    /// „Kurz gesagt“ während der Reader offen ist.
+    private enum SummaryState: Equatable {
+        case idle
+        case streaming(String?)
+        case done(String)
+        case failed
+    }
 
     /// Spätestens dann soll der Artikel lesbar sein, notfalls ohne WebView.
     private static let renderTimeout: Duration = .seconds(8)
@@ -128,6 +137,38 @@ struct ReaderView: View {
             await model.loadFullTextIfNeeded(item.article)
             isLoadingFullText = false
         }
+
+        // Erst danach zusammenfassen: Mit dem Volltext wird die Zusammenfassung besser.
+        await summarize()
+    }
+
+    /// Streamt „Kurz gesagt“ in die bereits angezeigte Seite, ohne sie neu zu laden.
+    private func summarize() async {
+        guard summaryState == .idle, let item, let stream = model.streamSummary(for: item) else { return }
+        summaryState = .streaming(nil)
+        var latest: String?
+        do {
+            for try await partial in stream {
+                latest = partial
+                summaryState = .streaming(partial)
+                _ = try? await page?.callJavaScript(ArticleHTML.updateSummaryScript, arguments: ["summary": partial], contentWorld: .defaultClient)
+            }
+            if let latest { summaryState = .done(latest) } else { throw CancellationError() }
+        } catch {
+            // Kein Fehlerhinweis: Dann gibt es eben nur den Artikel.
+            summaryState = .failed
+            _ = try? await page?.callJavaScript(ArticleHTML.removeSummaryScript, contentWorld: .defaultClient)
+        }
+    }
+
+    private func summaryBlock(for item: ArticleItem) -> ArticleHTML.Summary {
+        if let summary = item.article.summary { return .text(summary) }
+        switch summaryState {
+        case .streaming(let partial): return .pending(partial)
+        case .done(let summary): return .text(summary)
+        case .failed: return .none
+        case .idle: return model.summaryInput(for: item) == nil ? .none : .pending(nil)
+        }
     }
 
     private func renderKey(for item: ArticleItem) -> RenderKey {
@@ -137,7 +178,7 @@ struct ReaderView: View {
     private func render(_ item: ArticleItem) {
         guard let page else { return }
         let baseURL = item.article.url ?? item.source.siteURL ?? URL(string: "about:blank")!
-        let events = page.load(html: ArticleHTML.render(item.article, source: item.source, siblings: siblings), baseURL: baseURL)
+        let events = page.load(html: ArticleHTML.render(item.article, source: item.source, siblings: siblings, summary: summaryBlock(for: item)), baseURL: baseURL)
         renderedKey = renderKey(for: item)
         renderGeneration += 1
         let generation = renderGeneration

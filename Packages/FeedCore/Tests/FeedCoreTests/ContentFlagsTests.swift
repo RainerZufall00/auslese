@@ -51,13 +51,37 @@ struct ContentFlagsTests {
         #expect(!ContentFlags.detect(title: title).isPaywalled)
     }
 
+    /// Echte Beispiele: ZDFheute-Ticker, tagesschau-Sendungen, ZDF-Videoübersicht.
+    @Test(arguments: [
+        ("Schlagzeilen", "https://www.zdfheute.de/newsticker/schlagzeilen-100.html", 9),
+        ("tagesthemen", "https://www.tagesschau.de/tagesthemen/tt-12884.html", 3),
+        ("tagesschau in 100 Sekunden", "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1656722.html", 6),
+        ("Aktuelle Sendungs-Videos", "https://www.zdfheute.de/thema/video-150.html", 17),
+        ("Aktuelle Pressemitteilungen des ZDF", "https://presseportal.zdf.de/pressemitteilungen/", 4),
+    ])
+    func detectsNonArticles(title: String, url: String, words: Int) {
+        #expect(ContentFlags.detect(title: title, url: URL(string: url), wordCount: words).isNonArticle)
+    }
+
+    @Test func keepsShortNewsAndLongTexts() {
+        // Normale Meldung mit kurzem Teaser bleibt ein Artikel …
+        #expect(!ContentFlags.detect(title: "Spahn verzichtet auf Sitz im Haushaltsausschuss",
+                                     url: URL(string: "https://www.tagesschau.de/inland/spahn-100.html"), wordCount: 12).isNonArticle)
+        // … ebenso ein Video mit ausführlichem Text – und ohne Wortzahl wird gar nicht geprüft.
+        #expect(!ContentFlags.detect(title: "Klimawandel", url: URL(string: "https://x.example/video-1"), wordCount: 250).isNonArticle)
+        #expect(!ContentFlags.detect(title: "Schlagzeilen").isNonArticle)
+        // Reine Überschriften sind bei ZEIT und ORF normal; Blog-Slugs direkt unter der Domain auch.
+        #expect(!ContentFlags.detect(title: "Biontech schließt mehrere Standorte", url: URL(string: "https://orf.at/stories/3443496/"), wordCount: 0).isNonArticle)
+        #expect(!ContentFlags.detect(title: "Warum ich Nextcloud verlasse", url: URL(string: "https://blog.example/warum-ich-nextcloud-verlasse/"), wordCount: 20).isNonArticle)
+    }
+
     @Test func parserSetsFlags() throws {
         let rss = """
         <?xml version="1.0"?>
         <rss version="2.0"><channel><title>T</title>
         <item><title>Anzeige: Günstiger Fernseher</title><link>https://x.example/1</link></item>
         <item><title>heise+ | Großer Test</title><link>https://x.example/2</link></item>
-        <item><title>Normale Meldung</title><link>https://x.example/3</link><category>Politik</category></item>
+        <item><title>Normale Meldung aus Berlin</title><link>https://x.example/3</link><category>Politik</category></item>
         </channel></rss>
         """
         let items = try FeedParser.parse(Data(rss.utf8), feedURL: URL(string: "https://x.example/feed")!).items

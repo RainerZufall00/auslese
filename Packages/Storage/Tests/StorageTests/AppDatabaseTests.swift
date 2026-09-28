@@ -23,7 +23,7 @@ struct AppDatabaseTests {
         _ source: Source,
         guid: String,
         url: String? = nil,
-        title: String = "Titel",
+        title: String? = nil,
         excerpt: String? = nil,
         publishedAt: Date? = nil,
         expiresIn: TimeInterval = 3600
@@ -33,7 +33,7 @@ struct AppDatabaseTests {
             sourceID: source.id!,
             guid: guid,
             url: url.flatMap(URL.init(string:)),
-            title: title,
+            title: title ?? "Artikel \(guid)",
             excerpt: excerpt,
             publishedAt: published,
             fetchedAt: now,

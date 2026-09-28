@@ -42,6 +42,15 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Toggle("„Kurz gesagt“ im Artikel", isOn: $model.summariesEnabled)
+                        .disabled(!model.summarizer.status.isAvailable)
+                } header: {
+                    Text("Zusammenfassungen")
+                } footer: {
+                    Text(summaryFooter)
+                }
+
+                Section {
                     Toggle("In iCloud sichern", isOn: $model.isBackupEnabled)
                     if model.isBackupEnabled {
                         Button("Jetzt sichern") {
@@ -137,6 +146,19 @@ struct SettingsView: View {
                     Button("Fertig", systemImage: "checkmark") { dismiss() }
                 }
             }
+        }
+    }
+
+    private var summaryFooter: String {
+        switch model.summarizer.status {
+        case .available:
+            String(localized: "Oben im Artikel erscheinen zwei, drei Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät.")
+        case .appleIntelligenceNotEnabled:
+            String(localized: "Dafür muss Apple Intelligence in den Systemeinstellungen eingeschaltet sein.")
+        case .modelNotReady:
+            String(localized: "Apple Intelligence lädt das Sprachmodell noch – danach geht es los.")
+        case .deviceNotEligible, .unavailable:
+            String(localized: "Dieses Gerät unterstützt Apple Intelligence nicht.")
         }
     }
 }
