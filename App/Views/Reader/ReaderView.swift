@@ -231,14 +231,7 @@ private struct TextFallbackView: View {
     }
 
     private var bodyText: String {
-        let html = item.article.readableContent ?? item.article.excerpt ?? ""
-        // Absätze erhalten, bevor die Tags verschwinden.
-        let withBreaks = html.replacing(/(?i)<\/(p|h[1-6]|li|blockquote)>|<br\s*\/?>/, with: "\n\n")
-        return withBreaks
-            .components(separatedBy: "\n\n")
-            .map(HTMLText.plainText)
-            .filter { !$0.isEmpty }
-            .joined(separator: "\n\n")
+        HTMLText.paragraphs(from: item.article.readableContent ?? item.article.excerpt ?? "").joined(separator: "\n\n")
     }
 }
 

@@ -181,6 +181,9 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 1. **Ohne KI**: Datenbank, LocalProvider, Onboarding mit Katalog und Feed-Discovery, Feed-Liste und Reader, chronologisches Briefing mit Quellen-Limit, Velocity aus Posting-Frequenz, Überblick-Bereich, Hygiene über einfache Zähler, Interaction-Logging.
 2. **Embeddings**: Clustering, Interessenprofil, Ranking-Formel, Vielfalt-Regel, „Warum sehe ich das?“.
 3. **Lokales LLM**: Cluster-Zusammenfassungen, nächtliche Vorbereitung per `BGProcessingTask`, optional Velocity-Klassifizierung. Fallback ohne Apple Intelligence: nur Überschriften.
+   - Entschieden: Zusammenfassungen immer auf Deutsch (auch bei englischen Artikeln), 2–3 Sätze Fließtext, im Reader automatisch oben („Kurz gesagt“), Hinweis „Automatisch erstellt · kann Fehler enthalten“, abschaltbar.
+   - Nur `SystemLanguageModel` on-device mit `guardrails: .permissiveContentTransformations`; kein Private Cloud Compute. Teaser unter 120 Wörtern und Bezahlartikel ohne Volltext werden nicht zusammengefasst.
+   - Schritt 0 (Messung): Debug-Builds → Einstellungen → Entwicklung → „KI-Test“ (Vordergrund, App im Hintergrund, `BGProcessingTask`). Im Simulator meldet das Modell „verfügbar“, jede Anfrage scheitert aber – nur auf echten Geräten messen.
 4. **Feintuning**: Gewichte, Signal-Vergessen, Entdeckungs-Slots, Widget-Feinschliff, CloudKit-Sync, optional FreshRSS/Miniflux-Provider.
 
 ## Konventionen

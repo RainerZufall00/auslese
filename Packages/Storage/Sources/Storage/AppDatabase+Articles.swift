@@ -76,6 +76,19 @@ extension AppDatabase {
         }
     }
 
+    /// Die neuesten Artikel mit mindestens so vielen Wörtern – z. B. für Tests der Zusammenfassung.
+    public func recentArticles(minWordCount: Int, limit: Int) async throws -> [ArticleItem] {
+        try await writer.read { db in
+            try Article
+                .filter(Column("wordCount") >= minWordCount || Column("fullContent") != nil)
+                .including(required: Article.source)
+                .order(Article.Columns.publishedAt.desc)
+                .limit(limit)
+                .asRequest(of: ArticleItem.self)
+                .fetchAll(db)
+        }
+    }
+
     public func observeArticle(id: Int64) -> DatabaseObservation<ArticleItem?> {
         observe { db in
             try Article

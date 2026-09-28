@@ -1,0 +1,41 @@
+import Foundation
+import Testing
+@testable import Intelligence
+
+struct SummaryInputTests {
+    private func words(_ count: Int, prefix: String = "Wort") -> String {
+        (1...count).map { "\(prefix)\($0)" }.joined(separator: " ") + "."
+    }
+
+    @Test func skipsTeasers() {
+        #expect(SummaryInput.make(title: "Kurz", paragraphs: [words(60), words(40)]) == nil)
+        #expect(SummaryInput.make(title: "Lang genug", paragraphs: [words(80), words(60)]) != nil)
+    }
+
+    @Test func dropsEmptyParagraphsAndTrims() throws {
+        let input = try #require(SummaryInput.make(title: "  Titel ", paragraphs: ["  ", " \(words(130)) ", ""]))
+        #expect(input.title == "Titel")
+        #expect(input.paragraphs.count == 1)
+        #expect(input.paragraphs[0].hasPrefix("Wort1 "))
+    }
+
+    @Test func keepsLeadingParagraphsWithinBudget() throws {
+        let paragraphs = (1...10).map { words(40, prefix: "A\($0)x") }
+        let input = try #require(SummaryInput.make(title: "T", paragraphs: paragraphs, characterBudget: 1_000))
+        #expect(input.characterCount <= 1_000)
+        #expect(input.paragraphs.first == paragraphs.first) // Der Anfang bleibt immer erhalten.
+        #expect(input.paragraphs == Array(paragraphs.prefix(input.paragraphs.count)))
+    }
+
+    @Test func cutsAnOverlongFirstParagraphAtASentence() {
+        let text = "Erster Satz ist hier. " + String(repeating: "Noch ein Satz mit Inhalt. ", count: 20)
+        let cut = SummaryInput.cut(text, to: 120)
+        #expect(cut.count <= 120)
+        #expect(cut.hasSuffix("."))
+    }
+
+    @Test func promptContainsTitleAndText() {
+        let input = SummaryInput(title: "Wahl in Berlin", paragraphs: ["Absatz eins.", "Absatz zwei."])
+        #expect(input.prompt == "Titel: Wahl in Berlin\n\nArtikel:\nAbsatz eins.\n\nAbsatz zwei.")
+    }
+}

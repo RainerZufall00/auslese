@@ -1,0 +1,109 @@
+#if DEBUG
+import Intelligence
+import SwiftUI
+
+/// Testseite für Phase 3, Schritt 0 – erreichbar über Einstellungen → Entwicklung.
+struct ModelProbeView: View {
+    @Environment(ModelProbe.self) private var probe
+    @State private var message: String?
+
+    var body: some View {
+        List {
+            Section("Modell") {
+                LabeledContent("Status", value: probe.statusText)
+                LabeledContent("Kontextfenster", value: "\(probe.summarizer.contextSize) Tokens")
+                LabeledContent("Deutsch", value: probe.summarizer.supportsGerman ? "unterstützt" : "nicht unterstützt")
+            }
+
+            Section {
+                Button("10 Artikel zusammenfassen", systemImage: "text.badge.star") {
+                    Task { await probe.run(.foreground, count: 10) }
+                }
+                Button("Mit App im Hintergrund (5 Artikel)", systemImage: "moon") {
+                    probe.runWithAppInBackground()
+                    message = "Startet in 8 Sekunden – jetzt die App verlassen und nach etwa einer Minute zurückkommen."
+                }
+                Button("BGProcessingTask einplanen", systemImage: "clock.arrow.circlepath") {
+                    do {
+                        try probe.scheduleProcessingTask()
+                        message = "Eingeplant. iOS startet ihn frühestens in einer Minute, meist erst, wenn das iPhone ruht und lädt."
+                    } catch {
+                        message = "Einplanen fehlgeschlagen: \(error.localizedDescription)"
+                    }
+                }
+            } header: {
+                Text("Test")
+            } footer: {
+                VStack(alignment: .leading, spacing: 6) {
+                    if let message { Text(message).foregroundStyle(.primary) }
+                    Text("Sofort auslösen: In Xcode pausieren und in der Konsole eingeben:")
+                    Text(verbatim: "e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWithIdentifier:@\"\(ModelProbe.taskIdentifier)\"]")
+                        .font(.caption.monospaced())
+                        .textSelection(.enabled)
+                }
+            }
+            .disabled(probe.isRunning || !probe.summarizer.status.isAvailable)
+
+            if probe.isRunning {
+                Section("Läuft – \(probe.progress.done) von \(probe.progress.total)") {
+                    ProgressView(value: Double(probe.progress.done), total: Double(max(probe.progress.total, 1)))
+                    if !probe.liveText.isEmpty {
+                        Text(probe.liveText).font(.callout)
+                    }
+                }
+            }
+
+            ForEach(probe.runs) { run in
+                Section {
+                    Text(ModelProbe.statistics(for: run)).font(.subheadline.weight(.semibold))
+                    if let note = run.note {
+                        Text(note).font(.footnote).foregroundStyle(.orange)
+                    }
+                    ForEach(run.results) { result in
+                        ResultRow(result: result)
+                    }
+                } header: {
+                    Text("\(run.mode.title) · \(run.startedAt.formatted(date: .abbreviated, time: .shortened))")
+                }
+            }
+        }
+        .navigationTitle("KI-Test")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                ShareLink(item: probe.report)
+            }
+            ToolbarItem(placement: .secondaryAction) {
+                Button("Ergebnisse löschen", systemImage: "trash", role: .destructive) { probe.clear() }
+            }
+        }
+    }
+}
+
+private struct ResultRow: View {
+    let result: ModelProbe.Result
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("\(result.source) · \(result.title)")
+                .font(.footnote.weight(.semibold))
+                .lineLimit(2)
+            Text(metrics)
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
+            if let failure = result.failure {
+                Text(failure).font(.callout).foregroundStyle(.red)
+            } else if let summary = result.summary {
+                Text(summary).font(.callout)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private var metrics: String {
+        let size = result.inputTokens.map { "\($0) Tokens" } ?? "\(result.inputCharacters) Zeichen"
+        let first = result.timeToFirstText.map { String(format: "%.1f s", $0) } ?? "–"
+        let background = result.wasInBackground ? " · Hintergrund" : ""
+        return "\(size) · erstes Wort \(first) · fertig \(String(format: "%.1f s", result.totalTime))\(background)"
+    }
+}
+#endif

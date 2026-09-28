@@ -104,6 +104,11 @@ struct FeedParserTests {
 }
 
 struct HTMLTextTests {
+    @Test func splitsHTMLIntoParagraphs() {
+        let html = "<h2>Überblick</h2><p>Erster <b>Absatz</b>.</p><p>Zweiter&nbsp;Absatz.<br>Neue Zeile</p><p> </p>"
+        #expect(HTMLText.paragraphs(from: html) == ["Überblick", "Erster Absatz.", "Zweiter Absatz.", "Neue Zeile"])
+    }
+
     @Test func stripsTagsAndDecodesEntities() {
         let html = "<p>Caf&eacute; &amp; K&#252;che&#x21;</p><style>p{}</style><br/>Ende&nbsp;hier"
         #expect(HTMLText.plainText(from: html) == "Café & Küche! Ende hier")

@@ -22,6 +22,14 @@ public enum HTMLText {
         return collapseWhitespace(decodeEntities(text))
     }
 
+    /// Absätze als reiner Text – für Zusammenfassungen und die native Notfall-Darstellung.
+    public static func paragraphs(from html: String) -> [String] {
+        html.replacing(/(?i)<\/(p|h[1-6]|li|blockquote|figcaption|div)>|<br\s*\/?>/, with: "\n\n")
+            .components(separatedBy: "\n\n")
+            .map { plainText(from: $0).replacing(/\s([.,;:!?])/) { $0.output.1 } }
+            .filter { !$0.isEmpty }
+    }
+
     public static func excerpt(from html: String, maxLength: Int = 400) -> String {
         truncate(plainText(from: html), to: maxLength)
     }

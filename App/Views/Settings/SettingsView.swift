@@ -83,6 +83,12 @@ struct SettingsView: View {
                         : "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt keine Cookies.")
                 }
 
+                #if DEBUG
+                Section("Entwicklung") {
+                    NavigationLink("KI-Test", destination: ModelProbeView())
+                }
+                #endif
+
                 Section {
                     LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "–")
                 } footer: {
