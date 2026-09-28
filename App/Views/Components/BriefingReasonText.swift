@@ -13,7 +13,7 @@ extension BriefingReason {
     func text(sourceTitle: String) -> Text {
         switch self {
         case .sourcesReporting(let count): Text("\(count) Quellen berichten")
-        case .overview: Text("Aktuell bei \(sourceTitle), einer deiner Überblicksquellen")
+        case .overview: Text("Aus deinen Überblicksquellen")
         case .matchesInterest(let interest): Text("Passt zu \(interest)")
         case .matchesReading: Text("Ähnlich zu dem, was du liest")
         case .frequentlyRead: Text("Du liest \(sourceTitle) oft")

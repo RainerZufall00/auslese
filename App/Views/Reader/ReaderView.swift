@@ -21,6 +21,10 @@ struct ReaderView: View {
     /// Die WebView hat nicht rechtzeitig gerendert – dann zeigt der Reader den Text nativ.
     @State private var usesTextFallback = false
     @State private var renderGeneration = 0
+    /// Laden und Beobachten laufen unabhängig von `.task`: In der zusammengeklappten Split-View bricht SwiftUI
+    /// die Tasks des Readers beim Wechsel zum nächsten Artikel teils sofort ab, ohne sie neu zu starten –
+    /// dann bliebe es bei der Ladeanzeige. Die Arbeit endet erst, wenn der Reader wirklich verschwindet.
+    @State private var work = ReaderWork()
 
     /// Spätestens dann soll der Artikel lesbar sein, notfalls ohne WebView.
     private static let renderTimeout: Duration = .seconds(8)
@@ -55,20 +59,6 @@ struct ReaderView: View {
                 ProgressView()
             }
         }
-        .task(id: page == nil) {
-            // WebKit beendet Web-Prozesse bei Speicherdruck oder im Hintergrund; danach bliebe die Ansicht leer.
-            guard let page else { return }
-            while !Task.isCancelled {
-                do {
-                    for try await _ in page.navigations {}
-                    try? await Task.sleep(for: .seconds(1))
-                } catch WebPage.NavigationError.webContentProcessTerminated {
-                    if let item { render(item) }
-                } catch {
-                    try? await Task.sleep(for: .seconds(1))
-                }
-            }
-        }
         .overlay(alignment: .bottom) {
             if isLoadingFullText {
                 Label("Volltext wird geladen …", systemImage: "doc.text.magnifyingglass")
@@ -83,19 +73,21 @@ struct ReaderView: View {
         .animation(.easeInOut(duration: 0.2), value: isLoadingFullText)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
-        .task {
-            do {
-                for try await item in model.database.observeArticle(id: articleID) {
-                    let isFirst = self.item == nil
-                    self.item = item
-                    guard let item else { continue }
-                    if isFirst {
-                        await start(with: item)
-                    } else if renderKey(for: item) != renderedKey {
-                        render(item)
+        .onAppear {
+            work.startOnce {
+                do {
+                    for try await item in model.database.observeArticle(id: articleID) {
+                        let isFirst = self.item == nil
+                        self.item = item
+                        guard let item else { continue }
+                        if isFirst {
+                            await start(with: item)
+                        } else if renderKey(for: item) != renderedKey {
+                            render(item)
+                        }
                     }
-                }
-            } catch {}
+                } catch {}
+            }
         }
         .onDisappear {
             guard let article = item?.article else { return }
@@ -112,6 +104,19 @@ struct ReaderView: View {
         configuration.defaultNavigationPreferences.allowsContentJavaScript = false
         let page = WebPage(configuration: configuration, navigationDecider: ExternalLinkDecider(open: { openURL($0) }))
         self.page = page
+        work.add {
+            // WebKit beendet Web-Prozesse bei Speicherdruck oder im Hintergrund; danach bliebe die Ansicht leer.
+            while !Task.isCancelled {
+                do {
+                    for try await _ in page.navigations {}
+                    try? await Task.sleep(for: .seconds(1))
+                } catch WebPage.NavigationError.webContentProcessTerminated {
+                    if let item = self.item { render(item) }
+                } catch {
+                    try? await Task.sleep(for: .seconds(1))
+                }
+            }
+        }
         siblings = await model.clusterSiblings(of: item.article)
         render(item)
         openedAt = .now
@@ -174,6 +179,29 @@ struct ReaderView: View {
                 }
             }
         }
+    }
+}
+
+/// Hält die Arbeit eines Readers am Leben, solange es ihn gibt (`@State` lebt so lange wie die Ansicht),
+/// und bricht sie ab, wenn er verschwindet.
+private final class ReaderWork {
+    private var tasks: [Task<Void, Never>] = []
+    private var started = false
+
+    @MainActor
+    func startOnce(_ operation: @escaping @MainActor () async -> Void) {
+        guard !started else { return }
+        started = true
+        add(operation)
+    }
+
+    @MainActor
+    func add(_ operation: @escaping @MainActor () async -> Void) {
+        tasks.append(Task { @MainActor in await operation() })
+    }
+
+    deinit {
+        tasks.forEach { $0.cancel() }
     }
 }
 
