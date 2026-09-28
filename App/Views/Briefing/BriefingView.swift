@@ -4,6 +4,7 @@ import SwiftUI
 /// Das tägliche, begrenzte Briefing. Kein Ungelesen-Zähler – was nicht ins Limit passt, landet gebündelt in „Weitere“.
 struct BriefingView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.appDesign) private var design
     @Binding var selection: Int64?
     @State private var briefing: Briefing?
     @State private var suggestions: [HygieneSuggestionItem] = []
@@ -14,12 +15,31 @@ struct BriefingView: View {
     var body: some View {
         List(selection: $selection) {
             if let briefing {
+                if design == .vivid, !briefing.isEmpty {
+                    GreetingCard(generatedAt: briefing.generatedAt, isRefreshing: model.isRefreshing)
+                        .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                }
+
                 if !briefing.topStories.isEmpty {
                     Section {
-                        rows(briefing.topStories, style: .prominent, showsReason: true)
+                        if design == .vivid {
+                            TopStoryCarousel(
+                                items: briefing.topStories,
+                                related: related(to:),
+                                open: { selection = $0 },
+                                appeared: { model.noteImpression(of: $0.article) }
+                            )
+                            .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 16, trailing: 0))
                             .listRowSeparator(.hidden)
-                            .listRowInsets(EdgeInsets(top: 16, leading: 30, bottom: 16, trailing: 30))
-                            .listRowBackground(TopStoryCard())
+                            .listRowBackground(Color.clear)
+                        } else {
+                            rows(briefing.topStories, style: .prominent, showsReason: true)
+                                .listRowSeparator(.hidden)
+                                .listRowInsets(EdgeInsets(top: 16, leading: 30, bottom: 16, trailing: 30))
+                                .listRowBackground(TopStoryCard())
+                        }
                     } header: {
                         BriefingSectionHeader(
                             title: "Das Wichtigste",
@@ -41,7 +61,14 @@ struct BriefingView: View {
 
                 if !briefing.forYou.isEmpty {
                     Section {
-                        rows(briefing.forYou, style: .regular, showsReason: true)
+                        if design == .vivid {
+                            rows(briefing.forYou, style: .regular, showsReason: true)
+                                .listRowSeparator(.hidden)
+                                .listRowInsets(EdgeInsets(top: 14, leading: 28, bottom: 14, trailing: 28))
+                                .listRowBackground(VividRowCard())
+                        } else {
+                            rows(briefing.forYou, style: .regular, showsReason: true)
+                        }
                     } header: {
                         BriefingSectionHeader(
                             title: "Für dich",
@@ -70,7 +97,7 @@ struct BriefingView: View {
         }
         .listStyle(.plain)
         .navigationTitle("Briefing")
-        .navigationSubtitle(subtitle)
+        .modifier(BriefingTitleStyle(design: design, subtitle: subtitle))
         .refreshable { await model.refresh() }
         .overlay { emptyState }
         .task {
@@ -193,18 +220,32 @@ struct BriefingView: View {
 
 /// Abschnittsüberschrift mit Symbol und einer Zeile Erklärung – damit die Bereiche klar unterscheidbar sind.
 private struct BriefingSectionHeader: View {
+    @Environment(\.appDesign) private var design
     let title: LocalizedStringKey
     var subtitle: LocalizedStringKey?
     let systemImage: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Label {
-                Text(title).foregroundStyle(Color.primary)
-            } icon: {
-                Image(systemName: systemImage).foregroundStyle(.tint)
+            if design == .vivid {
+                HStack(spacing: 10) {
+                    Image(systemName: systemImage)
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 32, height: 32)
+                        .background(Vivid.gradient, in: .circle)
+                    Text(title)
+                        .font(.title2.weight(.heavy))
+                        .foregroundStyle(Color.primary)
+                }
+            } else {
+                Label {
+                    Text(title).foregroundStyle(Color.primary)
+                } icon: {
+                    Image(systemName: systemImage).foregroundStyle(.tint)
+                }
+                .font(.title3.weight(.bold))
             }
-            .font(.title3.weight(.bold))
             if let subtitle {
                 Text(subtitle)
                     .font(.footnote)
@@ -224,5 +265,19 @@ private struct TopStoryCard: View {
             .fill(.tint.opacity(0.08))
             .padding(.horizontal, 14)
             .padding(.vertical, 6)
+    }
+}
+
+/// Ruhig: großer Titel mit Datum. Lebendig: kleiner Titel – die Begrüßungskarte übernimmt.
+private struct BriefingTitleStyle: ViewModifier {
+    let design: AppDesign
+    let subtitle: Text
+
+    func body(content: Content) -> some View {
+        if design == .vivid {
+            content.navigationBarTitleDisplayMode(.inline)
+        } else {
+            content.navigationSubtitle(subtitle)
+        }
     }
 }

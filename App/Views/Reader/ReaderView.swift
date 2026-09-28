@@ -8,6 +8,7 @@ struct ReaderView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @Environment(ModelProbe.self) private var probe
+    @Environment(\.appDesign) private var design
     let articleID: Int64
 
     @State private var item: ArticleItem?
@@ -230,7 +231,7 @@ struct ReaderView: View {
         if case .text = summary, !summaryLogged, item.article.summary != nil {
             logSummary(item, String(localized: "Gespeicherte Zusammenfassung"))
         }
-        let events = page.load(html: ArticleHTML.render(item.article, source: item.source, siblings: siblings, summary: summary), baseURL: baseURL)
+        let events = page.load(html: ArticleHTML.render(item.article, source: item.source, siblings: siblings, summary: summary, design: design), baseURL: baseURL)
         renderedKey = renderKey(for: item)
         renderGeneration += 1
         let generation = renderGeneration

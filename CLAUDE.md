@@ -197,6 +197,7 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 ## Offene Punkte
 
 - ~~App-Name~~ → „Auslese“ (Build-Setting `APP_DISPLAY_NAME`). Bundle-ID `app.auslese.Auslese`, Widget `app.auslese.Auslese.BriefingWidget`, App-Group `group.app.auslese.Auslese`, iCloud-Container `iCloud.app.auslese.Auslese`, URL-Schema `auslese`. Keine Markenanmeldung geplant.
+- Design: zwei Gestaltungen zum Vergleichen, umschaltbar unter Einstellungen → Darstellung – „Ruhig“ (Standard) und „Lebendig“ (Verlauf Orange/Pink/Violett, Begrüßung zur Tageszeit, „Das Wichtigste“ als Bildkarussell, Karten für „Für dich“, Quellenfarben, runde Schrift, eigenes App-Icon `AppIcon-Vivid` aus `Tools/make-vivid-icon.swift`). Entscheidung offen.
 - Ob Foundation Models im Hintergrund zuverlässig nutzbar ist (früh prototypen)
 - ~~Qualität deutscher Embeddings (`NLEmbedding` vs. `NLContextualEmbedding`)~~ → entschieden: `NLContextualEmbedding(script: .latin)`, Mean-Pooling, beim Vergleich um den Korpus-Mittelwert zentriert. Trennt Themen in deutschen Texten deutlich besser als `NLEmbedding` und bildet Deutsch/Englisch in einen Raum ab. Clustering zusätzlich über gemeinsame Schlüsselwörter und ein 36-h-Fenster (siehe `Clusterer`).
 - Modell-Assets lädt iOS bei Bedarf nach; im Simulator klappt das nicht (Sandbox) – dort läuft die App ohne Embeddings wie in Phase 1.

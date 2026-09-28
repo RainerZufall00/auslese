@@ -11,7 +11,7 @@ enum ArticleHTML {
         case text(String)
     }
 
-    static func render(_ article: Article, source: Source, siblings: [ArticleItem] = [], summary: Summary = .none) -> String {
+    static func render(_ article: Article, source: Source, siblings: [ArticleItem] = [], summary: Summary = .none, design: AppDesign = .calm) -> String {
         let date = article.publishedAt.formatted(date: .long, time: .shortened)
         let byline = [article.author, date].compactMap { $0 }.map(escape).joined(separator: " · ")
         let body = article.readableContent ?? article.excerpt.map { "<p>\(escape($0))</p>" } ?? ""
@@ -37,7 +37,7 @@ enum ArticleHTML {
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: http: data:; media-src https:; style-src 'unsafe-inline'; frame-src https:">
-        <style>\(css)</style>
+        <style>\(css)\(design == .vivid ? vividCSS : "")</style>
         </head>
         <body>
         <header>
@@ -94,6 +94,17 @@ enum ArticleHTML {
             .replacingOccurrences(of: ">", with: "&gt;")
             .replacingOccurrences(of: "\"", with: "&quot;")
     }
+
+    /// Lebendig: warmer Akzent, runde Überschriften, „Kurz gesagt“ mit Verlaufsrand.
+    private static let vividCSS = """
+    :root { --accent: #E8492A; }
+    @media (prefers-color-scheme: dark) { :root { --accent: #FF7A59; } }
+    h1, h2, h3, .source, .summary-label { font-family: ui-rounded, -apple-system, system-ui; }
+    h1 { font-weight: 800; }
+    .summary { background: linear-gradient(135deg, rgba(255,138,61,0.14), rgba(255,61,119,0.10), rgba(123,77,255,0.12));
+      border: 1px solid rgba(255,61,119,0.25); border-radius: 20px; }
+    blockquote { border-left-color: #FF3D77; }
+    """
 
     private static let css = """
     :root { color-scheme: light dark; --accent: #3B6F8F; --muted: #6b6b70; }

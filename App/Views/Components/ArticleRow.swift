@@ -4,6 +4,8 @@ import SwiftUI
 
 /// Eine Artikelzeile – ruhig, ohne Zähler oder Badges. Gelesenes tritt zurück.
 struct ArticleRow: View {
+    @Environment(\.appDesign) private var design
+
     enum Style {
         case prominent
         case regular
@@ -41,8 +43,12 @@ struct ArticleRow: View {
                     } icon: {
                         Image(systemName: reason.symbol).foregroundStyle(.tint)
                     }
+                    .labelStyle(.compact)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .padding(.horizontal, design == .vivid ? 10 : 0)
+                    .padding(.vertical, design == .vivid ? 4 : 0)
+                    .background(design == .vivid ? AnyShapeStyle(.tint.opacity(0.1)) : AnyShapeStyle(.clear), in: .capsule)
                     .padding(.top, 2)
                 }
                 if !related.isEmpty {
@@ -65,7 +71,7 @@ struct ArticleRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
 
             if style != .compact, let imageURL = article.imageURL {
-                Thumbnail(url: imageURL, size: style == .prominent ? 84 : 64)
+                Thumbnail(url: imageURL, size: style == .prominent ? 84 : (design == .vivid ? 76 : 64), cornerRadius: design == .vivid ? 16 : 10)
             }
         }
         .padding(.vertical, style == .prominent ? 6 : 2)
@@ -75,8 +81,17 @@ struct ArticleRow: View {
 
     private var meta: some View {
         HStack(spacing: 4) {
-            Text(source.title)
-                .fontWeight(.medium)
+            if design == .vivid {
+                Circle()
+                    .fill(Vivid.color(forSource: source.title))
+                    .frame(width: 7, height: 7)
+                Text(source.title)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Vivid.color(forSource: source.title))
+            } else {
+                Text(source.title)
+                    .fontWeight(.medium)
+            }
             Text("·")
             Text(article.publishedAt, format: .relative(presentation: .named))
             if article.isPaywalled && !source.hasSubscription {
@@ -204,6 +219,7 @@ struct FlowLayout: Layout {
 private struct Thumbnail: View {
     let url: URL
     let size: CGFloat
+    var cornerRadius: CGFloat = 10
 
     var body: some View {
         AsyncImage(url: url, transaction: Transaction(animation: .easeOut(duration: 0.2))) { phase in
@@ -214,7 +230,7 @@ private struct Thumbnail: View {
             }
         }
         .frame(width: size, height: size)
-        .clipShape(.rect(cornerRadius: 10))
+        .clipShape(.rect(cornerRadius: cornerRadius))
         .accessibilityHidden(true)
     }
 }

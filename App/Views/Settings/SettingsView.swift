@@ -34,6 +34,24 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Picker("Design", selection: $model.design) {
+                        ForEach(AppDesign.allCases) { design in
+                            Text(design.title).tag(design)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+                } header: {
+                    Text("Darstellung")
+                } footer: {
+                    Text("„Lebendig“ bringt Farbe, große Bildkarten und ein eigenes App-Icon. „Ruhig“ ist zurückhaltend und schlicht.")
+                }
+                .onChange(of: model.design) { _, design in
+                    Task { await applyIcon(for: design) }
+                }
+
+                Section {
                     Toggle("Bezahlartikel ausblenden", isOn: $model.configuration.hidePaywalled)
                 } header: {
                     Text("Inhalte")
@@ -160,5 +178,12 @@ struct SettingsView: View {
         case .deviceNotEligible, .unavailable:
             String(localized: "Dieses Gerät unterstützt Apple Intelligence nicht.")
         }
+    }
+
+    /// Das passende App-Icon zum Design. iOS bestätigt den Wechsel mit einem kurzen Hinweis.
+    private func applyIcon(for design: AppDesign) async {
+        let app = UIApplication.shared
+        guard app.supportsAlternateIcons, app.alternateIconName != design.iconName else { return }
+        try? await app.setAlternateIconName(design.iconName)
     }
 }

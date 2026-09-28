@@ -66,6 +66,11 @@ final class AppModel {
     var backupError: String?
     var backupTask: Task<Void, Never>?
 
+    /// Ruhige oder lebendige Gestaltung – zum Vergleichen umschaltbar.
+    var design: AppDesign {
+        didSet { defaults.set(design.rawValue, forKey: Keys.design) }
+    }
+
     /// „Kurz gesagt“ im Reader (Phase 3). Standardmäßig an, wenn Apple Intelligence verfügbar ist.
     var summariesEnabled: Bool {
         didSet { defaults.set(summariesEnabled, forKey: Keys.summaries) }
@@ -88,6 +93,7 @@ final class AppModel {
         self.backupStore = backupStore
         self.summarizer = summarizer
         self.summariesEnabled = defaults.object(forKey: Keys.summaries) as? Bool ?? true
+        self.design = defaults.string(forKey: Keys.design).flatMap(AppDesign.init(rawValue:)) ?? .calm
         self.isBackupEnabled = defaults.bool(forKey: Keys.backupEnabled)
         self.lastBackupAt = defaults.object(forKey: Keys.lastBackup) as? Date
         self.provider = LocalProvider(database: database, http: http)
@@ -125,6 +131,7 @@ final class AppModel {
 
     enum Keys {
         static let summaries = "summariesEnabled"
+        static let design = "design"
         static let backupEnabled = "isBackupEnabled"
         static let lastBackup = "lastBackupAt"
         static let onboarding = "hasCompletedOnboarding"
