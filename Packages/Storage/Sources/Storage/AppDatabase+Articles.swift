@@ -28,6 +28,7 @@ extension AppDatabase {
                         _ = try sameTitle.updateAll(db, Article.Columns.isNonArticle.set(to: true))
                     }
                 }
+                try Self.applySyncState(to: &article, db)
                 try article.insert(db)
                 inserted.append(article)
             }

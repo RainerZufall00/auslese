@@ -66,6 +66,22 @@ final class AppModel {
     var backupError: String?
     var backupTask: Task<Void, Never>?
 
+    // MARK: Abgleich zwischen Geräten (siehe AppModel+Sync)
+
+    /// Opt-in: Gemerktes und Gelesenes zwischen den eigenen Geräten abgleichen.
+    var isSyncEnabled: Bool {
+        didSet {
+            guard isSyncEnabled != oldValue else { return }
+            defaults.set(isSyncEnabled, forKey: Keys.syncEnabled)
+            Task { await applySyncSetting() }
+            scheduleBackup()
+        }
+    }
+    var lastSyncAt: Date?
+    var syncError: String?
+    let readingSync: ReadingSync
+    let syncEvents: AsyncStream<ReadingSync.Event>
+
     /// Ruhige oder lebendige Gestaltung – zum Vergleichen umschaltbar.
     var design: AppDesign {
         didSet { defaults.set(design.rawValue, forKey: Keys.design) }
@@ -96,6 +112,15 @@ final class AppModel {
         self.design = defaults.string(forKey: Keys.design).flatMap(AppDesign.init(rawValue:)) ?? .calm
         self.isBackupEnabled = defaults.bool(forKey: Keys.backupEnabled)
         self.lastBackupAt = defaults.object(forKey: Keys.lastBackup) as? Date
+        self.isSyncEnabled = defaults.bool(forKey: Keys.syncEnabled)
+        let (syncEvents, syncContinuation) = AsyncStream.makeStream(of: ReadingSync.Event.self)
+        self.syncEvents = syncEvents
+        self.readingSync = ReadingSync(
+            containerIdentifier: Self.iCloudContainer,
+            database: database,
+            stateURL: .applicationSupportDirectory.appending(path: "Sync/engine-state.json"),
+            onEvent: { syncContinuation.yield($0) }
+        )
         self.provider = LocalProvider(database: database, http: http)
         self.discovery = FeedDiscovery(http: http)
         self.extractor = ArticleExtractor(http: http)
@@ -134,6 +159,7 @@ final class AppModel {
         static let design = "design"
         static let backupEnabled = "isBackupEnabled"
         static let lastBackup = "lastBackupAt"
+        static let syncEnabled = "isSyncEnabled"
         static let onboarding = "hasCompletedOnboarding"
         static let interests = "selectedInterests"
         static let region = "selectedRegion"
@@ -258,7 +284,8 @@ final class AppModel {
         return catalog.interests.first { $0.id == id }?.symbol ?? "square.grid.2x2"
     }
 
-    func completeOnboarding(interests: Set<String>, region: String?, sources: [Catalog.CatalogSource], backup: Bool = false) async {
+    /// - Parameter iCloud: Backup und Abgleich zwischen Geräten gleich einschalten.
+    func completeOnboarding(interests: Set<String>, region: String?, sources: [Catalog.CatalogSource], iCloud: Bool = false) async {
         for source in sources {
             _ = try? await provider.subscribe(to: source.feedURL, title: source.title, role: source.role)
         }
@@ -267,7 +294,10 @@ final class AppModel {
         selectedRegion = region
         defaults.set(region, forKey: Keys.region)
         hasCompletedOnboarding = true
-        if backup, !isBackupEnabled {
+        if iCloud {
+            isSyncEnabled = true
+        }
+        if iCloud, !isBackupEnabled {
             isBackupEnabled = true // sichert sofort
         } else {
             scheduleBackup()
@@ -367,7 +397,10 @@ final class AppModel {
 
     func didOpen(_ article: Article) async -> Int64? {
         guard let id = article.id else { return nil }
-        try? await provider.markRead([id])
+        if article.readAt == nil {
+            try? await provider.markRead([id])
+            syncArticles([id], savedChanged: false)
+        }
         return try? await database.log(Interaction(articleID: id, sourceID: article.sourceID, type: .open)).id
     }
 
@@ -384,6 +417,7 @@ final class AppModel {
     func toggleSaved(_ article: Article) async {
         guard let id = article.id else { return }
         try? await database.setSaved(!article.isSaved, articleID: id)
+        syncArticles([id], savedChanged: true)
         if !article.isSaved {
             _ = try? await database.log(Interaction(articleID: id, sourceID: article.sourceID, type: .save))
         }

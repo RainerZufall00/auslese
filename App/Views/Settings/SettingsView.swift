@@ -111,6 +111,21 @@ struct SettingsView: View {
                     }
                 }
 
+                Section {
+                    Toggle("Zwischen Geräten abgleichen", isOn: $model.isSyncEnabled)
+                } footer: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        if model.isSyncEnabled {
+                            if let error = model.syncError {
+                                Text(error).foregroundStyle(.red)
+                            } else if let last = model.lastSyncAt {
+                                Text("Zuletzt abgeglichen \(last, format: .relative(presentation: .named)).")
+                            }
+                        }
+                        Text("Gemerkte und gelesene Artikel sind auf all deinen Geräten mit demselben Apple Account gleich – ebenfalls Ende-zu-Ende-verschlüsselt. Am besten haben beide Geräte dieselben Quellen, etwa über „Aus iCloud wiederherstellen“.")
+                    }
+                }
+
 
                 Section {
                     Button("Browserdaten löschen", role: .destructive) { isConfirmingBrowserReset = true }
@@ -132,7 +147,7 @@ struct SettingsView: View {
                 Section {
                     LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "–")
                 } footer: {
-                    Text("Kein Konto, kein Server, kein Tracking. Alle Daten und Auswertungen bleiben auf diesem Gerät.")
+                    Text("Kein Konto, kein Server, kein Tracking. Alle Daten und Auswertungen bleiben auf diesem Gerät – außer dem, was du selbst verschlüsselt in deiner iCloud ablegst.")
                 }
             }
             .confirmationDialog("Browserdaten löschen?", isPresented: $isConfirmingBrowserReset, titleVisibility: .visible) {

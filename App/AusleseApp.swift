@@ -21,11 +21,13 @@ struct AusleseApp: App {
                 .environment(probe)
                 .onOpenURL { model.handle($0) }
                 .inAppBrowserHost()
+                .task { await model.observeSyncEvents() }
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .active:
                 Task { await model.refreshIfNeeded() }
+                Task { await model.syncIfEnabled() }
             case .background:
                 model.scheduleBackgroundRefresh()
             default:

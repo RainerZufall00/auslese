@@ -25,7 +25,8 @@ extension AppModel {
                 interests: selectedInterests,
                 region: selectedRegion,
                 briefingConfiguration: try? JSONEncoder().encode(configuration),
-                interestProfile: try await database.interestProfile()?.vector
+                interestProfile: try await database.interestProfile()?.vector,
+                syncEnabled: isSyncEnabled
             )
             try await backupStore.save(payload)
             lastBackupAt = .now
@@ -36,8 +37,6 @@ extension AppModel {
         }
     }
 
-    /// Ein vorhandenes Backup, für das Angebot „Aus iCloud wiederherstellen“. `nil`, wenn keins da ist
-    /// oder iCloud nicht verfügbar ist.
     /// Ergebnis der Suche nach einem Backup beim ersten Start.
     enum BackupLookup: Equatable {
         case searching
@@ -80,6 +79,9 @@ extension AppModel {
         hasCompletedOnboarding = true
         isBackupEnabled = true
         lastBackupAt = backup.savedAt
+        if payload.syncEnabled == true {
+            isSyncEnabled = true
+        }
         await refresh()
         return summary
     }

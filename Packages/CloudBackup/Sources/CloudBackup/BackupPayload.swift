@@ -27,6 +27,8 @@ public struct BackupPayload: Codable, Sendable, Hashable {
     public var briefingConfiguration: Data?
     /// Das gelernte Interessenprofil (Embedding), damit die Personalisierung nicht bei null beginnt.
     public var interestProfile: [Float]?
+    /// Ob der Abgleich zwischen Geräten an war – ein wiederhergestelltes Gerät macht dann gleich mit.
+    public var syncEnabled: Bool?
 
     public init(
         createdAt: Date = .now,
@@ -34,7 +36,8 @@ public struct BackupPayload: Codable, Sendable, Hashable {
         interests: [String],
         region: String?,
         briefingConfiguration: Data?,
-        interestProfile: [Float]?
+        interestProfile: [Float]?,
+        syncEnabled: Bool? = nil
     ) {
         self.version = Self.currentVersion
         self.createdAt = createdAt
@@ -54,6 +57,7 @@ public struct BackupPayload: Codable, Sendable, Hashable {
         self.region = region
         self.briefingConfiguration = briefingConfiguration
         self.interestProfile = interestProfile
+        self.syncEnabled = syncEnabled
     }
 
     public func encoded() throws -> Data {

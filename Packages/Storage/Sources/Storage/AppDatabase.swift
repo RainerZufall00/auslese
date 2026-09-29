@@ -182,6 +182,25 @@ extension AppDatabase {
                 """)
         }
 
+        migrator.registerMigration("v6") { db in
+            try db.create(table: "articleSyncState") { t in
+                t.primaryKey("key", .text)
+                t.column("url", .text)
+                t.column("guid", .text).notNull()
+                t.column("feedURL", .text).notNull()
+                t.column("title", .text).notNull()
+                t.column("sourceTitle", .text).notNull()
+                t.column("publishedAt", .datetime).notNull()
+                t.column("imageURL", .text)
+                t.column("isSaved", .boolean).notNull().defaults(to: false)
+                t.column("savedChangedAt", .datetime)
+                t.column("readAt", .datetime)
+                t.column("systemFields", .blob)
+            }
+            // Gemerktes von anderen Geräten wird über die URL zugeordnet, quellenübergreifend.
+            try db.create(index: "article_on_url", on: "article", columns: ["url"])
+        }
+
         return migrator
     }
 }

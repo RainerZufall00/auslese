@@ -319,7 +319,7 @@ private struct SourcesStep: View {
     let regionID: String?
     @State private var selected: Set<URL> = []
     @State private var isFinishing = false
-    @State private var backsUpToICloud = true
+    @State private var usesICloud = true
 
     private var region: Catalog.Region? {
         regionID.flatMap { id in model.catalog.regions.first { $0.id == id } }
@@ -389,9 +389,9 @@ private struct SourcesStep: View {
             }
 
             Section {
-                Toggle("In iCloud sichern", isOn: $backsUpToICloud)
+                Toggle("iCloud nutzen", isOn: $usesICloud)
             } footer: {
-                Text("Quellen, Interessen und Einstellungen liegen dann Ende-zu-Ende-verschlüsselt in deiner privaten iCloud. Auf einem neuen iPhone stellst du alles mit einem Tipp wieder her. Artikel werden nicht gesichert.")
+                Text("Quellen, Interessen und Einstellungen werden gesichert – auf einem neuen Gerät stellst du alles mit einem Tipp wieder her. Gemerkte und gelesene Artikel sind auf deinem iPhone und iPad gleich. Alles Ende-zu-Ende-verschlüsselt in deiner privaten iCloud.")
             }
         }
         .tint(.accentColor)
@@ -432,7 +432,7 @@ private struct SourcesStep: View {
     private func finish() {
         isFinishing = true
         let sources = allSources.filter { selected.contains($0.feedURL) }
-        let backup = backsUpToICloud
-        Task { await model.completeOnboarding(interests: interests, region: regionID, sources: sources, backup: backup) }
+        let iCloud = usesICloud
+        Task { await model.completeOnboarding(interests: interests, region: regionID, sources: sources, iCloud: iCloud) }
     }
 }
