@@ -92,6 +92,8 @@ Zusätzlich: `BGAppRefreshTask` für gelegentliches Fetching und `BGProcessingTa
 - **„Für dich“** (Standard-Limit 15, einstellbar): persönliches Ranking.
 - **„Weitere“**: alles, was nicht ins Limit passt, sortiert und pro Quelle gebündelt („heise: 18 weitere“). Läuft nach Ablauf der Lebensdauer still ab.
 
+Im Briefing-Tab oben eine Leiste „Briefing · Alle · Themen …“, zwischen den Seiten wischen. „Alle“ zeigt alle aktuellen Artikel (genau die Kandidaten fürs Briefing), die Themenseiten alle Artikel eines Themas. Das Archiv enthält nur Abgelaufenes; die Suche dort findet alles. Quellen verwalten: Einstellungen → Quellen.
+
 ### Ranking
 
 Das Ranking ist **eine reine Funktion** im Intelligence-Package: Artikel und Signale rein, sortierte Liste raus. Isoliert testbar und austauschbar.

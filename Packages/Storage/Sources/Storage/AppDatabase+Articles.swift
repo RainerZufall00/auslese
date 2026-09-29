@@ -183,8 +183,8 @@ extension AppDatabase {
         }
     }
 
-    /// Artikel aller Quellen eines Themas, neueste zuerst.
-    public func observeArticles(category: String, limit: Int = 300) -> DatabaseObservation<[ArticleItem]> {
+    /// Artikel aller Quellen eines Themas, neueste zuerst. `nil`: Quellen ohne Thema.
+    public func observeArticles(category: String?, limit: Int = 300) -> DatabaseObservation<[ArticleItem]> {
         observe { db in
             try Article
                 .including(required: Article.source.filter(Source.Columns.category == category))
@@ -206,11 +206,30 @@ extension AppDatabase {
         }
     }
 
-    /// Alle Artikel, neueste zuerst. Mit Suchbegriff über den Volltextindex (Präfixsuche auf allen Wörtern).
-    public func observeArchive(matching query: String? = nil, limit: Int = 500) -> DatabaseObservation<[ArticleItem]> {
+    /// Alles, was gerade aktuell ist – genau die Artikel, aus denen das Briefing auswählt. Neueste zuerst.
+    public func observeCurrentArticles(now: Date = .now, limit: Int = 500) -> DatabaseObservation<[ArticleItem]> {
+        observe { db in
+            try Article
+                .filter(Article.Columns.expiresAt > now)
+                .filter(Article.Columns.isSponsored == false)
+                .filter(Article.Columns.isNonArticle == false)
+                .including(required: Article.source)
+                .order(Article.Columns.publishedAt.desc)
+                .limit(limit)
+                .asRequest(of: ArticleItem.self)
+                .fetchAll(db)
+        }
+    }
+
+    /// Ohne Suchbegriff: was nicht mehr aktuell ist, neueste zuerst. Mit Suchbegriff: alle Artikel über den
+    /// Volltextindex (Präfixsuche auf allen Wörtern).
+    public func observeArchive(matching query: String? = nil, now: Date = .now, limit: Int = 500) -> DatabaseObservation<[ArticleItem]> {
         let pattern = query.flatMap { FTS5Pattern(matchingAllPrefixesIn: $0) }
         return observe { db in
             var request = Article.all()
+            if query?.isEmpty ?? true {
+                request = request.filter(Article.Columns.expiresAt <= now)
+            }
             if let pattern {
                 let matches = SQLRequest<Int64>(
                     sql: "SELECT rowid FROM articleFTS WHERE articleFTS MATCH ?",

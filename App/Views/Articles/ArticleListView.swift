@@ -1,10 +1,13 @@
 import Storage
 import SwiftUI
 
-/// Chronologische Listen: gemerkte Artikel, das Archiv (mit Volltextsuche), einzelne Quellen und Themen.
+/// Chronologische Listen: gemerkte Artikel, alles Aktuelle, das Archiv (mit Volltextsuche), einzelne Quellen und Themen.
 struct ArticleListView: View {
     enum Kind: Hashable {
         case saved
+        /// Alles, was gerade aktuell ist – die Kandidaten fürs Briefing.
+        case current
+        /// Was nicht mehr aktuell ist; die Suche findet alles.
         case archive
         case source(Int64)
         /// Alle Quellen eines Themas, mit Filter nach Quelle.
@@ -86,15 +89,17 @@ struct ArticleListView: View {
     private var observation: DatabaseObservation<[ArticleItem]> {
         switch kind {
         case .saved: model.database.observeSavedArticles()
+        case .current: model.database.observeCurrentArticles()
         case .archive: model.database.observeArchive(matching: query.isEmpty ? nil : query)
         case .source(let id): model.database.observeArticles(sourceID: id)
-        case .category(let id): model.database.observeArticles(category: id)
+        case .category(let id): model.database.observeArticles(category: id == AppModel.uncategorized ? nil : id)
         }
     }
 
     private var title: String {
         switch kind {
         case .saved: String(localized: "Gemerkt")
+        case .current: String(localized: "Alle Artikel")
         case .archive: String(localized: "Archiv")
         case .source: source?.title ?? ""
         case .category(let id): model.categoryTitle(id)
@@ -113,7 +118,19 @@ struct ArticleListView: View {
                 )
             case .archive where !query.isEmpty:
                 ContentUnavailableView.search(text: query)
-            case .archive, .source, .category:
+            case .current:
+                ContentUnavailableView(
+                    "Gerade nichts Aktuelles",
+                    systemImage: "tray",
+                    description: Text("Ältere Artikel findest du im Archiv.")
+                )
+            case .archive:
+                ContentUnavailableView(
+                    "Archiv ist leer",
+                    systemImage: "archivebox",
+                    description: Text("Hierher wandern Artikel, wenn sie nicht mehr aktuell sind. Die Suche findet alle Artikel.")
+                )
+            case .source, .category:
                 ContentUnavailableView("Noch keine Artikel", systemImage: "tray")
             }
         }
@@ -128,31 +145,18 @@ private struct SourceFilterBar: View {
     var body: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
-                chip(Text("Alle"), isSelected: selection == nil) { selection = nil }
+                Chip(isSelected: selection == nil) { selection = nil } label: { Text("Alle Quellen") }
                 ForEach(sources) { source in
-                    chip(Text(verbatim: source.title), isSelected: selection == source.id) {
+                    Chip(isSelected: selection == source.id) {
                         selection = selection == source.id ? nil : source.id
+                    } label: {
+                        Text(verbatim: source.title)
                     }
                 }
             }
             .padding(.horizontal)
         }
         .scrollIndicators(.hidden)
-    }
-
-    @ViewBuilder
-    private func chip(_ title: Text, isSelected: Bool, action: @escaping () -> Void) -> some View {
-        if isSelected {
-            Button(action: action) { title.lineLimit(1) }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.capsule)
-                .controlSize(.small)
-        } else {
-            Button(action: action) { title.lineLimit(1) }
-                .buttonStyle(.bordered)
-                .buttonBorderShape(.capsule)
-                .controlSize(.small)
-        }
     }
 }
 

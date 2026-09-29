@@ -6,6 +6,8 @@ struct BriefingView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.appDesign) private var design
     @Binding var selection: Int64?
+    /// Zur Seite „Alle“ wechseln.
+    var showAll: () -> Void = {}
     @State private var briefing: Briefing?
     @State private var suggestions: [HygieneSuggestionItem] = []
     @State private var expandedSources: Set<Int64> = []
@@ -92,6 +94,16 @@ struct BriefingView: View {
                     } header: {
                         BriefingSectionHeader(title: "Weitere", subtitle: "Der Rest, nach Quelle gebündelt", systemImage: "tray")
                     }
+                }
+
+                if !briefing.isEmpty {
+                    Button(action: showAll) {
+                        Label("Alle aktuellen Artikel auf einen Blick", systemImage: "list.bullet")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 20, leading: 16, bottom: 24, trailing: 16))
                 }
             }
         }

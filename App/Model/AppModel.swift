@@ -228,8 +228,12 @@ final class AppModel {
         try? await database.assignMissingCategories { catalog.category(forFeedURL: $0) }
     }
 
+    /// Pseudo-Thema für Quellen ohne Katalog-Thema (z. B. per URL hinzugefügt).
+    static let uncategorized = "_ohneThema"
+
     /// Titel eines Themas für die Oberfläche.
     func categoryTitle(_ id: String) -> String {
+        if id == Self.uncategorized { return String(localized: "Weitere Quellen") }
         if id == Catalog.regionalCategory {
             return selectedRegion.flatMap { region in catalog.regions.first { $0.id == region }?.title } ?? String(localized: "Lokales")
         }
@@ -243,7 +247,13 @@ final class AppModel {
         return order.filter(used.contains) + used.subtracting(order).sorted()
     }
 
+    /// Die Themen zum Durchblättern im Briefing – wie `orderedCategories`, dazu am Ende die Quellen ohne Thema.
+    func browsableTopics(of sources: [Source]) -> [String] {
+        orderedCategories(of: sources) + (sources.contains { $0.category == nil } ? [Self.uncategorized] : [])
+    }
+
     func categorySymbol(_ id: String) -> String {
+        if id == Self.uncategorized { return "ellipsis.circle" }
         if id == Catalog.regionalCategory { return "mappin.and.ellipse" }
         return catalog.interests.first { $0.id == id }?.symbol ?? "square.grid.2x2"
     }

@@ -1,5 +1,6 @@
 import CloudBackup
 import Intelligence
+import Storage
 import SwiftUI
 import WebKit
 
@@ -12,11 +13,26 @@ struct SettingsView: View {
     @State private var isWorkingOnBackup = false
     @State private var restoreResult: String?
     @State private var browserDataCleared = false
+    @State private var sourceCount = 0
 
     var body: some View {
         @Bindable var model = model
         NavigationStack {
             Form {
+                Section {
+                    NavigationLink {
+                        SourceListView()
+                    } label: {
+                        LabeledContent {
+                            Text("\(sourceCount)")
+                        } label: {
+                            Label("Quellen", systemImage: "dot.radiowaves.up.forward")
+                        }
+                    }
+                } footer: {
+                    Text("Hinzufügen, bearbeiten, entfolgen – und OPML-Import und -Export.")
+                }
+
                 Section {
                     Stepper(value: $model.configuration.topStoriesLimit, in: 3...5) {
                         LabeledContent("Das Wichtigste", value: String(localized: "\(model.configuration.topStoriesLimit) Storys"))
@@ -30,7 +46,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Briefing")
                 } footer: {
-                    Text("Alles, was nicht ins Limit passt, findest du gebündelt unter „Weitere“.")
+                    Text("Alles, was nicht ins Limit passt, findest du gebündelt unter „Weitere“ – und alles Aktuelle auf der Seite „Alle“ rechts neben dem Briefing.")
                 }
 
                 Section {
@@ -95,10 +111,6 @@ struct SettingsView: View {
                     }
                 }
 
-                Section("Abonnements") {
-                    OPMLImportButton()
-                    OPMLExportButton()
-                }
 
                 Section {
                     Button("Browserdaten löschen", role: .destructive) { isConfirmingBrowserReset = true }
@@ -157,6 +169,13 @@ struct SettingsView: View {
             }
             .inAppBrowserHost()
             .task { isTestBuild = await TestBuild.isActive() }
+            .task {
+                do {
+                    for try await sources in model.database.observeSources() {
+                        sourceCount = sources.count
+                    }
+                } catch {}
+            }
             .navigationTitle("Einstellungen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
