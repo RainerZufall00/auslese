@@ -248,7 +248,7 @@ final class AppModel {
         return catalog.interests.first { $0.id == id }?.symbol ?? "square.grid.2x2"
     }
 
-    func completeOnboarding(interests: Set<String>, region: String?, sources: [Catalog.CatalogSource]) async {
+    func completeOnboarding(interests: Set<String>, region: String?, sources: [Catalog.CatalogSource], backup: Bool = false) async {
         for source in sources {
             _ = try? await provider.subscribe(to: source.feedURL, title: source.title, role: source.role)
         }
@@ -257,7 +257,11 @@ final class AppModel {
         selectedRegion = region
         defaults.set(region, forKey: Keys.region)
         hasCompletedOnboarding = true
-        scheduleBackup()
+        if backup, !isBackupEnabled {
+            isBackupEnabled = true // sichert sofort
+        } else {
+            scheduleBackup()
+        }
         await refresh()
     }
 

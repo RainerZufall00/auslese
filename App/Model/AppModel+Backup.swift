@@ -38,11 +38,24 @@ extension AppModel {
 
     /// Ein vorhandenes Backup, für das Angebot „Aus iCloud wiederherstellen“. `nil`, wenn keins da ist
     /// oder iCloud nicht verfügbar ist.
-    func availableBackup() async -> (sourceCount: Int, savedAt: Date)? {
-        guard await backupStore.isAvailable(),
-              let backup = try? await backupStore.load()
-        else { return nil }
-        return (backup.payload.sources.count, backup.savedAt)
+    /// Ergebnis der Suche nach einem Backup beim ersten Start.
+    enum BackupLookup: Equatable {
+        case searching
+        case found(sourceCount: Int, savedAt: Date)
+        case none
+        case iCloudUnavailable
+        case failed(String)
+    }
+
+    /// Sucht das Backup in der privaten iCloud – es liegt immer am selben Ort, die App findet es ohne Zutun.
+    func lookUpBackup() async -> BackupLookup {
+        guard await backupStore.isAvailable() else { return .iCloudUnavailable }
+        do {
+            guard let backup = try await backupStore.load() else { return .none }
+            return .found(sourceCount: backup.payload.sources.count, savedAt: backup.savedAt)
+        } catch {
+            return .failed(error.localizedDescription)
+        }
     }
 
     /// Stellt Quellen und Einstellungen wieder her. Vorhandenes bleibt erhalten, es wird nichts gelöscht.

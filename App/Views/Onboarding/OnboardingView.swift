@@ -33,7 +33,7 @@ struct OnboardingView: View {
 private struct WelcomeStep: View {
     @Environment(AppModel.self) private var model
     let next: () -> Void
-    @State private var backup: (sourceCount: Int, savedAt: Date)?
+    @State private var lookup = AppModel.BackupLookup.searching
     @State private var isRestoring = false
     @State private var restoreError: String?
 
@@ -66,24 +66,7 @@ private struct WelcomeStep: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
 
-                if let backup {
-                    Button(action: restore) {
-                        VStack(spacing: 2) {
-                            if isRestoring {
-                                ProgressView()
-                            } else {
-                                Label("Aus iCloud wiederherstellen", systemImage: "icloud.and.arrow.down")
-                                Text("\(backup.sourceCount) Quellen · gesichert \(backup.savedAt, format: .relative(presentation: .named))")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                        .frame(maxWidth: 360)
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
-                    .disabled(isRestoring)
-                }
+                backupStatus
                 if let restoreError {
                     Text(restoreError).font(.footnote).foregroundStyle(.red).multilineTextAlignment(.center)
                 }
@@ -91,7 +74,52 @@ private struct WelcomeStep: View {
         }
         .padding(24)
         .toolbar(.hidden, for: .navigationBar)
-        .task { backup = await model.availableBackup() }
+        .task { lookup = await model.lookUpBackup() }
+    }
+
+    /// Die App sucht selbst nach einem Backup in der eigenen iCloud – gefunden gibt es einen Knopf dafür.
+    @ViewBuilder
+    private var backupStatus: some View {
+        switch lookup {
+        case .searching:
+            HStack(spacing: 8) {
+                ProgressView().controlSize(.small)
+                Text("Suche nach einem Backup in iCloud …")
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+        case .found(let sourceCount, let savedAt):
+            Button(action: restore) {
+                VStack(spacing: 2) {
+                    if isRestoring {
+                        ProgressView()
+                    } else {
+                        Label("Aus iCloud wiederherstellen", systemImage: "icloud.and.arrow.down")
+                        Text("\(sourceCount) Quellen · gesichert \(savedAt, format: .relative(presentation: .named))")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .frame(maxWidth: 360)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .disabled(isRestoring)
+        case .none, .iCloudUnavailable:
+            EmptyView()
+        case .failed(let message):
+            VStack(spacing: 4) {
+                Text("iCloud-Backup konnte nicht gelesen werden.")
+                Text(message).foregroundStyle(.tertiary)
+                Button("Erneut suchen") {
+                    lookup = .searching
+                    Task { lookup = await model.lookUpBackup() }
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
+        }
     }
 
     private func restore() {
@@ -291,6 +319,7 @@ private struct SourcesStep: View {
     let regionID: String?
     @State private var selected: Set<URL> = []
     @State private var isFinishing = false
+    @State private var backsUpToICloud = true
 
     private var region: Catalog.Region? {
         regionID.flatMap { id in model.catalog.regions.first { $0.id == id } }
@@ -358,6 +387,12 @@ private struct SourcesStep: View {
             Section {
                 OPMLImportButton()
             }
+
+            Section {
+                Toggle("In iCloud sichern", isOn: $backsUpToICloud)
+            } footer: {
+                Text("Quellen, Interessen und Einstellungen liegen dann Ende-zu-Ende-verschlüsselt in deiner privaten iCloud. Auf einem neuen iPhone stellst du alles mit einem Tipp wieder her. Artikel werden nicht gesichert.")
+            }
         }
         .tint(.accentColor)
         .navigationTitle("Deine Quellen")
@@ -397,6 +432,7 @@ private struct SourcesStep: View {
     private func finish() {
         isFinishing = true
         let sources = allSources.filter { selected.contains($0.feedURL) }
-        Task { await model.completeOnboarding(interests: interests, region: regionID, sources: sources) }
+        let backup = backsUpToICloud
+        Task { await model.completeOnboarding(interests: interests, region: regionID, sources: sources, backup: backup) }
     }
 }
