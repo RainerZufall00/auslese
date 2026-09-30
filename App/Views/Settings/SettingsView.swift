@@ -184,13 +184,7 @@ struct SettingsView: View {
             }
             .inAppBrowserHost()
             .task { isTestBuild = await TestBuild.isActive() }
-            .task {
-                do {
-                    for try await sources in model.database.observeSources() {
-                        sourceCount = sources.count
-                    }
-                } catch {}
-            }
+            .observing(model.database.observeSources) { sourceCount = $0.count }
             .navigationTitle("Einstellungen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -204,7 +198,7 @@ struct SettingsView: View {
     private var summaryFooter: String {
         switch model.summarizer.status {
         case .available:
-            String(localized: "Oben im Artikel erscheinen zwei, drei Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät.")
+            String(localized: "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät.")
         case .appleIntelligenceNotEnabled:
             String(localized: "Dafür muss Apple Intelligence in den Systemeinstellungen eingeschaltet sein.")
         case .modelNotReady:

@@ -185,7 +185,7 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 1. **Ohne KI**: Datenbank, LocalProvider, Onboarding mit Katalog und Feed-Discovery, Feed-Liste und Reader, chronologisches Briefing mit Quellen-Limit, Velocity aus Posting-Frequenz, Überblick-Bereich, Hygiene über einfache Zähler, Interaction-Logging.
 2. **Embeddings**: Clustering, Interessenprofil, Ranking-Formel, Vielfalt-Regel, „Warum sehe ich das?“.
 3. **Lokales LLM**: Cluster-Zusammenfassungen, nächtliche Vorbereitung per `BGProcessingTask`, optional Velocity-Klassifizierung. Fallback ohne Apple Intelligence: nur Überschriften.
-   - Entschieden: Zusammenfassungen immer auf Deutsch (auch bei englischen Artikeln), 2–3 Sätze Fließtext, im Reader automatisch oben („Kurz gesagt“), Hinweis „Automatisch erstellt · kann Fehler enthalten“, abschaltbar.
+   - Entschieden: Zusammenfassungen immer auf Deutsch (auch bei englischen Artikeln), 3–4 Sätze Fließtext (höchstens 375 Tokens), im Reader automatisch oben („Kurz gesagt“), Hinweis „Automatisch erstellt · kann Fehler enthalten“, abschaltbar.
    - Nur `SystemLanguageModel` on-device mit `guardrails: .permissiveContentTransformations`; kein Private Cloud Compute. Teaser unter 120 Wörtern und Bezahlartikel ohne Volltext werden nicht zusammengefasst.
    - Schritt 0 (Messung): Debug- und TestFlight-Builds → Einstellungen → Entwicklung → „KI-Test“ (Vordergrund, App im Hintergrund, `BGProcessingTask`). Im Simulator meldet das Modell „verfügbar“, jede Anfrage scheitert aber – nur auf echten Geräten messen.
    - Messung 28.09.2026, iPhone 15 Pro, iOS 27.0: Vordergrund Median 2,4 s bis zum ersten Wort, 5,4 s bis fertig; Qualität gut. Rund 1 von 5 Artikeln scheitert (Guardrail-Fehlalarm, Ablehnung eines englischen KI-Newsletters) → still auf den Teaser zurückfallen. Mit der App im Hintergrund: nach 1–2 Anfragen „rateLimited“ bzw. Sicherheitsprüfung nicht geladen → Vorab-Zusammenfassen nur im Vordergrund oder per `BGProcessingTask` (noch ungetestet). `contextSize` meldet unter iOS 27.0 fälschlich 0.
@@ -196,6 +196,8 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 - Geschäftslogik (Ranking, Auswahl, Velocity, Hygiene) als reine, getestete Funktionen ohne UI- oder Datenbankabhängigkeit.
 - Netzwerk nur im FeedCore-Package.
 - Alles Rechenintensive inkrementell: nur neue oder geänderte Daten verarbeiten.
+- Views beobachten die Datenbank über `.observing(model.database.observe…) { … }`; Bilder aus dem Netz immer über `RemoteImage` (verkleinert dekodiert, im Speicher gehalten), nie `AsyncImage`.
+- `AppModel` ist nach Aufgaben aufgeteilt: Kern und Aktualisieren, `+Sources`, `+Reading`, `+Summaries`, `+Backup`, `+Sync`.
 - Keine Daten verlassen das Gerät (außer später optionaler Sync über CloudKit oder den eigenen Server).
 
 ## Offene Punkte

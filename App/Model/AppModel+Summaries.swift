@@ -27,12 +27,21 @@ extension AppModel {
         if article.summaryAttemptedAt != nil { return .skipped(String(localized: "Früher abgelehnt")) }
         if article.isNonArticle { return .skipped(String(localized: "Kein eigener Artikel")) }
         guard let html = article.readableContent else { return .skipped(String(localized: "Kein Text")) }
-        let paragraphs = HTMLText.paragraphs(from: html)
+        let paragraphs = summaryParagraphs(of: article, html: html)
         guard let input = SummaryInput.make(title: article.title, paragraphs: paragraphs) else {
             let words = paragraphs.reduce(0) { $0 + HTMLText.wordCount(of: $1) }
             return .skipped(String(localized: "Zu wenig Text (\(words) Wörter)"))
         }
         return .ready(input)
+    }
+
+    /// Das Zerlegen des HTML kostet bei langen Artikeln spürbar Zeit – der Reader fragt beim Öffnen mehrmals nach.
+    private func summaryParagraphs(of article: Article, html: String) -> [String] {
+        let key = "\(article.id ?? 0)|\(html.utf8.count)"
+        if let cached = summaryParagraphsCache, cached.key == key { return cached.paragraphs }
+        let paragraphs = HTMLText.paragraphs(from: html)
+        summaryParagraphsCache = (key, paragraphs)
+        return paragraphs
     }
 
     func summaryInput(for item: ArticleItem) -> SummaryInput? {

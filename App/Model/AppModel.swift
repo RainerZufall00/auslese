@@ -19,8 +19,8 @@ final class AppModel {
     let provider: LocalProvider
     let discovery: FeedDiscovery
     let catalog: Catalog
-    private let pipeline: RefreshPipeline
-    private let extractor: ArticleExtractor
+    let pipeline: RefreshPipeline
+    let extractor: ArticleExtractor
     let defaults: UserDefaults
     let backupStore: any BackupStore
     let summarizer: any Summarizer
@@ -92,8 +92,11 @@ final class AppModel {
         didSet { defaults.set(summariesEnabled, forKey: Keys.summaries) }
     }
 
-    private var pendingImpressions: [Int64: Int64] = [:]
-    private var impressionFlush: Task<Void, Never>?
+    /// Impressionen, die noch geschrieben werden (siehe `noteImpression`).
+    @ObservationIgnored var pendingImpressions: [Int64: Int64] = [:]
+    @ObservationIgnored var impressionFlush: Task<Void, Never>?
+    /// Zuletzt für „Kurz gesagt“ zerlegter Artikeltext – der Reader fragt beim Öffnen mehrmals nach.
+    @ObservationIgnored var summaryParagraphsCache: (key: String, paragraphs: [String])?
 
     init(
         database: AppDatabase,
@@ -234,7 +237,7 @@ final class AppModel {
         try? await pipeline.rebuildBriefing(configuration: configuration)
     }
 
-    private func runHygieneIfDue() async {
+    func runHygieneIfDue() async {
         let last = defaults.object(forKey: Keys.lastHygiene) as? Date
         guard last.map({ Date.now.timeIntervalSince($0) >= Self.hygieneInterval }) ?? true else { return }
         do {
@@ -255,212 +258,7 @@ final class AppModel {
         await refresh(inBackground: true)
     }
 
-    private var chosenInterests: [Catalog.Interest] {
+    var chosenInterests: [Catalog.Interest] {
         catalog.interests.filter { selectedInterests.contains($0.id) }
-    }
-
-    // MARK: - Quellen
-
-    /// Gibt Quellen ohne Thema das Thema aus dem Katalog (auch bestehenden Abos nach einem Update).
-    func assignCategories() async {
-        let catalog = catalog
-        try? await database.assignMissingCategories { catalog.category(forFeedURL: $0) }
-    }
-
-    /// Pseudo-Thema für Quellen ohne Katalog-Thema (z. B. per URL hinzugefügt).
-    static let uncategorized = "_ohneThema"
-
-    /// Titel eines Themas für die Oberfläche.
-    func categoryTitle(_ id: String) -> String {
-        if id == Self.uncategorized { return String(localized: "Weitere Quellen") }
-        if id == Catalog.regionalCategory {
-            return selectedRegion.flatMap { region in catalog.regions.first { $0.id == region }?.title } ?? String(localized: "Lokales")
-        }
-        return catalog.interests.first { $0.id == id }?.title ?? id
-    }
-
-    /// Die Themen der abonnierten Quellen: Lokales zuerst, dann in Katalogreihenfolge.
-    func orderedCategories(of sources: [Source]) -> [String] {
-        let used = Set(sources.compactMap(\.category))
-        let order = [Catalog.regionalCategory] + catalog.interests.map(\.id)
-        return order.filter(used.contains) + used.subtracting(order).sorted()
-    }
-
-    /// Die Themen zum Durchblättern im Briefing – wie `orderedCategories`, dazu am Ende die Quellen ohne Thema.
-    func browsableTopics(of sources: [Source]) -> [String] {
-        orderedCategories(of: sources) + (sources.contains { $0.category == nil } ? [Self.uncategorized] : [])
-    }
-
-    func categorySymbol(_ id: String) -> String {
-        if id == Self.uncategorized { return "ellipsis.circle" }
-        if id == Catalog.regionalCategory { return "mappin.and.ellipse" }
-        return catalog.interests.first { $0.id == id }?.symbol ?? "square.grid.2x2"
-    }
-
-    /// - Parameter iCloud: Backup und Abgleich zwischen Geräten gleich einschalten.
-    func completeOnboarding(interests: Set<String>, region: String?, sources: [Catalog.CatalogSource], iCloud: Bool = false) async {
-        for source in sources {
-            _ = try? await provider.subscribe(to: source.feedURL, title: source.title, role: source.role)
-        }
-        selectedInterests = interests.sorted()
-        defaults.set(selectedInterests, forKey: Keys.interests)
-        selectedRegion = region
-        defaults.set(region, forKey: Keys.region)
-        hasCompletedOnboarding = true
-        if iCloud {
-            isSyncEnabled = true
-        }
-        if iCloud, !isBackupEnabled {
-            isBackupEnabled = true // sichert sofort
-        } else {
-            scheduleBackup()
-        }
-        await refresh()
-    }
-
-    /// - Parameter category: Thema; `nil` übernimmt es aus dem Katalog, falls die Quelle dort steht.
-    func subscribe(to feedURL: URL, title: String?, role: SourceRole, category: String? = nil) async throws {
-        var source = try await provider.subscribe(to: feedURL, title: title, role: role)
-        if let category {
-            source.category = category
-            try await database.updateSettings(of: source)
-        }
-        scheduleBackup()
-        await refresh()
-    }
-
-    func unsubscribe(_ source: Source) async {
-        try? await provider.unsubscribe(source)
-        scheduleBackup()
-        await rebuildBriefing()
-    }
-
-    func update(_ source: Source) async {
-        guard let id = source.id else { return }
-        let previous = try? await database.source(id: id)
-        try? await database.updateSettings(of: source)
-        if previous?.effectiveVelocity != source.effectiveVelocity {
-            try? await pipeline.recomputeExpiry(for: source)
-        }
-        scheduleBackup()
-        await rebuildBriefing()
-    }
-
-    /// - Returns: Anzahl neu abonnierter Quellen.
-    func importOPML(_ data: Data) async throws -> Int {
-        let outlines = try OPML.parse(data)
-        let existing = Set(try await database.sources().map(\.feedURL))
-        let new = outlines.filter { !existing.contains($0.feedURL) }
-        for outline in new {
-            _ = try await provider.subscribe(to: outline.feedURL, title: outline.title, role: .interest)
-        }
-        if !new.isEmpty {
-            scheduleBackup()
-            await refresh()
-        }
-        return new.count
-    }
-
-    func exportOPML() async throws -> String {
-        let outlines = try await database.sources().map {
-            OPMLOutline(title: $0.title, feedURL: $0.feedURL, siteURL: $0.siteURL)
-        }
-        return OPML.export(outlines)
-    }
-
-    // MARK: - Hygiene
-
-    func resolve(_ item: HygieneSuggestionItem, accept: Bool) async {
-        if accept {
-            switch item.hygieneSuggestion.kind {
-            case .unfollow, .remove, .reviewOverview:
-                await unsubscribe(item.source)
-            case .highlightsOnly:
-                var source = item.source
-                source.mode = .highlights
-                await update(source)
-            }
-        }
-        // Beim Entfolgen verschwindet der Vorschlag mit der Quelle; sonst als erledigt markieren.
-        try? await database.resolveHygieneSuggestion(id: item.id, as: accept ? .accepted : .dismissed)
-    }
-
-    // MARK: - Interaktionen
-
-    /// Sammelt Impressionen und schreibt sie gebündelt, damit Scrollen keine Schreiblast erzeugt.
-    func noteImpression(of article: Article) {
-        guard let id = article.id else { return }
-        pendingImpressions[id] = article.sourceID
-        guard impressionFlush == nil else { return }
-        impressionFlush = Task {
-            try? await Task.sleep(for: .seconds(2))
-            let batch = pendingImpressions.map { (articleID: $0.key, sourceID: $0.value) }
-            pendingImpressions = [:]
-            impressionFlush = nil
-            try? await database.logImpressions(batch)
-        }
-    }
-
-    /// - Returns: ID der Öffnen-Interaktion, um später die Verweildauer nachzutragen.
-    /// Lesemodus bei Bedarf: Liefert der Feed nur einen Anriss, wird der Volltext von der Artikelseite geholt.
-    /// Das Ergebnis landet in der Datenbank; der Reader aktualisiert sich über die Beobachtung.
-    func loadFullTextIfNeeded(_ article: Article) async {
-        guard let id = article.id, let url = article.url, article.fullTextFetchedAt == nil,
-              article.wordCount < RefreshPipeline.teaserWordCount
-        else { return }
-        let feedText = [article.title, article.excerpt].compactMap { $0 }.joined(separator: " ")
-        let result = try? await extractor.extract(from: url, feedText: feedText)
-        try? await database.saveFullText(articleID: id, content: result?.contentHTML, isAccessibleForFree: result?.isAccessibleForFree)
-    }
-
-    func didOpen(_ article: Article) async -> Int64? {
-        guard let id = article.id else { return nil }
-        if article.readAt == nil {
-            try? await provider.markRead([id])
-            syncArticles([id], savedChanged: false)
-        }
-        return try? await database.log(Interaction(articleID: id, sourceID: article.sourceID, type: .open)).id
-    }
-
-    func didClose(_ article: Article, openInteractionID: Int64?, dwell: TimeInterval, reachedEnd: Bool) async {
-        guard let id = article.id else { return }
-        if let openInteractionID {
-            try? await database.updateDwell(interactionID: openInteractionID, seconds: dwell)
-        }
-        if ReadingHeuristics.isReadComplete(dwellSeconds: dwell, wordCount: article.wordCount, reachedEnd: reachedEnd) {
-            _ = try? await database.log(Interaction(articleID: id, sourceID: article.sourceID, type: .readComplete, dwellSeconds: dwell))
-        }
-    }
-
-    func toggleSaved(_ article: Article) async {
-        guard let id = article.id else { return }
-        try? await database.setSaved(!article.isSaved, articleID: id)
-        syncArticles([id], savedChanged: true)
-        if !article.isSaved {
-            _ = try? await database.log(Interaction(articleID: id, sourceID: article.sourceID, type: .save))
-        }
-    }
-
-    /// „Mehr davon“ / „Weniger davon“ – wirkt sofort aufs Interessenprofil und das Briefing.
-    func giveFeedback(on article: Article, moreLikeThis: Bool) async {
-        guard let id = article.id else { return }
-        _ = try? await database.log(Interaction(articleID: id, sourceID: article.sourceID, type: moreLikeThis ? .moreLikeThis : .lessLikeThis))
-        // Noch nicht eingebettete Artikel zuerst einbetten, damit das Signal nicht wartet.
-        try? await pipeline.classify(limit: 50)
-        await rebuildBriefing()
-    }
-
-    func storyMembers(_ clusterIDs: Set<Int64>) async -> [Int64: [ArticleItem]] {
-        (try? await database.clusterMembers(clusterIDs)) ?? [:]
-    }
-
-    func clusterSiblings(of article: Article) async -> [ArticleItem] {
-        guard let id = article.id else { return [] }
-        return (try? await database.clusterSiblings(of: id)) ?? []
-    }
-
-    func didShare(_ article: Article) {
-        guard let id = article.id else { return }
-        Task { try? await database.log(Interaction(articleID: id, sourceID: article.sourceID, type: .share)) }
     }
 }

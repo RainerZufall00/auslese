@@ -196,19 +196,6 @@ extension AppDatabase {
         }
     }
 
-    public func observeArticles(sourceID: Int64, limit: Int = 300) -> DatabaseObservation<[ArticleItem]> {
-        observe { db in
-            try Article
-                .filter(Article.Columns.sourceID == sourceID)
-                .select(Article.listColumns)
-                .including(required: Article.source)
-                .order(Article.Columns.publishedAt.desc)
-                .limit(limit)
-                .asRequest(of: ArticleItem.self)
-                .fetchAll(db)
-        }
-    }
-
     /// Artikel aller Quellen eines Themas, neueste zuerst – ohne Werbung und Sendungen. `nil`: Quellen ohne Thema.
     public func observeArticles(category: String?, limit: Int = 300) -> DatabaseObservation<[ArticleItem]> {
         observe { db in

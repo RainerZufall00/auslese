@@ -94,7 +94,7 @@ struct ArticleRow: View {
             }
             Text("·")
             Text(article.publishedAt, format: .relative(presentation: .named))
-            if article.isPaywalled && !source.hasSubscription {
+            if article.isLocked(in: source) {
                 Image(systemName: "lock.fill")
                     .imageScale(.small)
                     .accessibilityLabel("Bezahlartikel")
@@ -222,14 +222,9 @@ private struct Thumbnail: View {
     var cornerRadius: CGFloat = 10
 
     var body: some View {
-        AsyncImage(url: url, transaction: Transaction(animation: .easeOut(duration: 0.2))) { phase in
-            if let image = phase.image {
-                image.resizable().scaledToFill()
-            } else {
-                Rectangle().fill(.quaternary)
-            }
-        }
-        .frame(width: size, height: size)
+        // Doppelte Kantenlänge: Querformat-Bilder füllen das Quadrat über die kurze Seite.
+        RemoteImage(url: url, maxSize: size * 2)
+            .frame(width: size, height: size)
         .clipShape(.rect(cornerRadius: cornerRadius))
         .accessibilityHidden(true)
     }

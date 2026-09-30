@@ -252,13 +252,7 @@ struct CatalogBrowserView: View {
                 ContentUnavailableView.search(text: query)
             }
         }
-        .task {
-            do {
-                for try await sources in model.database.observeSources() {
-                    subscribed = Set(sources.map(\.feedURL))
-                }
-            } catch {}
-        }
+        .observing(model.database.observeSources) { subscribed = Set($0.map(\.feedURL)) }
     }
 
     private func subscribe(_ source: Catalog.CatalogSource) {

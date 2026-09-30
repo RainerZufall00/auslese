@@ -112,24 +112,12 @@ struct BriefingView: View {
         .modifier(BriefingTitleStyle(design: design, subtitle: subtitle))
         .refreshable { await model.refresh() }
         .overlay { emptyState }
-        .task {
-            do {
-                for try await briefing in model.database.observeBriefing() {
-                    self.briefing = briefing
-                }
-            } catch {}
-        }
+        .observing(model.database.observeBriefing) { briefing = $0 }
         .task(id: storyKey) {
             let ids = Set(((briefing?.topStories ?? []) + (briefing?.forYou ?? [])).compactMap(\.article.clusterID))
             storyMembers = await model.storyMembers(ids)
         }
-        .task {
-            do {
-                for try await suggestions in model.database.observePendingHygieneSuggestions() {
-                    self.suggestions = suggestions
-                }
-            } catch {}
-        }
+        .observing(model.database.observePendingHygieneSuggestions) { suggestions = $0 }
     }
 
     private func rows(_ items: [BriefingItem], style: ArticleRow.Style, showsReason: Bool = false) -> some View {

@@ -150,13 +150,7 @@ private struct TopStoryPoster: View {
                                       startPoint: .topLeading, endPoint: .bottomTrailing)
         if let url = item.article.imageURL {
             Color.clear.overlay {
-                AsyncImage(url: url, transaction: Transaction(animation: .easeOut(duration: 0.25))) { phase in
-                    if let image = phase.image {
-                        image.resizable().scaledToFill()
-                    } else {
-                        fallback
-                    }
-                }
+                RemoteImage(url: url, maxSize: 500) { fallback }
             }
             .clipped()
         } else {

@@ -74,8 +74,4 @@ extension AppDatabase {
             try Source.order(Source.Columns.title.collating(.localizedCaseInsensitiveCompare)).fetchAll(db)
         }
     }
-
-    public func observeSource(id: Int64) -> DatabaseObservation<Source?> {
-        observe { db in try Source.fetchOne(db, id: id) }
-    }
 }

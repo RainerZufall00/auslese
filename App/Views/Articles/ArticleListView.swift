@@ -2,7 +2,7 @@ import Intelligence
 import Storage
 import SwiftUI
 
-/// Chronologische Listen: gemerkte Artikel, alles Aktuelle, das Archiv (mit Volltextsuche), einzelne Quellen und Themen.
+/// Chronologische Listen: gemerkte Artikel, alles Aktuelle, das Archiv (mit Volltextsuche) und Themen.
 struct ArticleListView: View {
     enum Kind: Hashable {
         case saved
@@ -10,7 +10,6 @@ struct ArticleListView: View {
         case current
         /// Was nicht mehr aktuell ist; die Suche findet alles.
         case archive
-        case source(Int64)
         /// Alle Quellen eines Themas, mit Filter nach Quelle.
         case category(String)
     }
@@ -19,9 +18,7 @@ struct ArticleListView: View {
     let kind: Kind
     @Binding var selection: Int64?
     @State private var items: [ArticleItem] = []
-    @State private var source: Source?
     @State private var query = ""
-    @State private var isEditingSource = false
     @State private var sourceFilter: Int64?
 
     var body: some View {
@@ -41,37 +38,7 @@ struct ArticleListView: View {
         .navigationTitle(title)
         .overlay { emptyState }
         .modifier(SearchableIfArchive(kind: kind, query: $query))
-        .toolbar {
-            if case .source = kind, source != nil {
-                ToolbarItem(placement: .primaryAction) {
-                    Button("Quelle bearbeiten", systemImage: "slider.horizontal.3") { isEditingSource = true }
-                }
-            }
-        }
-        .sheet(isPresented: $isEditingSource) {
-            if let source {
-                NavigationStack { SourceSettingsView(source: source) }
-                    .inAppBrowserHost()
-            }
-        }
-        .task(id: query) {
-            if !query.isEmpty {
-                try? await Task.sleep(for: .milliseconds(250)) // Tippen entprellen
-            }
-            do {
-                for try await items in observation {
-                    self.items = items
-                }
-            } catch {}
-        }
-        .task {
-            guard case .source(let id) = kind else { return }
-            do {
-                for try await source in model.database.observeSource(id: id) {
-                    self.source = source
-                }
-            } catch {}
-        }
+        .observing({ observation }, id: query, delay: query.isEmpty ? .zero : .milliseconds(250)) { items = $0 }
     }
 
     /// Die Quellen des Themas, alphabetisch – für die Filterleiste.
@@ -95,7 +62,7 @@ struct ArticleListView: View {
     private var hidesPaywalled: Bool {
         switch kind {
         case .current, .category: model.configuration.hidePaywalled
-        case .saved, .archive, .source: false
+        case .saved, .archive: false
         }
     }
 
@@ -104,7 +71,6 @@ struct ArticleListView: View {
         case .saved: model.database.observeSavedArticles()
         case .current: model.database.observeCurrentArticles()
         case .archive: model.database.observeArchive(matching: query.isEmpty ? nil : query)
-        case .source(let id): model.database.observeArticles(sourceID: id)
         case .category(let id): model.database.observeArticles(category: id == AppModel.uncategorized ? nil : id)
         }
     }
@@ -114,7 +80,6 @@ struct ArticleListView: View {
         case .saved: String(localized: "Gemerkt")
         case .current: String(localized: "Alle Artikel")
         case .archive: String(localized: "Archiv")
-        case .source: source?.title ?? ""
         case .category(let id): model.categoryTitle(id)
         }
     }
@@ -143,7 +108,7 @@ struct ArticleListView: View {
                     systemImage: "archivebox",
                     description: Text("Hierher wandern Artikel, wenn sie nicht mehr aktuell sind. Die Suche findet alle Artikel.")
                 )
-            case .source, .category:
+            case .category:
                 ContentUnavailableView("Noch keine Artikel", systemImage: "tray")
             }
         }

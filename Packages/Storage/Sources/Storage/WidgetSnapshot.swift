@@ -57,7 +57,7 @@ public struct WidgetSnapshot: Codable, Sendable, Hashable {
                 title: entry.article.title,
                 source: entry.source.title,
                 publishedAt: entry.article.publishedAt,
-                isPaywalled: entry.article.isPaywalled && !entry.source.hasSubscription,
+                isPaywalled: entry.article.isLocked(in: entry.source),
                 clusterSize: entry.briefingEntry.clusterSize
             )
         }

@@ -5,7 +5,7 @@ import FoundationModels
 public struct FoundationModelSummarizer: Summarizer {
     static let instructions = """
         Du fasst Nachrichtenartikel für eine Lese-App zusammen.
-        Schreibe zwei bis drei Sätze Fließtext auf Deutsch, auch wenn der Artikel in einer anderen Sprache ist.
+        Schreibe drei bis vier Sätze Fließtext auf Deutsch, auch wenn der Artikel in einer anderen Sprache ist.
         Nutze ausschließlich Informationen aus dem Artikel. Keine Wertung, keine Aufzählung, \
         keine Einleitung wie „Der Artikel“ oder „In diesem Text“.
         """
@@ -14,6 +14,9 @@ public struct FoundationModelSummarizer: Summarizer {
     private var model: SystemLanguageModel {
         SystemLanguageModel(useCase: .general, guardrails: .permissiveContentTransformations)
     }
+
+    /// Reicht für drei, vier Sätze; der Artikel selbst bekommt den Rest des Kontextfensters (siehe `SummaryInput`).
+    static let maximumResponseTokens = 375
 
     public init() {}
 
@@ -49,7 +52,7 @@ public struct FoundationModelSummarizer: Summarizer {
                     let responses = session.streamResponse(
                         to: input.prompt,
                         generating: GeneratedSummary.self,
-                        options: GenerationOptions(temperature: 0.2, maximumResponseTokens: 250)
+                        options: GenerationOptions(temperature: 0.2, maximumResponseTokens: Self.maximumResponseTokens)
                     )
                     for try await snapshot in responses {
                         if let text = snapshot.content.text, !text.isEmpty {
@@ -101,6 +104,6 @@ public struct FoundationModelSummarizer: Summarizer {
 
 @Generable
 struct GeneratedSummary {
-    @Guide(description: "Zwei bis drei Sätze Fließtext auf Deutsch mit dem Wichtigsten aus dem Artikel.")
+    @Guide(description: "Drei bis vier Sätze Fließtext auf Deutsch mit dem Wichtigsten aus dem Artikel.")
     var text: String
 }

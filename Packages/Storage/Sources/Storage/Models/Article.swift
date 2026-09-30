@@ -99,6 +99,11 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
 
     public var isRead: Bool { readAt != nil }
 
+    /// Bezahlartikel ohne eigenes Abo – so wird er gekennzeichnet (Schloss, Hinweis im Reader, Widget).
+    public func isLocked(in source: Source) -> Bool {
+        isPaywalled && !source.hasSubscription
+    }
+
     /// Der Text, aus dem das Embedding berechnet wird.
     public var embeddingText: String {
         [title, excerpt.map { String($0.prefix(300)) }].compactMap { $0 }.joined(separator: ". ")

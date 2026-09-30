@@ -45,13 +45,7 @@ struct SourceListView: View {
             NavigationStack { SourceSettingsView(source: source) }
                 .inAppBrowserHost()
         }
-        .task {
-            do {
-                for try await sources in model.database.observeSources() {
-                    self.sources = sources
-                }
-            } catch {}
-        }
+        .observing(model.database.observeSources) { sources = $0 }
     }
 
     @ViewBuilder

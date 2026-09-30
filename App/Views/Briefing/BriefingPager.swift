@@ -101,13 +101,9 @@ struct TopicDrawer: View {
         )
         .allowsHitTesting(progress > 0)
         .accessibilityHidden(progress == 0)
-        .task {
-            do {
-                for try await sources in model.database.observeSources() {
-                    topics = model.browsableTopics(of: sources)
-                    if case .topic(let id) = page, !topics.contains(id) { page = .briefing }
-                }
-            } catch {}
+        .observing(model.database.observeSources) { sources in
+            topics = model.browsableTopics(of: sources)
+            if case .topic(let id) = page, !topics.contains(id) { page = .briefing }
         }
     }
 
@@ -207,27 +203,6 @@ private struct EdgePan: UIGestureRecognizerRepresentable {
             action(0, .ended(velocity: 0))
         default:
             break
-        }
-    }
-}
-
-/// Kleine Kapsel zum Auswählen – gefüllt, wenn gewählt.
-struct Chip<Content: View>: View {
-    let isSelected: Bool
-    let action: () -> Void
-    @ViewBuilder let label: () -> Content
-
-    var body: some View {
-        if isSelected {
-            Button(action: action) { label().lineLimit(1) }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.capsule)
-                .controlSize(.small)
-        } else {
-            Button(action: action) { label().lineLimit(1) }
-                .buttonStyle(.bordered)
-                .buttonBorderShape(.capsule)
-                .controlSize(.small)
         }
     }
 }

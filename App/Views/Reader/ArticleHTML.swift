@@ -15,7 +15,7 @@ enum ArticleHTML {
         let date = article.publishedAt.formatted(date: .long, time: .shortened)
         let byline = [article.author, date].compactMap { $0 }.map(escape).joined(separator: " · ")
         let body = article.readableContent ?? article.excerpt.map { "<p>\(escape($0))</p>" } ?? ""
-        let hint: String? = if article.isPaywalled && !source.hasSubscription {
+        let hint: String? = if article.isLocked(in: source) {
             String(localized: "Dieser Artikel liegt hinter einer Bezahlschranke. Mit einem Abo liest du ihn vollständig über „Original öffnen“.")
         } else if article.fullContent == nil && article.wordCount < 80 && article.url != nil {
             if article.fullTextFetchedAt == nil {
