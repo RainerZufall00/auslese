@@ -145,10 +145,11 @@ struct BriefingSelectorTests {
         var locked = candidate(source: 1, role: .overview, ageMinutes: 1)
         locked.isPaywalled = true
         let free = candidate(source: 2, ageMinutes: 2)
-        let shown = BriefingSelector.select([locked, free], now: now)
+        let shown = BriefingSelector.select([locked, free], configuration: .init(hidePaywalled: false), now: now)
         #expect(shown.topStories.map(\.articleID) == [locked.articleID])
 
-        let hidden = BriefingSelector.select([locked, free], configuration: .init(hidePaywalled: true), now: now)
+        // Standard: ausgeblendet.
+        let hidden = BriefingSelector.select([locked, free], now: now)
         #expect(hidden.topStories.isEmpty)
         #expect(hidden.forYou.map(\.articleID) == [free.articleID])
         #expect(hidden.more.isEmpty) // auch nicht in „Weitere“

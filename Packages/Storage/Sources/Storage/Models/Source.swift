@@ -25,6 +25,8 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
     public var hasSubscription: Bool
     /// Thema der Quelle (ID einer Katalog-Kategorie, `regional` für Lokales), `nil` = ohne Thema.
     public var category: String?
+    /// Bezahlartikel dieser Quelle trotzdem zeigen, auch wenn sie sonst ausgeblendet werden (gekennzeichnet).
+    public var showsPaywalled: Bool
 
     public init(
         id: Int64? = nil,
@@ -45,7 +47,8 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
         failingSince: Date? = nil,
         createdAt: Date = .now,
         hasSubscription: Bool = false,
-        category: String? = nil
+        category: String? = nil,
+        showsPaywalled: Bool = false
     ) {
         self.id = id
         self.feedURL = feedURL
@@ -66,7 +69,11 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
         self.createdAt = createdAt
         self.hasSubscription = hasSubscription
         self.category = category
+        self.showsPaywalled = showsPaywalled
     }
+
+    /// Bezahlartikel dieser Quelle werden nie ausgeblendet – mit Abo oder weil der Nutzer sie sehen will.
+    public var allowsPaywalled: Bool { hasSubscription || showsPaywalled }
 
     /// Die tatsächlich verwendete Velocity.
     public var effectiveVelocity: Velocity { velocityOverride ?? velocity }

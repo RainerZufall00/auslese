@@ -1,3 +1,4 @@
+import Intelligence
 import Storage
 import SwiftUI
 
@@ -82,8 +83,20 @@ struct ArticleListView: View {
     }
 
     private var visibleItems: [ArticleItem] {
-        guard let sourceFilter else { return items }
-        return items.filter { $0.article.sourceID == sourceFilter }
+        var visible = items
+        if hidesPaywalled {
+            visible = visible.filter { !$0.article.isPaywalled || $0.source.allowsPaywalled }
+        }
+        guard let sourceFilter else { return visible }
+        return visible.filter { $0.article.sourceID == sourceFilter }
+    }
+
+    /// Aktuelles und Themen folgen der Einstellung wie das Briefing; Gemerktes und das Archiv zeigen alles.
+    private var hidesPaywalled: Bool {
+        switch kind {
+        case .current, .category: model.configuration.hidePaywalled
+        case .saved, .archive, .source: false
+        }
     }
 
     private var observation: DatabaseObservation<[ArticleItem]> {
@@ -108,7 +121,7 @@ struct ArticleListView: View {
 
     @ViewBuilder
     private var emptyState: some View {
-        if items.isEmpty {
+        if visibleItems.isEmpty {
             switch kind {
             case .saved:
                 ContentUnavailableView(

@@ -201,6 +201,12 @@ extension AppDatabase {
             try db.create(index: "article_on_url", on: "article", columns: ["url"])
         }
 
+        migrator.registerMigration("v7") { db in
+            try db.alter(table: "source") { t in
+                t.add(column: "showsPaywalled", .boolean).notNull().defaults(to: false)
+            }
+        }
+
         return migrator
     }
 }

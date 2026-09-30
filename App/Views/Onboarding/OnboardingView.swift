@@ -1,4 +1,5 @@
 import FeedCore
+import Intelligence
 import Storage
 import SwiftUI
 
@@ -320,6 +321,7 @@ private struct SourcesStep: View {
     @State private var selected: Set<URL> = []
     @State private var isFinishing = false
     @State private var usesICloud = true
+    @State private var hidesPaywalled = true
 
     private var region: Catalog.Region? {
         regionID.flatMap { id in model.catalog.regions.first { $0.id == id } }
@@ -389,6 +391,12 @@ private struct SourcesStep: View {
             }
 
             Section {
+                Toggle("Bezahlartikel ausblenden", isOn: $hidesPaywalled)
+            } footer: {
+                Text("Artikel, die nur mit Abo lesbar sind, erscheinen dann nicht. Für einzelne Quellen – etwa wenn du dort ein Abo hast – kannst du das später unter Einstellungen → Quellen ändern.")
+            }
+
+            Section {
                 Toggle("iCloud nutzen", isOn: $usesICloud)
             } footer: {
                 Text("Quellen, Interessen und Einstellungen werden gesichert – auf einem neuen Gerät stellst du alles mit einem Tipp wieder her. Gemerkte und gelesene Artikel sind auf deinem iPhone und iPad gleich. Alles Ende-zu-Ende-verschlüsselt in deiner privaten iCloud.")
@@ -433,6 +441,9 @@ private struct SourcesStep: View {
         isFinishing = true
         let sources = allSources.filter { selected.contains($0.feedURL) }
         let iCloud = usesICloud
+        if model.configuration.hidePaywalled != hidesPaywalled {
+            model.configuration.hidePaywalled = hidesPaywalled
+        }
         Task { await model.completeOnboarding(interests: interests, region: regionID, sources: sources, iCloud: iCloud) }
     }
 }

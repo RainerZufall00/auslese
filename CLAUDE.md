@@ -154,6 +154,7 @@ Anzeige als gelegentliche „Aufräumen“-Karte im Briefing mit Ein-Tipp-Aktion
   - gängige Pfade (`/feed`, `/rss`, `/atom.xml`, `/index.xml`)
   - YouTube-Kanäle, Mastodon-/Bluesky-Profile, Subreddits auf ihre RSS-URLs abbilden
 - OPML-Import und -Export.
+- Am Ende: „Bezahlartikel ausblenden“ (vorausgewählt) und „iCloud nutzen“ (Backup + Abgleich). Pro Quelle später: „Bezahlartikel zeigen“ bzw. „Ich habe hier ein Abo“ (`Source.showsPaywalled`, `hasSubscription`). Ausgeblendet wird im Briefing, unter „Alle Artikel“ und in den Themen; Gemerktes und das Archiv zeigen alles.
 
 ### Katalog
 

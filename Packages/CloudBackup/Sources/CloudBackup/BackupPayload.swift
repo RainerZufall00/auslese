@@ -15,6 +15,7 @@ public struct BackupPayload: Codable, Sendable, Hashable {
         public var mode: SourceMode
         public var velocityOverride: Velocity?
         public var hasSubscription: Bool
+        public var showsPaywalled: Bool?
         public var category: String?
     }
 
@@ -50,6 +51,7 @@ public struct BackupPayload: Codable, Sendable, Hashable {
                 mode: source.mode,
                 velocityOverride: source.velocityOverride,
                 hasSubscription: source.hasSubscription,
+                showsPaywalled: source.showsPaywalled,
                 category: source.category
             )
         }
@@ -99,6 +101,7 @@ extension AppDatabase {
                 source.mode = entry.mode
                 source.velocityOverride = entry.velocityOverride
                 source.hasSubscription = entry.hasSubscription
+                source.showsPaywalled = entry.showsPaywalled ?? source.showsPaywalled
                 source.category = entry.category ?? source.category
                 try await updateSettings(of: source)
                 summary.updatedSources += 1
@@ -112,7 +115,8 @@ extension AppDatabase {
                     mode: entry.mode,
                     createdAt: now,
                     hasSubscription: entry.hasSubscription,
-                    category: entry.category
+                    category: entry.category,
+                    showsPaywalled: entry.showsPaywalled ?? false
                 ))
                 summary.addedSources += 1
             }

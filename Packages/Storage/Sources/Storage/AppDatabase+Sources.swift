@@ -32,7 +32,7 @@ extension AppDatabase {
     /// Schreibt nur die vom Nutzer einstellbaren Felder zurück.
     public func updateSettings(of source: Source) async throws {
         try await writer.write { db in
-            try source.update(db, columns: ["title", "role", "mode", "velocityOverride", "hasSubscription", "category"])
+            try source.update(db, columns: ["title", "role", "mode", "velocityOverride", "hasSubscription", "category", "showsPaywalled"])
         }
     }
 

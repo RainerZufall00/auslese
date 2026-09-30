@@ -134,8 +134,15 @@ final class AppModel {
         self.selectedInterests = defaults.stringArray(forKey: Keys.interests) ?? []
         self.selectedRegion = defaults.string(forKey: Keys.region)
         self.lastRefreshAt = defaults.object(forKey: Keys.lastRefresh) as? Date
-        self.configuration = defaults.data(forKey: Keys.configuration)
+        var configuration = defaults.data(forKey: Keys.configuration)
             .flatMap { try? JSONDecoder().decode(BriefingConfiguration.self, from: $0) } ?? .default
+        // Bezahlartikel sind seit Build 9 standardmäßig ausgeblendet – auch bei bestehenden Installationen, einmalig.
+        if !defaults.bool(forKey: Keys.paywallDefaultApplied) {
+            configuration.hidePaywalled = true
+            defaults.set(true, forKey: Keys.paywallDefaultApplied)
+            if let data = try? JSONEncoder().encode(configuration) { defaults.set(data, forKey: Keys.configuration) }
+        }
+        self.configuration = configuration
     }
 
     static func live() -> AppModel {
@@ -166,6 +173,7 @@ final class AppModel {
         static let lastRefresh = "lastRefreshAt"
         static let lastHygiene = "lastHygieneAt"
         static let configuration = "briefingConfiguration"
+        static let paywallDefaultApplied = "paywallDefaultApplied"
     }
 
     /// `auslese://article/<id>` – vom Widget.

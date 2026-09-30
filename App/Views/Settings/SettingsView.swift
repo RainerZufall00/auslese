@@ -72,7 +72,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Inhalte")
                 } footer: {
-                    Text("Artikel hinter einer Bezahlschranke erscheinen dann nicht im Briefing – außer bei Quellen, für die du ein Abo hinterlegt hast. Werbung und Deals kommen nie ins Briefing.")
+                    Text("Artikel hinter einer Bezahlschranke erscheinen dann weder im Briefing noch unter „Alle Artikel“ und den Themen – außer bei Quellen, für die du sie zeigen willst oder ein Abo hast (Einstellungen → Quellen). Werbung und Deals kommen nie ins Briefing.")
                 }
 
                 Section {

@@ -12,6 +12,11 @@ struct SourceSettingsView: View {
         _source = State(initialValue: source)
     }
 
+    /// Mit Abo sind Bezahlartikel ohnehin sichtbar.
+    private var showsPaywalled: Binding<Bool> {
+        Binding { source.allowsPaywalled } set: { source.showsPaywalled = $0 }
+    }
+
     var body: some View {
         Form {
             Section {
@@ -38,9 +43,15 @@ struct SourceSettingsView: View {
             }
 
             Section {
+                Toggle("Bezahlartikel zeigen", isOn: showsPaywalled)
+                    .disabled(source.hasSubscription)
                 Toggle("Ich habe hier ein Abo", isOn: $source.hasSubscription)
+            } header: {
+                Text("Bezahlartikel")
             } footer: {
-                Text("Bezahlartikel dieser Quelle werden dann nicht gekennzeichnet und nie ausgeblendet. Lesen kannst du sie mit deinem Login über „Original öffnen“.")
+                Text(source.hasSubscription
+                    ? "Bezahlartikel dieser Quelle erscheinen ohne Kennzeichnung. Lesen kannst du sie mit deinem Login über „Original öffnen“."
+                    : "Normalerweise blendet die App Bezahlartikel aus (Einstellungen → Inhalte). Hier kannst du sie für diese Quelle trotzdem zeigen – sie bleiben gekennzeichnet.")
             }
 
             Section {

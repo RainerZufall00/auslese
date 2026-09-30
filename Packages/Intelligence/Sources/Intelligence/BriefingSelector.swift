@@ -52,7 +52,7 @@ public struct BriefingConfiguration: Sendable, Hashable, Codable {
     public var highlightsTopFraction: Double
     /// Maximale Ähnlichkeit zu bereits gewählten Artikeln in „Für dich“ (Vielfalt-Regel).
     public var diversityThreshold: Float
-    /// Bezahlartikel ohne Abo gar nicht erst ins Briefing nehmen.
+    /// Bezahlartikel gar nicht erst ins Briefing nehmen – außer von Quellen, die sie zeigen dürfen (Abo o. ä.).
     public var hidePaywalled: Bool
 
     public init(
@@ -61,7 +61,7 @@ public struct BriefingConfiguration: Sendable, Hashable, Codable {
         perSourceLimit: Int = 3,
         highlightsTopFraction: Double = 0.1,
         diversityThreshold: Float = 0.8,
-        hidePaywalled: Bool = false
+        hidePaywalled: Bool = true
     ) {
         self.topStoriesLimit = topStoriesLimit
         self.forYouLimit = forYouLimit
