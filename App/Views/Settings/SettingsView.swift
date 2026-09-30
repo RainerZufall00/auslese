@@ -61,10 +61,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Darstellung")
                 } footer: {
-                    Text("„Lebendig“ bringt Farbe, große Bildkarten und ein eigenes App-Icon. „Ruhig“ ist zurückhaltend und schlicht.")
-                }
-                .onChange(of: model.design) { _, design in
-                    Task { await applyIcon(for: design) }
+                    Text("„Lebendig“ bringt Farbe und große Bildkarten. „Ruhig“ ist zurückhaltend und schlicht.")
                 }
 
                 Section {
@@ -206,12 +203,5 @@ struct SettingsView: View {
         case .deviceNotEligible, .unavailable:
             String(localized: "Dieses Gerät unterstützt Apple Intelligence nicht.")
         }
-    }
-
-    /// Das passende App-Icon zum Design. iOS bestätigt den Wechsel mit einem kurzen Hinweis.
-    private func applyIcon(for design: AppDesign) async {
-        let app = UIApplication.shared
-        guard app.supportsAlternateIcons, app.alternateIconName != design.iconName else { return }
-        try? await app.setAlternateIconName(design.iconName)
     }
 }

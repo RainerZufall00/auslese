@@ -1,4 +1,5 @@
 // Erzeugt das App-Icon (hell, dunkel, getönt) mit CoreGraphics.
+// Motiv: eine Traube, aus der einzelne goldene Beeren ausgelesen sind – wie bei einer Wein-Auslese.
 // Aufruf: swift Tools/make-app-icon.swift App/Resources/Assets.xcassets/AppIcon.appiconset
 
 import CoreGraphics
@@ -13,55 +14,81 @@ func color(_ hex: UInt32, _ alpha: CGFloat = 1) -> CGColor {
     CGColor(colorSpace: space, components: [CGFloat((hex >> 16) & 0xFF) / 255, CGFloat((hex >> 8) & 0xFF) / 255, CGFloat(hex & 0xFF) / 255, alpha])!
 }
 
-struct Style { var top: UInt32; var bottom: UInt32; var glyph: CGColor; var lines: CGColor; var glow: CGColor? }
+func gradient(_ hexes: [UInt32]) -> CGGradient {
+    let locations = hexes.indices.map { CGFloat($0) / CGFloat(max(hexes.count - 1, 1)) }
+    return CGGradient(colorsSpace: space, colors: hexes.map { color($0) } as CFArray, locations: locations)!
+}
+
+struct Style {
+    var background: [UInt32]
+    var berry: [UInt32]
+    var gold: [UInt32]
+    var stem: CGColor
+    var leaf: CGColor
+    var vein: CGColor
+    var shine: Bool
+}
+
+/// Beere mit Verlauf, Lichtpunkt oben links.
+func drawBerry(_ ctx: CGContext, center c: CGPoint, radius r: CGFloat, colors: [UInt32], shine: Bool) {
+    ctx.saveGState()
+    ctx.addEllipse(in: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r))
+    ctx.clip()
+    let light = CGPoint(x: c.x - r * 0.35, y: c.y + r * 0.4)
+    ctx.drawRadialGradient(gradient(colors), startCenter: light, startRadius: 0, endCenter: c, endRadius: r * 1.25, options: [.drawsAfterEndLocation])
+    if shine {
+        ctx.setFillColor(color(0xFFFFFF, 0.55))
+        ctx.addEllipse(in: CGRect(x: light.x - r * 0.16, y: light.y - r * 0.1, width: r * 0.3, height: r * 0.22))
+        ctx.fillPath()
+    }
+    ctx.restoreGState()
+}
+
+/// Blatt als Linse zwischen zwei Punkten.
+func leafPath(from a: CGPoint, to b: CGPoint, bulge: CGFloat) -> CGPath {
+    let path = CGMutablePath()
+    let mid = CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
+    let normal = CGPoint(x: -(b.y - a.y), y: b.x - a.x)
+    path.move(to: a)
+    path.addQuadCurve(to: b, control: CGPoint(x: mid.x + normal.x * bulge, y: mid.y + normal.y * bulge))
+    path.addQuadCurve(to: a, control: CGPoint(x: mid.x - normal.x * bulge, y: mid.y - normal.y * bulge))
+    return path
+}
 
 func render(_ style: Style, to path: String) {
     let ctx = CGContext(data: nil, width: Int(size), height: Int(size), bitsPerComponent: 8, bytesPerRow: 0, space: space,
                         bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
-    // Hintergrund: sanfter Verlauf (CG-Koordinaten: y wächst nach oben)
-    let gradient = CGGradient(colorsSpace: space, colors: [color(style.top), color(style.bottom)] as CFArray, locations: [0, 1])!
-    ctx.drawLinearGradient(gradient, start: CGPoint(x: 0, y: size), end: CGPoint(x: 0, y: 0), options: [])
+    // Hintergrund: diagonaler Verlauf (CG-Koordinaten: y wächst nach oben)
+    ctx.drawLinearGradient(gradient(style.background), start: CGPoint(x: 0, y: size), end: CGPoint(x: size, y: 0), options: [])
 
-    let center = CGPoint(x: size / 2, y: 548)   // Horizont
-    let radius = 176.0
+    let radius = 70.0, dx = 132.0, dy = 114.0, top = 616.0
 
-    if let glow = style.glow {
-        let g = CGGradient(colorsSpace: space, colors: [glow, glow.copy(alpha: 0)!] as CFArray, locations: [0, 1])!
-        ctx.drawRadialGradient(g, startCenter: center, startRadius: 0, endCenter: center, endRadius: radius * 2.4, options: [.drawsBeforeStartLocation])
-    }
-
-    // Sonne: Halbkreis über dem Horizont
-    ctx.setFillColor(style.glyph)
-    ctx.move(to: CGPoint(x: center.x - radius, y: center.y))
-    ctx.addArc(center: center, radius: radius, startAngle: .pi, endAngle: 0, clockwise: true)
-    ctx.closePath()
-    ctx.fillPath()
-
-    // Strahlen
-    ctx.setStrokeColor(style.glyph)
+    // Stiel und Blatt
+    ctx.setStrokeColor(style.stem)
+    ctx.setLineWidth(28)
     ctx.setLineCap(.round)
-    ctx.setLineWidth(44)
-    for angle in [150.0, 115.0, 90.0, 65.0, 30.0] {
-        let a = angle * .pi / 180
-        let inner = radius + 58, outer = radius + 128
-        ctx.move(to: CGPoint(x: center.x + cos(a) * inner, y: center.y + sin(a) * inner))
-        ctx.addLine(to: CGPoint(x: center.x + cos(a) * outer, y: center.y + sin(a) * outer))
-    }
+    ctx.move(to: CGPoint(x: 512, y: top + 40))
+    ctx.addQuadCurve(to: CGPoint(x: 548, y: 820), control: CGPoint(x: 506, y: 770))
+    ctx.strokePath()
+    let leafFrom = CGPoint(x: 528, y: 752), leafTo = CGPoint(x: 740, y: 812)
+    ctx.addPath(leafPath(from: leafFrom, to: leafTo, bulge: 0.3))
+    ctx.setFillColor(style.leaf)
+    ctx.fillPath()
+    ctx.setStrokeColor(style.vein)
+    ctx.setLineWidth(8)
+    ctx.move(to: leafFrom)
+    ctx.addQuadCurve(to: leafTo, control: CGPoint(x: 640, y: 792))
     ctx.strokePath()
 
-    // Horizont
-    ctx.setLineWidth(40)
-    ctx.move(to: CGPoint(x: 212, y: center.y - 20)); ctx.addLine(to: CGPoint(x: size - 212, y: center.y - 20))
-    ctx.strokePath()
-
-    // Drei ruhige „Zeilen“ – das Briefing
-    ctx.setStrokeColor(style.lines)
-    ctx.setLineWidth(30)
-    for (i, width) in [460.0, 380.0, 280.0].enumerated() {
-        let y = center.y - 124 - Double(i) * 76
-        ctx.move(to: CGPoint(x: size / 2 - width / 2, y: y)); ctx.addLine(to: CGPoint(x: size / 2 + width / 2, y: y))
+    // Die Traube: 4-3-2-1 Beeren, drei davon golden – das Ausgelesene
+    let selected: Set<[Int]> = [[0, 2], [1, 0], [2, 1]]
+    for (row, count) in [4, 3, 2, 1].enumerated() {
+        for i in 0..<count {
+            let center = CGPoint(x: 512 + (Double(i) - Double(count - 1) / 2) * dx, y: top - Double(row) * dy)
+            let isGold = selected.contains([row, i])
+            drawBerry(ctx, center: center, radius: radius, colors: isGold ? style.gold : style.berry, shine: style.shine && isGold)
+        }
     }
-    ctx.strokePath()
 
     let image = ctx.makeImage()!
     let dest = CGImageDestinationCreateWithURL(URL(fileURLWithPath: path) as CFURL, UTType.png.identifier as CFString, 1, nil)!
@@ -70,6 +97,9 @@ func render(_ style: Style, to path: String) {
 }
 
 let out = CommandLine.arguments[1]
-render(Style(top: 0x2F6B8F, bottom: 0x6FA8C8, glyph: color(0xFFFFFF), lines: color(0xFFFFFF, 0.55), glow: color(0xFFE9B8, 0.35)), to: "\(out)/AppIcon.png")
-render(Style(top: 0x0E1B24, bottom: 0x1B3342, glyph: color(0x9FCBE3), lines: color(0x9FCBE3, 0.45), glow: color(0x9FCBE3, 0.18)), to: "\(out)/AppIcon-Dark.png")
-render(Style(top: 0x000000, bottom: 0x000000, glyph: color(0xFFFFFF), lines: color(0xFFFFFF, 0.55), glow: nil), to: "\(out)/AppIcon-Tinted.png")
+render(Style(background: [0x6B1D45, 0x3E0F2C], berry: [0x9A4A77, 0x6E2A55], gold: [0xFFF1B8, 0xF2C14E, 0xC98A1B],
+             stem: color(0xE9C98A), leaf: color(0x8DB36A), vein: color(0x3E0F2C, 0.35), shine: true), to: "\(out)/AppIcon.png")
+render(Style(background: [0x1E0B18, 0x120710], berry: [0x5A2A48, 0x3D1932], gold: [0xFFE9A8, 0xE8B443, 0xB47A14],
+             stem: color(0xC8A870), leaf: color(0x5F7F45), vein: color(0x120710, 0.35), shine: true), to: "\(out)/AppIcon-Dark.png")
+render(Style(background: [0x000000, 0x000000], berry: [0x555555, 0x444444], gold: [0xFFFFFF, 0xFFFFFF],
+             stem: color(0xBBBBBB), leaf: color(0x888888), vein: color(0x000000, 0.35), shine: false), to: "\(out)/AppIcon-Tinted.png")

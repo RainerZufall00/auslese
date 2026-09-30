@@ -15,14 +15,6 @@ enum AppDesign: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Alternatives App-Icon im Asset-Katalog; `nil` ist das Standard-Icon.
-    var iconName: String? {
-        switch self {
-        case .calm: nil
-        case .vivid: "AppIcon-Vivid"
-        }
-    }
-
     var accent: Color {
         switch self {
         case .calm: .accentColor
