@@ -49,6 +49,7 @@ struct ReaderView: View {
     /// Was sich ändern kann, während der Reader offen ist – dann wird neu gerendert.
     private struct RenderKey: Equatable {
         var hasFullText: Bool
+        var triedFullText: Bool
         var isPaywalled: Bool
     }
 
@@ -220,7 +221,11 @@ struct ReaderView: View {
     }
 
     private func renderKey(for item: ArticleItem) -> RenderKey {
-        RenderKey(hasFullText: item.article.fullContent != nil, isPaywalled: item.article.isPaywalled)
+        RenderKey(
+            hasFullText: item.article.fullContent != nil,
+            triedFullText: item.article.fullTextFetchedAt != nil,
+            isPaywalled: item.article.isPaywalled
+        )
     }
 
     private func render(_ item: ArticleItem) {

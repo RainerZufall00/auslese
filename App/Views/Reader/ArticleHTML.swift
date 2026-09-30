@@ -18,7 +18,11 @@ enum ArticleHTML {
         let hint: String? = if article.isPaywalled && !source.hasSubscription {
             String(localized: "Dieser Artikel liegt hinter einer Bezahlschranke. Mit einem Abo liest du ihn vollständig über „Original öffnen“.")
         } else if article.fullContent == nil && article.wordCount < 80 && article.url != nil {
-            String(localized: "Der Feed liefert nur einen Anriss. Den vollständigen Artikel öffnest du über „Original öffnen“.")
+            if article.fullTextFetchedAt == nil {
+                String(localized: "Der Feed liefert nur einen Anriss – der vollständige Text wird geladen …")
+            } else {
+                String(localized: "Der Feed liefert nur einen Anriss, und die Website lässt den Lesemodus nicht zu (sie blockiert ihn oder verlangt erst eine Cookie-Zustimmung). Den vollständigen Artikel öffnest du über „Original öffnen“.")
+            }
         } else {
             nil
         }

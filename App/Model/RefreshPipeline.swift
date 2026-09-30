@@ -50,6 +50,7 @@ nonisolated struct RefreshPipeline: Sendable {
         let wasPaywalled = Dictionary(uniqueKeysWithValues: pending.compactMap { article in article.id.map { ($0, article.isPaywalled) } })
 
         var changed = false
+        var results: [FullTextResult] = []
         try await withThrowingTaskGroup(of: (Int64, ExtractedArticle?).self) { group in
             var queue = pending[...]
             func startNext() {
@@ -59,11 +60,13 @@ nonisolated struct RefreshPipeline: Sendable {
             }
             for _ in 0..<4 { startNext() }
             while let (id, result) = try await group.next() {
-                try await database.saveFullText(articleID: id, content: result?.contentHTML, isAccessibleForFree: result?.isAccessibleForFree, at: now)
+                results.append(FullTextResult(articleID: id, content: result?.contentHTML, isAccessibleForFree: result?.isAccessibleForFree))
                 if let free = result?.isAccessibleForFree, !free != wasPaywalled[id] { changed = true }
                 startNext()
             }
         }
+        // Ein Schreibvorgang statt vieler: Jeder einzelne ließe alle offenen Listen neu laden.
+        try await database.saveFullTexts(results, at: now)
         return changed
     }
 

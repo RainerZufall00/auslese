@@ -16,17 +16,7 @@ struct SourceSettingsView: View {
         Form {
             Section {
                 TextField("Name", text: $source.title)
-                Picker("Thema", selection: $source.category) {
-                    Text("Ohne Thema").tag(String?.none)
-                    Text(model.categoryTitle(Catalog.regionalCategory)).tag(Optional(Catalog.regionalCategory))
-                    ForEach(model.catalog.interestGroups, id: \.title) { group in
-                        Section(group.title) {
-                            ForEach(group.interests) { interest in
-                                Text(interest.title).tag(Optional(interest.id))
-                            }
-                        }
-                    }
-                }
+                TopicPicker(selection: $source.category)
             } footer: {
                 Text("Über das Thema findest du die Quelle beim Stöbern nach Themen im Briefing.")
             }
@@ -128,6 +118,27 @@ struct SourceSettingsView: View {
             }
         } message: {
             Text("Die Artikel dieser Quelle werden entfernt. Gemerkte Artikel gehen dabei ebenfalls verloren.")
+        }
+    }
+}
+
+/// Thema einer Quelle – aus dem Katalog, dazu Lokales.
+struct TopicPicker: View {
+    @Environment(AppModel.self) private var model
+    @Binding var selection: String?
+    var noneTitle: LocalizedStringKey = "Ohne Thema"
+
+    var body: some View {
+        Picker("Thema", selection: $selection) {
+            Text(noneTitle).tag(String?.none)
+            Text(model.categoryTitle(Catalog.regionalCategory)).tag(Optional(Catalog.regionalCategory))
+            ForEach(model.catalog.interestGroups, id: \.title) { group in
+                Section(group.title) {
+                    ForEach(group.interests) { interest in
+                        Text(interest.title).tag(Optional(interest.id))
+                    }
+                }
+            }
         }
     }
 }

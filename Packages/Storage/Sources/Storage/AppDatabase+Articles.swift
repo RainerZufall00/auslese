@@ -1,6 +1,19 @@
 import Foundation
 import GRDB
 
+/// Ergebnis des Lesemodus für einen Artikel.
+public struct FullTextResult: Sendable {
+    public var articleID: Int64
+    public var content: String?
+    public var isAccessibleForFree: Bool?
+
+    public init(articleID: Int64, content: String?, isAccessibleForFree: Bool?) {
+        self.articleID = articleID
+        self.content = content
+        self.isAccessibleForFree = isAccessibleForFree
+    }
+}
+
 extension AppDatabase {
     /// Speichert nur Artikel, die pro Quelle weder über `guid` noch über `url` bekannt sind.
     /// - Returns: Die tatsächlich neu gespeicherten Artikel.
@@ -110,17 +123,20 @@ extension AppDatabase {
         }
     }
 
-    /// Alle Artikel, deren Lebensdauer noch nicht abgelaufen ist. Werbung, Sendungen und Übersichten kommen nie ins Briefing.
+    /// Alle Artikel, deren Lebensdauer noch nicht abgelaufen ist, jede Seite nur einmal. Werbung, Sendungen und
+    /// Übersichten kommen nie ins Briefing.
     public func briefingCandidates(now: Date = .now) async throws -> [ArticleItem] {
         try await writer.read { db in
             try Article
                 .filter(Article.Columns.expiresAt > now)
                 .filter(Article.Columns.isSponsored == false)
                 .filter(Article.Columns.isNonArticle == false)
+                .select(Article.listColumns + [Article.Columns.embedding])
                 .including(required: Article.source)
                 .order(Article.Columns.publishedAt.desc)
                 .asRequest(of: ArticleItem.self)
                 .fetchAll(db)
+                .uniquedByStory()
         }
     }
 
@@ -138,11 +154,19 @@ extension AppDatabase {
 
     /// Speichert das Ergebnis des Lesemodus. `isAccessibleForFree` überschreibt die Einschätzung aus dem Feed.
     public func saveFullText(articleID: Int64, content: String?, isAccessibleForFree: Bool?, at date: Date = .now) async throws {
+        try await saveFullTexts([FullTextResult(articleID: articleID, content: content, isAccessibleForFree: isAccessibleForFree)], at: date)
+    }
+
+    /// Mehrere Ergebnisse in einem Rutsch – so laden sich die Listen nur einmal neu.
+    public func saveFullTexts(_ results: [FullTextResult], at date: Date = .now) async throws {
+        guard !results.isEmpty else { return }
         try await writer.write { db in
-            var assignments = [Article.Columns.fullTextFetchedAt.set(to: date)]
-            if let content { assignments.append(Column("fullContent").set(to: content)) }
-            if let isAccessibleForFree { assignments.append(Column("isPaywalled").set(to: !isAccessibleForFree)) }
-            _ = try Article.filter(id: articleID).updateAll(db, assignments)
+            for result in results {
+                var assignments = [Article.Columns.fullTextFetchedAt.set(to: date)]
+                if let content = result.content { assignments.append(Column("fullContent").set(to: content)) }
+                if let free = result.isAccessibleForFree { assignments.append(Column("isPaywalled").set(to: !free)) }
+                _ = try Article.filter(id: result.articleID).updateAll(db, assignments)
+            }
         }
     }
 
@@ -176,6 +200,7 @@ extension AppDatabase {
         observe { db in
             try Article
                 .filter(Article.Columns.sourceID == sourceID)
+                .select(Article.listColumns)
                 .including(required: Article.source)
                 .order(Article.Columns.publishedAt.desc)
                 .limit(limit)
@@ -184,10 +209,13 @@ extension AppDatabase {
         }
     }
 
-    /// Artikel aller Quellen eines Themas, neueste zuerst. `nil`: Quellen ohne Thema.
+    /// Artikel aller Quellen eines Themas, neueste zuerst – ohne Werbung und Sendungen. `nil`: Quellen ohne Thema.
     public func observeArticles(category: String?, limit: Int = 300) -> DatabaseObservation<[ArticleItem]> {
         observe { db in
             try Article
+                .select(Article.listColumns)
+                .filter(Article.Columns.isSponsored == false)
+                .filter(Article.Columns.isNonArticle == false)
                 .including(required: Article.source.filter(Source.Columns.category == category))
                 .order(Article.Columns.publishedAt.desc)
                 .limit(limit)
@@ -200,6 +228,7 @@ extension AppDatabase {
         observe { db in
             try Article
                 .filter(Article.Columns.isSaved == true)
+                .select(Article.listColumns)
                 .including(required: Article.source)
                 .order(Article.Columns.publishedAt.desc)
                 .asRequest(of: ArticleItem.self)
@@ -214,11 +243,13 @@ extension AppDatabase {
                 .filter(Article.Columns.expiresAt > now)
                 .filter(Article.Columns.isSponsored == false)
                 .filter(Article.Columns.isNonArticle == false)
+                .select(Article.listColumns)
                 .including(required: Article.source)
                 .order(Article.Columns.publishedAt.desc)
                 .limit(limit)
                 .asRequest(of: ArticleItem.self)
                 .fetchAll(db)
+                .uniquedByStory()
         }
     }
 
@@ -241,6 +272,7 @@ extension AppDatabase {
                 return []
             }
             return try request
+                .select(Article.listColumns)
                 .including(required: Article.source)
                 .order(Article.Columns.publishedAt.desc)
                 .limit(limit)

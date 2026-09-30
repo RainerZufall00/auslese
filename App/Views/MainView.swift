@@ -15,15 +15,16 @@ struct MainView: View {
     @State private var tab = AppTab.briefing
     @State private var briefingSelection: Int64?
     @State private var briefingColumn = NavigationSplitViewColumn.sidebar
-    /// Briefing, „Alle“ oder ein Thema – oben per Leiste oder durch Wischen.
+    /// Briefing, „Alle“ oder ein Thema – gewählt in der Themenleiste links.
     @State private var briefingPage = BriefingPage.briefing
+    @State private var drawerProgress: CGFloat = 0
     @State private var isShowingSettings = false
 
     var body: some View {
         TabView(selection: $tab) {
             Tab("Briefing", systemImage: "sun.horizon", value: AppTab.briefing) {
                 ControlledReadingSplit(selection: $briefingSelection, preferredColumn: $briefingColumn) { selection in
-                    BriefingPager(page: $briefingPage, selection: selection)
+                    BriefingPager(page: $briefingPage, selection: selection, drawerProgress: $drawerProgress)
                         .toolbar { settingsButton }
                 }
             }
@@ -40,6 +41,11 @@ struct MainView: View {
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
+        .overlay {
+            if tab == .briefing {
+                TopicDrawer(progress: $drawerProgress, page: $briefingPage)
+            }
+        }
         .sheet(isPresented: $isShowingSettings) {
             SettingsView()
         }

@@ -131,6 +131,47 @@ extension Article: FetchableRecord, MutablePersistableRecord {
     }
 }
 
+extension Article {
+    /// Alle Spalten außer den großen (Feed-HTML, Volltext, Embedding, Zusammenfassung). Listen laden sich bei jeder
+    /// Änderung neu – ohne diese Spalten bleibt das schnell. Die fehlenden Felder sind dann `nil`, solche Artikel
+    /// also nie zurückschreiben.
+    public static let listColumns: [Column] = [
+        "id", "sourceID", "guid", "url", "title", "author", "excerpt", "imageURL", "wordCount", "publishedAt",
+        "fetchedAt", "expiresAt", "readAt", "isSaved", "clusterID", "isSponsored", "isPaywalled", "fullTextFetchedAt",
+        "isNonArticle", "summaryAttemptedAt",
+    ].map { Column($0) }
+
+    /// Dieselbe Seite, auch wenn sie in mehreren Feeds steckt (tagesschau und tagesschau Wirtschaft) –
+    /// ohne `www.`, Parameter und Anker.
+    public var storyKey: String {
+        guard let url, let host = url.host()?.lowercased() else { return "guid:\(sourceID):\(guid)" }
+        let domain = host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
+        var path = url.path()
+        if path.hasSuffix("/") { path.removeLast() }
+        return domain + path
+    }
+}
+
+extension Array where Element == ArticleItem {
+    /// Jede Seite nur einmal, an der Stelle ihres ersten Auftretens – bevorzugt von einer Überblicksquelle.
+    public func uniquedByStory() -> [ArticleItem] {
+        var index: [String: Int] = [:]
+        var result: [ArticleItem] = []
+        for item in self {
+            let key = item.article.storyKey
+            if let existing = index[key] {
+                if result[existing].source.role != .overview, item.source.role == .overview {
+                    result[existing] = item
+                }
+            } else {
+                index[key] = result.count
+                result.append(item)
+            }
+        }
+        return result
+    }
+}
+
 /// Ein Artikel zusammen mit seiner Quelle, wie ihn Listen anzeigen.
 public struct ArticleItem: Decodable, FetchableRecord, Sendable, Hashable, Identifiable {
     public var article: Article

@@ -192,7 +192,12 @@ final class AppModel {
             do {
                 await assignCategories()
                 try? await pipeline.updateInterestSeeds(chosenInterests)
-                try await pipeline.refresh(configuration: configuration, embeddingLimit: inBackground ? 100 : 400)
+                // Niedrige Priorität: Einbetten und Lesemodus (SwiftSoup, JavaScriptCore) sollen der Oberfläche
+                // keine Rechenzeit wegnehmen – sonst ruckelt das Scrollen während des Aktualisierens.
+                let pipeline = pipeline, configuration = configuration
+                try await Task(priority: .utility) {
+                    try await pipeline.refresh(configuration: configuration, embeddingLimit: inBackground ? 100 : 400)
+                }.value
                 lastRefreshAt = .now
                 defaults.set(lastRefreshAt, forKey: Keys.lastRefresh)
                 refreshError = nil
@@ -305,8 +310,13 @@ final class AppModel {
         await refresh()
     }
 
-    func subscribe(to feedURL: URL, title: String?, role: SourceRole) async throws {
-        _ = try await provider.subscribe(to: feedURL, title: title, role: role)
+    /// - Parameter category: Thema; `nil` übernimmt es aus dem Katalog, falls die Quelle dort steht.
+    func subscribe(to feedURL: URL, title: String?, role: SourceRole, category: String? = nil) async throws {
+        var source = try await provider.subscribe(to: feedURL, title: title, role: role)
+        if let category {
+            source.category = category
+            try await database.updateSettings(of: source)
+        }
         scheduleBackup()
         await refresh()
     }

@@ -22,7 +22,7 @@ extension AppDatabase {
 
     private static func fetchBriefing(_ db: Database) throws -> Briefing {
         let items = try BriefingEntry
-            .including(required: BriefingEntry.article.including(required: Article.source))
+            .including(required: BriefingEntry.article.select(Article.listColumns).including(required: Article.source))
             .order(BriefingEntry.Columns.position)
             .asRequest(of: BriefingItem.self)
             .fetchAll(db)

@@ -96,6 +96,7 @@ extension AppDatabase {
         return try await writer.read { db in
             let items = try Article
                 .filter(clusterIDs.contains(Article.Columns.clusterID))
+                .select(Article.listColumns)
                 .including(required: Article.source)
                 .order(Article.Columns.publishedAt)
                 .asRequest(of: ArticleItem.self)
@@ -111,6 +112,7 @@ extension AppDatabase {
             return try Article
                 .filter(Article.Columns.clusterID == clusterID)
                 .filter(Article.Columns.id != articleID)
+                .select(Article.listColumns)
                 .including(required: Article.source)
                 .order(Article.Columns.publishedAt)
                 .asRequest(of: ArticleItem.self)

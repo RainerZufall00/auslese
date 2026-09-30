@@ -6,7 +6,21 @@ import Testing
 /// `LIVE_FEEDS=1 swift test --filter LiveExtractionTests`
 @Suite(.enabled(if: ProcessInfo.processInfo.environment["LIVE_FEEDS"] != nil))
 struct LiveExtractionTests {
-    @Test(arguments: [
+    /// Eigene Liste: `LIVE_FEEDS=urls.txt` (eine Feed-URL pro Zeile).
+    static var feeds: [String] {
+        if let path = ProcessInfo.processInfo.environment["LIVE_FEEDS"],
+           let text = try? String(contentsOfFile: path, encoding: .utf8) {
+            return text.split(whereSeparator: \.isNewline).map(String.init).filter { !$0.isEmpty }
+        }
+        return defaultFeeds
+    }
+
+    @Test(arguments: feeds)
+    func extractsRecentArticles(feed: String) async throws {
+        try await check(feed)
+    }
+
+    static let defaultFeeds = [
         "https://www.tagesschau.de/index~rss2.xml",
         "https://www.spiegel.de/schlagzeilen/index.rss",
         "https://newsfeed.zeit.de/index",
@@ -17,8 +31,9 @@ struct LiveExtractionTests {
         "https://www.theverge.com/rss/index.xml",
         "https://www.deutschlandfunk.de/nachrichten-100.rss",
         "https://www.nzz.ch/recent.rss",
-    ])
-    func extractsRecentArticles(feed: String) async throws {
+    ]
+
+    private func check(_ feed: String) async throws {
         let http = URLSessionHTTPClient()
         guard case let .updated(parsed, _, _) = try await FeedFetcher(http: http).fetch(URL(string: feed)!) else { return }
         let extractor = ArticleExtractor(http: http)
@@ -33,7 +48,7 @@ struct LiveExtractionTests {
                 if article.contentHTML != nil || article.isAccessibleForFree == false { readable += 1 }
                 let paywall = article.isAccessibleForFree.map { $0 ? "frei" : "PAYWALL" } ?? "?"
                 let words = article.contentHTML == nil ? "nicht lesbar" : "\(article.wordCount) Wörter"
-                print(String(format: "%5.2fs %14@ (Feed: %4d) %-7@ %@", Date().timeIntervalSince(start), words, item.wordCount, paywall, String(item.title.prefix(60))))
+                print(String(format: "%5.2fs %14@ (Feed: %4d) %-7@ %@ | %@", Date().timeIntervalSince(start), words, item.wordCount, paywall, String(item.title.prefix(50)), url.host() ?? ""))
             } catch ArticleExtractionError.consentRequired {
                 // Golem & Co.: bewusst keine automatische Einwilligung – gilt als korrekt behandelt.
                 readable += 1

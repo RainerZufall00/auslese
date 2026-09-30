@@ -46,7 +46,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Briefing")
                 } footer: {
-                    Text("Alles, was nicht ins Limit passt, findest du gebündelt unter „Weitere“ – und alles Aktuelle auf der Seite „Alle“ rechts neben dem Briefing.")
+                    Text("Alles, was nicht ins Limit passt, findest du gebündelt unter „Weitere“ – und alles Aktuelle unter „Alle Artikel“ in der Themenleiste (vom linken Rand hereinwischen).")
                 }
 
                 Section {

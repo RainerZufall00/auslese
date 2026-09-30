@@ -210,8 +210,18 @@ extension AppDatabase {
 public typealias DatabaseObservation<Value> = AsyncThrowingStream<Value, any Error>
 
 extension AppDatabase {
+    /// Meldet nur echte Änderungen – beim Aktualisieren schreibt die App oft, ohne dass sich eine Liste ändert
+    /// (Embeddings, Cluster, Volltexte). So muss die Oberfläche nicht jedes Mal neu zeichnen.
+    func observe<Value: Sendable & Equatable>(_ fetch: @escaping @Sendable (Database) throws -> Value) -> DatabaseObservation<Value> {
+        start(ValueObservation.tracking(fetch).removeDuplicates())
+    }
+
     func observe<Value: Sendable>(_ fetch: @escaping @Sendable (Database) throws -> Value) -> DatabaseObservation<Value> {
-        let observation = ValueObservation.tracking(fetch)
+        start(ValueObservation.tracking(fetch))
+    }
+
+    private func start<Reducer: ValueReducer>(_ observation: ValueObservation<Reducer>) -> DatabaseObservation<Reducer.Value>
+    where Reducer.Value: Sendable {
         let writer = writer
         return AsyncThrowingStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             let cancellable = observation.start(

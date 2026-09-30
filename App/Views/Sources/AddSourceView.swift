@@ -10,7 +10,7 @@ struct AddSourceView: View {
     var body: some View {
         NavigationStack {
             Form {
-                DiscoverySection { dismiss() }
+                DiscoverySection(header: "Adresse eingeben") { dismiss() }
 
                 Section {
                     NavigationLink {
@@ -49,13 +49,15 @@ struct DiscoverySection: View {
     @State private var isSearching = false
     @State private var error: String?
     @State private var asOverview = false
+    /// `nil`: Thema aus dem Katalog, falls die Quelle dort steht.
+    @State private var category: String?
     @State private var subscribing: URL?
     @State private var subscribed: Set<URL> = []
 
     var body: some View {
         Section {
             HStack {
-                TextField("Website, Feed, YouTube, Mastodon …", text: $input)
+                TextField("heise.de oder https://…/feed.xml", text: $input)
                     .textContentType(.URL)
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
@@ -75,12 +77,13 @@ struct DiscoverySection: View {
             if let error {
                 Text(error).foregroundStyle(.red)
             } else {
-                Text("Die App sucht selbst nach dem passenden Feed – auch für YouTube-Kanäle, Mastodon- und Bluesky-Profile oder Subreddits.")
+                Text("Website oder direkt die Adresse des RSS-Feeds. Die App findet den Feed selbst – auch für YouTube-Kanäle, Mastodon- und Bluesky-Profile oder Subreddits.")
             }
         }
 
         if !results.isEmpty {
             Section {
+                TopicPicker(selection: $category, noneTitle: "Automatisch")
                 Toggle("Als Überblicksquelle", isOn: $asOverview)
                 ForEach(results) { feed in
                     Button {
@@ -110,7 +113,7 @@ struct DiscoverySection: View {
             } header: {
                 Text("Gefunden")
             } footer: {
-                Text(asOverview ? SourceRole.overview.explanation : SourceRole.interest.explanation)
+                Text("Über das Thema findest du die Quelle im Briefing unter den Themen. \(Text(asOverview ? SourceRole.overview.explanation : SourceRole.interest.explanation))")
             }
         }
     }
@@ -135,7 +138,7 @@ struct DiscoverySection: View {
         Task {
             defer { subscribing = nil }
             do {
-                try await model.subscribe(to: feed.feedURL, title: feed.title, role: asOverview ? .overview : .interest)
+                try await model.subscribe(to: feed.feedURL, title: feed.title, role: asOverview ? .overview : .interest, category: category)
                 subscribed.insert(feed.feedURL)
                 onSubscribed()
             } catch {
