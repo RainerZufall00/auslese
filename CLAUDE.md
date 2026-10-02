@@ -79,7 +79,7 @@ Es darf nie ein leerer Bildschirm entstehen.
 1. **Sofort anzeigen**: Das letzte Briefing aus der Datenbank laden.
 2. **Feeds holen**: Parallel, nur Änderungen (Conditional GET).
 3. **Neues klassifizieren**: Nur Artikel ohne Embedding verarbeiten (inkrementell), dann Clustering.
-4. **Briefing sortieren**: Ranking und Auswahl neu berechnen, die UI aktualisiert sich leise.
+4. **Briefing sortieren**: Ranking und Auswahl neu berechnen, die UI aktualisiert sich leise. Kämen dabei oben (Das Wichtigste, Für dich) neue Artikel hinzu, wird das neue Briefing beim automatischen Abruf im Vordergrund nur berechnet, nicht gezeigt – unten erscheint „N neue Artikel“, ein Tipp übernimmt es und scrollt nach oben (`BriefingChange`, `AppModel.waitingNewArticles`). So springt die Liste nicht, während man liest. Ziehen zum Aktualisieren, Hintergrundabruf und eigene Aktionen (Quelle hinzufügen, Einstellungen, Mehr/Weniger davon) zeigen es sofort.
 5. **Zusammenfassen**: Zusammenfassungen pro Cluster nach und nach nachladen.
 
 Zusätzlich: `BGAppRefreshTask` für gelegentliches Fetching und `BGProcessingTask` nachts am Ladekabel, um das Briefing vorzubereiten.

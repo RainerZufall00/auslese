@@ -6,7 +6,8 @@ import WidgetKit
 
 /// Der Ablauf nach dem Öffnen: Feeds holen → Neues speichern → Briefing (schnell) → Neues klassifizieren
 /// (Embeddings, Cluster, Profil) → Briefing neu sortieren. Das zuletzt gespeicherte Briefing ist währenddessen
-/// sichtbar; die UI aktualisiert sich leise über Beobachtung.
+/// sichtbar; die UI aktualisiert sich leise über Beobachtung. Beim automatischen Aktualisieren im Vordergrund
+/// wartet ein Briefing mit neuen Artikeln, bis der Nutzer es übernimmt – sonst springt die Liste beim Lesen.
 nonisolated struct RefreshPipeline: Sendable {
     let database: AppDatabase
     let provider: any FeedProvider
@@ -24,28 +25,29 @@ nonisolated struct RefreshPipeline: Sendable {
     static let teaserWordCount = 150
     static let maxPrefetchPerRun = 25
 
-    @concurrent
-    func refresh(configuration: BriefingConfiguration, embeddingLimit: Int = 400) async throws {
+    /// - Parameter holdingNewArticles: Ein Briefing mit neuen Artikeln oben nicht speichern (siehe `BriefingChange`).
+    /// - Returns: Anzahl neuer Artikel im zurückgehaltenen Briefing; 0, wenn es gespeichert wurde.
+    @concurrent @discardableResult
+    func refresh(configuration: BriefingConfiguration, embeddingLimit: Int = 400, holdingNewArticles: Bool = false) async throws -> Int {
         let fetched = try await provider.refresh()
         try await store(fetched)
-        try await rebuildBriefing(configuration: configuration)
+        _ = try await rebuildBriefing(configuration: configuration, holdingNewArticles: holdingNewArticles)
         try await classify(limit: embeddingLimit)
-        try await rebuildBriefing(configuration: configuration)
-        if try await prefetchFullText() {
+        var update = try await rebuildBriefing(configuration: configuration, holdingNewArticles: holdingNewArticles)
+        if try await prefetchFullText(among: update.entries.filter { $0.section != .more }.map(\.articleID)) {
             // Erst die Artikelseite verrät viele Bezahlschranken (SPIEGEL, ZEIT, SZ …).
-            try await rebuildBriefing(configuration: configuration)
+            update = try await rebuildBriefing(configuration: configuration, holdingNewArticles: holdingNewArticles)
         }
+        return update.waitingNewArticles
     }
 
     // MARK: - Lesemodus
 
-    /// Lädt für die Artikel im Briefing den Volltext vorab, wenn der Feed nur einen Anriss liefert.
-    /// So öffnen sie sofort, und Bezahlschranken sind schon im Briefing erkennbar.
+    /// Lädt für die Artikel oben im Briefing (auch einem zurückgehaltenen) den Volltext vorab, wenn der Feed nur
+    /// einen Anriss liefert. So öffnen sie sofort, und Bezahlschranken sind schon im Briefing erkennbar.
     /// - Returns: Ob sich dabei eine Paywall-Einschätzung geändert hat.
     @concurrent
-    func prefetchFullText(now: Date = .now) async throws -> Bool {
-        let briefing = try await database.briefing()
-        let ids = (briefing.topStories + briefing.forYou).map(\.id)
+    func prefetchFullText(among ids: [Int64], now: Date = .now) async throws -> Bool {
         let pending = Array(try await database.articlesNeedingFullText(among: ids, maxWordCount: Self.teaserWordCount).prefix(Self.maxPrefetchPerRun))
         let wasPaywalled = Dictionary(uniqueKeysWithValues: pending.compactMap { article in article.id.map { ($0, article.isPaywalled) } })
 
@@ -207,8 +209,15 @@ nonisolated struct RefreshPipeline: Sendable {
 
     // MARK: - Briefing
 
-    @concurrent
-    func rebuildBriefing(configuration: BriefingConfiguration, now: Date = .now) async throws {
+    struct BriefingUpdate: Sendable {
+        var entries: [BriefingEntry]
+        /// Neue Artikel oben, deretwegen das Briefing nicht gespeichert wurde; 0 = gespeichert.
+        var waitingNewArticles: Int
+    }
+
+    /// - Parameter holdingNewArticles: Kämen oben neue Artikel hinzu, nur berechnen, nicht speichern.
+    @concurrent @discardableResult
+    func rebuildBriefing(configuration: BriefingConfiguration, holdingNewArticles: Bool = false, now: Date = .now) async throws -> BriefingUpdate {
         let items = try await database.briefingCandidates(now: now)
         let clusterSizes = try await database.clusterSourceCounts(Set(items.compactMap(\.article.clusterID)))
         let raw: [Int64: [Float]] = Dictionary(uniqueKeysWithValues: items.compactMap { item in
@@ -243,8 +252,14 @@ nonisolated struct RefreshPipeline: Sendable {
             interestSeeds: seeds
         )
         let selection = BriefingSelector.select(candidates, configuration: configuration, context: context, now: now)
-        try await database.replaceBriefing(with: selection.entries(generatedAt: now))
+        let entries = selection.entries(generatedAt: now)
+        if holdingNewArticles {
+            let waiting = BriefingChange.newlyShown(current: try await database.briefingEntries(), next: entries)
+            if waiting > 0 { return BriefingUpdate(entries: entries, waitingNewArticles: waiting) }
+        }
+        try await database.replaceBriefing(with: entries)
         try await updateWidget()
+        return BriefingUpdate(entries: entries, waitingNewArticles: 0)
     }
 
     /// Schreibt den Auszug fürs Widget; nur bei geändertem Inhalt wird das Widget neu geladen.

@@ -30,6 +30,10 @@ final class AppModel {
 
     private(set) var isRefreshing = false
     private var needsAnotherRefresh = false
+    /// Hält der laufende Abruf neue Artikel zurück? Fragt währenddessen jemand ausdrücklich, gilt das nicht mehr.
+    private var holdsNewArticles = false
+    /// So viele neue Artikel stehen in einem berechneten, aber noch nicht gezeigten Briefing (Hinweis im Briefing).
+    private(set) var waitingNewArticles = 0
     private(set) var lastRefreshAt: Date?
     var refreshError: String?
 
@@ -191,12 +195,16 @@ final class AppModel {
 
     /// Läuft bereits ein Abruf, wird danach genau ein weiterer angehängt – so gehen neu abonnierte Quellen nicht verloren.
     /// Im Hintergrund werden weniger Artikel eingebettet, damit das Zeitfenster reicht.
-    func refresh(inBackground: Bool = false) async {
+    /// - Parameter holdingNewArticles: Beim automatischen Abruf im Vordergrund ein Briefing mit neuen Artikeln
+    ///   zurückhalten, bis der Nutzer es übernimmt. Ziehen zum Aktualisieren und eigene Aktionen zeigen es sofort.
+    func refresh(inBackground: Bool = false, holdingNewArticles: Bool = false) async {
         guard !isRefreshing else {
             needsAnotherRefresh = true
+            if !holdingNewArticles { holdsNewArticles = false }
             return
         }
         isRefreshing = true
+        holdsNewArticles = holdingNewArticles
         defer { isRefreshing = false }
         repeat {
             needsAnotherRefresh = false
@@ -205,9 +213,9 @@ final class AppModel {
                 try? await pipeline.updateInterestSeeds(chosenInterests)
                 // Niedrige Priorität: Einbetten und Lesemodus (SwiftSoup, JavaScriptCore) sollen der Oberfläche
                 // keine Rechenzeit wegnehmen – sonst ruckelt das Scrollen während des Aktualisierens.
-                let pipeline = pipeline, configuration = configuration
-                try await Task(priority: .utility) {
-                    try await pipeline.refresh(configuration: configuration, embeddingLimit: inBackground ? 100 : 400)
+                let pipeline = pipeline, configuration = configuration, holding = holdsNewArticles
+                waitingNewArticles = try await Task(priority: .utility) {
+                    try await pipeline.refresh(configuration: configuration, embeddingLimit: inBackground ? 100 : 400, holdingNewArticles: holding)
                 }.value
                 lastRefreshAt = .now
                 defaults.set(lastRefreshAt, forKey: Keys.lastRefresh)
@@ -224,17 +232,26 @@ final class AppModel {
     }
 
     /// Beim Öffnen: Feeds nur bei Bedarf holen, das Briefing aber immer auffrischen, damit Abgelaufenes still verschwindet.
+    /// Kämen dabei oben neue Artikel hinzu, wartet das neue Briefing auf `showWaitingBriefing()`.
     func refreshIfNeeded() async {
         guard hasCompletedOnboarding else { return }
         if let lastRefreshAt, Date.now.timeIntervalSince(lastRefreshAt) < Self.refreshInterval {
-            await rebuildBriefing()
+            guard !isRefreshing else { return }
+            waitingNewArticles = (try? await pipeline.rebuildBriefing(configuration: configuration, holdingNewArticles: true).waitingNewArticles) ?? 0
         } else {
-            await refresh()
+            await refresh(holdingNewArticles: true)
         }
     }
 
+    /// Berechnet das Briefing neu und zeigt es sofort.
     func rebuildBriefing() async {
-        try? await pipeline.rebuildBriefing(configuration: configuration)
+        _ = try? await pipeline.rebuildBriefing(configuration: configuration)
+        waitingNewArticles = 0
+    }
+
+    /// „Neue Artikel“ antippen: das zurückgehaltene Briefing zeigen – frisch berechnet, damit nichts Abgelaufenes drin ist.
+    func showWaitingBriefing() async {
+        await rebuildBriefing()
     }
 
     func runHygieneIfDue() async {

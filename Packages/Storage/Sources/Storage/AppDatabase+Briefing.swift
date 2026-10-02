@@ -16,6 +16,11 @@ extension AppDatabase {
         observe { db in try Self.fetchBriefing(db) }
     }
 
+    /// Nur die Plätze, ohne Artikel – zum Vergleichen mit einer neuen Auswahl.
+    public func briefingEntries() async throws -> [BriefingEntry] {
+        try await writer.read { db in try BriefingEntry.order(BriefingEntry.Columns.position).fetchAll(db) }
+    }
+
     public func briefing() async throws -> Briefing {
         try await writer.read { db in try Self.fetchBriefing(db) }
     }

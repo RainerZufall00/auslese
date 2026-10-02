@@ -13,9 +13,63 @@ struct BriefingView: View {
     @State private var expandedSources: Set<Int64> = []
     /// Alle Artikel der Geschichten im Briefing, für „Auch bei …“.
     @State private var storyMembers: [Int64: [ArticleItem]] = [:]
+    /// Nach „Neue Artikel“: Spinner, bis das neue Briefing da ist, dann nach oben scrollen.
+    @State private var isShowingWaiting = false
+
+    /// Unsichtbarer Anker ganz oben – `List` kennt kein `ScrollPosition`.
+    private static let top = "top"
 
     var body: some View {
+        ScrollViewReader { proxy in
+            list
+                .onChange(of: briefing?.generatedAt) {
+                    guard isShowingWaiting else { return }
+                    isShowingWaiting = false
+                    withAnimation { proxy.scrollTo(Self.top, anchor: .top) }
+                }
+        }
+        .overlay(alignment: .bottom) {
+            if model.waitingNewArticles > 0 {
+                waitingNotice
+                    .padding(.bottom, 12)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.snappy, value: model.waitingNewArticles > 0)
+    }
+
+    /// Neue Artikel warten, statt die Liste beim Lesen umzubauen – erst ein Tipp zeigt sie.
+    private var waitingNotice: some View {
+        Button {
+            isShowingWaiting = true
+            Task { await model.showWaitingBriefing() }
+        } label: {
+            HStack(spacing: 8) {
+                if isShowingWaiting {
+                    ProgressView().tint(.white)
+                } else {
+                    Image(systemName: "arrow.up")
+                }
+                Text("\(model.waitingNewArticles) neue Artikel")
+            }
+            .font(.subheadline.weight(.semibold))
+        }
+        .buttonStyle(.glassProminent)
+        .disabled(isShowingWaiting)
+    }
+
+    private var list: some View {
         List(selection: $selection) {
+            Section {
+                Color.clear
+                    .frame(height: 0)
+                    .listRowInsets(EdgeInsets())
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+                    .id(Self.top)
+            }
+            .listSectionSpacing(0)
+
             if let briefing {
                 if design == .vivid, !briefing.isEmpty {
                     GreetingCard(generatedAt: briefing.generatedAt, isRefreshing: model.isRefreshing)
@@ -108,6 +162,7 @@ struct BriefingView: View {
             }
         }
         .listStyle(.plain)
+        .environment(\.defaultMinListRowHeight, 0)
         .navigationTitle("Briefing")
         .modifier(BriefingTitleStyle(design: design, subtitle: subtitle))
         .refreshable { await model.refresh() }

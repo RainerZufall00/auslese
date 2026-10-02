@@ -48,6 +48,28 @@
     "%lld Artikel" : {
 
     },
+    "%lld neue Artikel" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld neuer Artikel"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld neue Artikel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld neue Quellen importiert." : {
 
     },

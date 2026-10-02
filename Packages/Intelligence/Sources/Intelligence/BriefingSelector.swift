@@ -324,3 +324,15 @@ public enum BriefingSelector {
         return sorted[index]
     }
 }
+
+/// Vergleicht eine neue Auswahl mit dem gezeigten Briefing.
+public enum BriefingChange {
+    /// Wie viele Artikel oben („Das Wichtigste“, „Für dich“) neu hinzukämen. Nur dann lohnt es sich, beim
+    /// automatischen Aktualisieren zu warten – Wegfallendes, Umsortieren und „Weitere“ stören beim Lesen kaum.
+    /// Ist oben noch nichts zu sehen, gibt es nichts zu schützen.
+    public static func newlyShown(current: [BriefingEntry], next: [BriefingEntry]) -> Int {
+        let shown = Set(current.filter { $0.section != .more }.map(\.articleID))
+        guard !shown.isEmpty else { return 0 }
+        return next.filter { $0.section != .more && !shown.contains($0.articleID) }.count
+    }
+}
