@@ -1,3 +1,4 @@
+import Intelligence
 import Storage
 import SwiftUI
 
@@ -13,7 +14,7 @@ struct BriefingView: View {
     @State private var expandedSources: Set<Int64> = []
     /// Alle Artikel der Geschichten im Briefing, für „Auch bei …“.
     @State private var storyMembers: [Int64: [ArticleItem]] = [:]
-    /// Nach „Neue Artikel“: Spinner, bis das neue Briefing da ist, dann nach oben scrollen.
+    /// Nach dem Tipp auf den Hinweis: Spinner, bis das neue Briefing da ist, dann nach oben scrollen.
     @State private var isShowingWaiting = false
 
     /// Unsichtbarer Anker ganz oben – `List` kennt kein `ScrollPosition`.
@@ -27,22 +28,29 @@ struct BriefingView: View {
                     isShowingWaiting = false
                     withAnimation { proxy.scrollTo(Self.top, anchor: .top) }
                 }
+                // Wer scrollt, liest – ab jetzt baut sich die Liste nicht mehr von selbst um.
+                .onScrollPhaseChange { _, phase in
+                    if phase == .interacting { model.noteReading() }
+                }
         }
         .overlay(alignment: .bottom) {
-            if model.waitingNewArticles > 0 {
-                waitingNotice
+            if let change = model.waitingChange {
+                waitingNotice(change)
                     .padding(.bottom, 12)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .animation(.snappy, value: model.waitingNewArticles > 0)
+        .animation(.snappy, value: model.waitingChange != nil)
     }
 
-    /// Neue Artikel warten, statt die Liste beim Lesen umzubauen – erst ein Tipp zeigt sie.
-    private var waitingNotice: some View {
+    /// Ein geändertes Briefing wartet, statt die Liste beim Lesen umzubauen – erst ein Tipp zeigt es.
+    private func waitingNotice(_ change: BriefingChange) -> some View {
         Button {
             isShowingWaiting = true
-            Task { await model.showWaitingBriefing() }
+            Task {
+                // Hat es nicht geklappt, ändert sich das Briefing nicht – dann auch nicht später unvermittelt hochspringen.
+                if await !model.showWaitingBriefing() { isShowingWaiting = false }
+            }
         } label: {
             HStack(spacing: 8) {
                 if isShowingWaiting {
@@ -50,7 +58,11 @@ struct BriefingView: View {
                 } else {
                     Image(systemName: "arrow.up")
                 }
-                Text("\(model.waitingNewArticles) neue Artikel")
+                if change.newArticles > 0 {
+                    Text("\(change.newArticles) neue Artikel")
+                } else {
+                    Text("Briefing aktualisiert")
+                }
             }
             .font(.subheadline.weight(.semibold))
         }
@@ -165,7 +177,7 @@ struct BriefingView: View {
         .environment(\.defaultMinListRowHeight, 0)
         .navigationTitle("Briefing")
         .modifier(BriefingTitleStyle(design: design, subtitle: subtitle))
-        .refreshable { await model.refresh() }
+        .refreshable { await model.refreshByUser() }
         .overlay { emptyState }
         .observing(model.database.observeBriefing) { briefing = $0 }
         .task(id: storyKey) {
@@ -241,7 +253,7 @@ struct BriefingView: View {
                         Text(error).font(.footnote).foregroundStyle(.secondary)
                     }
                     Button("Jetzt aktualisieren") {
-                        Task { await model.refresh() }
+                        Task { await model.refreshByUser() }
                     }
                 }
             }

@@ -65,8 +65,15 @@ extension AppDatabase {
     }
 
     /// Entfernt eine Quelle samt ihrer Artikel. Nur auf ausdrücklichen Wunsch des Nutzers aufrufen.
+    /// Löscht die Quelle samt Artikeln. Geschichten, an denen sie beteiligt war, zählen danach eine Quelle weniger.
     public func deleteSource(id: Int64) async throws {
-        _ = try await writer.write { db in try Source.deleteOne(db, id: id) }
+        try await writer.write { db in
+            let clusters = try Int64.fetchSet(db, Article
+                .select(Article.Columns.clusterID)
+                .filter(Article.Columns.sourceID == id && Article.Columns.clusterID != nil))
+            _ = try Source.deleteOne(db, id: id)
+            try Self.recount(clusters: clusters, db)
+        }
     }
 
     public func observeSources() -> DatabaseObservation<[Source]> {

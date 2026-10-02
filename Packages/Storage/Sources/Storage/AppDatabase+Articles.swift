@@ -224,10 +224,11 @@ extension AppDatabase {
     }
 
     /// Alles, was gerade aktuell ist – genau die Artikel, aus denen das Briefing auswählt. Neueste zuerst.
-    public func observeCurrentArticles(now: Date = .now, limit: Int = 500) -> DatabaseObservation<[ArticleItem]> {
+    /// `now` wird bei jeder Änderung neu gelesen: Die Beobachtung kann stundenlang laufen.
+    public func observeCurrentArticles(now: @escaping @Sendable () -> Date = { .now }, limit: Int = 500) -> DatabaseObservation<[ArticleItem]> {
         observe { db in
             try Article
-                .filter(Article.Columns.expiresAt > now)
+                .filter(Article.Columns.expiresAt > now())
                 .filter(Article.Columns.isSponsored == false)
                 .filter(Article.Columns.isNonArticle == false)
                 .select(Article.listColumns)
@@ -242,12 +243,12 @@ extension AppDatabase {
 
     /// Ohne Suchbegriff: was nicht mehr aktuell ist, neueste zuerst. Mit Suchbegriff: alle Artikel über den
     /// Volltextindex (Präfixsuche auf allen Wörtern).
-    public func observeArchive(matching query: String? = nil, now: Date = .now, limit: Int = 500) -> DatabaseObservation<[ArticleItem]> {
+    public func observeArchive(matching query: String? = nil, now: @escaping @Sendable () -> Date = { .now }, limit: Int = 500) -> DatabaseObservation<[ArticleItem]> {
         let pattern = query.flatMap { FTS5Pattern(matchingAllPrefixesIn: $0) }
         return observe { db in
             var request = Article.all()
             if query?.isEmpty ?? true {
-                request = request.filter(Article.Columns.expiresAt <= now)
+                request = request.filter(Article.Columns.expiresAt <= now())
             }
             if let pattern {
                 let matches = SQLRequest<Int64>(
@@ -265,6 +266,37 @@ extension AppDatabase {
                 .limit(limit)
                 .asRequest(of: ArticleItem.self)
                 .fetchAll(db)
+        }
+    }
+}
+
+extension AppDatabase {
+    /// Hält die Datenbank schlank, ohne das Archiv zu verkleinern: Alle Artikel bleiben auffindbar, es fällt nur weg,
+    /// was sich bei Bedarf neu berechnen oder laden lässt.
+    /// - Embeddings älterer Artikel ohne Lese-Signal – Clustering und Briefing schauen nur wenige Tage zurück.
+    /// - Volltexte aus dem Lesemodus, außer bei Gemerktem – beim Öffnen lädt der Reader sie neu.
+    /// - Impressionen jenseits der Auswertungsfenster (Ranking und Hygiene: 30 Tage).
+    public func trim(
+        now: Date = .now,
+        embeddingsAfter: TimeInterval = 30 * 86400,
+        fullTextsAfter: TimeInterval = 180 * 86400,
+        impressionsAfter: TimeInterval = 90 * 86400
+    ) async throws {
+        try await writer.write { db in
+            _ = try Article
+                .filter(Article.Columns.embedding != nil)
+                .filter(Article.Columns.publishedAt < now.addingTimeInterval(-embeddingsAfter))
+                .filter(!Self.signaled.contains(Article.Columns.id))
+                .updateAll(db, Article.Columns.embedding.set(to: nil))
+            _ = try Article
+                .filter(Column("fullContent") != nil)
+                .filter(Article.Columns.isSaved == false)
+                .filter(Article.Columns.publishedAt < now.addingTimeInterval(-fullTextsAfter))
+                .updateAll(db, Column("fullContent").set(to: nil), Article.Columns.fullTextFetchedAt.set(to: nil))
+            _ = try Interaction
+                .filter(Interaction.Columns.type == InteractionType.impression)
+                .filter(Interaction.Columns.timestamp < now.addingTimeInterval(-impressionsAfter))
+                .deleteAll(db)
         }
     }
 }

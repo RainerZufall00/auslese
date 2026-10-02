@@ -17,23 +17,33 @@ struct BriefingChangeTests {
     @Test func countsNewArticlesAtTheTop() {
         let current = entries(top: [1, 2], forYou: [3, 4], more: [5])
         let next = entries(top: [1, 6], forYou: [3, 7, 8], more: [2, 4])
-        #expect(BriefingChange.newlyShown(current: current, next: next) == 3)
+        #expect(BriefingChange(current: current, next: next)?.newArticles == 3)
     }
 
     @Test func movingUpFromMoreCountsAsNew() {
         let current = entries(forYou: [1], more: [2])
         let next = entries(forYou: [2, 1])
-        #expect(BriefingChange.newlyShown(current: current, next: next) == 1)
+        #expect(BriefingChange(current: current, next: next)?.newArticles == 1)
     }
 
-    @Test func removalsReorderingAndMoreAreNotNew() {
+    @Test func removalsReorderingAndMoreAreChangesWithoutNewArticles() {
         let current = entries(top: [1, 2], forYou: [3, 4])
-        let next = entries(top: [2], forYou: [4, 3], more: [9, 10])
-        #expect(BriefingChange.newlyShown(current: current, next: next) == 0)
+        #expect(BriefingChange(current: current, next: entries(top: [2], forYou: [3, 4]))?.newArticles == 0)
+        #expect(BriefingChange(current: current, next: entries(top: [1, 2], forYou: [4, 3]))?.newArticles == 0)
+        #expect(BriefingChange(current: current, next: entries(top: [1, 2], forYou: [3, 4], more: [9]))?.newArticles == 0)
+    }
+
+    @Test func samePlacesAreNoChange() {
+        let current = entries(top: [1], forYou: [2], more: [3])
+        let next = BriefingSelection(
+            topStories: [BriefingPick(articleID: 1, reason: .sourcesReporting(4), clusterSize: 4)],
+            forYou: [BriefingPick(articleID: 2, reason: .fresh)],
+            more: [BriefingPick(articleID: 3)]
+        ).entries(generatedAt: now.addingTimeInterval(600))
+        #expect(BriefingChange(current: current, next: next) == nil)
     }
 
     @Test func emptyBriefingHasNothingToProtect() {
-        #expect(BriefingChange.newlyShown(current: [], next: entries(forYou: [1, 2])) == 0)
-        #expect(BriefingChange.newlyShown(current: entries(more: [1]), next: entries(forYou: [1, 2])) == 0)
+        #expect(BriefingChange(current: [], next: entries(forYou: [1, 2])) == nil)
     }
 }

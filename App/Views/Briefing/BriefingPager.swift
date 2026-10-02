@@ -49,10 +49,10 @@ struct BriefingPager: View {
             }
         case .all:
             ArticleListView(kind: .current, selection: $selection)
-                .refreshable { await model.refresh() }
+                .refreshable { await model.refreshByUser() }
         case .topic(let id):
             ArticleListView(kind: .category(id), selection: $selection)
-                .refreshable { await model.refresh() }
+                .refreshable { await model.refreshByUser() }
         }
     }
 }

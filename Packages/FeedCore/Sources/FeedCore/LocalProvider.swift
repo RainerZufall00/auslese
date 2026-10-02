@@ -13,34 +13,31 @@ public struct LocalProvider: FeedProvider {
         self.maxConcurrentFetches = maxConcurrentFetches
     }
 
-    public func refresh() async throws -> [FetchedArticle] {
+    public func refresh(store: @escaping @Sendable ([FetchedArticle]) async throws -> Void) async throws {
         let sources = try await database.sources()
-        var articles: [FetchedArticle] = []
-
-        try await withThrowingTaskGroup(of: [FetchedArticle].self) { group in
+        try await withThrowingTaskGroup(of: Void.self) { group in
             var pending = sources[...]
             func startNext() {
                 guard let source = pending.popFirst() else { return }
-                group.addTask { try await refresh(source) }
+                group.addTask { try await refresh(source, store: store) }
             }
             for _ in 0..<maxConcurrentFetches { startNext() }
-            while let fetched = try await group.next() {
-                articles += fetched
+            while try await group.next() != nil {
                 startNext()
             }
         }
-        return articles
     }
 
-    /// Ruft eine Quelle ab und schreibt ihren Status fort. Fehler einzelner Quellen brechen den Refresh nicht ab.
-    private func refresh(_ source: Source) async throws -> [FetchedArticle] {
-        guard let sourceID = source.id else { return [] }
+    /// Ruft eine Quelle ab, speichert ihre Artikel und schreibt erst dann ihren Status fort.
+    /// Abruffehler einzelner Quellen brechen den Refresh nicht ab, Speicherfehler schon.
+    private func refresh(_ source: Source, store: @Sendable ([FetchedArticle]) async throws -> Void) async throws {
+        guard source.id != nil else { return }
         var updated = source
         var articles: [FetchedArticle] = []
         do {
             let outcome = try await fetcher.fetch(source.feedURL, etag: source.etag, lastModified: source.lastModified)
             SourceFetchState.applySuccess(outcome, to: &updated)
-            if case let .updated(feed, _, _) = outcome {
+            if case let .updated(feed, _, _) = outcome, let sourceID = source.id {
                 articles = feed.items.map { FetchedArticle(sourceID: sourceID, item: $0) }
             }
         } catch is CancellationError {
@@ -48,8 +45,8 @@ public struct LocalProvider: FeedProvider {
         } catch {
             SourceFetchState.applyFailure(error, to: &updated)
         }
+        if !articles.isEmpty { try await store(articles) }
         try await database.updateFetchState(of: updated)
-        return articles
     }
 
     public func subscribe(to url: URL, title: String?, role: SourceRole) async throws -> Source {

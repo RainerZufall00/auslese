@@ -113,4 +113,12 @@ struct SyncStateTests {
         let pruned = try await db.pruneSyncStates(readBefore: now.addingTimeInterval(-60 * 86400))
         #expect(pruned.count == 1)
     }
+
+    @Test func recentlyUnsavedStatesStayUntilEveryDeviceHadTheChance() async throws {
+        _ = try await makeSource()
+        try await db.applyRemoteSyncState(remote(isSaved: false, savedChangedAt: now))
+        try await db.applyRemoteSyncState(remote(isSaved: false, savedChangedAt: now.addingTimeInterval(-100 * 86400), url: "https://heise.example/b"))
+        let pruned = try await db.pruneSyncStates(readBefore: now.addingTimeInterval(-60 * 86400))
+        #expect(pruned == [ArticleSyncState.key(url: URL(string: "https://heise.example/b"), guid: "a")])
+    }
 }

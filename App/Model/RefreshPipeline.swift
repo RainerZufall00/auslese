@@ -6,9 +6,12 @@ import WidgetKit
 
 /// Der Ablauf nach dem Öffnen: Feeds holen → Neues speichern → Briefing (schnell) → Neues klassifizieren
 /// (Embeddings, Cluster, Profil) → Briefing neu sortieren. Das zuletzt gespeicherte Briefing ist währenddessen
-/// sichtbar; die UI aktualisiert sich leise über Beobachtung. Beim automatischen Aktualisieren im Vordergrund
-/// wartet ein Briefing mit neuen Artikeln, bis der Nutzer es übernimmt – sonst springt die Liste beim Lesen.
+/// sichtbar; die UI aktualisiert sich leise über Beobachtung. Liest der Nutzer gerade, wartet ein geändertes
+/// Briefing, bis er es übernimmt – sonst springt die Liste unter dem Finger (siehe `HoldPolicy`).
 nonisolated struct RefreshPipeline: Sendable {
+    /// Wird vor jedem Speichern eines geänderten Briefings gefragt: `true` = nur berechnen, nicht zeigen.
+    typealias HoldPolicy = @Sendable () async -> Bool
+
     let database: AppDatabase
     let provider: any FeedProvider
     let embedder: any Embedder
@@ -25,20 +28,23 @@ nonisolated struct RefreshPipeline: Sendable {
     static let teaserWordCount = 150
     static let maxPrefetchPerRun = 25
 
-    /// - Parameter holdingNewArticles: Ein Briefing mit neuen Artikeln oben nicht speichern (siehe `BriefingChange`).
-    /// - Returns: Anzahl neuer Artikel im zurückgehaltenen Briefing; 0, wenn es gespeichert wurde.
+    /// Einbetten und Clustern laufen nacheinander, auch wenn „Mehr davon“ mitten in einen Abruf fällt –
+    /// sonst betten beide dieselben Artikel ein und legen für dieselbe Geschichte zwei Cluster an.
+    private let classification = SerialRunner()
+
+    /// - Parameter holdChanges: siehe `HoldPolicy`; `nil` zeigt jedes neue Briefing sofort.
+    /// - Returns: Die Änderung, die auf einen Tipp wartet; `nil`, wenn das Briefing gezeigt wird.
     @concurrent @discardableResult
-    func refresh(configuration: BriefingConfiguration, embeddingLimit: Int = 400, holdingNewArticles: Bool = false) async throws -> Int {
-        let fetched = try await provider.refresh()
-        try await store(fetched)
-        _ = try await rebuildBriefing(configuration: configuration, holdingNewArticles: holdingNewArticles)
+    func refresh(configuration: BriefingConfiguration, embeddingLimit: Int = 400, holdChanges: HoldPolicy? = nil) async throws -> BriefingChange? {
+        try await provider.refresh { try await store($0) }
+        _ = try await rebuildBriefing(configuration: configuration, holdChanges: holdChanges)
         try await classify(limit: embeddingLimit)
-        var update = try await rebuildBriefing(configuration: configuration, holdingNewArticles: holdingNewArticles)
+        var update = try await rebuildBriefing(configuration: configuration, holdChanges: holdChanges)
         if try await prefetchFullText(among: update.entries.filter { $0.section != .more }.map(\.articleID)) {
             // Erst die Artikelseite verrät viele Bezahlschranken (SPIEGEL, ZEIT, SZ …).
-            update = try await rebuildBriefing(configuration: configuration, holdingNewArticles: holdingNewArticles)
+            update = try await rebuildBriefing(configuration: configuration, holdChanges: holdChanges)
         }
-        return update.waitingNewArticles
+        return update.waiting
     }
 
     // MARK: - Lesemodus
@@ -78,15 +84,10 @@ nonisolated struct RefreshPipeline: Sendable {
     /// Schätzt die Velocity der betroffenen Quellen neu und speichert nur unbekannte Artikel.
     @concurrent
     func store(_ fetched: [FetchedArticle], now: Date = .now) async throws {
-        guard !fetched.isEmpty else { return }
-        let sources = Dictionary(uniqueKeysWithValues: try await database.sources().compactMap { source in
-            source.id.map { ($0, source) }
-        })
-
         var articles: [Article] = []
         var reestimated: [Source] = []
         for (sourceID, items) in Dictionary(grouping: fetched, by: \.sourceID) {
-            guard let source = sources[sourceID] else { continue }
+            guard let source = try await database.source(id: sourceID) else { continue }
 
             // Startwert aus der Posting-Frequenz: Feed-Historie plus bereits Gespeichertes.
             let known = try await database.recentPublishDates(sourceID: sourceID)
@@ -136,7 +137,12 @@ nonisolated struct RefreshPipeline: Sendable {
 
     /// Bettet nur Artikel ohne Embedding ein, clustert sie gegen die letzten Tage und lernt aus neuen Interaktionen.
     @concurrent
-    func classify(limit: Int = 400, now: Date = .now) async throws {
+    func classify(limit: Int = 400) async throws {
+        try await classification.run { try await classifyNow(limit: limit, now: .now) }
+    }
+
+    @concurrent
+    private func classifyNow(limit: Int, now: Date) async throws {
         let pending = try await database.articlesNeedingEmbedding(since: now.addingTimeInterval(-Self.embeddingWindow), now: now, limit: limit)
         var embeddedIDs: Set<Int64> = []
         for batch in pending.chunked(into: 50) {
@@ -211,13 +217,13 @@ nonisolated struct RefreshPipeline: Sendable {
 
     struct BriefingUpdate: Sendable {
         var entries: [BriefingEntry]
-        /// Neue Artikel oben, deretwegen das Briefing nicht gespeichert wurde; 0 = gespeichert.
-        var waitingNewArticles: Int
+        /// Die Änderung, deretwegen das Briefing nicht gespeichert wurde; `nil` = gespeichert.
+        var waiting: BriefingChange?
     }
 
-    /// - Parameter holdingNewArticles: Kämen oben neue Artikel hinzu, nur berechnen, nicht speichern.
+    /// - Parameter holdChanges: Sagt sie `true` und änderte sich etwas Sichtbares, wird nur berechnet, nicht gespeichert.
     @concurrent @discardableResult
-    func rebuildBriefing(configuration: BriefingConfiguration, holdingNewArticles: Bool = false, now: Date = .now) async throws -> BriefingUpdate {
+    func rebuildBriefing(configuration: BriefingConfiguration, holdChanges: HoldPolicy? = nil, now: Date = .now) async throws -> BriefingUpdate {
         let items = try await database.briefingCandidates(now: now)
         let clusterSizes = try await database.clusterSourceCounts(Set(items.compactMap(\.article.clusterID)))
         let raw: [Int64: [Float]] = Dictionary(uniqueKeysWithValues: items.compactMap { item in
@@ -253,13 +259,13 @@ nonisolated struct RefreshPipeline: Sendable {
         )
         let selection = BriefingSelector.select(candidates, configuration: configuration, context: context, now: now)
         let entries = selection.entries(generatedAt: now)
-        if holdingNewArticles {
-            let waiting = BriefingChange.newlyShown(current: try await database.briefingEntries(), next: entries)
-            if waiting > 0 { return BriefingUpdate(entries: entries, waitingNewArticles: waiting) }
+        if let holdChanges, await holdChanges(),
+           let change = BriefingChange(current: try await database.briefingEntries(), next: entries) {
+            return BriefingUpdate(entries: entries, waiting: change)
         }
         try await database.replaceBriefing(with: entries)
         try await updateWidget()
-        return BriefingUpdate(entries: entries, waitingNewArticles: 0)
+        return BriefingUpdate(entries: entries, waiting: nil)
     }
 
     /// Schreibt den Auszug fürs Widget; nur bei geändertem Inhalt wird das Widget neu geladen.
@@ -291,12 +297,34 @@ nonisolated struct RefreshPipeline: Sendable {
     }
 
     /// Wöchentliche Quellen-Hygiene. Vorschläge, die in den letzten 90 Tagen schon kamen, wiederholen sich nicht.
+    /// Danach wird die Datenbank verschlankt (siehe `AppDatabase.trim`).
     @concurrent
     func runHygiene(now: Date = .now) async throws {
         let stats = try await database.sourceStats(now: now)
         let recent = try await database.hygieneKeys(createdSince: now.addingTimeInterval(-90 * 86400))
         let suggestions = HygieneEvaluator.evaluate(stats, excluding: recent, now: now)
         try await database.insertHygieneSuggestions(suggestions)
+        try await database.trim(now: now)
+    }
+}
+
+/// Führt Arbeiten strikt nacheinander aus, in der Reihenfolge der Aufrufe. Bricht der Aufrufer ab, auch seine Arbeit.
+private actor SerialRunner {
+    private var tail: Task<Void, Never>?
+
+    func run(_ operation: @escaping @Sendable () async throws -> Void) async throws {
+        let previous = tail
+        let task = Task {
+            await previous?.value
+            try Task.checkCancellation()
+            try await operation()
+        }
+        tail = Task { _ = await task.result }
+        try await withTaskCancellationHandler {
+            try await task.value
+        } onCancel: {
+            task.cancel()
+        }
     }
 }
 

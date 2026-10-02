@@ -21,7 +21,7 @@ struct LocalProviderTests {
         let news = try await provider.subscribe(to: URL(string: "https://news.example/feed")!, title: "News", role: .overview)
         _ = try await provider.subscribe(to: URL(string: "https://blog.example/feed.atom")!, title: nil, role: .interest)
 
-        let first = try await provider.refresh()
+        let first = try await provider.collect()
         #expect(first.count == 3)
         #expect(Set(first.map(\.sourceID)).count == 2)
 
@@ -31,10 +31,22 @@ struct LocalProviderTests {
         #expect(stored.lastFetchedAt != nil)
 
         // Zweiter Abruf: ETag wird mitgeschickt, der Server antwortet 304.
-        let second = try await provider.refresh()
+        let second = try await provider.collect()
         #expect(second.allSatisfy { $0.sourceID != news.id })
         let conditional = http.requests.filter { $0.url?.absoluteString == "https://news.example/feed" }.last
         #expect(conditional?.value(forHTTPHeaderField: "If-None-Match") == "\"v1\"")
+    }
+
+    @Test func failedStoreKeepsTheOldETag() async throws {
+        let news = try await provider.subscribe(to: URL(string: "https://news.example/feed")!, title: "News", role: .overview)
+        await #expect(throws: StoreFailure.self) {
+            try await provider.refresh { _ in throw StoreFailure() }
+        }
+        let stored = try #require(try await db.source(id: news.id!))
+        #expect(stored.etag == nil, "Sonst antwortet der Server beim nächsten Mal 304 und die Artikel fehlen")
+
+        let retried = try await provider.collect()
+        #expect(retried.count == 2)
     }
 
     @Test func subscribeWithoutTitleReadsItFromTheFeed() async throws {
@@ -45,7 +57,7 @@ struct LocalProviderTests {
 
     @Test func failuresAreRecordedPerSource() async throws {
         let broken = try await provider.subscribe(to: URL(string: "https://gone.example/feed")!, title: "Weg", role: .interest)
-        for _ in 0..<3 { _ = try await provider.refresh() }
+        for _ in 0..<3 { _ = try await provider.collect() }
         let stored = try #require(try await db.source(id: broken.id!))
         #expect(stored.consecutiveFailures == 3)
         #expect(stored.health == .error)
@@ -58,7 +70,7 @@ struct LocalProviderTests {
         source.role = .overview
         source.title = "Umbenannt"
         try await db.updateSource(source)
-        _ = try await provider.refresh()
+        _ = try await provider.collect()
         let stored = try #require(try await db.source(id: source.id!))
         #expect(stored.role == .overview)
         #expect(stored.title == "Umbenannt")
@@ -94,5 +106,21 @@ struct SourceFetchStateTests {
         #expect(source.health == .error)
         #expect(source.failingSince == now)
         #expect(source.lastError == "Kein gültiger Feed")
+    }
+}
+
+private struct StoreFailure: Error {}
+
+private actor Collector {
+    var articles: [FetchedArticle] = []
+    func add(_ new: [FetchedArticle]) { articles += new }
+}
+
+extension FeedProvider {
+    /// Sammelt alle Artikel eines Abrufs ein, statt sie zu speichern.
+    func collect() async throws -> [FetchedArticle] {
+        let collector = Collector()
+        try await refresh { await collector.add($0) }
+        return await collector.articles
     }
 }

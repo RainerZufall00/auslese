@@ -33,8 +33,10 @@ public struct FetchedArticle: Sendable, Hashable {
 /// Alle Artikelquellen stecken hinter diesem Protokoll.
 /// Phase 1: `LocalProvider`. Später optional FreshRSS oder Miniflux.
 public protocol FeedProvider: Sendable {
-    /// Holt neue Artikel aller Quellen.
-    func refresh() async throws -> [FetchedArticle]
+    /// Holt neue Artikel aller Quellen und übergibt sie quellenweise an `store`. Den Abrufstand (ETag,
+    /// Last-Modified) schreibt der Provider erst danach fort – scheitert das Speichern oder bricht der Abruf ab,
+    /// kommen dieselben Artikel beim nächsten Mal wieder, statt hinter einem 304 verloren zu gehen.
+    func refresh(store: @escaping @Sendable ([FetchedArticle]) async throws -> Void) async throws
     func subscribe(to url: URL, title: String?, role: SourceRole) async throws -> Source
     func unsubscribe(_ source: Source) async throws
     func markRead(_ articleIDs: [Int64]) async throws

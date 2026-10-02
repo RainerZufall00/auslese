@@ -44,6 +44,48 @@ struct IntelligenceStorageTests {
         #expect(try await db.articlesNeedingEmbedding(since: now.addingTimeInterval(-86400), now: now, limit: 10).count == 1)
     }
 
+    @Test func articlesWithReadingSignalsAreEmbeddedFirst() async throws {
+        let articles = try await setUp(articles: 3)
+        try await db.log(Interaction(articleID: articles[2].id!, sourceID: articles[2].sourceID, type: .moreLikeThis, timestamp: now))
+        let pending = try await db.articlesNeedingEmbedding(since: now.addingTimeInterval(-86400), now: now, limit: 1)
+        #expect(pending.map(\.articleID) == [articles[2].id])
+    }
+
+    @Test func deletingASourceUpdatesItsStories() async throws {
+        let articles = try await setUp(articles: 1, sources: 3) // je ein Artikel von S0, S1, S2
+        try await db.applyClusters(joins: [:], newClusters: [articles.map { $0.id! }], now: now)
+        let clusterID = try #require(try await db.article(id: articles[0].id!)?.article.clusterID)
+        #expect(try await db.clusterSourceCounts([clusterID]) == [clusterID: 3])
+
+        try await db.deleteSource(id: articles[0].sourceID)
+        #expect(try await db.clusterSourceCounts([clusterID]) == [clusterID: 2])
+        try await db.deleteSource(id: articles[1].sourceID)
+        try await db.deleteSource(id: articles[2].sourceID)
+        #expect(try await db.clusterSourceCounts([clusterID]).isEmpty)
+    }
+
+    @Test func trimDropsOnlyWhatCanBeRecomputed() async throws {
+        let source = try await db.insertSource(Source(feedURL: URL(string: "https://old.example")!, title: "Alt", createdAt: now))
+        let old = now.addingTimeInterval(-200 * 86400)
+        func article(_ guid: String, saved: Bool = false) -> Article {
+            Article(sourceID: source.id!, guid: guid, title: guid, publishedAt: old, fetchedAt: old, expiresAt: old, isSaved: saved)
+        }
+        let articles = try await db.insertNewArticles([article("plain"), article("read"), article("saved", saved: true)])
+        let ids = articles.map { $0.id! }
+        try await db.saveEmbeddings(Dictionary(uniqueKeysWithValues: ids.map { ($0, [1, 0]) }))
+        try await db.saveFullTexts(ids.map { FullTextResult(articleID: $0, content: "<p>Volltext</p>", isAccessibleForFree: nil) }, at: old)
+        try await db.log(Interaction(articleID: ids[1], sourceID: source.id!, type: .open, timestamp: old))
+        try await db.logImpressions([(ids[0], source.id!)], at: old)
+
+        try await db.trim(now: now)
+
+        let embedded = try await db.embeddedArticles(since: .distantPast).map(\.id)
+        #expect(embedded == [ids[1]], "Mit Lese-Signal bleibt das Embedding fürs Profil")
+        let stillFull = try await db.recentArticles(minWordCount: .max, limit: 10).map(\.article.id)
+        #expect(stillFull == [ids[2]], "Nur Gemerktes behält den Volltext")
+        #expect(try await db.sourceStats(now: old.addingTimeInterval(1)).first?.impressions == 0)
+    }
+
     @Test func clustersCountDistinctSources() async throws {
         let articles = try await setUp(articles: 2, sources: 2) // S0: 0,1 · S1: 2,3
         try await db.applyClusters(joins: [:], newClusters: [[articles[0].id!, articles[1].id!, articles[2].id!]], now: now)

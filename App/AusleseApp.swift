@@ -26,10 +26,11 @@ struct AusleseApp: App {
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .active:
+                model.didBecomeActive()
                 Task { await model.refreshIfNeeded() }
                 Task { await model.syncIfEnabled() }
             case .background:
-                model.scheduleBackgroundRefresh()
+                model.didEnterBackground()
             default:
                 break
             }

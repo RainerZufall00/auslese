@@ -16,15 +16,19 @@ public struct EmbeddedInteraction: Sendable, Hashable {
 extension AppDatabase {
     // MARK: - Embeddings
 
+    /// Artikel mit einem Lese-Signal (alles außer Impressionen) – die braucht das Interessenprofil.
+    static let signaled = SQLRequest<Int64>(sql: "SELECT articleID FROM interaction WHERE type != 'impression'")
+
     /// Neueste Artikel ohne Embedding, die noch eine Rolle spielen: nicht abgelaufen, jünger als `since`
     /// oder mit einem Lese-Signal (auch aus dem Archiv), damit das Interessenprofil nichts verliert.
+    /// Artikel mit Signal kommen zuerst – sonst wartet „Mehr davon“ hinter einem Schwung neuer Artikel.
     public func articlesNeedingEmbedding(since date: Date, now: Date = .now, limit: Int) async throws -> [PendingEmbedding] {
         try await writer.read { db in
-            let signaled = SQLRequest<Int64>(sql: "SELECT articleID FROM interaction WHERE type != 'impression'")
+            let signaled = Self.signaled.contains(Article.Columns.id)
             return try Article
                 .filter(Article.Columns.embedding == nil)
-                .filter(Article.Columns.publishedAt >= date || Article.Columns.expiresAt > now || signaled.contains(Article.Columns.id))
-                .order(Article.Columns.publishedAt.desc)
+                .filter(Article.Columns.publishedAt >= date || Article.Columns.expiresAt > now || signaled)
+                .order(signaled.desc, Article.Columns.publishedAt.desc)
                 .limit(limit)
                 .fetchAll(db)
                 .compactMap { article in article.id.map { PendingEmbedding(articleID: $0, text: article.embeddingText) } }
@@ -72,19 +76,29 @@ extension AppDatabase {
                 _ = try Article.filter(ids: members).updateAll(db, Article.Columns.clusterID.set(to: clusterID))
                 affected.insert(clusterID)
             }
-            for clusterID in affected {
-                let row = try Row.fetchOne(
-                    db,
-                    sql: """
-                    SELECT COUNT(DISTINCT sourceID) AS sources,
-                           (SELECT id FROM article WHERE clusterID = :id ORDER BY publishedAt LIMIT 1) AS first
-                    FROM article WHERE clusterID = :id
-                    """,
-                    arguments: ["id": clusterID]
-                )
+            try Self.recount(clusters: affected, db)
+        }
+    }
+
+    /// Berechnet Quellenanzahl und Repräsentant (frühester Artikel) neu. Cluster ohne Artikel fallen weg.
+    static func recount(clusters clusterIDs: Set<Int64>, _ db: Database) throws {
+        for clusterID in clusterIDs {
+            let row = try Row.fetchOne(
+                db,
+                sql: """
+                SELECT COUNT(DISTINCT sourceID) AS sources,
+                       (SELECT id FROM article WHERE clusterID = :id ORDER BY publishedAt LIMIT 1) AS first
+                FROM article WHERE clusterID = :id
+                """,
+                arguments: ["id": clusterID]
+            )
+            let sources: Int = row?["sources"] ?? 0
+            if sources == 0 {
+                _ = try Cluster.deleteOne(db, id: clusterID)
+            } else {
                 try db.execute(
                     sql: "UPDATE cluster SET sourceCount = ?, representativeArticleID = ? WHERE id = ?",
-                    arguments: [row?["sources"] ?? 1, row?["first"], clusterID]
+                    arguments: [sources, row?["first"], clusterID]
                 )
             }
         }

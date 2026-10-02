@@ -325,14 +325,26 @@ public enum BriefingSelector {
     }
 }
 
-/// Vergleicht eine neue Auswahl mit dem gezeigten Briefing.
-public enum BriefingChange {
-    /// Wie viele Artikel oben („Das Wichtigste“, „Für dich“) neu hinzukämen. Nur dann lohnt es sich, beim
-    /// automatischen Aktualisieren zu warten – Wegfallendes, Umsortieren und „Weitere“ stören beim Lesen kaum.
-    /// Ist oben noch nichts zu sehen, gibt es nichts zu schützen.
-    public static func newlyShown(current: [BriefingEntry], next: [BriefingEntry]) -> Int {
+/// Was sich am gezeigten Briefing ändern würde. Während der Nutzer liest, wartet jede sichtbare Änderung –
+/// auch Wegfallendes und Umsortieren, sonst springt die Liste unter dem Finger.
+public struct BriefingChange: Sendable, Hashable {
+    /// Artikel, die oben („Das Wichtigste“, „Für dich“) neu hinzukämen – auch aus „Weitere“ aufgerückte.
+    public var newArticles: Int
+
+    /// `nil`, wenn alle Plätze gleich bleiben (geänderte Begründungen oder „+N Quellen“ verschieben nichts) –
+    /// oder noch nichts zu sehen ist, das zu schützen wäre.
+    public init?(current: [BriefingEntry], next: [BriefingEntry]) {
+        guard !current.isEmpty, Self.places(current) != Self.places(next) else { return nil }
         let shown = Set(current.filter { $0.section != .more }.map(\.articleID))
-        guard !shown.isEmpty else { return 0 }
-        return next.filter { $0.section != .more && !shown.contains($0.articleID) }.count
+        newArticles = next.filter { $0.section != .more && !shown.contains($0.articleID) }.count
+    }
+
+    private struct Place: Hashable {
+        var section: BriefingSection
+        var articleID: Int64
+    }
+
+    private static func places(_ entries: [BriefingEntry]) -> [Place] {
+        entries.sorted { $0.position < $1.position }.map { Place(section: $0.section, articleID: $0.articleID) }
     }
 }

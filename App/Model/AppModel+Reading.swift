@@ -33,6 +33,7 @@ extension AppModel {
     /// - Returns: ID der Öffnen-Interaktion, um später die Verweildauer nachzutragen.
     func didOpen(_ article: Article) async -> Int64? {
         guard let id = article.id else { return nil }
+        noteReading()
         if article.readAt == nil {
             try? await provider.markRead([id])
             syncArticles([id], savedChanged: false)

@@ -89,6 +89,7 @@ extension ArticleSyncState: FetchableRecord, PersistableRecord {
         public static let key = Column(CodingKeys.key)
         public static let isSaved = Column(CodingKeys.isSaved)
         public static let readAt = Column(CodingKeys.readAt)
+        public static let savedChangedAt = Column(CodingKeys.savedChangedAt)
         public static let systemFields = Column(CodingKeys.systemFields)
     }
 }

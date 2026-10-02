@@ -32,7 +32,7 @@ struct ListQueryTests {
         let candidates = try await db.briefingCandidates(now: now)
         #expect(candidates.map(\.source.title) == ["tagesschau"])
 
-        var iterator = db.observeCurrentArticles(now: now).makeAsyncIterator()
+        var iterator = db.observeCurrentArticles(now: { [now] in now }).makeAsyncIterator()
         let current = try #require(try await iterator.next())
         #expect(current.count == 1)
         #expect(current.first?.article.content == nil, "Listen laden kein HTML")

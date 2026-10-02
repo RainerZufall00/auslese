@@ -52,7 +52,8 @@ Alle Artikelquellen stecken hinter einem Protokoll, zum Beispiel:
 
 ```swift
 protocol FeedProvider {
-    func refresh() async throws -> [FetchedArticle]
+    /// Übergibt neue Artikel quellenweise an `store`; ETag/Last-Modified erst danach fortschreiben.
+    func refresh(store: @escaping @Sendable ([FetchedArticle]) async throws -> Void) async throws
     func subscribe(to url: URL) async throws -> Source
     func unsubscribe(_ source: Source) async throws
     func markRead(_ articleIDs: [Article.ID]) async throws
@@ -79,7 +80,7 @@ Es darf nie ein leerer Bildschirm entstehen.
 1. **Sofort anzeigen**: Das letzte Briefing aus der Datenbank laden.
 2. **Feeds holen**: Parallel, nur Änderungen (Conditional GET).
 3. **Neues klassifizieren**: Nur Artikel ohne Embedding verarbeiten (inkrementell), dann Clustering.
-4. **Briefing sortieren**: Ranking und Auswahl neu berechnen, die UI aktualisiert sich leise. Kämen dabei oben (Das Wichtigste, Für dich) neue Artikel hinzu, wird das neue Briefing beim automatischen Abruf im Vordergrund nur berechnet, nicht gezeigt – unten erscheint „N neue Artikel“, ein Tipp übernimmt es und scrollt nach oben (`BriefingChange`, `AppModel.waitingNewArticles`). So springt die Liste nicht, während man liest. Ziehen zum Aktualisieren, Hintergrundabruf und eigene Aktionen (Quelle hinzufügen, Einstellungen, Mehr/Weniger davon) zeigen es sofort.
+4. **Briefing sortieren**: Ranking und Auswahl neu berechnen, die UI aktualisiert sich leise. Während man liest, baut sich die Liste aber nie von selbst um – auch nicht durch Wegfallendes, Umsortieren oder „Weitere“: Das neue Briefing wird nur berechnet, unten erscheint „N neue Artikel“ bzw. „Briefing aktualisiert“, ein Tipp übernimmt es und scrollt nach oben (`BriefingChange`, `AppModel.waitingChange`). „Liest“ heißt: seit dem ersten Scrollen im Briefing oder einem geöffneten Artikel, bis die App länger als 30 Minuten im Hintergrund war (`AppModel.noteReading`, `readingPause`). Beim Kaltstart oder nach einer Pause erscheint das neue Briefing sofort, Abgelaufenes wird gleich beim Öffnen ausgeräumt. Ziehen zum Aktualisieren und eigene Aktionen (Quelle hinzufügen, Einstellungen, Mehr/Weniger davon) zeigen es immer sofort; Ziehen während eines laufenden Abrufs holt nicht alles noch einmal, sondern zeigt dessen Ergebnis.
 5. **Zusammenfassen**: Zusammenfassungen pro Cluster nach und nach nachladen.
 
 Zusätzlich: `BGAppRefreshTask` für gelegentliches Fetching und `BGProcessingTask` nachts am Ladekabel, um das Briefing vorzubereiten.
@@ -212,5 +213,6 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 - Abgleich zwischen Geräten (opt-in, im Onboarding zusammen mit dem Backup als „iCloud nutzen“): `CKSyncEngine`, Zone `Lesestand`, ein Datensatz `ArticleState` pro Artikel (Name = SHA-256 aus URL bzw. GUID, Inhalt in `encryptedValues`). „Gemerkt“: neuere Änderung gewinnt; „gelesen“: frühester Zeitpunkt. Lokal in der Tabelle `articleSyncState`; neu geholte Artikel übernehmen den Stand beim Speichern. Gemerkte Artikel, die ein Gerät nicht kennt, werden unter derselben Quelle angelegt (nur wenn sie dort abonniert ist). Gelesen-Stände älter als 60 Tage fliegen raus. Braucht Push (`aps-environment`, Hintergrundmodus `remote-notification`); der Record-Typ `ArticleState` muss wie `Backup` nach Production deployt werden.
 - iCloud-Backup (ein Datensatz `Backup` in der privaten DB, Inhalt in `encryptedValues`) braucht ein Team, die iCloud-Capability und den Container `iCloud.app.auslese.Auslese`. Wiederherstellen ergänzt nur, löscht nie. Beim ersten Start sucht die App selbst nach dem Backup und bietet die Wiederherstellung an; am Ende des Onboardings ist „In iCloud sichern“ vorausgewählt. Xcode-Builds nutzen die Development-Umgebung, TestFlight/App Store die Production-Umgebung – getrennte Daten; der Record-Typ muss per CloudKit Console nach Production deployt werden.
 - Lesemodus-Grenzen (Messung 30.09.2026 über 18 Quellen): stern blockiert automatische Abrufe (Akamai 403) – wird bewusst nicht umgangen; Golem leitet auf eine Cookie-Einwilligung um (die App stimmt nie selbst zu); SPIEGEL/SZ/WELT/ZEIT/Handelsblatt-Bezahlartikel liefern nur den Anriss. Dort bleibt „Original öffnen“. Handelsblatt kennzeichnet Bezahlartikel nur auf der Artikelseite (`isAccessibleForFree`), nicht im Feed.
+- Das Archiv bleibt vollständig, die Datenbank wird trotzdem nicht endlos groß: Mit der wöchentlichen Hygiene verwirft `AppDatabase.trim` Embeddings älterer Artikel ohne Lese-Signal (30 Tage), Volltexte nicht gemerkter Artikel (180 Tage, der Reader lädt sie bei Bedarf neu) und alte Impressionen (90 Tage).
 - Listen laden ohne die großen Spalten (`Article.listColumns`) und melden nur echte Änderungen (`removeDuplicates`); dieselbe Seite aus mehreren Feeds erscheint nur einmal (`storyKey`, Überblicksquelle bevorzugt). Der Aktualisierungsablauf läuft mit Priorität `.utility`.
 - Widget liest einen JSON-Auszug (`WidgetSnapshot`) aus dem App-Group-Container statt der Datenbank – bewusst, um geteilten SQLite-Zugriff zwischen Prozessen zu vermeiden.

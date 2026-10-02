@@ -13,6 +13,8 @@ final class AppModel {
     static let backgroundRefreshIdentifier = (Bundle.main.bundleIdentifier ?? "Auslese") + ".refresh"
     /// Beim Öffnen wird nur neu geladen, wenn der letzte Abruf länger her ist.
     static let refreshInterval: TimeInterval = 15 * 60
+    /// So lange im Hintergrund, und es liest niemand mehr mitten in der Liste (siehe `noteReading`).
+    static let readingPause: TimeInterval = 30 * 60
     static let hygieneInterval: TimeInterval = 7 * 86400
 
     let database: AppDatabase
@@ -29,11 +31,16 @@ final class AppModel {
     var pendingArticleID: Int64?
 
     private(set) var isRefreshing = false
-    private var needsAnotherRefresh = false
-    /// Hält der laufende Abruf neue Artikel zurück? Fragt währenddessen jemand ausdrücklich, gilt das nicht mehr.
-    private var holdsNewArticles = false
-    /// So viele neue Artikel stehen in einem berechneten, aber noch nicht gezeigten Briefing (Hinweis im Briefing).
-    private(set) var waitingNewArticles = 0
+    @ObservationIgnored private var refreshTask: Task<Void, Never>?
+    @ObservationIgnored private var needsAnotherRefresh = false
+    /// Darf der laufende Abruf ein geändertes Briefing zurückhalten? Eigene Aktionen heben das auf.
+    @ObservationIgnored private var holdsChanges = false
+    /// Liest der Nutzer gerade im Briefing? Dann baut sich die Liste nicht von selbst um – geänderte Briefings
+    /// warten auf einen Tipp. Beginnt mit dem ersten Scrollen oder einem geöffneten Artikel, endet nach einer Pause.
+    @ObservationIgnored private var isReading = false
+    @ObservationIgnored private var backgroundedAt: Date?
+    /// Ein berechnetes, aber noch nicht gezeigtes Briefing (Hinweis unten im Briefing).
+    private(set) var waitingChange: BriefingChange?
     private(set) var lastRefreshAt: Date?
     var refreshError: String?
 
@@ -193,30 +200,45 @@ final class AppModel {
 
     // MARK: - Aktualisieren
 
-    /// Läuft bereits ein Abruf, wird danach genau ein weiterer angehängt – so gehen neu abonnierte Quellen nicht verloren.
+    /// Läuft bereits ein Abruf, wird danach genau ein weiterer angehängt – so gehen neu abonnierte Quellen nicht
+    /// verloren. Der Aufrufer wartet in beiden Fällen, bis alles durch ist.
     /// Im Hintergrund werden weniger Artikel eingebettet, damit das Zeitfenster reicht.
-    /// - Parameter holdingNewArticles: Beim automatischen Abruf im Vordergrund ein Briefing mit neuen Artikeln
-    ///   zurückhalten, bis der Nutzer es übernimmt. Ziehen zum Aktualisieren und eigene Aktionen zeigen es sofort.
-    func refresh(inBackground: Bool = false, holdingNewArticles: Bool = false) async {
-        guard !isRefreshing else {
+    /// - Parameter holdingChanges: Automatischer Abruf – liest der Nutzer gerade, wartet ein geändertes Briefing
+    ///   auf einen Tipp. Eigene Aktionen (Quelle hinzufügen, Wiederherstellen …) zeigen es sofort.
+    func refresh(inBackground: Bool = false, holdingChanges: Bool = false) async {
+        if let running = refreshTask {
             needsAnotherRefresh = true
-            if !holdingNewArticles { holdsNewArticles = false }
+            if !holdingChanges { holdsChanges = false }
+            await running.value
             return
         }
+        holdsChanges = holdingChanges
+        // Niedrige Priorität: Einbetten und Lesemodus (SwiftSoup, JavaScriptCore) sollen der Oberfläche
+        // keine Rechenzeit wegnehmen – sonst ruckelt das Scrollen während des Aktualisierens.
+        let task = Task(priority: .utility) { await runRefreshes(inBackground: inBackground) }
+        refreshTask = task
+        await task.value
+    }
+
+    private func runRefreshes(inBackground: Bool) async {
         isRefreshing = true
-        holdsNewArticles = holdingNewArticles
-        defer { isRefreshing = false }
+        defer {
+            isRefreshing = false
+            refreshTask = nil
+        }
         repeat {
             needsAnotherRefresh = false
             do {
                 await assignCategories()
                 try? await pipeline.updateInterestSeeds(chosenInterests)
-                // Niedrige Priorität: Einbetten und Lesemodus (SwiftSoup, JavaScriptCore) sollen der Oberfläche
-                // keine Rechenzeit wegnehmen – sonst ruckelt das Scrollen während des Aktualisierens.
-                let pipeline = pipeline, configuration = configuration, holding = holdsNewArticles
-                waitingNewArticles = try await Task(priority: .utility) {
-                    try await pipeline.refresh(configuration: configuration, embeddingLimit: inBackground ? 100 : 400, holdingNewArticles: holding)
-                }.value
+                waitingChange = try await pipeline.refresh(
+                    configuration: configuration,
+                    embeddingLimit: inBackground ? 100 : 400,
+                    holdChanges: { @MainActor [weak self] in
+                        guard let self else { return false }
+                        return holdsChanges && isInReadingSession
+                    }
+                )
                 lastRefreshAt = .now
                 defaults.set(lastRefreshAt, forKey: Keys.lastRefresh)
                 refreshError = nil
@@ -225,33 +247,78 @@ final class AppModel {
             } catch {
                 refreshError = error.localizedDescription
             }
+            // Auch währenddessen kann ein weiterer Abruf angefragt werden – dann gilt er noch für diesen Durchlauf.
+            if !needsAnotherRefresh {
+                await runHygieneIfDue()
+                // Das Profil lernt beim Lesen dazu – höchstens einmal am Tag mitsichern.
+                if lastBackupAt.map({ Date.now.timeIntervalSince($0) > 86400 }) ?? true { scheduleBackup() }
+            }
         } while needsAnotherRefresh
-        await runHygieneIfDue()
-        // Das Profil lernt beim Lesen dazu – höchstens einmal am Tag mitsichern.
-        if lastBackupAt.map({ Date.now.timeIntervalSince($0) > 86400 }) ?? true { scheduleBackup() }
     }
 
-    /// Beim Öffnen: Feeds nur bei Bedarf holen, das Briefing aber immer auffrischen, damit Abgelaufenes still verschwindet.
-    /// Kämen dabei oben neue Artikel hinzu, wartet das neue Briefing auf `showWaitingBriefing()`.
+    /// Ziehen zum Aktualisieren. Läuft schon ein Abruf, wird nicht alles noch einmal geholt – sein Ergebnis
+    /// erscheint aber sofort, auch ein schon zurückgehaltenes.
+    func refreshByUser() async {
+        guard let running = refreshTask else { return await refresh() }
+        holdsChanges = false
+        await running.value
+        if waitingChange != nil { await rebuildBriefing() }
+    }
+
+    /// Beim Öffnen: Feeds nur bei Bedarf holen, das Briefing aber immer neu berechnen, damit Abgelaufenes
+    /// verschwindet. Liest der Nutzer gerade, wartet das neue Briefing auf `showWaitingBriefing()`.
     func refreshIfNeeded() async {
         guard hasCompletedOnboarding else { return }
         if let lastRefreshAt, Date.now.timeIntervalSince(lastRefreshAt) < Self.refreshInterval {
-            guard !isRefreshing else { return }
-            waitingNewArticles = (try? await pipeline.rebuildBriefing(configuration: configuration, holdingNewArticles: true).waitingNewArticles) ?? 0
+            guard refreshTask == nil else { return }
+            await rebuildBriefing(holdingChanges: true)
         } else {
-            await refresh(holdingNewArticles: true)
+            // Nach einer Pause gleich ausräumen, was abgelaufen ist – der Abruf selbst dauert ein paar Sekunden.
+            if refreshTask == nil, !isInReadingSession { await rebuildBriefing() }
+            await refresh(holdingChanges: true)
         }
     }
 
-    /// Berechnet das Briefing neu und zeigt es sofort.
-    func rebuildBriefing() async {
-        _ = try? await pipeline.rebuildBriefing(configuration: configuration)
-        waitingNewArticles = 0
+    /// Berechnet das Briefing neu und zeigt es sofort – mit `holdingChanges` nur, wenn gerade niemand liest.
+    /// - Returns: Ob das neue Briefing gezeigt wird.
+    @discardableResult
+    func rebuildBriefing(holdingChanges: Bool = false) async -> Bool {
+        let holdChanges: RefreshPipeline.HoldPolicy? = holdingChanges
+            ? { @MainActor [weak self] in self?.isInReadingSession ?? false }
+            : nil
+        guard let update = try? await pipeline.rebuildBriefing(configuration: configuration, holdChanges: holdChanges) else { return false }
+        waitingChange = update.waiting
+        return update.waiting == nil
     }
 
-    /// „Neue Artikel“ antippen: das zurückgehaltene Briefing zeigen – frisch berechnet, damit nichts Abgelaufenes drin ist.
-    func showWaitingBriefing() async {
+    /// Hinweis unten im Briefing antippen: das wartende Briefing zeigen – frisch berechnet, damit nichts
+    /// Abgelaufenes drin ist.
+    func showWaitingBriefing() async -> Bool {
         await rebuildBriefing()
+    }
+
+    // MARK: Lesesitzung
+
+    /// Erstes Scrollen im Briefing oder ein geöffneter Artikel: Ab jetzt baut sich die Liste nicht mehr von selbst um.
+    func noteReading() {
+        isReading = true
+    }
+
+    func didEnterBackground() {
+        backgroundedAt = .now
+        scheduleBackgroundRefresh()
+    }
+
+    /// Nach einer längeren Pause liest niemand mehr mitten in der Liste – das nächste Briefing erscheint gleich.
+    func didBecomeActive() {
+        isReading = isInReadingSession
+        backgroundedAt = nil
+    }
+
+    private var isInReadingSession: Bool {
+        guard isReading else { return false }
+        guard let backgroundedAt else { return true }
+        return Date.now.timeIntervalSince(backgroundedAt) < Self.readingPause
     }
 
     func runHygieneIfDue() async {
@@ -270,9 +337,14 @@ final class AppModel {
         try? BGTaskScheduler.shared.submit(request)
     }
 
+    /// Läuft die Zeit ab, bricht iOS die Aufgabe ab – dann auch den Abruf, statt ihn mitten im Speichern einzufrieren.
     func refreshInBackground() async {
         scheduleBackgroundRefresh()
-        await refresh(inBackground: true)
+        await withTaskCancellationHandler {
+            await refresh(inBackground: true, holdingChanges: true)
+        } onCancel: {
+            Task { @MainActor in self.refreshTask?.cancel() }
+        }
     }
 
     var chosenInterests: [Catalog.Interest] {

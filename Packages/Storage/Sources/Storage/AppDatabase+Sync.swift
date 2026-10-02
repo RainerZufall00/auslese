@@ -117,13 +117,16 @@ extension AppDatabase {
         }
     }
 
-    /// Nicht gemerkt und vor `date` gelesen – braucht kein Gerät mehr. Werden lokal entfernt.
+    /// Nicht gemerkt, vor `date` gelesen und auch nicht kürzlich entmerkt – braucht kein Gerät mehr. Werden lokal
+    /// entfernt. Ein frisch entmerkter Stand bleibt, bis alle Geräte ihn sicher abgeholt haben: Käme bei einem lange
+    /// offline gewesenen Gerät nur noch die Löschung an, bliebe der Artikel dort gemerkt.
     /// - Returns: die Schlüssel, um sie auch in iCloud zu löschen.
     public func pruneSyncStates(readBefore date: Date) async throws -> [String] {
         try await writer.write { db in
             let stale = ArticleSyncState
                 .filter(ArticleSyncState.Columns.isSaved == false)
                 .filter(ArticleSyncState.Columns.readAt == nil || ArticleSyncState.Columns.readAt < date)
+                .filter(ArticleSyncState.Columns.savedChangedAt == nil || ArticleSyncState.Columns.savedChangedAt < date)
             let keys = try String.fetchAll(db, stale.select(ArticleSyncState.Columns.key))
             _ = try stale.deleteAll(db)
             return keys
