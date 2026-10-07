@@ -60,9 +60,10 @@ public struct ContentFlags: Sendable, Hashable {
 
     // MARK: - Werbung
 
-    /// Golem „Anzeige:“, Daring Fireball „[Sponsor]“, Swift by Sundell „Sponsored:“, 9to5Mac „Deals:“ …
+    /// Golem „Anzeige:“, Daring Fireball „[Sponsor]“, Swift by Sundell „Sponsored:“, 9to5Mac „Deals:“,
+    /// heise-Eigenwerbung für Workshops und Konferenzen „heise-Angebot:“ …
     static let sponsoredPrefixes = [
-        "anzeige:", "anzeige |", "anzeige -", "anzeige –", "[anzeige]", "(anzeige)",
+        "anzeige:", "anzeige |", "anzeige -", "anzeige –", "[anzeige]", "(anzeige)", "heise-angebot:",
         "werbung:", "[werbung]", "(werbung)", "advertorial", "sponsored:", "sponsored post",
         "[sponsor]", "sponsor:", "promoted:", "deals:", "deal of the day",
     ]

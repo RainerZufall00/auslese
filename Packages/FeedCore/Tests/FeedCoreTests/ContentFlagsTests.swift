@@ -7,6 +7,7 @@ struct ContentFlagsTests {
     @Test(arguments: [
         ("Anzeige: Microsoft 365 Security für sichere Arbeitsumgebungen", [String](), nil as String?),
         ("[Sponsor] Mux: Turn Your Video Into Context", [], nil),
+        ("heise-Angebot: iX-Workshop: Spurensicherung nach M365-Angriff", [], nil),
         ("Sponsored: Essential Developer", [], nil),
         ("Deals: 24GB M5 MacBook Air $150 off", ["News"], nil),
         ("AirPods Pro 3 on Sale for $199 This Week on Amazon", ["Deals", "Featured"], nil),

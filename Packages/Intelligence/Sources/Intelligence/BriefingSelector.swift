@@ -194,6 +194,8 @@ public enum BriefingSelector {
 
     /// Unter dieser Ähnlichkeit gilt eine Interessen-Kachel nicht als passende Begründung.
     static let seedMatchThreshold: Float = 0.2
+    /// Bis hierhin füllen Einzelmeldungen „Das Wichtigste“ auf – an ruhigen Tagen und solange es noch keine Cluster gibt.
+    static let minimumTopStories = 3
 
     public static func select(
         _ candidates: [BriefingCandidate],
@@ -207,19 +209,26 @@ public enum BriefingSelector {
 
         // „Das Wichtigste“: Geschichten mit mindestens einem Artikel aus einer Überblicksquelle,
         // sortiert nach Wichtigkeit (Quellen im Cluster), dann Frische – bewusst nicht nach Interesse.
+        // Worüber mehrere Quellen berichten, kommt bis zum Limit hinein; Einzelmeldungen nur, bis es
+        // `minimumTopStories` sind. Sonst stünde oben, was zufällig zuletzt erschien.
         let overviewStories = Dictionary(grouping: alive.filter { $0.role == .overview }, by: storyKey)
             .values
             .compactMap { members in members.max { $0.publishedAt < $1.publishedAt } }
             .sorted { ($0.clusterSourceCount, $0.publishedAt, $0.articleID) > ($1.clusterSourceCount, $1.publishedAt, $1.articleID) }
         let overviewSourceCount = Set(overviewStories.map(\.sourceID)).count
-        let topStoriesPerSource = overviewSourceCount == 0
-            ? 0
-            : Int((Double(configuration.topStoriesLimit) / Double(overviewSourceCount)).rounded(.up))
+        // Keine Quelle belegt alle Plätze.
+        func perSource(_ slots: Int) -> Int {
+            overviewSourceCount == 0 ? 0 : Int((Double(slots) / Double(overviewSourceCount)).rounded(.up))
+        }
+        let minimumTopStories = min(Self.minimumTopStories, configuration.topStoriesLimit)
 
         var topStories: [BriefingPick] = []
         var topCountBySource: [Int64: Int] = [:]
         for story in overviewStories where topStories.count < configuration.topStoriesLimit {
-            guard topCountBySource[story.sourceID, default: 0] < topStoriesPerSource else { continue }
+            let isShared = story.clusterSourceCount > 1
+            if !isShared, topStories.count >= minimumTopStories { break }
+            let slots = isShared ? configuration.topStoriesLimit : minimumTopStories
+            guard topCountBySource[story.sourceID, default: 0] < perSource(slots) else { continue }
             topCountBySource[story.sourceID, default: 0] += 1
             if let clusterID = story.clusterID { usedClusters.insert(clusterID) }
             topStories.append(BriefingPick(

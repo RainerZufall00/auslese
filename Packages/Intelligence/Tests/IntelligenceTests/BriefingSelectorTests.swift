@@ -56,9 +56,24 @@ struct BriefingSelectorTests {
         let quiet = [candidate(source: 2, role: .overview, ageMinutes: 30)]
         let personal = [candidate(source: 3, ageMinutes: 0.5)]
         let selection = BriefingSelector.select(busy + quiet + personal, configuration: .init(topStoriesLimit: 5), now: now)
-        #expect(selection.topStories.map(\.articleID) == [1, 2, 3, 7])
+        // Nur Einzelmeldungen: drei Plätze, verteilt auf beide Quellen.
+        #expect(selection.topStories.map(\.articleID) == [1, 2, 7])
         #expect(selection.forYou.first?.articleID == 8)
         #expect(selection.topStories.allSatisfy { $0.reason == .overview })
+    }
+
+    @Test mutating func sharedStoriesCrowdOutSingleReports() {
+        var shared: [BriefingCandidate] = []
+        for i in 0..<4 {
+            shared.append(candidate(source: Int64(1 + i % 2), role: .overview, ageMinutes: Double(60 + i), cluster: Int64(100 + i), clusterSources: 3))
+        }
+        let single = candidate(source: 1, role: .overview, ageMinutes: 1)
+        let selection = BriefingSelector.select(shared + [single], configuration: .init(topStoriesLimit: 5), now: now)
+        #expect(selection.topStories.map(\.articleID) == shared.map(\.articleID))
+        #expect(selection.topStories.allSatisfy { $0.reason == .sourcesReporting(3) })
+
+        let one = BriefingSelector.select(Array(shared.prefix(1)) + [single], configuration: .init(topStoriesLimit: 5), now: now)
+        #expect(one.topStories.map(\.articleID) == [shared[0].articleID, single.articleID], "Bis drei füllen Einzelmeldungen auf")
     }
 
     @Test mutating func expiredArticlesAreDropped() {
