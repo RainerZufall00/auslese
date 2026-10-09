@@ -1,0 +1,40 @@
+Auslese ist ein RSS-Reader, der dir nicht noch mehr Arbeit macht. Statt einer Inbox mit Hunderten ungelesener Artikel bekommst du jeden Tag ein ruhiges, begrenztes Briefing: das Wichtigste und eine Auswahl, die zu dir passt. Was nicht hineinpasst, wartet gebündelt – und wandert irgendwann still ins Archiv.
+
+Kein Ungelesen-Zähler. Keine roten Badges. Kein schlechtes Gewissen.
+
+DEIN BRIEFING
+• Das Wichtigste: Worüber deine Nachrichtenquellen gerade gemeinsam berichten – sortiert danach, wie viele Quellen eine Geschichte aufgreifen, nicht nach Klicks.
+• Für dich: Eine begrenzte Auswahl nach deinen Interessen. Abwechslungsreich, mit nur wenigen Artikeln pro Quelle und ohne fünfmal dasselbe Thema.
+• Weitere: Der Rest, nach Quelle gebündelt – da, wenn du ihn willst, und nie im Weg.
+• Warum sehe ich das? Bei jedem Artikel steht, warum er dabei ist: „5 Quellen berichten“, „Passt zu Self-Hosting“ oder „Ähnlich zu dem, was du liest“.
+
+LESEN OHNE ABLENKUNG
+• Aufgeräumter Lesemodus ohne Werbung, Pop-ups und Tracker.
+• „Kurz gesagt“: Auf Geräten mit Apple Intelligence fasst Auslese Artikel in drei, vier Sätzen zusammen – auch englische auf Deutsch, direkt auf dem Gerät, ohne Cloud. Abschaltbar.
+• Dieselbe Geschichte bei mehreren Quellen? Ein Tipp zeigt dir, wer noch darüber berichtet.
+• Artikel merken, teilen oder im Archiv wiederfinden – die Volltextsuche findet alles.
+
+SCHNELL EINGERICHTET
+• Wähle Themen wie Tech, Self-Hosting, Wissenschaft, Kochen oder Fahrrad und übernimm passende Quellen aus dem Katalog – deutsche wie englische.
+• Lokale Nachrichten aus deiner Region in Deutschland, Österreich und der Schweiz.
+• Eigene Quellen per Link: Auslese findet den Feed selbst, auch für YouTube-Kanäle, Mastodon- und Bluesky-Profile oder Subreddits.
+• OPML-Import und -Export – deine Abos gehören dir.
+
+DIE APP RÄUMT MIT DIR AUF
+• Jede Quelle bekommt eine passende Lebensdauer: Eilmeldungen verschwinden nach Stunden, Essays bleiben Tage.
+• Liest du eine Quelle kaum noch, schlägt Auslese gelegentlich vor, ihr zu entfolgen oder nur noch Highlights zu zeigen. Entscheiden tust immer du.
+• Bezahlartikel lassen sich ausblenden – oder pro Quelle zeigen, wenn du dort ein Abo hast.
+• Werbung und Deal-Beiträge kommen nie ins Briefing.
+
+IN RUHE LESEN, AUCH UNTERWEGS
+• Während du liest, baut sich die Liste nicht um. Neues wartet unten auf einen Tipp.
+• Widget fürs Briefing auf dem Home- und Sperrbildschirm.
+• Für iPhone und iPad, im hellen und dunklen Erscheinungsbild.
+• Zwei Gestaltungen zur Wahl: „Ruhig“ – schlicht und zurückhaltend – oder „Lebendig“ mit Farbe und großen Bildkarten.
+
+PRIVAT VON GRUND AUF
+• Kein Konto, kein Server, keine Analyse, kein Tracking, keine Werbung.
+• Alles, was Auslese über deine Interessen lernt, bleibt auf deinem Gerät.
+• Optional: Quellen und Einstellungen Ende-zu-Ende-verschlüsselt in deiner eigenen iCloud sichern und Gemerktes zwischen deinen Geräten abgleichen.
+
+Auslese ist kostenlos und auf Deutsch und Englisch verfügbar.

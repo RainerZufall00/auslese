@@ -1,0 +1,14 @@
+Auslese is a free RSS reader. The app is available in English and German and follows the device language. No account or login is required.
+
+How to test:
+1. Launch the app and tap "Get Started".
+2. Pick a few topics (e.g. "News", "Tech") and continue. Optionally pick a region.
+3. Keep the suggested sources and finish setup. The app fetches the feeds and builds the daily "Briefing" within a few seconds.
+4. Tap an article to open the reader. On devices with Apple Intelligence enabled, a short on-device summary ("In Short") appears at the top. On other devices this section is simply not shown.
+5. Swipe in from the left edge (or tap the menu button top left) to browse by topic. Saved articles are under "Saved", expired ones under "Archive" (with full-text search).
+
+Notes:
+- All content comes from public RSS/Atom feeds of the publishers the user subscribes to. Articles open in a reader view or in an in-app browser.
+- Summaries use Apple's on-device Foundation Models only (no Private Cloud Compute, no third-party AI services).
+- iCloud backup and syncing between devices are optional and use the user's private CloudKit database with encrypted values. The developer runs no servers and collects no data.
+- Background App Refresh is used to fetch new articles and prepare the briefing. Remote notifications are used only as silent CloudKit pushes for syncing; the app never shows notifications.

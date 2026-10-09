@@ -1,0 +1,1 @@
+RSS,Feedreader,RSS-Reader,Atom,News,Zeitung,Blogs,Zusammenfassung,OPML,Datenschutz,Lesen,Feed
