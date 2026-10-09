@@ -7,7 +7,11 @@ struct AusleseApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+        #if DEBUG
+        let model = ScreenshotDemo.isActive ? ScreenshotDemo.makeModel() : AppModel.live()
+        #else
         let model = AppModel.live()
+        #endif
         _model = State(initialValue: model)
         let probe = ModelProbe(database: model.database)
         probe.registerProcessingTask()

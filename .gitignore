@@ -10,3 +10,6 @@ DerivedData/
 # Swift Package Manager
 .build/
 .swiftpm/
+
+# Rohaufnahmen für die App-Store-Screenshots (AppStore/Tools/capture-screenshots.sh)
+AppStore/Screenshots/raw/

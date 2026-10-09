@@ -5,6 +5,7 @@ import SwiftUI
 
 struct OnboardingView: View {
     enum Step: Hashable {
+        case design
         case interests
         case region(interests: Set<String>)
         case sources(interests: Set<String>, region: String?)
@@ -16,9 +17,11 @@ struct OnboardingView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            WelcomeStep { path.append(.interests) }
+            WelcomeStep { path.append(.design) }
                 .navigationDestination(for: Step.self) { step in
                     switch step {
+                    case .design:
+                        DesignStep { path.append(.interests) }
                     case .interests:
                         InterestsStep(selection: $interests) { path.append(.region(interests: interests)) }
                     case .region(let interests):
@@ -28,6 +31,19 @@ struct OnboardingView: View {
                     }
                 }
         }
+        #if DEBUG
+        .onAppear {
+            switch ScreenshotDemo.screen {
+            case "design":
+                path = [.design]
+            case "interests":
+                interests = ScreenshotDemo.onboardingInterests
+                path = [.design, .interests]
+            default:
+                break
+            }
+        }
+        #endif
     }
 }
 
@@ -156,6 +172,194 @@ private struct Feature: View {
     }
 }
 
+/// „Wie soll dein Briefing aussehen?“ – Lebendig (vorausgewählt) oder Ruhig. Antippen stellt sofort um, das ganze
+/// Onboarding zeigt dann schon Farbe und Schrift der Wahl.
+private struct DesignStep: View {
+    @Environment(AppModel.self) private var model
+    let next: () -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Wie soll dein Briefing aussehen?")
+                    .font(.largeTitle.bold())
+                Text("Du kannst das jederzeit unter Einstellungen → Darstellung ändern.")
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal)
+
+            HStack(alignment: .top, spacing: 14) {
+                ForEach([AppDesign.vivid, .calm]) { design in
+                    DesignOption(design: design, isSelected: model.design == design) {
+                        withAnimation(.snappy) { model.design = design }
+                    }
+                }
+            }
+            .frame(maxWidth: 560)
+            .padding()
+        }
+        .safeAreaInset(edge: .bottom) {
+            Button(action: next) {
+                Text("Weiter").frame(maxWidth: 360)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .padding()
+        }
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// Eine Gestaltung zum Antippen: angedeutetes Briefing, Name und ein Satz dazu.
+private struct DesignOption: View {
+    let design: AppDesign
+    let isSelected: Bool
+    let select: () -> Void
+
+    /// `.accentColor` folgt der gerade aktiven Tönung – die Vorschau von „Ruhig“ soll aber immer ihr eigenes Blau zeigen.
+    private var accent: Color { design == .calm ? .blue : design.accent }
+
+    private var caption: LocalizedStringKey {
+        switch design {
+        case .vivid: "Farbe, große Bildkarten und eine Begrüßung zur Tageszeit."
+        case .calm: "Schlicht und zurückhaltend – ganz auf die Texte konzentriert."
+        }
+    }
+
+    var body: some View {
+        Button(action: select) {
+            VStack(alignment: .leading, spacing: 10) {
+                DesignPreview(design: design, accent: accent)
+                    .frame(height: 230)
+                    .clipShape(.rect(cornerRadius: 18, style: .continuous))
+                HStack {
+                    Text(design.title)
+                        .font(.headline)
+                        .fontDesign(design == .vivid ? .rounded : .default)
+                    Spacer(minLength: 4)
+                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                        .font(.title3)
+                        .foregroundStyle(isSelected ? AnyShapeStyle(accent) : AnyShapeStyle(.tertiary))
+                }
+                Text(caption)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(10)
+            .background(.fill.quaternary, in: .rect(cornerRadius: 24, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .strokeBorder(isSelected ? accent : .clear, lineWidth: 2.5)
+            }
+            .contentShape(.rect(cornerRadius: 24))
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+        .sensoryFeedback(.selection, trigger: isSelected)
+    }
+}
+
+/// Ein stark vereinfachtes Briefing in der jeweiligen Gestaltung – nur Formen, kein echter Inhalt.
+private struct DesignPreview: View {
+    let design: AppDesign
+    let accent: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if design == .vivid {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(Vivid.greeting(at: .now))
+                        .font(.system(.footnote, design: .rounded).weight(.heavy))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                    Bar(width: 46, height: 4).opacity(0.8)
+                }
+                .foregroundStyle(.white)
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(LinearGradient(colors: Vivid.sky(at: .now), startPoint: .topLeading, endPoint: .bottomTrailing),
+                            in: .rect(cornerRadius: 12, style: .continuous))
+
+                ZStack(alignment: .bottomLeading) {
+                    Vivid.gradient
+                    VStack(alignment: .leading, spacing: 4) {
+                        Capsule().fill(Vivid.pink).frame(width: 30, height: 7)
+                        Bar(width: 80, height: 6)
+                        Bar(width: 60, height: 6)
+                    }
+                    .foregroundStyle(.white)
+                    .padding(8)
+                }
+                .frame(height: 78)
+                .clipShape(.rect(cornerRadius: 12, style: .continuous))
+
+                HStack(spacing: 6) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 3) {
+                            Circle().fill(Vivid.violet).frame(width: 5, height: 5)
+                            Bar(width: 24, height: 4).foregroundStyle(Vivid.violet)
+                        }
+                        Bar(width: 70, height: 5)
+                        Bar(width: 50, height: 5)
+                    }
+                    Spacer(minLength: 0)
+                    RoundedRectangle(cornerRadius: 7).fill(Vivid.orange.gradient).frame(width: 26, height: 26)
+                }
+                .foregroundStyle(.primary.opacity(0.75))
+                .padding(8)
+                .background(.background, in: .rect(cornerRadius: 12, style: .continuous))
+            } else {
+                Text("Briefing")
+                    .font(.headline.weight(.bold))
+                Bar(width: 60, height: 4).foregroundStyle(.secondary)
+
+                HStack(alignment: .top, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Bar(width: 30, height: 4).foregroundStyle(.secondary)
+                        Bar(width: 78, height: 6)
+                        Bar(width: 64, height: 6)
+                        Bar(width: 44, height: 4).foregroundStyle(accent)
+                    }
+                    Spacer(minLength: 0)
+                    RoundedRectangle(cornerRadius: 5).fill(accent.opacity(0.35)).frame(width: 28, height: 28)
+                }
+                .foregroundStyle(.primary.opacity(0.75))
+                .padding(8)
+                .background(accent.opacity(0.08), in: .rect(cornerRadius: 10, style: .continuous))
+
+                ForEach(0..<2, id: \.self) { _ in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Bar(width: 30, height: 4).foregroundStyle(.secondary)
+                        Bar(width: 84, height: 5)
+                        Bar(width: 56, height: 5)
+                    }
+                    .foregroundStyle(.primary.opacity(0.75))
+                    Divider()
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .background(design == .vivid ? AnyShapeStyle(.background.secondary) : AnyShapeStyle(.background))
+        .accessibilityHidden(true)
+    }
+
+    /// Eine angedeutete Textzeile.
+    private struct Bar: View {
+        let width: CGFloat
+        let height: CGFloat
+
+        var body: some View {
+            Capsule().frame(maxWidth: width, minHeight: height, maxHeight: height)
+        }
+    }
+}
+
 private struct InterestsStep: View {
     @Environment(AppModel.self) private var model
     @Binding var selection: Set<String>
@@ -260,7 +464,7 @@ private struct RegionStep: View {
                     Section(region.title) {
                         ForEach(rows) { row in
                             RegionRow(
-                                title: row.id == region.id && !subregions.isEmpty ? "Ganz \(region.title)" : row.title,
+                                title: row.id == region.id && !subregions.isEmpty ? String(localized: "Ganz \(region.title)") : row.title,
                                 isSelected: selection == row.id
                             ) {
                                 selection = selection == row.id ? nil : row.id

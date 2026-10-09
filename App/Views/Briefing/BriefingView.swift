@@ -32,6 +32,13 @@ struct BriefingView: View {
                 .onScrollPhaseChange { _, phase in
                     if phase == .interacting { model.noteReading() }
                 }
+                #if DEBUG
+                .task(id: briefing?.forYou.first?.id) {
+                    guard ["forYou", "readerForYou"].contains(ScreenshotDemo.screen), let id = briefing?.forYou.first?.id else { return }
+                    try? await Task.sleep(for: .seconds(1))
+                    proxy.scrollTo(id, anchor: UIDevice.current.userInterfaceIdiom == .pad ? UnitPoint(x: 0.5, y: 0.1) : .top)
+                }
+                #endif
         }
         .overlay(alignment: .bottom) {
             if let change = model.waitingChange {
@@ -172,6 +179,9 @@ struct BriefingView: View {
             }
         }
         .listStyle(.plain)
+        #if DEBUG
+        .focusEffectDisabled(ScreenshotDemo.isActive)
+        #endif
         .environment(\.defaultMinListRowHeight, 0)
         .navigationTitle("Briefing")
         .modifier(BriefingTitleStyle(design: design, subtitle: subtitle))

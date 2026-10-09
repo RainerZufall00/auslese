@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Zwei Gestaltungen zum Vergleichen: ruhig (Standard) und lebendig.
+/// Zwei Gestaltungen: lebendig (Standard) und ruhig – wählbar im Onboarding und unter Einstellungen → Darstellung.
 enum AppDesign: String, CaseIterable, Identifiable {
     case calm
     case vivid
@@ -24,7 +24,7 @@ enum AppDesign: String, CaseIterable, Identifiable {
 }
 
 extension EnvironmentValues {
-    @Entry var appDesign: AppDesign = .calm
+    @Entry var appDesign: AppDesign = .vivid
 }
 
 /// Farben und Formen der lebendigen Gestaltung.

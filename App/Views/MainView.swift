@@ -49,6 +49,15 @@ struct MainView: View {
         .sheet(isPresented: $isShowingSettings) {
             SettingsView()
         }
+        #if DEBUG
+        .onAppear {
+            switch ScreenshotDemo.screen {
+            case "topics", "topicsReader": drawerProgress = 1
+            case "saved": tab = .saved
+            default: break
+            }
+        }
+        #endif
         .onChange(of: model.pendingArticleID, initial: true) { _, id in
             // Deep Link aus dem Widget: im Briefing-Tab öffnen.
             guard let id else { return }

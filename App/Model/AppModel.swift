@@ -123,7 +123,7 @@ final class AppModel {
         self.backupStore = backupStore
         self.summarizer = summarizer
         self.summariesEnabled = defaults.object(forKey: Keys.summaries) as? Bool ?? true
-        self.design = defaults.string(forKey: Keys.design).flatMap(AppDesign.init(rawValue:)) ?? .calm
+        self.design = defaults.string(forKey: Keys.design).flatMap(AppDesign.init(rawValue:)) ?? .vivid
         self.isBackupEnabled = defaults.bool(forKey: Keys.backupEnabled)
         self.lastBackupAt = defaults.object(forKey: Keys.lastBackup) as? Date
         self.isSyncEnabled = defaults.bool(forKey: Keys.syncEnabled)
@@ -168,9 +168,17 @@ final class AppModel {
             assertionFailure("Datenbank konnte nicht geöffnet werden: \(error)")
             database = try! AppDatabase.inMemory()
         }
+        return AppModel(database: database, catalog: loadCatalog())
+    }
+
+    /// Der Katalog aus dem App-Bundle, übersetzt über die Tabelle `Catalog` (Themen, Gruppen, Regionen).
+    static func loadCatalog() -> Catalog {
         let catalog = Bundle.main.url(forResource: "catalog", withExtension: "json")
             .flatMap { try? Catalog.load(from: $0) } ?? .empty
-        return AppModel(database: database, catalog: catalog)
+        let language = Bundle.main.preferredLocalizations.first.map { String($0.prefix(2)) } ?? "de"
+        return catalog.localized(language: language) { title in
+            Bundle.main.localizedString(forKey: title, value: title, table: "Catalog")
+        }
     }
 
     static let iCloudContainer = "iCloud.app.auslese.Auslese"
@@ -259,6 +267,7 @@ final class AppModel {
     /// Ziehen zum Aktualisieren. Läuft schon ein Abruf, wird nicht alles noch einmal geholt – sein Ergebnis
     /// erscheint aber sofort, auch ein schon zurückgehaltenes.
     func refreshByUser() async {
+        guard !isScreenshotDemo else { return }
         guard let running = refreshTask else { return await refresh() }
         holdsChanges = false
         await running.value
@@ -268,7 +277,7 @@ final class AppModel {
     /// Beim Öffnen: Feeds nur bei Bedarf holen, das Briefing aber immer neu berechnen, damit Abgelaufenes
     /// verschwindet. Liest der Nutzer gerade, wartet das neue Briefing auf `showWaitingBriefing()`.
     func refreshIfNeeded() async {
-        guard hasCompletedOnboarding else { return }
+        guard hasCompletedOnboarding, !isScreenshotDemo else { return }
         if let lastRefreshAt, Date.now.timeIntervalSince(lastRefreshAt) < Self.refreshInterval {
             guard refreshTask == nil else { return }
             await rebuildBriefing(holdingChanges: true)
@@ -331,7 +340,7 @@ final class AppModel {
     }
 
     func scheduleBackgroundRefresh() {
-        guard hasCompletedOnboarding else { return }
+        guard hasCompletedOnboarding, !isScreenshotDemo else { return }
         let request = BGAppRefreshTaskRequest(identifier: Self.backgroundRefreshIdentifier)
         request.earliestBeginDate = .now.addingTimeInterval(60 * 60)
         try? BGTaskScheduler.shared.submit(request)
@@ -345,6 +354,15 @@ final class AppModel {
         } onCancel: {
             Task { @MainActor in self.refreshTask?.cancel() }
         }
+    }
+
+    /// App-Store-Screenshots: feste Demo-Daten, kein Abruf, kein iCloud (siehe `ScreenshotDemo`).
+    var isScreenshotDemo: Bool {
+        #if DEBUG
+        ScreenshotDemo.isActive
+        #else
+        false
+        #endif
     }
 
     var chosenInterests: [Catalog.Interest] {

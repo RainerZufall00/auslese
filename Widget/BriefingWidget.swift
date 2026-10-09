@@ -160,15 +160,20 @@ private struct ItemView: View {
 }
 
 extension WidgetSnapshot {
+    /// Für die Widget-Galerie – erfundene Quellen und Schlagzeilen, übersetzt wie die übrige Oberfläche.
     static let placeholder = WidgetSnapshot(
         generatedAt: .now,
         topStories: [
-            Item(articleID: 1, title: "Bundestag beschließt Haushalt nach langer Debatte", source: "tagesschau", publishedAt: .now, clusterSize: 4),
-            Item(articleID: 2, title: "Neue S-Bahnen für Stuttgart ab 2034", source: "SWR Aktuell", publishedAt: .now),
+            Item(articleID: 1, title: String(localized: "Neue Nachtzüge verbinden zwölf Städte in Europa"), source: "Morgenecho",
+                 publishedAt: .now, clusterSize: 5),
+            Item(articleID: 2, title: String(localized: "Sonne und Wind liefern mehr als die Hälfte des Stroms"), source: "Tageslage",
+                 publishedAt: .now),
         ],
         forYou: [
-            Item(articleID: 3, title: "Proxmox unterstützt jetzt offiziell ARM", source: "selfh.st", publishedAt: .now),
-            Item(articleID: 4, title: "E-Auto oder Verbrenner: Was kostet wirklich mehr?", source: "heise online", publishedAt: .now, isPaywalled: true),
+            Item(articleID: 3, title: String(localized: "Komet am Abendhimmel: Wann und wo du ihn siehst"), source: "Sternwarte",
+                 publishedAt: .now),
+            Item(articleID: 4, title: String(localized: "Die 3-2-1-Regel im Heimnetz: Backups, die funktionieren"), source: "Homelab-Notizen",
+                 publishedAt: .now, isPaywalled: true),
         ]
     )
 }

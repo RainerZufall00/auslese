@@ -8,7 +8,7 @@ public enum FeedFetchError: Error, Equatable, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .httpStatus(let code): "HTTP \(code)"
-        case .notAFeed: "Kein gültiger Feed"
+        case .notAFeed: String(localized: "Kein gültiger Feed")
         }
     }
 }

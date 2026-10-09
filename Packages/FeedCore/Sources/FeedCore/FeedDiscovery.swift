@@ -15,8 +15,8 @@ public enum FeedDiscoveryError: Error, Equatable, LocalizedError {
 
     public var errorDescription: String? {
         switch self {
-        case .invalidInput: "Das sieht nicht nach einer Web-Adresse aus."
-        case .noFeedFound: "Unter dieser Adresse wurde kein Feed gefunden."
+        case .invalidInput: String(localized: "Das sieht nicht nach einer Web-Adresse aus.")
+        case .noFeedFound: String(localized: "Unter dieser Adresse wurde kein Feed gefunden.")
         }
     }
 }

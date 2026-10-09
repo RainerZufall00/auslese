@@ -34,7 +34,7 @@ extension AppModel {
     func didOpen(_ article: Article) async -> Int64? {
         guard let id = article.id else { return nil }
         noteReading()
-        if article.readAt == nil {
+        if article.readAt == nil, !isScreenshotDemo {
             try? await provider.markRead([id])
             syncArticles([id], savedChanged: false)
         }

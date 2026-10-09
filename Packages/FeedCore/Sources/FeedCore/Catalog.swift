@@ -66,6 +66,26 @@ public struct Catalog: Codable, Sendable, Hashable {
         try JSONDecoder().decode(Catalog.self, from: data)
     }
 
+    /// Für die Sprache der App: Titel übersetzt, und je Thema stehen Quellen in dieser Sprache vorn –
+    /// im Onboarding sind die ersten vorausgewählt. Sonst bleibt die Reihenfolge erhalten.
+    public func localized(language: String, translate: (String) -> String) -> Catalog {
+        var catalog = self
+        catalog.interests = interests.map { interest in
+            var interest = interest
+            interest.title = translate(interest.title)
+            interest.group = interest.group.map(translate)
+            let preferred = interest.sources.filter { $0.language == language }
+            interest.sources = preferred + interest.sources.filter { $0.language != language }
+            return interest
+        }
+        catalog.regions = regions.map { region in
+            var region = region
+            region.title = translate(region.title)
+            return region
+        }
+        return catalog
+    }
+
     /// Regionen ohne übergeordnete Region (Bundesländer, Länder, Stadtstaaten).
     public var topLevelRegions: [Region] {
         regions.filter { $0.parent == nil }

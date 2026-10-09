@@ -110,8 +110,8 @@ struct TopicDrawer: View {
     private var panel: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 2) {
-                row(.briefing, title: "Briefing", systemImage: "sun.horizon")
-                row(.all, title: "Alle Artikel", systemImage: "list.bullet")
+                row(.briefing, title: String(localized: "Briefing"), systemImage: "sun.horizon")
+                row(.all, title: String(localized: "Alle Artikel"), systemImage: "list.bullet")
 
                 if !topics.isEmpty {
                     Text("Themen")

@@ -47,4 +47,10 @@ struct SummaryInputTests {
         let input = SummaryInput(title: "Wahl in Berlin", paragraphs: ["Absatz eins.", "Absatz zwei."])
         #expect(input.prompt == "Titel: Wahl in Berlin\n\nArtikel:\nAbsatz eins.\n\nAbsatz zwei.")
     }
+
+    @Test func englishPromptIsLabeledInEnglish() {
+        let input = SummaryInput(title: "Election in Berlin", paragraphs: ["First paragraph.", "Second paragraph."])
+        #expect(input.prompt(for: .english) == "Title: Election in Berlin\n\nArticle:\nFirst paragraph.\n\nSecond paragraph.")
+        #expect(input.prompt(for: .german) == input.prompt)
+    }
 }

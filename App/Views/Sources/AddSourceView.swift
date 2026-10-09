@@ -169,7 +169,7 @@ struct CatalogIndexView: View {
         List {
             Section {
                 NavigationLink {
-                    CatalogBrowserView(title: "Alle Quellen", groups: model.catalog.interests.map(CatalogGroup.init), isSearchable: true)
+                    CatalogBrowserView(title: String(localized: "Alle Quellen"), groups: model.catalog.interests.map(CatalogGroup.init), isSearchable: true)
                 } label: {
                     Label("Alle Quellen durchsuchen", systemImage: "magnifyingglass")
                 }

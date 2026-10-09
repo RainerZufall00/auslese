@@ -3,12 +3,44 @@ import FoundationModels
 
 /// Zusammenfassungen mit Apples On-Device-Modell (Apple Intelligence). Nichts verlässt das Gerät.
 public struct FoundationModelSummarizer: Summarizer {
-    static let instructions = """
-        Du fasst Nachrichtenartikel für eine Lese-App zusammen.
-        Schreibe drei bis vier Sätze Fließtext auf Deutsch, auch wenn der Artikel in einer anderen Sprache ist.
-        Nutze ausschließlich Informationen aus dem Artikel. Keine Wertung, keine Aufzählung, \
-        keine Einleitung wie „Der Artikel“ oder „In diesem Text“.
-        """
+    /// In der Sprache der App – unabhängig von der Sprache des Artikels.
+    public enum Language: Sendable, Hashable {
+        case german
+        case english
+
+        /// Englisch, wenn die App auf Englisch läuft, sonst Deutsch.
+        public static var app: Language {
+            Bundle.main.preferredLocalizations.first?.hasPrefix("en") == true ? .english : .german
+        }
+
+        var code: String {
+            switch self {
+            case .german: "de"
+            case .english: "en"
+            }
+        }
+    }
+
+    static func instructions(for language: Language) -> String {
+        switch language {
+        case .german:
+            """
+            Du fasst Nachrichtenartikel für eine Lese-App zusammen.
+            Schreibe drei bis vier Sätze Fließtext auf Deutsch, auch wenn der Artikel in einer anderen Sprache ist.
+            Nutze ausschließlich Informationen aus dem Artikel. Keine Wertung, keine Aufzählung, \
+            keine Einleitung wie „Der Artikel“ oder „In diesem Text“.
+            """
+        case .english:
+            """
+            You summarize news articles for a reading app.
+            Write three to four sentences of prose in English, even if the article is in another language.
+            Use only information from the article. No opinions, no lists, \
+            no introduction such as "The article" or "This text".
+            """
+        }
+    }
+
+    public let language: Language
 
     /// Fürs Zusammenfassen gedacht: Nachrichten über Krieg oder Gewalt würden sonst oft blockiert.
     private var model: SystemLanguageModel {
@@ -18,7 +50,9 @@ public struct FoundationModelSummarizer: Summarizer {
     /// Reicht für drei, vier Sätze; der Artikel selbst bekommt den Rest des Kontextfensters (siehe `SummaryInput`).
     static let maximumResponseTokens = 375
 
-    public init() {}
+    public init(language: Language = .app) {
+        self.language = language
+    }
 
     public var status: SummarizerStatus {
         switch model.availability {
@@ -33,24 +67,28 @@ public struct FoundationModelSummarizer: Summarizer {
     /// iOS 27.0 meldet hier teils 0 – dann gilt das bekannte Kontextfenster von 4.096 Tokens.
     public var contextSize: Int { model.contextSize > 0 ? model.contextSize : 4_096 }
 
-    public var supportsGerman: Bool {
-        model.supportedLanguages.contains { $0.languageCode?.identifier == "de" }
+    public var supportsGerman: Bool { supports(.german) }
+
+    public func supports(_ language: Language) -> Bool {
+        model.supportedLanguages.contains { $0.languageCode?.identifier == language.code }
     }
 
     /// Tokens des Prompts – erst ab iOS 26.4 verfügbar.
     public func tokenCount(_ input: SummaryInput) async -> Int? {
         guard #available(iOS 26.4, macOS 26.4, *) else { return nil }
-        return try? await model.tokenCount(for: input.prompt)
+        return try? await model.tokenCount(for: input.prompt(for: language))
     }
 
     public func stream(_ input: SummaryInput) -> AsyncThrowingStream<String, any Error> {
         let model = model
+        let instructions = Self.instructions(for: language)
+        let prompt = input.prompt(for: language)
         return AsyncThrowingStream { continuation in
             let task = Task {
                 do {
-                    let session = LanguageModelSession(model: model, instructions: Self.instructions)
+                    let session = LanguageModelSession(model: model, instructions: instructions)
                     let responses = session.streamResponse(
-                        to: input.prompt,
+                        to: prompt,
                         generating: GeneratedSummary.self,
                         options: GenerationOptions(temperature: 0.2, maximumResponseTokens: Self.maximumResponseTokens)
                     )
@@ -104,6 +142,7 @@ public struct FoundationModelSummarizer: Summarizer {
 
 @Generable
 struct GeneratedSummary {
-    @Guide(description: "Drei bis vier Sätze Fließtext auf Deutsch mit dem Wichtigsten aus dem Artikel.")
+    // Die Sprache geben die Anweisungen vor (siehe `instructions(for:)`).
+    @Guide(description: "Three to four sentences of prose with the key points of the article, in the language the instructions ask for.")
     var text: String
 }

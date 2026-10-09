@@ -63,6 +63,36 @@
           "role": "overview"
         },
         {
+          "title": "BBC News",
+          "feedURL": "https://feeds.bbci.co.uk/news/rss.xml",
+          "language": "en",
+          "role": "overview"
+        },
+        {
+          "title": "The Guardian",
+          "feedURL": "https://www.theguardian.com/international/rss",
+          "language": "en",
+          "role": "overview"
+        },
+        {
+          "title": "DW – Top Stories",
+          "feedURL": "https://rss.dw.com/rdf/rss-en-top",
+          "language": "en",
+          "role": "overview"
+        },
+        {
+          "title": "The Local Germany",
+          "feedURL": "https://www.thelocal.de/feeds/rss.php",
+          "language": "en",
+          "role": "overview"
+        },
+        {
+          "title": "Al Jazeera",
+          "feedURL": "https://www.aljazeera.com/xml/rss/all.xml",
+          "language": "en",
+          "role": "overview"
+        },
+        {
           "title": "stern",
           "feedURL": "https://www.stern.de/feed/standard/alle-nachrichten/",
           "language": "de",

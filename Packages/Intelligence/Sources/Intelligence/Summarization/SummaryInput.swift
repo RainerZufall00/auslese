@@ -60,7 +60,16 @@ public struct SummaryInput: Sendable, Hashable {
 
     /// Der Prompt für das Modell.
     public var prompt: String {
-        "Titel: \(title)\n\nArtikel:\n\(paragraphs.joined(separator: "\n\n"))"
+        prompt(for: .german)
+    }
+
+    /// Beschriftet in der Sprache der Zusammenfassung – das hilft dem Modell, bei ihr zu bleiben.
+    public func prompt(for language: FoundationModelSummarizer.Language) -> String {
+        let body = paragraphs.joined(separator: "\n\n")
+        return switch language {
+        case .german: "Titel: \(title)\n\nArtikel:\n\(body)"
+        case .english: "Title: \(title)\n\nArticle:\n\(body)"
+        }
     }
 
     /// Kürzt am letzten Satzende im Budget, sonst an einer Wortgrenze.

@@ -27,7 +27,7 @@ Kernprinzipien:
 - Später: CloudKit (`CKSyncEngine`) für Sync von Abos und Lesestatus
 - Tests mit Swift Testing
 - Keine Analytics- oder Tracking-SDKs
-- UI-Texte auf Deutsch über String Catalog
+- UI-Texte auf Deutsch (Quellsprache) und Englisch über String Catalogs: `App/Resources/Localizable.xcstrings`, `Widget/Localizable.xcstrings`, Katalognamen in `App/Resources/Catalog.xcstrings` (Tabelle `Catalog`, siehe `AppModel.loadCatalog`). Fehlermeldungen in Packages mit `String(localized:)` – sie lesen aus dem Catalog der App, Einträge dort von Hand pflegen. Andere Gerätesprachen fallen auf Englisch zurück (`DEVELOPMENT_LANGUAGE = en`) – deshalb braucht jeder Eintrag auch einen ausdrücklichen `de`-Wert, sonst erscheint er auf deutschen Geräten englisch.
 
 Aktuelle Versionen der Abhängigkeiten vor der Einbindung prüfen.
 
@@ -148,6 +148,7 @@ Anzeige als gelegentliche „Aufräumen“-Karte im Briefing mit Ein-Tipp-Aktion
 
 ## Onboarding
 
+- Gestaltung wählen: „Lebendig“ (vorausgewählt) oder „Ruhig“, mit kleiner Vorschau; Antippen stellt sofort um (`DesignStep`).
 - Interessen per Kacheln wählen (Tech, Self-Hosting, Nachrichten, Kochen …).
 - Passende Quellen-Bundles aus dem Katalog vorschlagen, jede Quelle mit Rolle.
 - Beliebige URL einfügen → Feed automatisch finden:
@@ -159,7 +160,7 @@ Anzeige als gelegentliche „Aufräumen“-Karte im Briefing mit Ein-Tipp-Aktion
 
 ### Katalog
 
-Themen-Kategorien mit Oberbegriff (`group`), dazu Regionen. Jede Quelle bekommt beim Abonnieren ihr Thema aus dem Katalog (`Source.category`); darüber lässt sich im Briefing nach Themen stöbern. Im Onboarding sind je Thema nur die ersten Quellen vorausgewählt (deutsche zuerst). Neue Katalog-Feeds vorher prüfen: `LIVE_FEEDS=urls.txt swift test --filter LiveCatalogTests` im FeedCore-Package.
+Themen-Kategorien mit Oberbegriff (`group`), dazu Regionen. Jede Quelle bekommt beim Abonnieren ihr Thema aus dem Katalog (`Source.category`); darüber lässt sich im Briefing nach Themen stöbern. Im Onboarding sind je Thema nur die ersten Quellen vorausgewählt – die in der Sprache der App zuerst (`Catalog.localized`). Neue Katalog-Feeds vorher prüfen: `LIVE_FEEDS=urls.txt swift test --filter LiveCatalogTests` im FeedCore-Package.
 
 Liegt als `catalog.json` im App-Bundle (nicht im Code), damit später ohne Umbau eine Online-Version nachgeladen werden kann. Schema-Entwurf:
 
@@ -186,7 +187,7 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 1. **Ohne KI**: Datenbank, LocalProvider, Onboarding mit Katalog und Feed-Discovery, Feed-Liste und Reader, chronologisches Briefing mit Quellen-Limit, Velocity aus Posting-Frequenz, Überblick-Bereich, Hygiene über einfache Zähler, Interaction-Logging.
 2. **Embeddings**: Clustering, Interessenprofil, Ranking-Formel, Vielfalt-Regel, „Warum sehe ich das?“.
 3. **Lokales LLM**: Cluster-Zusammenfassungen, nächtliche Vorbereitung per `BGProcessingTask`, optional Velocity-Klassifizierung. Fallback ohne Apple Intelligence: nur Überschriften.
-   - Entschieden: Zusammenfassungen immer auf Deutsch (auch bei englischen Artikeln), 3–4 Sätze Fließtext (höchstens 375 Tokens), im Reader automatisch oben („Kurz gesagt“), Hinweis „Automatisch erstellt · kann Fehler enthalten“, abschaltbar.
+   - Entschieden: Zusammenfassungen in der Sprache der App – Deutsch oder Englisch, auch bei Artikeln in anderer Sprache (`FoundationModelSummarizer.Language.app`), 3–4 Sätze Fließtext (höchstens 375 Tokens), im Reader automatisch oben („Kurz gesagt“), Hinweis „Automatisch erstellt · kann Fehler enthalten“, abschaltbar.
    - Nur `SystemLanguageModel` on-device mit `guardrails: .permissiveContentTransformations`; kein Private Cloud Compute. Teaser unter 120 Wörtern und Bezahlartikel ohne Volltext werden nicht zusammengefasst.
    - Schritt 0 (Messung): Debug- und TestFlight-Builds → Einstellungen → Entwicklung → „KI-Test“ (Vordergrund, App im Hintergrund, `BGProcessingTask`). Im Simulator meldet das Modell „verfügbar“, jede Anfrage scheitert aber – nur auf echten Geräten messen.
    - Messung 28.09.2026, iPhone 15 Pro, iOS 27.0: Vordergrund Median 2,4 s bis zum ersten Wort, 5,4 s bis fertig; Qualität gut. Rund 1 von 5 Artikeln scheitert (Guardrail-Fehlalarm, Ablehnung eines englischen KI-Newsletters) → still auf den Teaser zurückfallen. Mit der App im Hintergrund: nach 1–2 Anfragen „rateLimited“ bzw. Sicherheitsprüfung nicht geladen → Vorab-Zusammenfassen nur im Vordergrund oder per `BGProcessingTask` (noch ungetestet). `contextSize` meldet unter iOS 27.0 fälschlich 0.
@@ -204,7 +205,7 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 ## Offene Punkte
 
 - ~~App-Name~~ → „Auslese“ (Build-Setting `APP_DISPLAY_NAME`). Bundle-ID `app.auslese.Auslese`, Widget `app.auslese.Auslese.BriefingWidget`, App-Group `group.app.auslese.Auslese`, iCloud-Container `iCloud.app.auslese.Auslese`, URL-Schema `auslese`. Keine Markenanmeldung geplant.
-- Design: zwei Gestaltungen zum Vergleichen, umschaltbar unter Einstellungen → Darstellung – „Ruhig“ (Standard) und „Lebendig“ (Verlauf Orange/Pink/Violett, Begrüßung zur Tageszeit, „Das Wichtigste“ als Bildkarussell, Karten für „Für dich“, Quellenfarben, runde Schrift). Entscheidung offen.
+- ~~Design~~ → entschieden: „Lebendig“ ist Standard (Verlauf Orange/Pink/Violett, Begrüßung zur Tageszeit, „Das Wichtigste“ als Bildkarussell, Karten für „Für dich“, Quellenfarben, runde Schrift), „Ruhig“ bleibt wählbar – im Onboarding und unter Einstellungen → Darstellung.
 - App-Icon: Traube auf Bordeaux, drei goldene Beeren als „Auslese“ – für beide Gestaltungen, erzeugt mit `Tools/make-app-icon.swift`.
 - Ob Foundation Models im Hintergrund zuverlässig nutzbar ist (früh prototypen)
 - ~~Qualität deutscher Embeddings (`NLEmbedding` vs. `NLContextualEmbedding`)~~ → entschieden: `NLContextualEmbedding(script: .latin)`, Mean-Pooling, beim Vergleich um den Korpus-Mittelwert zentriert. Trennt Themen in deutschen Texten deutlich besser als `NLEmbedding` und bildet Deutsch/Englisch in einen Raum ab. Clustering zusätzlich über gemeinsame Schlüsselwörter und ein 36-h-Fenster (siehe `Clusterer`).
@@ -215,4 +216,5 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 - Lesemodus-Grenzen (Messung 30.09.2026 über 18 Quellen): stern blockiert automatische Abrufe (Akamai 403) – wird bewusst nicht umgangen; Golem leitet auf eine Cookie-Einwilligung um (die App stimmt nie selbst zu); SPIEGEL/SZ/WELT/ZEIT/Handelsblatt-Bezahlartikel liefern nur den Anriss. Dort bleibt „Original öffnen“. Handelsblatt kennzeichnet Bezahlartikel nur auf der Artikelseite (`isAccessibleForFree`), nicht im Feed.
 - Das Archiv bleibt vollständig, die Datenbank wird trotzdem nicht endlos groß: Mit der wöchentlichen Hygiene verwirft `AppDatabase.trim` Embeddings älterer Artikel ohne Lese-Signal (30 Tage), Volltexte nicht gemerkter Artikel (180 Tage, der Reader lädt sie bei Bedarf neu) und alte Impressionen (90 Tage).
 - Listen laden ohne die großen Spalten (`Article.listColumns`) und melden nur echte Änderungen (`removeDuplicates`); dieselbe Seite aus mehreren Feeds erscheint nur einmal (`storyKey`, Überblicksquelle bevorzugt). Der Aktualisierungsablauf läuft mit Priorität `.utility`.
+- App-Store-Eintrag liegt unter `AppStore/` (Texte im fastlane-Layout, Screenshots, Datenschutzerklärung, Checkliste in `AppStore/README.md`). Screenshots entstehen auf Deutsch und Englisch mit erfundenen Demo-Daten: Debug-Build mit `-screenshotDemo` (`App/Debug/ScreenshotDemo.swift`), Aufnahme per `AppStore/Tools/capture-screenshots.sh`, Gestaltung per `compose-screenshots.swift`.
 - Widget liest einen JSON-Auszug (`WidgetSnapshot`) aus dem App-Group-Container statt der Datenbank – bewusst, um geteilten SQLite-Zugriff zwischen Prozessen zu vermeiden.

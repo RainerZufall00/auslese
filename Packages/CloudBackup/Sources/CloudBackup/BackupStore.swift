@@ -14,10 +14,11 @@ public enum BackupError: Error, LocalizedError, Equatable {
     case iCloudUnavailable
     case unsupportedVersion(Int)
 
+    /// Übersetzt im String Catalog der App (`String(localized:)` liest aus dem Haupt-Bundle).
     public var errorDescription: String? {
         switch self {
-        case .iCloudUnavailable: "iCloud ist auf diesem Gerät nicht verfügbar. Bitte in den Einstellungen bei iCloud anmelden."
-        case .unsupportedVersion: "Dieses Backup stammt aus einer neueren Version der App."
+        case .iCloudUnavailable: String(localized: "iCloud ist auf diesem Gerät nicht verfügbar. Bitte in den Einstellungen bei iCloud anmelden.")
+        case .unsupportedVersion: String(localized: "Dieses Backup stammt aus einer neueren Version der App.")
         }
     }
 }

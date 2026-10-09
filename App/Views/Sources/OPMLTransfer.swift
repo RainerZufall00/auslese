@@ -65,7 +65,7 @@ struct OPMLExportButton: View {
             isPresented: Binding { document != nil } set: { if !$0 { document = nil } },
             document: document,
             contentType: .opml,
-            defaultFilename: "Abonnements.opml"
+            defaultFilename: String(localized: "Abonnements") + ".opml"
         ) { _ in
             document = nil
         }

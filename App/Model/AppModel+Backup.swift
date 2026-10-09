@@ -48,6 +48,7 @@ extension AppModel {
 
     /// Sucht das Backup in der privaten iCloud – es liegt immer am selben Ort, die App findet es ohne Zutun.
     func lookUpBackup() async -> BackupLookup {
+        guard !isScreenshotDemo else { return .none }
         guard await backupStore.isAvailable() else { return .iCloudUnavailable }
         do {
             guard let backup = try await backupStore.load() else { return .none }

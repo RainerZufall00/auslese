@@ -1,68 +1,123 @@
 {
-  "sourceLanguage" : "de",
-  "strings" : {
-    "·" : {
-
-    },
-    "„Kurz gesagt“ im Artikel" : {
-
-    },
-    "„Kurz gesagt“ im Reader" : {
-
-    },
-    "„Lebendig“ bringt Farbe und große Bildkarten. „Ruhig“ ist zurückhaltend und schlicht." : {
-
-    },
-    "%@ · %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$@"
+  "sourceLanguage": "de",
+  "strings": {
+    "%@ entfolgen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ entfolgen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unfollow %@?"
           }
         }
       }
     },
-    "%@ · Stand %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · Stand %2$@"
+    "%@ hat lange nichts Neues veröffentlicht oder ist nicht mehr erreichbar. Entfernen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat lange nichts Neues veröffentlicht oder ist nicht mehr erreichbar. Entfernen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hasn’t published anything in a long time or can’t be reached anymore. Remove it?"
           }
         }
       }
     },
-    "%@ entfolgen?" : {
-
+    "%@ liefert viele Artikel, die du selten liest. Nur noch Highlights zeigen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ liefert viele Artikel, die du selten liest. Nur noch Highlights zeigen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ publishes many articles you rarely read. Show only highlights?"
+          }
+        }
+      }
     },
-    "%@ hat lange nichts Neues veröffentlicht oder ist nicht mehr erreichbar. Entfernen?" : {
-
+    "%@ · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
+      }
     },
-    "%@ liefert viele Artikel, die du selten liest. Nur noch Highlights zeigen?" : {
-
+    "%@ · Stand %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · Stand %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · As of %2$@"
+          }
+        }
+      }
     },
-    "%lld" : {
-
+    "%lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
     },
-    "%lld Artikel" : {
-
-    },
-    "%lld neue Artikel" : {
-      "localizations" : {
-        "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld neuer Artikel"
+    "%lld Artikel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Artikel"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld article"
                 }
               },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld neue Artikel"
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld articles"
                 }
               }
             }
@@ -70,672 +125,4142 @@
         }
       }
     },
-    "%lld neue Quellen importiert." : {
-
-    },
-    "%lld Quellen · gesichert %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld Quellen · gesichert %2$@"
+    "%lld Quellen berichten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Quellen berichten"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld source reporting"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sources reporting"
+                }
+              }
+            }
           }
         }
       }
     },
-    "%lld Quellen berichten" : {
-
-    },
-    "%lld Quellen hinzugefügt, %lld aktualisiert." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld Quellen hinzugefügt, %2$lld aktualisiert."
+    "%lld Quellen hinzugefügt, %lld aktualisiert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld Quellen hinzugefügt, %2$lld aktualisiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources added: %1$lld, updated: %2$lld."
           }
         }
       }
     },
-    "%lld Storys" : {
-
-    },
-    "%lld weitere" : {
-
-    },
-    "+%lld" : {
-
-    },
-    "+%lld Quellen" : {
-
-    },
-    "+1 Quelle" : {
-
-    },
-    "10 Artikel zusammenfassen" : {
-
-    },
-    "Abbrechen" : {
-
-    },
-    "Abonnements" : {
-
-    },
-    "Abonnieren" : {
-
-    },
-    "Abonniert" : {
-
-    },
-    "Adressen" : {
-
-    },
-    "Ähnlich zu dem, was du liest" : {
-
-    },
-    "Alle" : {
-
-    },
-    "Alle Quellen durchsuchen" : {
-
-    },
-    "Alles bleibt auf dem Gerät" : {
-
-    },
-    "Alles, was nicht ins Limit passt, findest du gebündelt unter „Weitere“." : {
-
-    },
-    "Als Überblick behalten" : {
-
-    },
-    "Als Überblicksquelle" : {
-
-    },
-    "Ansicht" : {
-
-    },
-    "Anzeige" : {
-
-    },
-    "Apple Intelligence lädt das Sprachmodell noch – danach geht es los." : {
-
-    },
-    "Archiv" : {
-
-    },
-    "Artikel (18 Std.)" : {
-
-    },
-    "Artikel altern still ins Archiv, statt sich anzustauen." : {
-
-    },
-    "Artikel hinter einer Bezahlschranke erscheinen dann nicht im Briefing – außer bei Quellen, für die du ein Abo hinterlegt hast. Werbung und Deals kommen nie ins Briefing." : {
-
-    },
-    "Auch bei" : {
-
-    },
-    "Auch berichtet von" : {
-
-    },
-    "Aufräumen" : {
-
-    },
-    "Aus deinen Überblicksquellen" : {
-
-    },
-    "Aus dem Katalog" : {
-
-    },
-    "Aus der Region %@" : {
-
-    },
-    "Aus iCloud wiederherstellen" : {
-
-    },
-    "Aus iCloud wiederherstellen?" : {
-
-    },
-    "Ausgewählt nach dem, was dich interessiert" : {
-
-    },
-    "Automatisch – %@" : {
-
-    },
-    "Automatisch erstellt · kann Fehler enthalten" : {
-
-    },
-    "Begrenzt statt vollständig" : {
-
-    },
-    "Behalten" : {
-
-    },
-    "Bei „Nur Highlights“ erscheint höchstens ein Artikel dieser Quelle in „Für dich“." : {
-
-    },
-    "Bezahlartikel" : {
-
-    },
-    "Bezahlartikel ausblenden" : {
-
-    },
-    "Bezahlartikel dieser Quelle werden dann nicht gekennzeichnet und nie ausgeblendet. Lesen kannst du sie mit deinem Login über „Original öffnen“." : {
-
-    },
-    "BGProcessingTask eingeplant am %@. Das Ergebnis erscheint unten, sobald iOS ihn gestartet hat." : {
-
-    },
-    "BGProcessingTask einplanen" : {
-
-    },
-    "BGProcessingTask: Nach dem Einplanen die App schließen und das iPhone über Nacht gesperrt ans Ladekabel legen. Wann und ob der Task läuft, entscheidet iOS." : {
-
-    },
-    "Briefing" : {
-
-    },
-    "Briefing aktualisiert" : {
-
-    },
-    "Briefing starten" : {
-
-    },
-    "Browserdaten löschen" : {
-
-    },
-    "Browserdaten löschen?" : {
-
-    },
-    "Cookies, Logins und Cookie-Einstellungen des In-App-Browsers wurden gelöscht." : {
-
-    },
-    "Dafür muss Apple Intelligence in den Systemeinstellungen eingeschaltet sein." : {
-
-    },
-    "Dann schlagen wir dir auch lokale Nachrichten vor. Die Auswahl bleibt auf deinem Gerät." : {
-
-    },
-    "Darstellung" : {
-
-    },
-    "Das Wichtigste" : {
-
-    },
-    "Das Wichtigste und eine Auswahl für dich. Der Rest wartet gebündelt." : {
-
-    },
-    "Dein Briefing statt endloser Liste" : {
-
-    },
-    "Dein Briefing wird vorbereitet" : {
-
-    },
-    "Deine Quellen" : {
-
-    },
-    "Der Feed liefert nur einen Anriss. Den vollständigen Artikel öffnest du über „Original öffnen“." : {
-
-    },
-    "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt keine Cookies." : {
-
-    },
-    "Der Rest, nach Quelle gebündelt" : {
-
-    },
-    "Design" : {
-
-    },
-    "Deutsch" : {
-
-    },
-    "Die App sucht selbst nach dem passenden Feed – auch für YouTube-Kanäle, Mastodon- und Bluesky-Profile oder Subreddits." : {
-
-    },
-    "Die Artikel dieser Quelle werden entfernt. Gemerkte Artikel gehen dabei ebenfalls verloren." : {
-
-    },
-    "Dieser Artikel liegt hinter einer Bezahlschranke. Mit einem Abo liest du ihn vollständig über „Original öffnen“." : {
-
-    },
-    "Dieses Gerät unterstützt Apple Intelligence nicht." : {
-
-    },
-    "Du liest %@ kaum noch. Als Überblick behalten oder entfolgen?" : {
-
-    },
-    "Du liest %@ oft" : {
-
-    },
-    "Du siehst oft Artikel von %@, öffnest aber keine. Entfolgen?" : {
-
-    },
-    "Du wirst auf Websites abgemeldet, und Cookie-Banner erscheinen wieder." : {
-
-    },
-    "Eigene Quelle" : {
-
-    },
-    "Eilmeldung (3 Std.)" : {
-
-    },
-    "Eine ruhige, begrenzte Auswahl aus deinen Quellen – jeden Tag neu." : {
-
-    },
-    "Einstellungen" : {
-
-    },
-    "Entfernen" : {
-
-    },
-    "Entfolgen" : {
-
-    },
-    "Entwicklung" : {
-
-    },
-    "Ergebnisse löschen" : {
-
-    },
-    "Erneut suchen" : {
-
-    },
-    "Erstellt in %@" : {
-
-    },
-    "Essay (3 Tage)" : {
-
-    },
-    "Feed" : {
-
-    },
-    "Fehlende Quellen werden hinzugefügt, vorhandene übernehmen die gesicherten Einstellungen. Es wird nichts gelöscht." : {
-
-    },
-    "Fertig" : {
-
-    },
-    "Früher abgelehnt" : {
-
-    },
-    "Für dich" : {
-
-    },
-    "Gefunden" : {
-
-    },
-    "Gemerkt" : {
-
-    },
-    "Gemerkte Artikel bleiben hier, auch wenn sie aus dem Briefing verschwinden." : {
-
-    },
-    "Gerade erschienen" : {
-
-    },
-    "Gerade gibt es nichts Neues" : {
-
-    },
-    "Gesichert werden deine Quellen mit ihren Einstellungen, Interessen, Region und das gelernte Interessenprofil – Ende-zu-Ende-verschlüsselt in deiner privaten iCloud. Weder Apple noch jemand anderes kann es lesen. Artikel werden nicht gesichert." : {
-
-    },
-    "Gespeicherte Zusammenfassung" : {
-
-    },
-    "Gute Nacht" : {
-
-    },
-    "Guten Abend" : {
-
-    },
-    "Guten Morgen" : {
-
-    },
-    "Guten Tag" : {
-
-    },
-    "Herausragend bei %@" : {
-
-    },
-    "Ich habe hier ein Abo" : {
-
-    },
-    "iCloud" : {
-
-    },
-    "iCloud-Backup konnte nicht gelesen werden." : {
-
-    },
-    "Im Briefing" : {
-
-    },
-    "Im Standardbrowser öffnen" : {
-
-    },
-    "In den Einstellungen ausgeschaltet" : {
-
-    },
-    "In iCloud sichern" : {
-
-    },
-    "In Ordnung" : {
-
-    },
-    "In-App-Browser" : {
-
-    },
-    "Inhalte" : {
-
-    },
-    "Interesse" : {
-
-    },
-    "Jetzt aktualisieren" : {
-
-    },
-    "Jetzt sichern" : {
-
-    },
-    "Katalog" : {
-
-    },
-    "Kein Artikel ausgewählt" : {
-
-    },
-    "Kein eigener Artikel" : {
-
-    },
-    "Kein Konto, kein Server, kein Tracking." : {
-
-    },
-    "Kein Konto, kein Server, kein Tracking. Alle Daten und Auswertungen bleiben auf diesem Gerät." : {
-
-    },
-    "Kein Text" : {
-
-    },
-    "Kein Ungelesen-Zähler" : {
-
-    },
-    "Keine" : {
-
-    },
-    "Keine Quelle ausgewählt" : {
-
-    },
-    "KI-Test" : {
-
-    },
-    "Kontextfenster" : {
-
-    },
-    "Kurz gesagt" : {
-
-    },
-    "Läuft – %lld von %lld" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Läuft – %1$lld von %2$lld"
+    "%lld Quellen · gesichert %@": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld Quelle · gesichert %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld Quellen · gesichert %2$@"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld source · backed up %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld sources · backed up %2$@"
+                }
+              }
+            }
           }
         }
       }
     },
-    "Lebendig" : {
-
-    },
-    "Lebensdauer" : {
-
-    },
-    "Letzter Fehler" : {
-
-    },
-    "Liefert „Das Wichtigste“ – sortiert nach Wichtigkeit, nicht nach deinem Interesse." : {
-
-    },
-    "Liefert Artikel für „Für dich“." : {
-
-    },
-    "Lokales" : {
-
-    },
-    "Los geht’s" : {
-
-    },
-    "Löschen" : {
-
-    },
-    "Mehr davon" : {
-
-    },
-    "Merken" : {
-
-    },
-    "Mit App im Hintergrund (5 Artikel)" : {
-
-    },
-    "Modell" : {
-
-    },
-    "Modell nicht verfügbar" : {
-
-    },
-    "Nachricht (8 Std.)" : {
-
-    },
-    "Name" : {
-
-    },
-    "Name oder Website" : {
-
-    },
-    "Neu laden" : {
-
-    },
-    "Neue Artikel erscheinen hier, sobald deine Quellen etwas veröffentlichen. Ältere findest du im Archiv." : {
-
-    },
-    "Neuester Artikel" : {
-
-    },
-    "Nicht mehr merken" : {
-
-    },
-    "Nichts gemerkt" : {
-
-    },
-    "Noch keine Artikel" : {
-
-    },
-    "Noch keine Quellen" : {
-
-    },
-    "Normal" : {
-
-    },
-    "Nur Highlights" : {
-
-    },
-    "Oben im Artikel erscheinen zwei, drei Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät." : {
-
-    },
-    "Ohne Auswahl weiter" : {
-
-    },
-    "Ohne Thema" : {
-
-    },
-    "OK" : {
-
-    },
-    "OPML exportieren" : {
-
-    },
-    "OPML importieren" : {
-
-    },
-    "OPML-Import" : {
-
-    },
-    "Original öffnen" : {
-
-    },
-    "Passt zu %@" : {
-
-    },
-    "Pro Quelle höchstens" : {
-
-    },
-    "Quelle bearbeiten" : {
-
-    },
-    "Quelle hinzufügen" : {
-
-    },
-    "Quellen" : {
-
-    },
-    "Quellen, Interessen und Einstellungen liegen dann Ende-zu-Ende-verschlüsselt in deiner privaten iCloud. Auf einem neuen iPhone stellst du alles mit einem Tipp wieder her. Artikel werden nicht gesichert." : {
-
-    },
-    "Regionale Quellen" : {
-
-    },
-    "Rolle" : {
-
-    },
-    "Ruhig" : {
-
-    },
-    "Schließen" : {
-
-    },
-    "Seit Langem nichts Neues" : {
-
-    },
-    "Stadt oder Bundesland" : {
-
-    },
-    "Stand %@" : {
-
-    },
-    "Status" : {
-
-    },
-    "Stopp" : {
-
-    },
-    "Suche nach einem Backup in iCloud …" : {
-
-    },
-    "Suchen" : {
-
-    },
-    "Teilen" : {
-
-    },
-    "Test" : {
-
-    },
-    "Thema" : {
-
-    },
-    "Themen" : {
-
-    },
-    "Titel, Autor, Text" : {
-
-    },
-    "Über das Thema findest du die Quelle beim Stöbern nach Themen im Briefing." : {
-
-    },
-    "Überblick" : {
-
-    },
-    "Überblicksquelle" : {
-
-    },
-    "Überblicksquellen liefern „Das Wichtigste“, alle anderen deine persönliche Auswahl. Das kannst du später jederzeit ändern." : {
-
-    },
-    "Überspringen" : {
-
-    },
-    "Version" : {
-
-    },
-    "Volltext wird geladen …" : {
-
-    },
-    "Vor" : {
-
-    },
-    "Wähle ein paar Themen. Passende Quellen schlagen wir dir gleich vor." : {
-
-    },
-    "Warum sehe ich das?" : {
-
-    },
-    "Was interessiert dich?" : {
-
-    },
-    "Website" : {
-
-    },
-    "Website, Feed, YouTube, Mastodon …" : {
-
-    },
-    "Weiter" : {
-
-    },
-    "Weitere" : {
-
-    },
-    "Weniger davon" : {
-
-    },
-    "Wie lange Artikel im Briefing bleiben, bevor sie still ins Archiv wandern. Automatisch geschätzt aus der Veröffentlichungsfrequenz; lange Texte leben länger." : {
-
-    },
-    "Wiederherstellen" : {
-
-    },
-    "Wiederholt nicht erreichbar" : {
-
-    },
-    "Wird aktualisiert …" : {
-
-    },
-    "Wo wohnst du?" : {
-
-    },
-    "Worüber deine Überblicksquellen gerade berichten" : {
-
-    },
-    "Zeitlos (7 Tage)" : {
-
-    },
-    "Zu wenig Text (%lld Wörter)" : {
-
-    },
-    "Zuletzt abgerufen" : {
-
-    },
-    "Zuletzt gesichert %@." : {
-
-    },
-    "Zuletzt nicht erreichbar" : {
-
-    },
-    "Zurück" : {
-
-    },
-    "Zusammenfassungen" : {
-
-    },
-    "Zustand" : {
-
+    "%lld Storys": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Story"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Storys"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld story"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stories"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld neue Artikel": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld neuer Artikel"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld neue Artikel"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld new article"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld new articles"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld neue Quellen importiert.": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld neue Quelle importiert."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld neue Quellen importiert."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Imported %lld new source."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Imported %lld new sources."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld weitere": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld weitere"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld more"
+          }
+        }
+      }
+    },
+    "+%lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld"
+          }
+        }
+      }
+    },
+    "+%lld Quellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld Quellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld sources"
+          }
+        }
+      }
+    },
+    "+1 Quelle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+1 Quelle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+1 source"
+          }
+        }
+      }
+    },
+    "10 Artikel zusammenfassen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 Artikel zusammenfassen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarize 10 articles"
+          }
+        }
+      }
+    },
+    "Abbrechen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Abonnements": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnements"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscriptions"
+          }
+        }
+      }
+    },
+    "Abonnements übertragen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnements übertragen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer Subscriptions"
+          }
+        }
+      }
+    },
+    "Abonnieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscribe"
+          }
+        }
+      }
+    },
+    "Abonniert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonniert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscribed"
+          }
+        }
+      }
+    },
+    "Adresse eingeben": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse eingeben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter Address"
+          }
+        }
+      }
+    },
+    "Adressen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adressen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Addresses"
+          }
+        }
+      }
+    },
+    "Alle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "Alle Artikel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Artikel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Articles"
+          }
+        }
+      }
+    },
+    "Alle Quellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Quellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Sources"
+          }
+        }
+      }
+    },
+    "Alle Quellen durchsuchen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Quellen durchsuchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search All Sources"
+          }
+        }
+      }
+    },
+    "Alle aktuellen Artikel auf einen Blick": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle aktuellen Artikel auf einen Blick"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All current articles at a glance"
+          }
+        }
+      }
+    },
+    "Alles bleibt auf dem Gerät": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles bleibt auf dem Gerät"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything stays on your device"
+          }
+        }
+      }
+    },
+    "Alles, was nicht ins Limit passt, findest du gebündelt unter „Weitere“ – und alles Aktuelle unter „Alle Artikel“ in der Themenleiste (vom linken Rand hereinwischen).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles, was nicht ins Limit passt, findest du gebündelt unter „Weitere“ – und alles Aktuelle unter „Alle Artikel“ in der Themenleiste (vom linken Rand hereinwischen)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anything that doesn’t fit the limit is bundled under “More” – and everything current is under “All Articles” in the topics sidebar (swipe in from the left edge)."
+          }
+        }
+      }
+    },
+    "Als Überblick behalten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Überblick behalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep as Overview"
+          }
+        }
+      }
+    },
+    "Als Überblicksquelle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Überblicksquelle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As Overview Source"
+          }
+        }
+      }
+    },
+    "Anzeige": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzeige"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad"
+          }
+        }
+      }
+    },
+    "Apple Intelligence lädt das Sprachmodell noch – danach geht es los.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence lädt das Sprachmodell noch – danach geht es los."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence is still downloading the language model – it’ll start afterwards."
+          }
+        }
+      }
+    },
+    "Archiv": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiv"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive"
+          }
+        }
+      }
+    },
+    "Archiv ist leer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiv ist leer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive Is Empty"
+          }
+        }
+      }
+    },
+    "Artikel (18 Std.)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artikel (18 Std.)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Article (18 hrs)"
+          }
+        }
+      }
+    },
+    "Artikel altern still ins Archiv, statt sich anzustauen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artikel altern still ins Archiv, statt sich anzustauen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Articles quietly age into the archive instead of piling up."
+          }
+        }
+      }
+    },
+    "Artikel hinter einer Bezahlschranke erscheinen dann weder im Briefing noch unter „Alle Artikel“ und den Themen – außer bei Quellen, für die du sie zeigen willst oder ein Abo hast (Einstellungen → Quellen). Werbung und Deals kommen nie ins Briefing.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artikel hinter einer Bezahlschranke erscheinen dann weder im Briefing noch unter „Alle Artikel“ und den Themen – außer bei Quellen, für die du sie zeigen willst oder ein Abo hast (Einstellungen → Quellen). Werbung und Deals kommen nie ins Briefing."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paywalled articles then won’t appear in the briefing, under “All Articles” or in topics – except for sources where you want to see them or have a subscription (Settings → Sources). Ads and deals never make it into the briefing."
+          }
+        }
+      }
+    },
+    "Artikel, die nur mit Abo lesbar sind, erscheinen dann nicht. Für einzelne Quellen – etwa wenn du dort ein Abo hast – kannst du das später unter Einstellungen → Quellen ändern.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artikel, die nur mit Abo lesbar sind, erscheinen dann nicht. Für einzelne Quellen – etwa wenn du dort ein Abo hast – kannst du das später unter Einstellungen → Quellen ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Articles that require a subscription won’t appear. You can change this for individual sources later – for example, if you subscribe there – under Settings → Sources."
+          }
+        }
+      }
+    },
+    "Auch bei": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch bei"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also at"
+          }
+        }
+      }
+    },
+    "Auch berichtet von": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch berichtet von"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also reported by"
+          }
+        }
+      }
+    },
+    "Aufräumen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufräumen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidy Up"
+          }
+        }
+      }
+    },
+    "Aus deinen Überblicksquellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus deinen Überblicksquellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your overview sources"
+          }
+        }
+      }
+    },
+    "Aus dem Katalog": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus dem Katalog"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the Catalog"
+          }
+        }
+      }
+    },
+    "Aus der Region %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus der Region %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the %@ region"
+          }
+        }
+      }
+    },
+    "Aus iCloud wiederherstellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus iCloud wiederherstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore from iCloud"
+          }
+        }
+      }
+    },
+    "Aus iCloud wiederherstellen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus iCloud wiederherstellen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore from iCloud?"
+          }
+        }
+      }
+    },
+    "Ausgewählt nach dem, was dich interessiert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgewählt nach dem, was dich interessiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picked for what interests you"
+          }
+        }
+      }
+    },
+    "Automatisch": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic"
+          }
+        }
+      }
+    },
+    "Automatisch erstellt · kann Fehler enthalten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch erstellt · kann Fehler enthalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generated automatically · may contain errors"
+          }
+        }
+      }
+    },
+    "Automatisch – %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch – %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic – %@"
+          }
+        }
+      }
+    },
+    "BGProcessingTask eingeplant am %@. Das Ergebnis erscheint unten, sobald iOS ihn gestartet hat.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BGProcessingTask eingeplant am %@. Das Ergebnis erscheint unten, sobald iOS ihn gestartet hat."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BGProcessingTask scheduled for %@. The result appears below once iOS has started it."
+          }
+        }
+      }
+    },
+    "BGProcessingTask einplanen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BGProcessingTask einplanen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schedule BGProcessingTask"
+          }
+        }
+      }
+    },
+    "BGProcessingTask: Nach dem Einplanen die App schließen und das iPhone über Nacht gesperrt ans Ladekabel legen. Wann und ob der Task läuft, entscheidet iOS.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BGProcessingTask: Nach dem Einplanen die App schließen und das iPhone über Nacht gesperrt ans Ladekabel legen. Wann und ob der Task läuft, entscheidet iOS."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BGProcessingTask: After scheduling, close the app and leave the iPhone locked on the charger overnight. iOS decides whether and when the task runs."
+          }
+        }
+      }
+    },
+    "Begrenzt statt vollständig": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begrenzt statt vollständig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limited, not exhaustive"
+          }
+        }
+      }
+    },
+    "Behalten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep"
+          }
+        }
+      }
+    },
+    "Bei „Nur Highlights“ erscheint höchstens ein Artikel dieser Quelle in „Für dich“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei „Nur Highlights“ erscheint höchstens ein Artikel dieser Quelle in „Für dich“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With “Highlights Only”, at most one article from this source appears in “For You”."
+          }
+        }
+      }
+    },
+    "Bezahlartikel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezahlartikel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paywalled"
+          }
+        }
+      }
+    },
+    "Bezahlartikel ausblenden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezahlartikel ausblenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Paywalled Articles"
+          }
+        }
+      }
+    },
+    "Bezahlartikel dieser Quelle erscheinen ohne Kennzeichnung. Lesen kannst du sie mit deinem Login über „Original öffnen“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezahlartikel dieser Quelle erscheinen ohne Kennzeichnung. Lesen kannst du sie mit deinem Login über „Original öffnen“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paywalled articles from this source appear without a label. Read them with your login via “Open Original”."
+          }
+        }
+      }
+    },
+    "Bezahlartikel zeigen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezahlartikel zeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Paywalled Articles"
+          }
+        }
+      }
+    },
+    "Briefing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Briefing"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Briefing"
+          }
+        }
+      }
+    },
+    "Briefing aktualisiert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Briefing aktualisiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Briefing updated"
+          }
+        }
+      }
+    },
+    "Briefing starten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Briefing starten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Briefing"
+          }
+        }
+      }
+    },
+    "Browserdaten löschen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browserdaten löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Browser Data"
+          }
+        }
+      }
+    },
+    "Browserdaten löschen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browserdaten löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Browser Data?"
+          }
+        }
+      }
+    },
+    "Cookies, Logins und Cookie-Einstellungen des In-App-Browsers wurden gelöscht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cookies, Logins und Cookie-Einstellungen des In-App-Browsers wurden gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The in-app browser’s cookies, logins and cookie settings have been cleared."
+          }
+        }
+      }
+    },
+    "Dafür muss Apple Intelligence in den Systemeinstellungen eingeschaltet sein.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dafür muss Apple Intelligence in den Systemeinstellungen eingeschaltet sein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This requires Apple Intelligence to be turned on in Settings."
+          }
+        }
+      }
+    },
+    "Dann schlagen wir dir auch lokale Nachrichten vor. Die Auswahl bleibt auf deinem Gerät.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dann schlagen wir dir auch lokale Nachrichten vor. Die Auswahl bleibt auf deinem Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We’ll suggest local news too. Your choice stays on your device."
+          }
+        }
+      }
+    },
+    "Darstellung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darstellung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        }
+      }
+    },
+    "Das Wichtigste": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Wichtigste"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top Stories"
+          }
+        }
+      }
+    },
+    "Das Wichtigste und eine Auswahl für dich. Der Rest wartet gebündelt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Wichtigste und eine Auswahl für dich. Der Rest wartet gebündelt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top stories and a selection for you. Everything else waits, neatly bundled."
+          }
+        }
+      }
+    },
+    "Das sieht nicht nach einer Web-Adresse aus.": {
+      "comment": "Fehlermeldung aus einem Package",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das sieht nicht nach einer Web-Adresse aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That doesn’t look like a web address."
+          }
+        }
+      }
+    },
+    "Dein Briefing statt endloser Liste": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Briefing statt endloser Liste"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your briefing instead of an endless list"
+          }
+        }
+      }
+    },
+    "Dein Briefing wird vorbereitet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Briefing wird vorbereitet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing Your Briefing"
+          }
+        }
+      }
+    },
+    "Deine Quellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Quellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Sources"
+          }
+        }
+      }
+    },
+    "Der Feed liefert nur einen Anriss – der vollständige Text wird geladen …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Feed liefert nur einen Anriss – der vollständige Text wird geladen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The feed only provides a teaser – loading the full text …"
+          }
+        }
+      }
+    },
+    "Der Feed liefert nur einen Anriss, und die Website lässt den Lesemodus nicht zu (sie blockiert ihn oder verlangt erst eine Cookie-Zustimmung). Den vollständigen Artikel öffnest du über „Original öffnen“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Feed liefert nur einen Anriss, und die Website lässt den Lesemodus nicht zu (sie blockiert ihn oder verlangt erst eine Cookie-Zustimmung). Den vollständigen Artikel öffnest du über „Original öffnen“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The feed only provides a teaser, and the website doesn’t allow reader mode (it blocks it or asks for cookie consent first). Use “Open Original” to read the full article."
+          }
+        }
+      }
+    },
+    "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt keine Cookies.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt keine Cookies."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The in-app browser keeps cookies like Safari does – for example your cookie banner choices or subscription logins. Reader mode doesn’t use cookies."
+          }
+        }
+      }
+    },
+    "Der Rest, nach Quelle gebündelt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Rest, nach Quelle gebündelt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything else, bundled by source"
+          }
+        }
+      }
+    },
+    "Design": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design"
+          }
+        }
+      }
+    },
+    "Deutsch": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deutsch"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "German"
+          }
+        }
+      }
+    },
+    "Die Artikel dieser Quelle werden entfernt. Gemerkte Artikel gehen dabei ebenfalls verloren.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Artikel dieser Quelle werden entfernt. Gemerkte Artikel gehen dabei ebenfalls verloren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This source’s articles will be removed, including saved ones."
+          }
+        }
+      }
+    },
+    "Die Datei ist keine gültige OPML-Datei.": {
+      "comment": "Fehlermeldung aus einem Package",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei ist keine gültige OPML-Datei."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file isn’t a valid OPML file."
+          }
+        }
+      }
+    },
+    "Dieser Artikel liegt hinter einer Bezahlschranke. Mit einem Abo liest du ihn vollständig über „Original öffnen“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Artikel liegt hinter einer Bezahlschranke. Mit einem Abo liest du ihn vollständig über „Original öffnen“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This article is behind a paywall. If you have a subscription, use “Open Original” to read it in full."
+          }
+        }
+      }
+    },
+    "Dieses Backup stammt aus einer neueren Version der App.": {
+      "comment": "Fehlermeldung aus einem Package",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Backup stammt aus einer neueren Version der App."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This backup is from a newer version of the app."
+          }
+        }
+      }
+    },
+    "Dieses Gerät unterstützt Apple Intelligence nicht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Gerät unterstützt Apple Intelligence nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device doesn’t support Apple Intelligence."
+          }
+        }
+      }
+    },
+    "Du kannst das jederzeit unter Einstellungen → Darstellung ändern.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst das jederzeit unter Einstellungen → Darstellung ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change this anytime under Settings → Appearance."
+          }
+        }
+      }
+    },
+    "Du liest %@ kaum noch. Als Überblick behalten oder entfolgen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du liest %@ kaum noch. Als Überblick behalten oder entfolgen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You hardly read %@ anymore. Keep it as an overview source or unfollow?"
+          }
+        }
+      }
+    },
+    "Du liest %@ oft": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du liest %@ oft"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You often read %@"
+          }
+        }
+      }
+    },
+    "Du siehst oft Artikel von %@, öffnest aber keine. Entfolgen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du siehst oft Artikel von %@, öffnest aber keine. Entfolgen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You often see articles from %@ but never open them. Unfollow?"
+          }
+        }
+      }
+    },
+    "Du wirst auf Websites abgemeldet, und Cookie-Banner erscheinen wieder.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du wirst auf Websites abgemeldet, und Cookie-Banner erscheinen wieder."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’ll be signed out of websites, and cookie banners will appear again."
+          }
+        }
+      }
+    },
+    "Eigene Quelle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigene Quelle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Your Own"
+          }
+        }
+      }
+    },
+    "Eilmeldung (3 Std.)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eilmeldung (3 Std.)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breaking (3 hrs)"
+          }
+        }
+      }
+    },
+    "Eine ruhige, begrenzte Auswahl aus deinen Quellen – jeden Tag neu.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine ruhige, begrenzte Auswahl aus deinen Quellen – jeden Tag neu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A calm, limited selection from your sources – fresh every day."
+          }
+        }
+      }
+    },
+    "Einstellungen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "Entfernen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "Entfolgen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfolgen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unfollow"
+          }
+        }
+      }
+    },
+    "Entwicklung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entwicklung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Development"
+          }
+        }
+      }
+    },
+    "Ergebnisse löschen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnisse löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Results"
+          }
+        }
+      }
+    },
+    "Erneut suchen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut suchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Again"
+          }
+        }
+      }
+    },
+    "Erstellt in %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellt in %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created in %@"
+          }
+        }
+      }
+    },
+    "Essay (3 Tage)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essay (3 Tage)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essay (3 days)"
+          }
+        }
+      }
+    },
+    "Farbe, große Bildkarten und eine Begrüßung zur Tageszeit.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farbe, große Bildkarten und eine Begrüßung zur Tageszeit."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color, large image cards and a greeting for the time of day."
+          }
+        }
+      }
+    },
+    "Feed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feed"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feed"
+          }
+        }
+      }
+    },
+    "Fehlende Quellen werden hinzugefügt, vorhandene übernehmen die gesicherten Einstellungen. Es wird nichts gelöscht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlende Quellen werden hinzugefügt, vorhandene übernehmen die gesicherten Einstellungen. Es wird nichts gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing sources are added, existing ones take on the backed-up settings. Nothing is deleted."
+          }
+        }
+      }
+    },
+    "Fertig": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "Früher abgelehnt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Früher abgelehnt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previously declined"
+          }
+        }
+      }
+    },
+    "Für dich": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für dich"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For You"
+          }
+        }
+      }
+    },
+    "Ganz %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganz %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All of %@"
+          }
+        }
+      }
+    },
+    "Gefunden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefunden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Found"
+          }
+        }
+      }
+    },
+    "Gemerkt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemerkt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        }
+      }
+    },
+    "Gemerkte Artikel bleiben hier, auch wenn sie aus dem Briefing verschwinden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemerkte Artikel bleiben hier, auch wenn sie aus dem Briefing verschwinden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved articles stay here, even after they leave the briefing."
+          }
+        }
+      }
+    },
+    "Gemerkte und gelesene Artikel sind auf all deinen Geräten mit demselben Apple Account gleich – ebenfalls Ende-zu-Ende-verschlüsselt. Am besten haben beide Geräte dieselben Quellen, etwa über „Aus iCloud wiederherstellen“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemerkte und gelesene Artikel sind auf all deinen Geräten mit demselben Apple Account gleich – ebenfalls Ende-zu-Ende-verschlüsselt. Am besten haben beide Geräte dieselben Quellen, etwa über „Aus iCloud wiederherstellen“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved and read articles stay the same on all your devices with the same Apple Account – also end-to-end encrypted. Ideally, both devices have the same sources, for example via “Restore from iCloud”."
+          }
+        }
+      }
+    },
+    "Gerade erschienen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerade erschienen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just published"
+          }
+        }
+      }
+    },
+    "Gerade gibt es nichts Neues": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerade gibt es nichts Neues"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing New Right Now"
+          }
+        }
+      }
+    },
+    "Gerade nichts Aktuelles": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerade nichts Aktuelles"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing Current Right Now"
+          }
+        }
+      }
+    },
+    "Gesichert werden deine Quellen mit ihren Einstellungen, Interessen, Region und das gelernte Interessenprofil – Ende-zu-Ende-verschlüsselt in deiner privaten iCloud. Weder Apple noch jemand anderes kann es lesen. Artikel werden nicht gesichert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesichert werden deine Quellen mit ihren Einstellungen, Interessen, Region und das gelernte Interessenprofil – Ende-zu-Ende-verschlüsselt in deiner privaten iCloud. Weder Apple noch jemand anderes kann es lesen. Artikel werden nicht gesichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backs up your sources and their settings, interests, region and the learned interest profile – end-to-end encrypted in your private iCloud. Neither Apple nor anyone else can read it. Articles aren’t backed up."
+          }
+        }
+      }
+    },
+    "Gespeicherte Zusammenfassung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeicherte Zusammenfassung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved summary"
+          }
+        }
+      }
+    },
+    "Gute Nacht": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gute Nacht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good Night"
+          }
+        }
+      }
+    },
+    "Guten Abend": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guten Abend"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good Evening"
+          }
+        }
+      }
+    },
+    "Guten Morgen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guten Morgen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good Morning"
+          }
+        }
+      }
+    },
+    "Guten Tag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guten Tag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good Afternoon"
+          }
+        }
+      }
+    },
+    "Herausragend bei %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herausragend bei %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A standout from %@"
+          }
+        }
+      }
+    },
+    "Hierher wandern Artikel, wenn sie nicht mehr aktuell sind. Die Suche findet alle Artikel.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hierher wandern Artikel, wenn sie nicht mehr aktuell sind. Die Suche findet alle Artikel."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Articles move here once they’re no longer current. Search finds every article."
+          }
+        }
+      }
+    },
+    "Hinzufügen, bearbeiten, entfolgen – und OPML-Import und -Export.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzufügen, bearbeiten, entfolgen – und OPML-Import und -Export."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add, edit, unfollow – plus OPML import and export."
+          }
+        }
+      }
+    },
+    "Ich habe hier ein Abo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich habe hier ein Abo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I Have a Subscription"
+          }
+        }
+      }
+    },
+    "Im Briefing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Briefing"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the Briefing"
+          }
+        }
+      }
+    },
+    "Im Standardbrowser öffnen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Standardbrowser öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Default Browser"
+          }
+        }
+      }
+    },
+    "In Ordnung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Ordnung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "In den Einstellungen ausgeschaltet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Einstellungen ausgeschaltet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turned off in Settings"
+          }
+        }
+      }
+    },
+    "In iCloud sichern": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In iCloud sichern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back Up to iCloud"
+          }
+        }
+      }
+    },
+    "In-App-Browser": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In-App-Browser"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In-App Browser"
+          }
+        }
+      }
+    },
+    "Inhalte": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inhalte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Content"
+          }
+        }
+      }
+    },
+    "Interesse": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interesse"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interest"
+          }
+        }
+      }
+    },
+    "Jetzt aktualisieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt aktualisieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh Now"
+          }
+        }
+      }
+    },
+    "Jetzt sichern": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt sichern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back Up Now"
+          }
+        }
+      }
+    },
+    "KI-Test": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-Test"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI Test"
+          }
+        }
+      }
+    },
+    "Katalog": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katalog"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catalog"
+          }
+        }
+      }
+    },
+    "Kein Artikel ausgewählt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Artikel ausgewählt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Article Selected"
+          }
+        }
+      }
+    },
+    "Kein Konto, kein Server, kein Tracking.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Konto, kein Server, kein Tracking."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No account, no server, no tracking."
+          }
+        }
+      }
+    },
+    "Kein Konto, kein Server, kein Tracking. Alle Daten und Auswertungen bleiben auf diesem Gerät – außer dem, was du selbst verschlüsselt in deiner iCloud ablegst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Konto, kein Server, kein Tracking. Alle Daten und Auswertungen bleiben auf diesem Gerät – außer dem, was du selbst verschlüsselt in deiner iCloud ablegst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No account, no server, no tracking. All data and analysis stay on this device – except what you choose to store, encrypted, in your iCloud."
+          }
+        }
+      }
+    },
+    "Kein Text": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Text"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No text"
+          }
+        }
+      }
+    },
+    "Kein Ungelesen-Zähler": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Ungelesen-Zähler"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No unread counter"
+          }
+        }
+      }
+    },
+    "Kein eigener Artikel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein eigener Artikel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not an article"
+          }
+        }
+      }
+    },
+    "Kein gültiger Feed": {
+      "comment": "Fehlermeldung aus einem Package",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein gültiger Feed"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a valid feed"
+          }
+        }
+      }
+    },
+    "Keine": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "Kontextfenster": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontextfenster"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Context Window"
+          }
+        }
+      }
+    },
+    "Kurz gesagt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurz gesagt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Short"
+          }
+        }
+      }
+    },
+    "Lebendig": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebendig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vivid"
+          }
+        }
+      }
+    },
+    "Lebensdauer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebensdauer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lifetime"
+          }
+        }
+      }
+    },
+    "Letzter Fehler": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzter Fehler"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Error"
+          }
+        }
+      }
+    },
+    "Liefert Artikel für „Für dich“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liefert Artikel für „Für dich“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provides articles for “For You”."
+          }
+        }
+      }
+    },
+    "Liefert „Das Wichtigste“ – sortiert nach Wichtigkeit, nicht nach deinem Interesse.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liefert „Das Wichtigste“ – sortiert nach Wichtigkeit, nicht nach deinem Interesse."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provides “Top Stories” – ranked by importance, not by your interests."
+          }
+        }
+      }
+    },
+    "Lokales": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokales"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local"
+          }
+        }
+      }
+    },
+    "Los geht’s": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los geht’s"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Started"
+          }
+        }
+      }
+    },
+    "Läuft – %lld von %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft – %1$lld von %2$lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running – %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Löschen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        }
+      }
+    },
+    "Mehr davon": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr davon"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More Like This"
+          }
+        }
+      }
+    },
+    "Merken": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merken"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Mit App im Hintergrund (5 Artikel)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit App im Hintergrund (5 Artikel)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With App in Background (5 Articles)"
+          }
+        }
+      }
+    },
+    "Modell": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modell"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        }
+      }
+    },
+    "Modell nicht verfügbar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modell nicht verfügbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model not available"
+          }
+        }
+      }
+    },
+    "Nachricht (8 Std.)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachricht (8 Std.)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "News (8 hrs)"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "Name oder Website": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name oder Website"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name or website"
+          }
+        }
+      }
+    },
+    "Neu laden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu laden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload"
+          }
+        }
+      }
+    },
+    "Neue Artikel erscheinen hier, sobald deine Quellen etwas veröffentlichen. Ältere findest du im Archiv.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Artikel erscheinen hier, sobald deine Quellen etwas veröffentlichen. Ältere findest du im Archiv."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New articles appear here as soon as your sources publish something. You’ll find older ones in the archive."
+          }
+        }
+      }
+    },
+    "Neuester Artikel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuester Artikel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest Article"
+          }
+        }
+      }
+    },
+    "Nicht mehr merken": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht mehr merken"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsave"
+          }
+        }
+      }
+    },
+    "Nichts gemerkt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts gemerkt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing Saved"
+          }
+        }
+      }
+    },
+    "Noch keine Artikel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Artikel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Articles Yet"
+          }
+        }
+      }
+    },
+    "Noch keine Quellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Quellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Sources Yet"
+          }
+        }
+      }
+    },
+    "Normal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "Normalerweise blendet die App Bezahlartikel aus (Einstellungen → Inhalte). Hier kannst du sie für diese Quelle trotzdem zeigen – sie bleiben gekennzeichnet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normalerweise blendet die App Bezahlartikel aus (Einstellungen → Inhalte). Hier kannst du sie für diese Quelle trotzdem zeigen – sie bleiben gekennzeichnet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normally the app hides paywalled articles (Settings → Content). Here you can show them for this source anyway – they stay labeled."
+          }
+        }
+      }
+    },
+    "Nur Highlights": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Highlights"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highlights Only"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "OPML exportieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPML exportieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export OPML"
+          }
+        }
+      }
+    },
+    "OPML importieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPML importieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import OPML"
+          }
+        }
+      }
+    },
+    "OPML-Import": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPML-Import"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPML Import"
+          }
+        }
+      }
+    },
+    "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three or four sentences with the key points appear at the top of the article – generated on this iPhone with Apple Intelligence. Nothing leaves your device."
+          }
+        }
+      }
+    },
+    "Ohne Auswahl weiter": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Auswahl weiter"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue Without"
+          }
+        }
+      }
+    },
+    "Ohne Thema": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Thema"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Topic"
+          }
+        }
+      }
+    },
+    "Original öffnen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Original"
+          }
+        }
+      }
+    },
+    "Passt zu %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passt zu %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matches %@"
+          }
+        }
+      }
+    },
+    "Pro Quelle höchstens": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro Quelle höchstens"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per Source, At Most"
+          }
+        }
+      }
+    },
+    "Quelle hinzufügen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quelle hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Source"
+          }
+        }
+      }
+    },
+    "Quellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources"
+          }
+        }
+      }
+    },
+    "Quellen, Interessen und Einstellungen werden gesichert – auf einem neuen Gerät stellst du alles mit einem Tipp wieder her. Gemerkte und gelesene Artikel sind auf deinem iPhone und iPad gleich. Alles Ende-zu-Ende-verschlüsselt in deiner privaten iCloud.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quellen, Interessen und Einstellungen werden gesichert – auf einem neuen Gerät stellst du alles mit einem Tipp wieder her. Gemerkte und gelesene Artikel sind auf deinem iPhone und iPad gleich. Alles Ende-zu-Ende-verschlüsselt in deiner privaten iCloud."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your sources, interests and settings are backed up – restore everything on a new device with a single tap. Saved and read articles stay in sync on your iPhone and iPad. All end-to-end encrypted in your private iCloud."
+          }
+        }
+      }
+    },
+    "Regionale Quellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regionale Quellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regional Sources"
+          }
+        }
+      }
+    },
+    "Rolle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rolle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Role"
+          }
+        }
+      }
+    },
+    "Ruhig": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruhig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calm"
+          }
+        }
+      }
+    },
+    "Schlicht und zurückhaltend – ganz auf die Texte konzentriert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlicht und zurückhaltend – ganz auf die Texte konzentriert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple and understated – all about the text."
+          }
+        }
+      }
+    },
+    "Schließen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "Seit Langem nichts Neues": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seit Langem nichts Neues"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing new for a long time"
+          }
+        }
+      }
+    },
+    "Sofort auslösen (aus Xcode gestartet): App in den Hintergrund, in Xcode pausieren und in der Konsole eingeben:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sofort auslösen (aus Xcode gestartet): App in den Hintergrund, in Xcode pausieren und in der Konsole eingeben:"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trigger now (launched from Xcode): send the app to the background, pause in Xcode and enter in the console:"
+          }
+        }
+      }
+    },
+    "Stadt oder Bundesland": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stadt oder Bundesland"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "City or state"
+          }
+        }
+      }
+    },
+    "Stand %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stand %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As of %@"
+          }
+        }
+      }
+    },
+    "Status": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "Stopp": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopp"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "Suche nach einem Backup in iCloud …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche nach einem Backup in iCloud …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for a backup in iCloud …"
+          }
+        }
+      }
+    },
+    "Suchen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "Teilen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        }
+      }
+    },
+    "Test": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
+          }
+        }
+      }
+    },
+    "Thema": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thema"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Topic"
+          }
+        }
+      }
+    },
+    "Themen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Themen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Topics"
+          }
+        }
+      }
+    },
+    "Titel, Autor, Text": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel, Autor, Text"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title, author, text"
+          }
+        }
+      }
+    },
+    "Unter dieser Adresse wurde kein Feed gefunden.": {
+      "comment": "Fehlermeldung aus einem Package",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter dieser Adresse wurde kein Feed gefunden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No feed was found at this address."
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "Volltext wird geladen …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volltext wird geladen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading full text …"
+          }
+        }
+      }
+    },
+    "Vor": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vor"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forward"
+          }
+        }
+      }
+    },
+    "Warum sehe ich das?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warum sehe ich das?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why Am I Seeing This?"
+          }
+        }
+      }
+    },
+    "Was interessiert dich?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was interessiert dich?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What interests you?"
+          }
+        }
+      }
+    },
+    "Website": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website"
+          }
+        }
+      }
+    },
+    "Website oder direkt die Adresse des RSS-Feeds. Die App findet den Feed selbst – auch für YouTube-Kanäle, Mastodon- und Bluesky-Profile oder Subreddits.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website oder direkt die Adresse des RSS-Feeds. Die App findet den Feed selbst – auch für YouTube-Kanäle, Mastodon- und Bluesky-Profile oder Subreddits."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A website or the RSS feed address itself. The app finds the feed on its own – even for YouTube channels, Mastodon and Bluesky profiles or subreddits."
+          }
+        }
+      }
+    },
+    "Weiter": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "Weitere": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
+    "Weitere Quellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Quellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other Sources"
+          }
+        }
+      }
+    },
+    "Weniger davon": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weniger davon"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Less Like This"
+          }
+        }
+      }
+    },
+    "Wie lange Artikel im Briefing bleiben, bevor sie still ins Archiv wandern. Automatisch geschätzt aus der Veröffentlichungsfrequenz; lange Texte leben länger.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie lange Artikel im Briefing bleiben, bevor sie still ins Archiv wandern. Automatisch geschätzt aus der Veröffentlichungsfrequenz; lange Texte leben länger."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How long articles stay in the briefing before quietly moving to the archive. Estimated automatically from how often the source publishes; long reads live longer."
+          }
+        }
+      }
+    },
+    "Wie soll dein Briefing aussehen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie soll dein Briefing aussehen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How should your briefing look?"
+          }
+        }
+      }
+    },
+    "Wiederherstellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        }
+      }
+    },
+    "Wiederholt nicht erreichbar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederholt nicht erreichbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeatedly unreachable"
+          }
+        }
+      }
+    },
+    "Wird aktualisiert …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird aktualisiert …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updating …"
+          }
+        }
+      }
+    },
+    "Wo wohnst du?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wo wohnst du?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where do you live?"
+          }
+        }
+      }
+    },
+    "Worüber deine Überblicksquellen gerade berichten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worüber deine Überblicksquellen gerade berichten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What your overview sources are reporting right now"
+          }
+        }
+      }
+    },
+    "Wähle ein paar Themen. Passende Quellen schlagen wir dir gleich vor.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein paar Themen. Passende Quellen schlagen wir dir gleich vor."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a few topics. We’ll suggest matching sources next."
+          }
+        }
+      }
+    },
+    "Zeitlos (7 Tage)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitlos (7 Tage)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evergreen (7 days)"
+          }
+        }
+      }
+    },
+    "Zu wenig Text (%lld Wörter)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu wenig Text (%lld Wörter)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too little text (%lld words)"
+          }
+        }
+      }
+    },
+    "Zuletzt abgeglichen %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt abgeglichen %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last synced %@."
+          }
+        }
+      }
+    },
+    "Zuletzt abgerufen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt abgerufen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Fetched"
+          }
+        }
+      }
+    },
+    "Zuletzt gesichert %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt gesichert %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last backed up %@."
+          }
+        }
+      }
+    },
+    "Zuletzt nicht erreichbar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt nicht erreichbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recently unreachable"
+          }
+        }
+      }
+    },
+    "Zurück": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "Zusammenfassungen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusammenfassungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summaries"
+          }
+        }
+      }
+    },
+    "Zustand": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zustand"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "Zwischen Geräten abgleichen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischen Geräten abgleichen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync Between Devices"
+          }
+        }
+      }
+    },
+    "heise.de oder https://…/feed.xml": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "heise.de oder https://…/feed.xml"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "theverge.com or https://…/feed.xml"
+          }
+        }
+      }
+    },
+    "iCloud": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        }
+      }
+    },
+    "iCloud ist auf diesem Gerät nicht verfügbar. Bitte in den Einstellungen bei iCloud anmelden.": {
+      "comment": "Fehlermeldung aus einem Package",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud ist auf diesem Gerät nicht verfügbar. Bitte in den Einstellungen bei iCloud anmelden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud isn’t available on this device. Please sign in to iCloud in Settings."
+          }
+        }
+      }
+    },
+    "iCloud ist nicht verfügbar. Bitte in den Einstellungen bei iCloud anmelden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud ist nicht verfügbar. Bitte in den Einstellungen bei iCloud anmelden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud is not available. Please sign in to iCloud in Settings."
+          }
+        }
+      }
+    },
+    "iCloud nutzen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud nutzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use iCloud"
+          }
+        }
+      }
+    },
+    "iCloud-Backup konnte nicht gelesen werden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-Backup konnte nicht gelesen werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iCloud backup couldn’t be read."
+          }
+        }
+      }
+    },
+    "·": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "·"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "·"
+          }
+        }
+      }
+    },
+    "Ähnlich zu dem, was du liest": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ähnlich zu dem, was du liest"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Similar to what you read"
+          }
+        }
+      }
+    },
+    "Ältere Artikel findest du im Archiv.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ältere Artikel findest du im Archiv."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’ll find older articles in the archive."
+          }
+        }
+      }
+    },
+    "Über das Thema findest du die Quelle beim Stöbern nach Themen im Briefing.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über das Thema findest du die Quelle beim Stöbern nach Themen im Briefing."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The topic lets you find the source when browsing topics in the briefing."
+          }
+        }
+      }
+    },
+    "Über das Thema findest du die Quelle im Briefing unter den Themen. %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über das Thema findest du die Quelle im Briefing unter den Themen. %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The topic lets you find the source under Topics in the briefing. %@"
+          }
+        }
+      }
+    },
+    "Überblick": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überblick"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview"
+          }
+        }
+      }
+    },
+    "Überblicksquelle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überblicksquelle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview Source"
+          }
+        }
+      }
+    },
+    "Überblicksquellen liefern „Das Wichtigste“, alle anderen deine persönliche Auswahl. Das kannst du später jederzeit ändern.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überblicksquellen liefern „Das Wichtigste“, alle anderen deine persönliche Auswahl. Das kannst du später jederzeit ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview sources provide “Top Stories”, all others your personal selection. You can change this anytime."
+          }
+        }
+      }
+    },
+    "Überspringen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "„Kurz gesagt“ im Artikel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Kurz gesagt“ im Artikel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“In Short” in Articles"
+          }
+        }
+      }
+    },
+    "„Kurz gesagt“ im Reader": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Kurz gesagt“ im Reader"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“In Short” in the Reader"
+          }
+        }
+      }
+    },
+    "„Lebendig“ bringt Farbe und große Bildkarten. „Ruhig“ ist zurückhaltend und schlicht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Lebendig“ bringt Farbe und große Bildkarten. „Ruhig“ ist zurückhaltend und schlicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Vivid” brings color and large image cards. “Calm” is understated and simple."
+          }
+        }
+      }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

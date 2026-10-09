@@ -1,0 +1,121 @@
+{
+  "sourceLanguage": "de",
+  "strings": {
+    "Briefing": {
+      "shouldTranslate": false
+    },
+    "Das Wichtigste und deine Auswahl – ruhig, ohne Zähler.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Wichtigste und deine Auswahl – ruhig, ohne Zähler."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top stories and your picks – calm, no counters."
+          }
+        }
+      }
+    },
+    "Die 3-2-1-Regel im Heimnetz: Backups, die funktionieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die 3-2-1-Regel im Heimnetz: Backups, die funktionieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The 3-2-1 rule at home: backups that actually work"
+          }
+        }
+      }
+    },
+    "Komet am Abendhimmel: Wann und wo du ihn siehst": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komet am Abendhimmel: Wann und wo du ihn siehst"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comet in the evening sky: when and where to see it"
+          }
+        }
+      }
+    },
+    "Neue Nachtzüge verbinden zwölf Städte in Europa": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Nachtzüge verbinden zwölf Städte in Europa"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New night trains connect twelve European cities"
+          }
+        }
+      }
+    },
+    "Sonne und Wind liefern mehr als die Hälfte des Stroms": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonne und Wind liefern mehr als die Hälfte des Stroms"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun and wind supply more than half of all power"
+          }
+        }
+      }
+    },
+    "· +%lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· +%lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· +%lld"
+          }
+        }
+      }
+    },
+    "Öffne die App, um dein Briefing vorzubereiten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne die App, um dein Briefing vorzubereiten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the app to prepare your briefing."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

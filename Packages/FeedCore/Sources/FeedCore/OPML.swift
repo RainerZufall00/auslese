@@ -15,7 +15,7 @@ public struct OPMLOutline: Sendable, Hashable {
 public enum OPMLError: Error, LocalizedError {
     case invalidDocument
 
-    public var errorDescription: String? { "Die Datei ist keine gültige OPML-Datei." }
+    public var errorDescription: String? { String(localized: "Die Datei ist keine gültige OPML-Datei.") }
 }
 
 /// Import und Export von Abos im OPML-Format.
