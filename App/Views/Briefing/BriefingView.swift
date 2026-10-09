@@ -103,10 +103,9 @@ struct BriefingView: View {
                             .listRowSeparator(.hidden)
                             .listRowBackground(Color.clear)
                         } else {
-                            rows(briefing.topStories, style: .prominent, showsReason: true)
+                            rows(briefing.topStories, style: .prominent, showsReason: true, card: .topStory)
                                 .listRowSeparator(.hidden)
                                 .listRowInsets(EdgeInsets(top: 16, leading: 30, bottom: 16, trailing: 30))
-                                .listRowBackground(TopStoryCard())
                         }
                     } header: {
                         BriefingSectionHeader(
@@ -130,10 +129,9 @@ struct BriefingView: View {
                 if !briefing.forYou.isEmpty {
                     Section {
                         if design == .vivid {
-                            rows(briefing.forYou, style: .regular, showsReason: true)
+                            rows(briefing.forYou, style: .regular, showsReason: true, card: .vivid)
                                 .listRowSeparator(.hidden)
                                 .listRowInsets(EdgeInsets(top: 14, leading: 28, bottom: 14, trailing: 28))
-                                .listRowBackground(VividRowCard())
                         } else {
                             rows(briefing.forYou, style: .regular, showsReason: true)
                         }
@@ -187,7 +185,7 @@ struct BriefingView: View {
         .observing(model.database.observePendingHygieneSuggestions) { suggestions = $0 }
     }
 
-    private func rows(_ items: [BriefingItem], style: ArticleRow.Style, showsReason: Bool = false) -> some View {
+    private func rows(_ items: [BriefingItem], style: ArticleRow.Style, showsReason: Bool = false, card: BriefingCard? = nil) -> some View {
         ForEach(items) { item in
             ArticleRow(
                 article: item.article,
@@ -199,6 +197,7 @@ struct BriefingView: View {
                 openRelated: { selection = $0 }
             )
                 .tag(item.id)
+                .modifier(BriefingCardRow(card: card, isSelected: selection == item.id))
                 .onAppear { model.noteImpression(of: item.article) }
                 .contextMenu {
                     ArticleContextMenu(article: item.article, reason: item.reason?.text(sourceTitle: item.source.title))
@@ -327,11 +326,45 @@ private struct BriefingSectionHeader: View {
 
 /// Hinterlegte Karte für „Das Wichtigste“.
 private struct TopStoryCard: View {
+    var isSelected = false
+
     var body: some View {
-        RoundedRectangle(cornerRadius: 20, style: .continuous)
-            .fill(.tint.opacity(0.08))
+        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+        shape
+            .fill(.tint.opacity(isSelected ? 0.18 : 0.08))
+            .overlay { if isSelected { shape.strokeBorder(.tint, lineWidth: 2) } }
             .padding(.horizontal, 14)
             .padding(.vertical, 6)
+    }
+}
+
+enum BriefingCard {
+    case topStory
+    case vivid
+}
+
+/// Zeile auf einer Karte. Die Karte zeigt die Auswahl selbst: Die blaue Standard-Auswahl fehlt unter einem
+/// eigenen Zeilenhintergrund, SwiftUI stellte die Schrift aber trotzdem auf Weiß – unlesbar auf der hellen Karte.
+/// Nur nebeneinander (iPad); zusammengeklappt öffnet ein Tipp den Reader, dort gibt es keine sichtbare Auswahl.
+private struct BriefingCardRow: ViewModifier {
+    @Environment(\.isSplitExpanded) private var isSplitExpanded
+    let card: BriefingCard?
+    let isSelected: Bool
+
+    func body(content: Content) -> some View {
+        if let card {
+            let showsSelection = isSelected && isSplitExpanded
+            content
+                .foregroundStyle(Color.primary)
+                .listRowBackground(Group {
+                    switch card {
+                    case .topStory: TopStoryCard(isSelected: showsSelection)
+                    case .vivid: VividRowCard(isSelected: showsSelection)
+                    }
+                })
+        } else {
+            content
+        }
     }
 }
 

@@ -69,6 +69,7 @@ struct MainView: View {
 
 /// Liste links (bzw. oben im Stapel), Reader rechts – Auswahl von außen gesteuert (für Deep Links).
 private struct ControlledReadingSplit<List: View>: View {
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Binding var selection: Int64?
     @Binding var preferredColumn: NavigationSplitViewColumn
     @ViewBuilder let list: (Binding<Int64?>) -> List
@@ -76,10 +77,17 @@ private struct ControlledReadingSplit<List: View>: View {
     var body: some View {
         NavigationSplitView(preferredCompactColumn: $preferredColumn) {
             list($selection)
+                .environment(\.isSplitExpanded, sizeClass == .regular)
         } detail: {
             ReaderDetail(articleID: selection)
         }
     }
+}
+
+extension EnvironmentValues {
+    /// Liste und Reader stehen nebeneinander (iPad), die Auswahl bleibt sichtbar.
+    /// In der Seitenleiste selbst meldet `horizontalSizeClass` immer `.compact` – deshalb von außen.
+    @Entry var isSplitExpanded = false
 }
 
 /// Dasselbe mit eigener Auswahl.

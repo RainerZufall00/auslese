@@ -161,9 +161,18 @@ private struct TopStoryPoster: View {
 
 /// Karte hinter den Einträgen von „Für dich“.
 struct VividRowCard: View {
+    var isSelected = false
+
     var body: some View {
-        RoundedRectangle(cornerRadius: 22, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        shape
             .fill(.background.secondary)
+            .overlay {
+                if isSelected {
+                    shape.fill(.tint.opacity(0.12))
+                    shape.strokeBorder(.tint, lineWidth: 2)
+                }
+            }
             .padding(.horizontal, 12)
             .padding(.vertical, 5)
     }

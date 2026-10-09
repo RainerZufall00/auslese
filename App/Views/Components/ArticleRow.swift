@@ -147,6 +147,8 @@ private struct RelatedSources: View {
                     Text(item.source.title)
                         .font(.caption.weight(.medium))
                         .lineLimit(1)
+                        // Auch in einer ausgewählten Karte (siehe `BriefingCardRow`) in der Akzentfarbe.
+                        .foregroundStyle(.tint)
                 }
                 .buttonStyle(.bordered)
                 .buttonBorderShape(.capsule)
