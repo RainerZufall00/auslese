@@ -7,7 +7,7 @@ Ziel: **2½ bis 4 Minuten**, ohne Schnitt, ruhig getippt. Die App auf **Englisch
 ## Vorbereitung (einmal, vor der Aufnahme)
 
 1. **iOS aktualisieren:** Einstellungen → Allgemein → Softwareupdate, auf die neueste Version.
-2. **Frisch installieren:** Auslese löschen, dann **Build 14 aus TestFlight** installieren. So beginnt die App mit dem Onboarding.
+2. **Frisch installieren:** Auslese löschen, dann **Build 15 aus TestFlight** installieren. So beginnt die App mit dem Onboarding.
 3. **App auf Englisch:** Einstellungen → Apps → Auslese → Sprache → English. Das iPhone selbst bleibt deutsch.
 4. **Apple Intelligence einschalten** (Einstellungen → Apple Intelligence & Siri), damit „In Short“ erscheint. Vorher in einem beliebigen Artikel prüfen, dass das Modell geladen ist.
 5. **Störungen vermeiden:** Fokus „Nicht stören“ an, damit keine Mitteilungen ins Bild kommen.
