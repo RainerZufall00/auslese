@@ -26,9 +26,41 @@ struct SummaryRefusalTests {
         #expect(!FoundationModelSummarizer.isRefusal(""))
     }
 
-    @Test func failuresFromTheStreamPassThrough() {
+    @Test func failuresFromTheStreamPassThrough() async {
         let refusal = SummaryFailure.refusal("I'm sorry, but I can't help with that.")
-        #expect(FoundationModelSummarizer.failure(for: refusal) as? SummaryFailure == refusal)
+        #expect(await FoundationModelSummarizer.failure(for: refusal) as? SummaryFailure == refusal)
+        #expect(FoundationModelSummarizer.shouldRetry(after: refusal))
+        #expect(!FoundationModelSummarizer.shouldRetry(after: SummaryFailure.rateLimited))
         #expect(refusal.label == "Abgelehnt: „I'm sorry, but I can't help with that.“")
+    }
+
+    // So kam es am 10.10.2026 auf macOS 26.6 tatsächlich vor.
+    @Test func dropsHeadlinesAndPreambles() {
+        #expect(FoundationModelSummarizer.cleaned(
+            "**Isaias strengthens to become first Atlantic hurricane**\n\nIsaias has become the first hurricane.", isComplete: true
+        ) == "Isaias has become the first hurricane.")
+        #expect(FoundationModelSummarizer.cleaned(
+            "Here is a summary of the article:\n\nRussian attacks on Ukraine continue.", isComplete: true
+        ) == "Russian attacks on Ukraine continue.")
+        #expect(FoundationModelSummarizer.cleaned(
+            "# Mehrere Tote in Saporischschja\nBei russischen Angriffen sind mindestens 20 Menschen gestorben.", isComplete: true
+        ) == "Bei russischen Angriffen sind mindestens 20 Menschen gestorben.")
+    }
+
+    @Test func removesMarkdownButKeepsSentences() {
+        #expect(FoundationModelSummarizer.cleaned(
+            "**Hurrikan Isaias** hat sich zum ersten Hurrikan der Saison entwickelt. Die **Behörden** warnen.", isComplete: true
+        ) == "Hurrikan Isaias hat sich zum ersten Hurrikan der Saison entwickelt. Die Behörden warnen.")
+        #expect(FoundationModelSummarizer.cleaned("Der Test vergleicht zwei Fernseher.\n\n*   Der LG ist hell.", isComplete: true)
+            == "Der Test vergleicht zwei Fernseher.\n\nDer LG ist hell.")
+        #expect(FoundationModelSummarizer.cleaned("Hier sind mindestens 20 Menschen gestorben.", isComplete: true)
+            == "Hier sind mindestens 20 Menschen gestorben.")
+    }
+
+    @Test func holdsBackAnUnfinishedHeadline() {
+        #expect(FoundationModelSummarizer.cleaned("**Isaias strengthens to bec") == "")
+        #expect(FoundationModelSummarizer.cleaned("Here is a summary of the") == "")
+        #expect(FoundationModelSummarizer.cleaned("**Isaias strengthens**\n\nIsaias has") == "Isaias has")
+        #expect(FoundationModelSummarizer.cleaned("Russian glide bombs killed") == "Russian glide bombs killed")
     }
 }
