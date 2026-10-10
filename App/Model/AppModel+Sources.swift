@@ -41,8 +41,16 @@ extension AppModel {
         return catalog.interests.first { $0.id == id }?.symbol ?? "square.grid.2x2"
     }
 
-    /// - Parameter iCloud: Backup und Abgleich zwischen Geräten gleich einschalten.
-    func completeOnboarding(interests: Set<String>, region: String?, sources: [Catalog.CatalogSource], iCloud: Bool = false) async {
+    /// - Parameters:
+    ///   - iCloud: Backup und Abgleich zwischen Geräten gleich einschalten.
+    ///   - backup: Zusätzlich zur Auswahl übernehmen, etwa vom iPad. Scheitert das, bleibt das Onboarding offen.
+    func completeOnboarding(
+        interests: Set<String>,
+        region: String?,
+        sources: [Catalog.CatalogSource],
+        iCloud: Bool = false,
+        restoring backup: StoredBackup? = nil
+    ) async throws {
         for source in sources {
             _ = try? await provider.subscribe(to: source.feedURL, title: source.title, role: source.role)
         }
@@ -50,6 +58,9 @@ extension AppModel {
         defaults.set(selectedInterests, forKey: Keys.interests)
         selectedRegion = region
         defaults.set(region, forKey: Keys.region)
+        if let backup {
+            try await applyBackup(backup)
+        }
         hasCompletedOnboarding = true
         if iCloud {
             isSyncEnabled = true

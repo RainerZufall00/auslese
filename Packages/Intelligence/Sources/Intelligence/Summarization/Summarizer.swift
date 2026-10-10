@@ -24,7 +24,8 @@ public enum SummaryFailure: Error, Sendable, Hashable {
     case guardrail
     /// Die Sicherheitsprüfung des Modells war nicht geladen (z. B. im Hintergrund).
     case safetyCheckUnavailable
-    case refusal
+    /// Das Modell hat abgelehnt – mit seiner Begründung, falls es eine als Text geliefert hat.
+    case refusal(String?)
     case contextTooLong
     /// Zu viele Anfragen – im Hintergrund drosselt iOS das Modell.
     case rateLimited
@@ -39,6 +40,7 @@ public enum SummaryFailure: Error, Sendable, Hashable {
         switch self {
         case .guardrail: "Guardrail"
         case .safetyCheckUnavailable: "Sicherheitsprüfung nicht verfügbar"
+        case .refusal(let text?): "Abgelehnt: „\(text)“"
         case .refusal: "Abgelehnt"
         case .contextTooLong: "Zu lang"
         case .rateLimited: "Gedrosselt"

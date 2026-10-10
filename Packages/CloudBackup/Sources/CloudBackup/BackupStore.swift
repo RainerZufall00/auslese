@@ -1,13 +1,34 @@
 import CloudKit
 import Foundation
 
+/// Ein gespeichertes Backup. Jedes Gerät sichert unter seiner eigenen Kennung – ein neu eingerichtetes Gerät
+/// überschreibt so nie die Sicherung eines anderen (oder seine eigene von vor der Neuinstallation).
+public struct StoredBackup: Sendable, Hashable, Identifiable {
+    public var id: String
+    public var payload: BackupPayload
+    public var savedAt: Date
+
+    public init(id: String, payload: BackupPayload, savedAt: Date) {
+        self.id = id
+        self.payload = payload
+        self.savedAt = savedAt
+    }
+}
+
 public protocol BackupStore: Sendable {
     /// Ob ein iCloud-Konto verfügbar ist.
     func isAvailable() async -> Bool
-    /// Das gespeicherte Backup, falls vorhanden – mit dem Zeitpunkt der letzten Sicherung.
-    func load() async throws -> (payload: BackupPayload, savedAt: Date)?
-    func save(_ payload: BackupPayload) async throws
-    func delete() async throws
+    /// Alle Backups in dieser iCloud, das neueste zuerst.
+    func list() async throws -> [StoredBackup]
+    /// Sichert unter der Kennung dieses Geräts und ersetzt nur dessen frühere Sicherung.
+    func save(_ payload: BackupPayload, id: String) async throws
+    func delete(id: String) async throws
+}
+
+extension BackupStore {
+    public func load(id: String) async throws -> StoredBackup? {
+        try await list().first { $0.id == id }
+    }
 }
 
 public enum BackupError: Error, LocalizedError, Equatable {
@@ -23,12 +44,17 @@ public enum BackupError: Error, LocalizedError, Equatable {
     }
 }
 
-/// Speichert das Backup als einen einzigen Datensatz in der privaten iCloud-Datenbank des Nutzers.
+/// Speichert jedes Backup als einen Datensatz in der privaten iCloud-Datenbank des Nutzers, einen pro Gerät,
+/// in der eigenen Zone „Backups“ – die lässt sich ohne Abfrage-Index vollständig auflisten.
 /// Der Inhalt liegt in `encryptedValues` und ist damit Ende-zu-Ende-verschlüsselt:
 /// Die Schlüssel liegen im iCloud-Schlüsselbund des Nutzers, auch Apple kann ihn nicht lesen.
 public struct CloudKitBackupStore: BackupStore {
     static let recordType = "Backup"
-    static let recordName = "backup"
+    static let zoneID = CKRecordZone.ID(zoneName: "Backups")
+    /// Bis Build 16 gab es nur dieses eine Backup in der Standardzone, von jedem Gerät überschrieben.
+    /// Es wird weiter angezeigt und lässt sich wiederherstellen, aber nicht mehr beschrieben.
+    static let legacyRecordID = CKRecord.ID(recordName: "backup")
+    static let legacyID = "backup"
     static let payloadKey = "payload"
 
     private let containerIdentifier: String
@@ -39,40 +65,75 @@ public struct CloudKitBackupStore: BackupStore {
 
     private var container: CKContainer { CKContainer(identifier: containerIdentifier) }
     private var database: CKDatabase { container.privateCloudDatabase }
-    private var recordID: CKRecord.ID { CKRecord.ID(recordName: Self.recordName) }
+
+    private func recordID(for id: String) -> CKRecord.ID {
+        id == Self.legacyID ? Self.legacyRecordID : CKRecord.ID(recordName: id, zoneID: Self.zoneID)
+    }
 
     public func isAvailable() async -> Bool {
         (try? await container.accountStatus()) == .available
     }
 
-    public func load() async throws -> (payload: BackupPayload, savedAt: Date)? {
+    public func list() async throws -> [StoredBackup] {
         guard await isAvailable() else { throw BackupError.iCloudUnavailable }
+        var backups: [StoredBackup] = []
         do {
-            let record = try await database.record(for: recordID)
-            guard let data = record.encryptedValues[Self.payloadKey] as? Data else { return nil }
-            let payload = try BackupPayload.decode(data)
-            guard payload.version <= BackupPayload.currentVersion else {
-                throw BackupError.unsupportedVersion(payload.version)
+            let legacy = try await database.record(for: Self.legacyRecordID)
+            if let backup = Self.backup(from: legacy, id: Self.legacyID) { backups.append(backup) }
+        } catch let error as CKError where error.code == .unknownItem {}
+
+        var token: CKServerChangeToken?
+        do {
+            while true {
+                let changes = try await database.recordZoneChanges(inZoneWith: Self.zoneID, since: token)
+                for result in changes.modificationResultsByID.values {
+                    guard case .success(let modification) = result else { continue }
+                    let record = modification.record
+                    if let backup = Self.backup(from: record, id: record.recordID.recordName) { backups.append(backup) }
+                }
+                token = changes.changeToken
+                if !changes.moreComing { break }
             }
-            return (payload, record.modificationDate ?? payload.createdAt)
-        } catch let error as CKError where error.code == .unknownItem {
-            return nil
+        } catch let error as CKError where error.code == .zoneNotFound {}
+
+        let readable = backups.filter { $0.payload.version <= BackupPayload.currentVersion }
+        if readable.isEmpty, let newer = backups.first {
+            throw BackupError.unsupportedVersion(newer.payload.version)
+        }
+        return readable.sorted { $0.savedAt > $1.savedAt }
+    }
+
+    static func backup(from record: CKRecord, id: String) -> StoredBackup? {
+        guard record.recordType == recordType,
+              let data = record.encryptedValues[payloadKey] as? Data,
+              let payload = try? BackupPayload.decode(data) else { return nil }
+        return StoredBackup(id: id, payload: payload, savedAt: record.modificationDate ?? payload.createdAt)
+    }
+
+    public func save(_ payload: BackupPayload, id: String) async throws {
+        guard await isAvailable() else { throw BackupError.iCloudUnavailable }
+        precondition(id != Self.legacyID, "Das alte gemeinsame Backup wird nicht mehr beschrieben.")
+        let record = CKRecord(recordType: Self.recordType, recordID: recordID(for: id))
+        record.encryptedValues[Self.payloadKey] = try payload.encoded()
+        do {
+            try await write(record)
+        } catch let error as CKError where error.code == .zoneNotFound {
+            _ = try await database.save(CKRecordZone(zoneID: Self.zoneID))
+            try await write(record)
         }
     }
 
-    public func save(_ payload: BackupPayload) async throws {
-        guard await isAvailable() else { throw BackupError.iCloudUnavailable }
-        let record = CKRecord(recordType: Self.recordType, recordID: recordID)
-        record.encryptedValues[Self.payloadKey] = try payload.encoded()
-        // Ein einziger Datensatz, immer komplett überschrieben – keine Konflikte zwischen Geräten.
-        _ = try await database.modifyRecords(saving: [record], deleting: [], savePolicy: .allKeys)
+    /// Ein Datensatz pro Gerät, immer komplett überschrieben – nur dieses Gerät schreibt ihn.
+    private func write(_ record: CKRecord) async throws {
+        let (results, _) = try await database.modifyRecords(saving: [record], deleting: [], savePolicy: .allKeys)
+        _ = try results[record.recordID]?.get()
     }
 
-    public func delete() async throws {
+    public func delete(id: String) async throws {
         guard await isAvailable() else { throw BackupError.iCloudUnavailable }
         do {
-            _ = try await database.deleteRecord(withID: recordID)
-        } catch let error as CKError where error.code == .unknownItem {
+            _ = try await database.deleteRecord(withID: recordID(for: id))
+        } catch let error as CKError where error.code == .unknownItem || error.code == .zoneNotFound {
             return
         }
     }
@@ -80,7 +141,7 @@ public struct CloudKitBackupStore: BackupStore {
 
 /// Für Tests und Vorschauen.
 public actor InMemoryBackupStore: BackupStore {
-    private var stored: (payload: BackupPayload, savedAt: Date)?
+    private var stored: [String: StoredBackup] = [:]
     private let available: Bool
 
     public init(available: Bool = true) {
@@ -89,17 +150,17 @@ public actor InMemoryBackupStore: BackupStore {
 
     public func isAvailable() async -> Bool { available }
 
-    public func load() async throws -> (payload: BackupPayload, savedAt: Date)? {
+    public func list() async throws -> [StoredBackup] {
         guard available else { throw BackupError.iCloudUnavailable }
-        return stored
+        return stored.values.sorted { $0.savedAt > $1.savedAt }
     }
 
-    public func save(_ payload: BackupPayload) async throws {
+    public func save(_ payload: BackupPayload, id: String) async throws {
         guard available else { throw BackupError.iCloudUnavailable }
-        stored = (payload, .now)
+        stored[id] = StoredBackup(id: id, payload: payload, savedAt: .now)
     }
 
-    public func delete() async throws {
-        stored = nil
+    public func delete(id: String) async throws {
+        stored[id] = nil
     }
 }

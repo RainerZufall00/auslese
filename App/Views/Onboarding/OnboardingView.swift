@@ -1,3 +1,4 @@
+import CloudBackup
 import FeedCore
 import Intelligence
 import Storage
@@ -9,6 +10,7 @@ struct OnboardingView: View {
         case interests
         case region(interests: Set<String>)
         case sources(interests: Set<String>, region: String?)
+        case iCloud(interests: Set<String>, region: String?, sources: [Catalog.CatalogSource])
     }
 
     @State private var path: [Step] = []
@@ -27,7 +29,11 @@ struct OnboardingView: View {
                     case .region(let interests):
                         RegionStep(selection: $region) { path.append(.sources(interests: interests, region: region)) }
                     case .sources(let interests, let region):
-                        SourcesStep(interests: interests, regionID: region)
+                        SourcesStep(interests: interests, regionID: region) { sources in
+                            path.append(.iCloud(interests: interests, region: region, sources: sources))
+                        }
+                    case .iCloud(let interests, let region, let sources):
+                        ICloudStep(interests: interests, regionID: region, sources: sources)
                     }
                 }
         }
@@ -52,6 +58,7 @@ private struct WelcomeStep: View {
     let next: () -> Void
     @State private var lookup = AppModel.BackupLookup.searching
     @State private var isRestoring = false
+    @State private var isChoosingBackup = false
     @State private var restoreError: String?
 
     var body: some View {
@@ -105,16 +112,28 @@ private struct WelcomeStep: View {
             }
             .font(.footnote)
             .foregroundStyle(.secondary)
-        case .found(let sourceCount, let savedAt):
-            Button(action: restore) {
+        case .found(let backups):
+            Button {
+                if backups.count == 1, let backup = backups.first {
+                    restore(backup)
+                } else {
+                    isChoosingBackup = true
+                }
+            } label: {
                 VStack(spacing: 2) {
                     if isRestoring {
                         ProgressView()
                     } else {
                         Label("Aus iCloud wiederherstellen", systemImage: "icloud.and.arrow.down")
-                        Text("\(sourceCount) Quellen · gesichert \(savedAt, format: .relative(presentation: .named))")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        Group {
+                            if backups.count == 1, let backup = backups.first {
+                                Text("\(BackupLabel.title(of: backup, isThisDevice: false)) · \(backup.payload.sources.count) Quellen · gesichert \(backup.savedAt, format: .relative(presentation: .named))")
+                            } else {
+                                Text("\(backups.count) Backups gefunden")
+                            }
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     }
                 }
                 .frame(maxWidth: 360)
@@ -122,6 +141,15 @@ private struct WelcomeStep: View {
             .buttonStyle(.bordered)
             .controlSize(.large)
             .disabled(isRestoring)
+            .confirmationDialog("Welches Backup?", isPresented: $isChoosingBackup, titleVisibility: .visible) {
+                ForEach(backups) { backup in
+                    Button("\(BackupLabel.title(of: backup, isThisDevice: false)) · \(backup.payload.sources.count) Quellen · \(backup.savedAt, format: .relative(presentation: .named))") {
+                        restore(backup)
+                    }
+                }
+            } message: {
+                Text("Jedes Gerät sichert für sich. Fehlende Quellen werden hinzugefügt, es wird nichts gelöscht.")
+            }
         case .none, .iCloudUnavailable:
             EmptyView()
         case .failed(let message):
@@ -139,12 +167,12 @@ private struct WelcomeStep: View {
         }
     }
 
-    private func restore() {
+    private func restore(_ backup: StoredBackup) {
         isRestoring = true
         restoreError = nil
         Task {
             do {
-                try await model.restoreFromBackup()
+                try await model.restoreFromBackup(backup)
             } catch {
                 restoreError = error.localizedDescription
             }
@@ -522,9 +550,8 @@ private struct SourcesStep: View {
     @Environment(AppModel.self) private var model
     let interests: Set<String>
     let regionID: String?
+    let next: ([Catalog.CatalogSource]) -> Void
     @State private var selected: Set<URL> = []
-    @State private var isFinishing = false
-    @State private var usesICloud = true
     @State private var hidesPaywalled = true
 
     private var region: Catalog.Region? {
@@ -599,29 +626,15 @@ private struct SourcesStep: View {
             } footer: {
                 Text("Artikel, die nur mit Abo lesbar sind, erscheinen dann nicht. Für einzelne Quellen – etwa wenn du dort ein Abo hast – kannst du das später unter Einstellungen → Quellen ändern.")
             }
-
-            Section {
-                Toggle("iCloud nutzen", isOn: $usesICloud)
-            } footer: {
-                Text("Quellen, Interessen und Einstellungen werden gesichert – auf einem neuen Gerät stellst du alles mit einem Tipp wieder her. Gemerkte und gelesene Artikel sind auf deinem iPhone und iPad gleich. Alles Ende-zu-Ende-verschlüsselt in deiner privaten iCloud.")
-            }
         }
         .tint(.accentColor)
         .navigationTitle("Deine Quellen")
         .safeAreaInset(edge: .bottom) {
             Button(action: finish) {
-                Group {
-                    if isFinishing {
-                        ProgressView()
-                    } else {
-                        Text("Briefing starten")
-                    }
-                }
-                .frame(maxWidth: 360)
+                Text("Weiter").frame(maxWidth: 360)
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .disabled(isFinishing)
             .padding()
         }
         .onAppear {
@@ -642,12 +655,102 @@ private struct SourcesStep: View {
     }
 
     private func finish() {
-        isFinishing = true
-        let sources = allSources.filter { selected.contains($0.feedURL) }
-        let iCloud = usesICloud
         if model.configuration.hidePaywalled != hidesPaywalled {
             model.configuration.hidePaywalled = hidesPaywalled
         }
-        Task { await model.completeOnboarding(interests: interests, region: regionID, sources: sources, iCloud: iCloud) }
+        next(allSources.filter { selected.contains($0.feedURL) })
+    }
+}
+
+/// Zum Schluss eine echte Frage statt eines vorausgewählten Schalters: iCloud ja oder nein – und falls schon
+/// Backups anderer Geräte da sind, lassen sie sich hier gleich übernehmen. Nichts davon überschreibt sie.
+private struct ICloudStep: View {
+    @Environment(AppModel.self) private var model
+    let interests: Set<String>
+    let regionID: String?
+    let sources: [Catalog.CatalogSource]
+    @State private var lookup = AppModel.BackupLookup.searching
+    @State private var isFinishing = false
+    @State private var error: String?
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 24) {
+                Image(systemName: "icloud")
+                    .font(.system(size: 56, weight: .light))
+                    .foregroundStyle(.tint)
+                    .padding(.top, 24)
+                VStack(spacing: 12) {
+                    Text("iCloud nutzen?")
+                        .font(.largeTitle.bold())
+                    Text("Quellen, Interessen und Einstellungen werden gesichert – auf einem neuen Gerät stellst du alles mit einem Tipp wieder her. Gemerkte und gelesene Artikel sind auf deinem iPhone und iPad gleich. Alles Ende-zu-Ende-verschlüsselt in deiner privaten iCloud.")
+                        .foregroundStyle(.secondary)
+                }
+                .multilineTextAlignment(.center)
+
+                if case .found(let backups) = lookup {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Schon in iCloud gesichert")
+                            .font(.headline)
+                        Text("Übernimmt Quellen und Einstellungen eines Geräts zusätzlich zu deiner Auswahl. Das Backup bleibt dabei unverändert.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                        ForEach(backups) { backup in
+                            Button { finish(iCloud: true, restoring: backup) } label: {
+                                HStack {
+                                    BackupLabel(backup: backup)
+                                    Spacer()
+                                    Text("Übernehmen").foregroundStyle(.tint)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(.primary)
+                        }
+                    }
+                    .frame(maxWidth: 440)
+                }
+
+                if let error {
+                    Text(error).font(.footnote).foregroundStyle(.red).multilineTextAlignment(.center)
+                }
+            }
+            .padding(24)
+            .frame(maxWidth: .infinity)
+        }
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 12) {
+                Button { finish(iCloud: true) } label: {
+                    Group {
+                        if isFinishing { ProgressView() } else { Text("iCloud nutzen") }
+                    }
+                    .frame(maxWidth: 360)
+                }
+                .buttonStyle(.borderedProminent)
+                Button { finish(iCloud: false) } label: {
+                    Text("Nur auf diesem Gerät").frame(maxWidth: 360)
+                }
+                .buttonStyle(.bordered)
+            }
+            .controlSize(.large)
+            .disabled(isFinishing)
+            .padding()
+        }
+        .navigationTitle("iCloud")
+        .navigationBarTitleDisplayMode(.inline)
+        .task { lookup = await model.lookUpBackup() }
+    }
+
+    private func finish(iCloud: Bool, restoring backup: StoredBackup? = nil) {
+        isFinishing = true
+        error = nil
+        Task {
+            do {
+                try await model.completeOnboarding(interests: interests, region: regionID, sources: sources, iCloud: iCloud, restoring: backup)
+            } catch {
+                self.error = error.localizedDescription
+                isFinishing = false
+            }
+        }
     }
 }

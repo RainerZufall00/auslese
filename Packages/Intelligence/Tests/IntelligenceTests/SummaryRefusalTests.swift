@@ -21,10 +21,14 @@ struct SummaryRefusalTests {
         #expect(!FoundationModelSummarizer.isRefusal(
             "Ich-Erzähler und Kriegsberichte stehen im Mittelpunkt des neuen Romans von Daniel Kehlmann."
         ))
+        #expect(!FoundationModelSummarizer.isRefusal("Unfortunately, it took rescuers six hours to reach the village after the landslide."))
+        #expect(!FoundationModelSummarizer.isRefusal("Sorrylands, a new indie game, tells the story of a family after a war."))
         #expect(!FoundationModelSummarizer.isRefusal(""))
     }
 
     @Test func failuresFromTheStreamPassThrough() {
-        #expect(FoundationModelSummarizer.failure(for: SummaryFailure.refusal) as? SummaryFailure == .refusal)
+        let refusal = SummaryFailure.refusal("I'm sorry, but I can't help with that.")
+        #expect(FoundationModelSummarizer.failure(for: refusal) as? SummaryFailure == refusal)
+        #expect(refusal.label == "Abgelehnt: „I'm sorry, but I can't help with that.“")
     }
 }

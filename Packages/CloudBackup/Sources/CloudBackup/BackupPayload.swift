@@ -30,6 +30,8 @@ public struct BackupPayload: Codable, Sendable, Hashable {
     public var interestProfile: [Float]?
     /// Ob der Abgleich zwischen Geräten an war – ein wiederhergestelltes Gerät macht dann gleich mit.
     public var syncEnabled: Bool?
+    /// Woher das Backup stammt, etwa „iPad“ – zum Auseinanderhalten mehrerer Sicherungen.
+    public var deviceName: String?
 
     public init(
         createdAt: Date = .now,
@@ -38,7 +40,8 @@ public struct BackupPayload: Codable, Sendable, Hashable {
         region: String?,
         briefingConfiguration: Data?,
         interestProfile: [Float]?,
-        syncEnabled: Bool? = nil
+        syncEnabled: Bool? = nil,
+        deviceName: String? = nil
     ) {
         self.version = Self.currentVersion
         self.createdAt = createdAt
@@ -60,6 +63,7 @@ public struct BackupPayload: Codable, Sendable, Hashable {
         self.briefingConfiguration = briefingConfiguration
         self.interestProfile = interestProfile
         self.syncEnabled = syncEnabled
+        self.deviceName = deviceName
     }
 
     public func encoded() throws -> Data {

@@ -2,9 +2,19 @@ import CloudBackup
 import Foundation
 import Intelligence
 import Storage
+import UIKit
 
 /// iCloud-Backup: ein Ende-zu-Ende-verschlüsselter Datensatz in der privaten iCloud-Datenbank.
 extension AppModel {
+    /// Unter dieser Kennung sichert dieses Gerät. Nach einer Neuinstallation gibt es eine neue –
+    /// die alte Sicherung bleibt so erhalten, bis man sie in den Einstellungen löscht.
+    var backupID: String {
+        if let id = defaults.string(forKey: Keys.backupID) { return id }
+        let id = "device-" + UUID().uuidString
+        defaults.set(id, forKey: Keys.backupID)
+        return id
+    }
+
     /// Kurz gebündelt, damit mehrere Änderungen hintereinander nur eine Sicherung auslösen.
     func scheduleBackup(immediately: Bool = false) {
         guard isBackupEnabled, hasCompletedOnboarding else { return }
@@ -26,9 +36,10 @@ extension AppModel {
                 region: selectedRegion,
                 briefingConfiguration: try? JSONEncoder().encode(configuration),
                 interestProfile: try await database.interestProfile()?.vector,
-                syncEnabled: isSyncEnabled
+                syncEnabled: isSyncEnabled,
+                deviceName: UIDevice.current.model
             )
-            try await backupStore.save(payload)
+            try await backupStore.save(payload, id: backupID)
             lastBackupAt = .now
             defaults.set(lastBackupAt, forKey: Keys.lastBackup)
             backupError = nil
@@ -40,29 +51,47 @@ extension AppModel {
     /// Ergebnis der Suche nach einem Backup beim ersten Start.
     enum BackupLookup: Equatable {
         case searching
-        case found(sourceCount: Int, savedAt: Date)
+        case found([StoredBackup])
         case none
         case iCloudUnavailable
         case failed(String)
     }
 
-    /// Sucht das Backup in der privaten iCloud – es liegt immer am selben Ort, die App findet es ohne Zutun.
+    /// Sucht die Backups in der privaten iCloud – sie liegen immer am selben Ort, die App findet sie ohne Zutun.
     func lookUpBackup() async -> BackupLookup {
         guard !isScreenshotDemo else { return .none }
         guard await backupStore.isAvailable() else { return .iCloudUnavailable }
         do {
-            guard let backup = try await backupStore.load() else { return .none }
-            return .found(sourceCount: backup.payload.sources.count, savedAt: backup.savedAt)
+            let backups = try await backupStore.list()
+            return backups.isEmpty ? .none : .found(backups)
         } catch {
             return .failed(error.localizedDescription)
         }
     }
 
+    func deleteBackup(_ backup: StoredBackup) async throws {
+        try await backupStore.delete(id: backup.id)
+        if backup.id == backupID {
+            lastBackupAt = nil
+            defaults.removeObject(forKey: Keys.lastBackup)
+        }
+    }
+
     /// Stellt Quellen und Einstellungen wieder her. Vorhandenes bleibt erhalten, es wird nichts gelöscht.
-    /// Danach ist das Onboarding abgeschlossen und das Backup eingeschaltet.
+    /// Danach ist das Onboarding abgeschlossen und das Backup eingeschaltet – dieses Gerät sichert aber
+    /// weiter unter seiner eigenen Kennung, das wiederhergestellte Backup bleibt unverändert.
     @discardableResult
-    func restoreFromBackup() async throws -> RestoreSummary {
-        guard let backup = try await backupStore.load() else { return RestoreSummary(addedSources: 0, updatedSources: 0) }
+    func restoreFromBackup(_ backup: StoredBackup) async throws -> RestoreSummary {
+        let summary = try await applyBackup(backup)
+        hasCompletedOnboarding = true
+        isBackupEnabled = true
+        await refresh()
+        return summary
+    }
+
+    /// Übernimmt Quellen, Interessen, Region und Einstellungen – ergänzt nur, löscht nie.
+    @discardableResult
+    func applyBackup(_ backup: StoredBackup) async throws -> RestoreSummary {
         let payload = backup.payload
         let summary = try await database.restore(payload)
 
@@ -77,13 +106,9 @@ extension AppModel {
             configuration = restored
         }
 
-        hasCompletedOnboarding = true
-        isBackupEnabled = true
-        lastBackupAt = backup.savedAt
         if payload.syncEnabled == true {
             isSyncEnabled = true
         }
-        await refresh()
         return summary
     }
 }

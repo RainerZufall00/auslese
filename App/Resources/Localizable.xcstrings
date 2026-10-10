@@ -49,6 +49,22 @@
         }
       }
     },
+    "%@ mit %lld Quellen. Fehlende Quellen werden hinzugefügt, es wird nichts gelöscht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ mit %2$lld Quellen. Fehlende Quellen werden hinzugefügt, es wird nichts gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ with %2$lld sources. Missing sources are added, nothing is deleted."
+          }
+        }
+      }
+    },
     "%@ · %@": {
       "localizations": {
         "de": {
@@ -61,6 +77,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %lld Quellen · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld Quellen · %3$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld sources · %3$@"
+          }
+        }
+      }
+    },
+    "%@ · %lld Quellen · gesichert %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld Quellen · gesichert %3$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld sources · saved %3$@"
           }
         }
       }
@@ -121,6 +169,22 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld Backups gefunden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Backups gefunden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld backups found"
           }
         }
       }
@@ -1081,6 +1145,38 @@
         }
       }
     },
+    "Backup löschen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Backup?"
+          }
+        }
+      }
+    },
+    "Backups in iCloud": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backups in iCloud"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backups in iCloud"
+          }
+        }
+      }
+    },
     "Begrenzt statt vollständig": {
       "localizations": {
         "de": {
@@ -1349,6 +1445,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Appearance"
+          }
+        }
+      }
+    },
+    "Das Backup wird aus iCloud entfernt. Die Daten auf deinen Geräten bleiben erhalten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Backup wird aus iCloud entfernt. Die Daten auf deinen Geräten bleiben erhalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup is removed from iCloud. The data on your devices stays as it is."
           }
         }
       }
@@ -1659,6 +1771,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "This backup is from a newer version of the app."
+          }
+        }
+      }
+    },
+    "Dieses Gerät": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Gerät"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Device"
           }
         }
       }
@@ -2399,6 +2527,22 @@
         }
       }
     },
+    "In iCloud gibt es noch kein Backup.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In iCloud gibt es noch kein Backup."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There’s no backup in iCloud yet."
+          }
+        }
+      }
+    },
     "In iCloud sichern": {
       "localizations": {
         "de": {
@@ -2459,6 +2603,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Interest"
+          }
+        }
+      }
+    },
+    "Jedes Gerät sichert für sich. Antippen stellt ein Backup auf diesem Gerät wieder her: Fehlende Quellen werden hinzugefügt, vorhandene übernehmen die gesicherten Einstellungen. Es wird nichts gelöscht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Gerät sichert für sich. Antippen stellt ein Backup auf diesem Gerät wieder her: Fehlende Quellen werden hinzugefügt, vorhandene übernehmen die gesicherten Einstellungen. Es wird nichts gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each device keeps its own backup. Tap one to restore it on this device: missing sources are added, existing ones take on the saved settings. Nothing is deleted."
+          }
+        }
+      }
+    },
+    "Jedes Gerät sichert für sich. Fehlende Quellen werden hinzugefügt, es wird nichts gelöscht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Gerät sichert für sich. Fehlende Quellen werden hinzugefügt, es wird nichts gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each device keeps its own backup. Missing sources are added, nothing is deleted."
           }
         }
       }
@@ -3121,6 +3297,22 @@
         }
       }
     },
+    "Nur auf diesem Gerät": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur auf diesem Gerät"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only on This Device"
+          }
+        }
+      }
+    },
     "OK": {
       "localizations": {
         "de": {
@@ -3409,6 +3601,22 @@
         }
       }
     },
+    "Schon in iCloud gesichert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schon in iCloud gesichert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already Backed Up in iCloud"
+          }
+        }
+      }
+    },
     "Seit Langem nichts Neues": {
       "localizations": {
         "de": {
@@ -3501,6 +3709,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stop"
+          }
+        }
+      }
+    },
+    "Suche nach Backups in iCloud …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche nach Backups in iCloud …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for backups in iCloud …"
           }
         }
       }
@@ -3791,6 +4015,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Other Sources"
+          }
+        }
+      }
+    },
+    "Welches Backup?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welches Backup?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which Backup?"
           }
         }
       }
@@ -4197,6 +4437,22 @@
         }
       }
     },
+    "iCloud nutzen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud nutzen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use iCloud?"
+          }
+        }
+      }
+    },
     "iCloud-Backup konnte nicht gelesen werden.": {
       "localizations": {
         "de": {
@@ -4257,6 +4513,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "You’ll find older articles in the archive."
+          }
+        }
+      }
+    },
+    "Älteres Backup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Älteres Backup"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Older Backup"
           }
         }
       }
@@ -4337,6 +4609,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Overview sources provide “Top Stories”, all others your personal selection. You can change this anytime."
+          }
+        }
+      }
+    },
+    "Übernehmen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übernehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use"
+          }
+        }
+      }
+    },
+    "Übernimmt Quellen und Einstellungen eines Geräts zusätzlich zu deiner Auswahl. Das Backup bleibt dabei unverändert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übernimmt Quellen und Einstellungen eines Geräts zusätzlich zu deiner Auswahl. Das Backup bleibt dabei unverändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds a device’s sources and settings to your selection. The backup itself stays unchanged."
           }
         }
       }

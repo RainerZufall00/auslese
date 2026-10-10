@@ -60,10 +60,29 @@ struct BackupTests {
     @Test func storeRequiresICloud() async throws {
         let payload = BackupPayload(sources: [], interests: [], region: nil, briefingConfiguration: nil, interestProfile: nil)
         let store = InMemoryBackupStore()
-        try await store.save(payload)
-        #expect(try await store.load()?.payload == payload)
+        try await store.save(payload, id: "device-a")
+        #expect(try await store.load(id: "device-a")?.payload == payload)
 
         let offline = InMemoryBackupStore(available: false)
-        await #expect(throws: BackupError.iCloudUnavailable) { try await offline.save(payload) }
+        await #expect(throws: BackupError.iCloudUnavailable) { try await offline.save(payload, id: "device-a") }
+    }
+
+    @Test func eachDeviceKeepsItsOwnBackup() async throws {
+        let store = InMemoryBackupStore()
+        let iPad = BackupPayload(sources: [source("heise"), source("golem")], interests: [], region: nil, briefingConfiguration: nil, interestProfile: nil, deviceName: "iPad")
+        let fresh = BackupPayload(sources: [], interests: [], region: nil, briefingConfiguration: nil, interestProfile: nil, deviceName: "iPhone")
+        try await store.save(iPad, id: "device-ipad")
+        try await store.save(fresh, id: "device-iphone")
+
+        let backups = try await store.list()
+        #expect(backups.map(\.id) == ["device-iphone", "device-ipad"])
+        #expect(try await store.load(id: "device-ipad")?.payload.sources.count == 2)
+    }
+
+    @Test func olderPayloadsWithoutDeviceNameStillDecode() throws {
+        let json = #"{"version":1,"createdAt":"2026-10-01T08:00:00Z","sources":[],"interests":["tech"]}"#
+        let payload = try BackupPayload.decode(Data(json.utf8))
+        #expect(payload.deviceName == nil)
+        #expect(payload.interests == ["tech"])
     }
 }

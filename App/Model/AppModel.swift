@@ -188,6 +188,7 @@ final class AppModel {
         static let design = "design"
         static let backupEnabled = "isBackupEnabled"
         static let lastBackup = "lastBackupAt"
+        static let backupID = "backupID"
         static let syncEnabled = "isSyncEnabled"
         static let onboarding = "hasCompletedOnboarding"
         static let interests = "selectedInterests"

@@ -9,9 +9,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isConfirmingBrowserReset = false
     @State private var isTestBuild = false
-    @State private var isConfirmingRestore = false
     @State private var isWorkingOnBackup = false
-    @State private var restoreResult: String?
     @State private var browserDataCleared = false
     @State private var sourceCount = 0
 
@@ -93,8 +91,7 @@ struct SettingsView: View {
                         }
                         .disabled(isWorkingOnBackup)
                     }
-                    Button("Aus iCloud wiederherstellen") { isConfirmingRestore = true }
-                        .disabled(isWorkingOnBackup)
+                    NavigationLink("Backups in iCloud") { BackupListView() }
                 } header: {
                     Text("iCloud")
                 } footer: {
@@ -157,27 +154,6 @@ struct SettingsView: View {
                 }
             } message: {
                 Text("Du wirst auf Websites abgemeldet, und Cookie-Banner erscheinen wieder.")
-            }
-            .confirmationDialog("Aus iCloud wiederherstellen?", isPresented: $isConfirmingRestore, titleVisibility: .visible) {
-                Button("Wiederherstellen") {
-                    isWorkingOnBackup = true
-                    Task {
-                        do {
-                            let summary = try await model.restoreFromBackup()
-                            restoreResult = String(localized: "\(summary.addedSources) Quellen hinzugefügt, \(summary.updatedSources) aktualisiert.")
-                        } catch {
-                            restoreResult = error.localizedDescription
-                        }
-                        isWorkingOnBackup = false
-                    }
-                }
-            } message: {
-                Text("Fehlende Quellen werden hinzugefügt, vorhandene übernehmen die gesicherten Einstellungen. Es wird nichts gelöscht.")
-            }
-            .alert("iCloud", isPresented: Binding { restoreResult != nil } set: { if !$0 { restoreResult = nil } }) {
-                Button("OK") { restoreResult = nil }
-            } message: {
-                Text(restoreResult ?? "")
             }
             .inAppBrowserHost()
             .task { isTestBuild = await TestBuild.isActive() }

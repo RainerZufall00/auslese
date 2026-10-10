@@ -109,11 +109,11 @@ public struct FoundationModelSummarizer: Summarizer {
                     var text = ""
                     for try await snapshot in responses {
                         text = snapshot.content
-                        guard text.count >= Self.refusalCheckLength else { continue }
-                        if Self.isRefusal(text) { throw SummaryFailure.refusal }
+                        // Eine Ablehnung bis zum Ende abwarten: Ihr Wortlaut hilft im KI-Test bei der Fehlersuche.
+                        guard text.count >= Self.refusalCheckLength, !Self.isRefusal(text) else { continue }
                         continuation.yield(text)
                     }
-                    if Self.isRefusal(text) { throw SummaryFailure.refusal }
+                    if Self.isRefusal(text) { throw SummaryFailure.refusal(text) }
                     if !text.isEmpty, text.count < Self.refusalCheckLength { continuation.yield(text) }
                     continuation.finish()
                 } catch {
@@ -130,7 +130,7 @@ public struct FoundationModelSummarizer: Summarizer {
         if #available(iOS 27.0, macOS 27.0, *), let error = error as? LanguageModelError {
             return switch error {
             case .guardrailViolation: SummaryFailure.guardrail
-            case .refusal: SummaryFailure.refusal
+            case .refusal: SummaryFailure.refusal(nil)
             case .contextSizeExceeded: SummaryFailure.contextTooLong
             case .rateLimited: SummaryFailure.rateLimited
             case .unsupportedLanguageOrLocale: SummaryFailure.unsupportedLanguage
@@ -147,7 +147,7 @@ public struct FoundationModelSummarizer: Summarizer {
         }
         return switch error {
         case .guardrailViolation: SummaryFailure.guardrail
-        case .refusal: SummaryFailure.refusal
+        case .refusal: SummaryFailure.refusal(nil)
         case .exceededContextWindowSize: SummaryFailure.contextTooLong
         case .rateLimited: SummaryFailure.rateLimited
         case .concurrentRequests: SummaryFailure.busy
@@ -171,12 +171,17 @@ extension FoundationModelSummarizer {
         "ich bin nicht in der lage", "leider kann ich", "leider ist es mir nicht", "als ki",
     ]
 
-    /// Ob der Text eine Ablehnung des Modells ist statt einer Zusammenfassung.
+    /// Ob der Text eine Ablehnung des Modells ist statt einer Zusammenfassung. Nur ganze Wörter zählen –
+    /// „Unfortunately, it …“ oder „Ich-Erzähler …“ sind keine Ablehnung.
     static func isRefusal(_ text: String) -> Bool {
         let opening = text.trimmingCharacters(in: .whitespacesAndNewlines)
             .prefix(refusalCheckLength)
             .lowercased()
             .replacingOccurrences(of: "\u{2019}", with: "'")
-        return refusalOpenings.contains { opening.hasPrefix($0) }
+        return refusalOpenings.contains { phrase in
+            guard opening.hasPrefix(phrase) else { return false }
+            let next = opening.dropFirst(phrase.count).first
+            return next.map { !$0.isLetter && $0 != "-" } ?? true
+        }
     }
 }
