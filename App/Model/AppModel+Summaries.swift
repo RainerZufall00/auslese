@@ -1,4 +1,5 @@
 import FeedCore
+import os
 import Foundation
 import Intelligence
 import Storage
@@ -8,7 +9,11 @@ extension AppModel {
     static func defaultSummarizer() -> any Summarizer {
         #if DEBUG
         // Im Simulator gibt es kein nutzbares Modell – mit `-demoSummaries` lässt sich die Oberfläche trotzdem ausprobieren.
-        if ProcessInfo.processInfo.arguments.contains("-demoSummaries") { return DemoSummarizer() }
+        // `-demoSummaryFailures`: Jeder zweite Versuch scheitert – zum Ausprobieren von Hinweis und „Erneut versuchen“.
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("-demoSummaries") || arguments.contains("-demoSummaryFailures") {
+            return DemoSummarizer(failsEveryOtherAttempt: arguments.contains("-demoSummaryFailures"))
+        }
         #endif
         return FoundationModelSummarizer()
     }
@@ -19,12 +24,13 @@ extension AppModel {
         case skipped(String)
     }
 
-    func summaryCheck(for item: ArticleItem) -> SummaryCheck {
+    /// - Parameter retrying: Der Nutzer will es noch einmal versuchen – auch wenn ein früherer Versuch gescheitert ist.
+    func summaryCheck(for item: ArticleItem, retrying: Bool = false) -> SummaryCheck {
         let article = item.article
         if !summariesEnabled { return .skipped(String(localized: "In den Einstellungen ausgeschaltet")) }
         if !summarizer.status.isAvailable { return .skipped(String(localized: "Modell nicht verfügbar")) }
         if article.summary != nil { return .skipped(String(localized: "Gespeicherte Zusammenfassung")) }
-        if article.summaryAttemptedAt != nil { return .skipped(String(localized: "Früher abgelehnt")) }
+        if article.summaryAttemptedAt != nil, !retrying { return .skipped(String(localized: "Früher abgelehnt")) }
         if article.isNonArticle { return .skipped(String(localized: "Kein eigener Artikel")) }
         guard let html = article.readableContent else { return .skipped(String(localized: "Kein Text")) }
         let paragraphs = summaryParagraphs(of: article, html: html)
@@ -44,14 +50,19 @@ extension AppModel {
         return paragraphs
     }
 
-    func summaryInput(for item: ArticleItem) -> SummaryInput? {
-        if case .ready(let input) = summaryCheck(for: item) { input } else { nil }
+    func summaryInput(for item: ArticleItem, retrying: Bool = false) -> SummaryInput? {
+        if case .ready(let input) = summaryCheck(for: item, retrying: retrying) { input } else { nil }
+    }
+
+    /// Ein früherer Versuch ist gescheitert, ein neuer wäre aber möglich – dann bietet der Reader einen Knopf an.
+    func canRetrySummary(for item: ArticleItem) -> Bool {
+        item.article.summary == nil && item.article.summaryAttemptedAt != nil && summaryInput(for: item, retrying: true) != nil
     }
 
     /// Streamt die Zusammenfassung und speichert sie am Ende. Dauerhafte Fehlschläge (Guardrail, Ablehnung …)
     /// werden vermerkt, damit es nicht bei jedem Öffnen erneut versucht wird; vorübergehende (Drosselung) nicht.
-    func streamSummary(for item: ArticleItem) -> AsyncThrowingStream<String, any Error>? {
-        guard let id = item.article.id, let input = summaryInput(for: item) else { return nil }
+    func streamSummary(for item: ArticleItem, retrying: Bool = false) -> AsyncThrowingStream<String, any Error>? {
+        guard let id = item.article.id, let input = summaryInput(for: item, retrying: retrying) else { return nil }
         let partials = summarizer.stream(input)
         let database = database
         return AsyncThrowingStream { continuation in
@@ -78,6 +89,26 @@ extension AppModel {
 }
 
 extension SummaryFailure {
+    /// Kurz und verständlich für den Hinweis im Reader.
+    var notice: String {
+        switch self {
+        case .rateLimited, .busy: String(localized: "Apple Intelligence ist gerade ausgelastet.")
+        case .assetsUnavailable, .safetyCheckUnavailable: String(localized: "Apple Intelligence ist noch nicht bereit.")
+        case .guardrail, .refusal: String(localized: "Apple Intelligence hat diesen Artikel nicht zusammengefasst.")
+        case .contextTooLong: String(localized: "Der Artikel ist zu lang für eine Zusammenfassung.")
+        case .unsupportedLanguage: String(localized: "Die Sprache dieses Artikels wird nicht unterstützt.")
+        case .timeout, .other: String(localized: "Die Zusammenfassung wurde abgebrochen.")
+        }
+    }
+
+    /// Hat ein neuer Versuch eine Chance? Zu lang oder falsche Sprache bleibt es auch beim zweiten Mal.
+    var isRetryable: Bool {
+        switch self {
+        case .contextTooLong, .unsupportedLanguage: false
+        default: true
+        }
+    }
+
     /// Lohnt ein neuer Versuch später nicht?
     var isPermanent: Bool {
         switch self {
@@ -90,12 +121,24 @@ extension SummaryFailure {
 #if DEBUG
 /// Tut so, als fasse es zusammen: die ersten Sätze des Artikels, Wort für Wort mit realistischer Verzögerung.
 struct DemoSummarizer: Summarizer {
+    var failsEveryOtherAttempt = false
+    private static let attempts = OSAllocatedUnfairLock(initialState: 0)
+
     var status: SummarizerStatus { .available }
 
     func stream(_ input: SummaryInput) -> AsyncThrowingStream<String, any Error> {
-        AsyncThrowingStream { continuation in
+        let attempt = Self.attempts.withLock { count in
+            count += 1
+            return count
+        }
+        let fails = failsEveryOtherAttempt && attempt.isMultiple(of: 2) == false
+        return AsyncThrowingStream { continuation in
             let task = Task {
                 try? await Task.sleep(for: .seconds(2))
+                if fails {
+                    continuation.finish(throwing: SummaryFailure.rateLimited)
+                    return
+                }
                 let sentences = input.paragraphs.joined(separator: " ").split(separator: ".").prefix(2)
                 let words = (sentences.joined(separator: ".") + ".").split(separator: " ")
                 var text = ""

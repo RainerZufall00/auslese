@@ -40,7 +40,8 @@ struct ReaderView: View {
         case idle
         case streaming(String?)
         case done(String)
-        case failed
+        /// Gescheitert – mit Hinweis und gegebenenfalls Knopf (siehe `ArticleHTML.Summary.failed`).
+        case failed(ArticleHTML.Summary)
     }
 
     /// Spätestens dann soll der Artikel lesbar sein, notfalls ohne WebView.
@@ -124,7 +125,10 @@ struct ReaderView: View {
         let openURL = openURL
         var configuration = WebPage.Configuration()
         configuration.defaultNavigationPreferences.allowsContentJavaScript = false
-        let page = WebPage(configuration: configuration, navigationDecider: ExternalLinkDecider(open: { openURL($0) }))
+        let page = WebPage(configuration: configuration, navigationDecider: ExternalLinkDecider(
+            open: { openURL($0) },
+            summarize: { retrySummary() }
+        ))
         self.page = page
         work.add {
             // WebKit beendet Web-Prozesse bei Speicherdruck oder im Hintergrund; danach bliebe die Ansicht leer.
@@ -181,10 +185,42 @@ struct ReaderView: View {
         probe.logReader(source: item.source.title, title: item.article.title, outcome: outcome)
     }
 
+    /// Knopf „Erneut versuchen“ bzw. „Zusammenfassung erstellen“ in „Kurz gesagt“.
+    private func retrySummary() {
+        guard let item, !isSummarizing else { return }
+        summaryState = .streaming(nil)
+        work.add {
+            _ = try? await page?.callJavaScript(ArticleHTML.replaceSummaryScript,
+                                                arguments: ["html": ArticleHTML.summaryBlock(.pending(nil))],
+                                                contentWorld: .defaultClient)
+            await summarize(item, retrying: true)
+        }
+    }
+
+    private var isSummarizing: Bool {
+        if case .streaming = summaryState { true } else { false }
+    }
+
+    /// Statt „Kurz gesagt“ einfach verschwinden zu lassen: kurzer Grund und, wo es Sinn hat, ein Knopf für einen neuen Versuch.
+    private func showFailure(_ notice: ArticleHTML.Summary) async {
+        summaryState = .failed(notice)
+        _ = try? await page?.callJavaScript(ArticleHTML.replaceSummaryScript,
+                                            arguments: ["html": ArticleHTML.summaryBlock(notice)],
+                                            contentWorld: .defaultClient)
+    }
+
+    private static func failureNotice(for error: any Error) -> ArticleHTML.Summary {
+        let failure = error as? SummaryFailure
+        return .failed(
+            message: failure?.notice ?? String(localized: "Die Zusammenfassung wurde abgebrochen."),
+            button: failure?.isRetryable == false ? nil : String(localized: "Erneut versuchen")
+        )
+    }
+
     /// Streamt „Kurz gesagt“ in die bereits angezeigte Seite, ohne sie neu zu laden.
-    private func summarize(_ item: ArticleItem) async {
-        guard let stream = model.streamSummary(for: item) else {
-            summaryState = .failed
+    private func summarize(_ item: ArticleItem, retrying: Bool = false) async {
+        guard let stream = model.streamSummary(for: item, retrying: retrying) else {
+            summaryState = .failed(.none)
             _ = try? await page?.callJavaScript(ArticleHTML.removeSummaryScript, contentWorld: .defaultClient)
             return
         }
@@ -201,9 +237,9 @@ struct ReaderView: View {
             summaryState = .done(latest)
             logSummary(item, isResult: true, String(localized: "Erstellt in \((clock.now - start).formatted(.units(allowed: [.seconds], fractionalPart: .show(length: 1))))"))
         } catch {
-            // Kein Fehlerhinweis im Artikel: Dann gibt es eben nur den Text.
-            summaryState = .failed
-            _ = try? await page?.callJavaScript(ArticleHTML.removeSummaryScript, contentWorld: .defaultClient)
+            // Der Reader schließt gerade – dann ist auch kein Hinweis mehr nötig.
+            guard !Task.isCancelled else { return }
+            await showFailure(Self.failureNotice(for: error))
             if !(error is CancellationError) {
                 logSummary(item, isResult: true, "Fehler: " + ((error as? SummaryFailure)?.label ?? error.localizedDescription))
             }
@@ -215,8 +251,15 @@ struct ReaderView: View {
         switch summaryState {
         case .streaming(let partial): return .pending(partial)
         case .done(let summary): return .text(summary)
-        case .failed: return .none
-        case .idle: return model.summaryInput(for: item) == nil ? .none : .pending(nil)
+        case .failed(let notice): return notice
+        case .idle:
+            if model.summaryInput(for: item) != nil { return .pending(nil) }
+            // Früher gescheitert (z. B. Schutzfilter): nicht von selbst wiederholen, aber anbieten.
+            if model.canRetrySummary(for: item) {
+                return .failed(message: String(localized: "Beim letzten Versuch ist keine Zusammenfassung entstanden."),
+                               button: String(localized: "Zusammenfassung erstellen"))
+            }
+            return .none
         }
     }
 
@@ -337,11 +380,15 @@ private struct TextFallbackView: View {
 /// Der Reader lädt nur den eigenen HTML-Inhalt; angetippte Links öffnen sich im In-App-Browser.
 private struct ExternalLinkDecider: WebPage.NavigationDeciding {
     let open: @MainActor (URL) -> Void
+    /// Knopf in „Kurz gesagt“ (`ArticleHTML.summarizeURL`).
+    let summarize: @MainActor () -> Void
 
     func decidePolicy(for action: WebPage.NavigationAction, preferences: inout WebPage.NavigationPreferences) async -> WKNavigationActionPolicy {
         preferences.allowsContentJavaScript = false
         guard action.navigationType == .linkActivated, let url = action.request.url else { return .allow }
-        if url.scheme == "http" || url.scheme == "https" {
+        if url == ArticleHTML.summarizeURL {
+            await summarize()
+        } else if url.scheme == "http" || url.scheme == "https" {
             open(url)
         }
         return .cancel

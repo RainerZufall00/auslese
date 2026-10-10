@@ -681,6 +681,54 @@
         }
       }
     },
+    "Apple Intelligence hat diesen Artikel nicht zusammengefasst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence hat diesen Artikel nicht zusammengefasst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence didn’t summarize this article."
+          }
+        }
+      }
+    },
+    "Apple Intelligence ist gerade ausgelastet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence ist gerade ausgelastet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence is busy right now."
+          }
+        }
+      }
+    },
+    "Apple Intelligence ist noch nicht bereit.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence ist noch nicht bereit."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence isn’t ready yet."
+          }
+        }
+      }
+    },
     "Apple Intelligence lädt das Sprachmodell noch – danach geht es los.": {
       "localizations": {
         "de": {
@@ -1081,6 +1129,22 @@
         }
       }
     },
+    "Beim letzten Versuch ist keine Zusammenfassung entstanden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim letzten Versuch ist keine Zusammenfassung entstanden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last attempt didn’t produce a summary."
+          }
+        }
+      }
+    },
     "Bezahlartikel": {
       "localizations": {
         "de": {
@@ -1387,6 +1451,22 @@
         }
       }
     },
+    "Der Artikel ist zu lang für eine Zusammenfassung.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Artikel ist zu lang für eine Zusammenfassung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This article is too long to summarize."
+          }
+        }
+      }
+    },
     "Der Feed liefert nur einen Anriss – der vollständige Text wird geladen …": {
       "localizations": {
         "de": {
@@ -1513,6 +1593,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "The file isn’t a valid OPML file."
+          }
+        }
+      }
+    },
+    "Die Sprache dieses Artikels wird nicht unterstützt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sprache dieses Artikels wird nicht unterstützt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This article’s language isn’t supported."
+          }
+        }
+      }
+    },
+    "Die Zusammenfassung wurde abgebrochen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zusammenfassung wurde abgebrochen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The summary was interrupted."
           }
         }
       }
@@ -1787,6 +1899,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search Again"
+          }
+        }
+      }
+    },
+    "Erneut versuchen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Again"
           }
         }
       }
@@ -3919,6 +4047,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Back"
+          }
+        }
+      }
+    },
+    "Zusammenfassung erstellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusammenfassung erstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create Summary"
           }
         }
       }

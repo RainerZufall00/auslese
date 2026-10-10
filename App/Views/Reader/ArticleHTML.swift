@@ -9,7 +9,12 @@ enum ArticleHTML {
         /// Wird gerade erzeugt – mit dem bisherigen Text oder, solange noch keiner da ist, einer Ladeanimation.
         case pending(String?)
         case text(String)
+        /// Hat nicht geklappt – mit kurzem Grund und, wenn ein neuer Versuch lohnt, einem Knopf dafür.
+        case failed(message: String, button: String?)
     }
+
+    /// Der Knopf in „Kurz gesagt“ öffnet diese Adresse; der Reader fängt sie ab und startet einen neuen Versuch.
+    static let summarizeURL = URL(string: "auslese-reader://summarize")!
 
     static func render(_ article: Article, source: Source, siblings: [ArticleItem] = [], summary: Summary = .none, design: AppDesign = .calm) -> String {
         let date = article.publishedAt.formatted(date: .long, time: .shortened)
@@ -58,11 +63,20 @@ enum ArticleHTML {
         """
     }
 
-    private static func summaryBlock(_ summary: Summary) -> String {
+    static func summaryBlock(_ summary: Summary) -> String {
         let text: String
         let isPending: Bool
         switch summary {
         case .none: return ""
+        case .failed(let message, let button):
+            let action = button.map { "<a class=\"summary-retry\" href=\"\(summarizeURL.absoluteString)\">\(escape($0))</a>" } ?? ""
+            return """
+                <section id="summary" class="summary failed">
+                  <p class="summary-label">\(escape(String(localized: "Kurz gesagt")))</p>
+                  <p id="summary-text">\(escape(message))</p>
+                  \(action)
+                </section>
+                """
         case .pending(nil): (text, isPending) = ("<span class=\"line\"></span><span class=\"line\"></span><span class=\"line short\"></span>", true)
         case .pending(let partial?): (text, isPending) = (escape(partial), false)
         case .text(let summary): (text, isPending) = (escape(summary), false)
@@ -84,6 +98,12 @@ enum ArticleHTML {
         """
 
     static let removeSummaryScript = "document.getElementById('summary')?.remove();"
+
+    /// Ersetzt den ganzen Block „Kurz gesagt“ (Argument `html`), etwa durch Fehlerhinweis oder Ladeanzeige.
+    static let replaceSummaryScript = """
+        const block = document.getElementById('summary');
+        if (block) { block.outerHTML = html; }
+        """
 
     private static func relatedItem(_ item: ArticleItem) -> String {
         let label = "<span class=\"source\">\(escape(item.source.title))</span> \(escape(item.article.title))"
@@ -148,6 +168,9 @@ enum ArticleHTML {
     .summary-label { color: var(--accent); font-weight: 600; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 0.4em; }
     #summary-text { margin: 0; line-height: 1.5; }
     .summary-note { color: var(--muted); font-size: 0.75em; margin: 0.6em 0 0; }
+    .summary.failed #summary-text { color: var(--muted); }
+    .summary-retry { display: inline-block; margin-top: 0.75em; padding: 0.45em 1.1em; border-radius: 999px;
+      background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9em; text-decoration: none; }
     .summary .line { display: block; height: 0.8em; margin: 0.45em 0; border-radius: 4px;
       background: linear-gradient(90deg, rgba(127,127,127,0.12), rgba(127,127,127,0.28), rgba(127,127,127,0.12));
       background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; }

@@ -431,7 +431,8 @@ enum ScreenshotDemo {
                 expiresAt: demo.expired ? published.addingTimeInterval(86400) : now.addingTimeInterval(2 * 86400),
                 isSaved: demo.saved,
                 fullTextFetchedAt: now,
-                summary: fullText?.summary
+                // Mit `-demoSummaryFailures` ohne gespeicherte Zusammenfassung – dann fasst der Reader selbst zusammen.
+                summary: ProcessInfo.processInfo.arguments.contains("-demoSummaryFailures") ? nil : fullText?.summary
             ))
         }
         let inserted = try await database.insertNewArticles(records)
