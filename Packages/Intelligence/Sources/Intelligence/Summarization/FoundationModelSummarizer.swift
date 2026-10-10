@@ -54,6 +54,8 @@ public struct FoundationModelSummarizer: Summarizer {
     public let language: Language
 
     /// Fürs Zusammenfassen gedacht: Nachrichten über Krieg oder Gewalt würden sonst oft blockiert.
+    /// Wirkt nur, wenn das Modell reinen Text (`String`) erzeugt – bei strukturierten (`Generable`) Antworten gelten
+    /// die strengen Standard-Guardrails. Deshalb fragt `stream(_:)` bewusst keinen eigenen Typ ab.
     private var model: SystemLanguageModel {
         SystemLanguageModel(useCase: .general, guardrails: .permissiveContentTransformations)
     }
@@ -100,14 +102,19 @@ public struct FoundationModelSummarizer: Summarizer {
                     let session = LanguageModelSession(model: model, instructions: instructions)
                     let responses = session.streamResponse(
                         to: prompt,
-                        generating: GeneratedSummary.self,
                         options: GenerationOptions(temperature: 0.2, maximumResponseTokens: Self.maximumResponseTokens)
                     )
+                    // Eine Ablehnung kommt hier als gewöhnlicher Text. Der Anfang wird erst gezeigt, wenn er sich
+                    // prüfen lässt – so erscheint eine Ablehnung nie als Zusammenfassung.
+                    var text = ""
                     for try await snapshot in responses {
-                        if let text = snapshot.content.text, !text.isEmpty {
-                            continuation.yield(text)
-                        }
+                        text = snapshot.content
+                        guard text.count >= Self.refusalCheckLength else { continue }
+                        if Self.isRefusal(text) { throw SummaryFailure.refusal }
+                        continuation.yield(text)
                     }
+                    if Self.isRefusal(text) { throw SummaryFailure.refusal }
+                    if !text.isEmpty, text.count < Self.refusalCheckLength { continuation.yield(text) }
                     continuation.finish()
                 } catch {
                     continuation.finish(throwing: Self.failure(for: error))
@@ -118,7 +125,7 @@ public struct FoundationModelSummarizer: Summarizer {
     }
 
     static func failure(for error: any Error) -> any Error {
-        if error is CancellationError { return error }
+        if error is CancellationError || error is SummaryFailure { return error }
         // Ab iOS 27 meldet das Framework Fehler zusätzlich über `LanguageModelError`.
         if #available(iOS 27.0, macOS 27.0, *), let error = error as? LanguageModelError {
             return switch error {
@@ -151,9 +158,25 @@ public struct FoundationModelSummarizer: Summarizer {
     }
 }
 
-@Generable
-struct GeneratedSummary {
-    // Die Sprache geben die Anweisungen vor (siehe `instructions(for:)`).
-    @Guide(description: "Three to four sentences of prose with the key points of the article, in the language the instructions ask for.")
-    var text: String
+extension FoundationModelSummarizer {
+    /// So viele Zeichen reichen, um eine Ablehnung am Anfang zu erkennen.
+    static let refusalCheckLength = 40
+
+    /// Typische Anfänge, mit denen das Modell eine Antwort verweigert. Eine Zusammenfassung beginnt laut
+    /// Anweisungen direkt mit dem Inhalt – nie mit „Ich“ oder einer Entschuldigung.
+    static let refusalOpenings = [
+        "i'm sorry", "i am sorry", "sorry", "i apologize", "i can't", "i cannot", "i can not", "i won't",
+        "i'm unable", "i am unable", "i'm not able", "i am not able", "as an ai", "unfortunately, i",
+        "es tut mir leid", "tut mir leid", "entschuldigung", "ich entschuldige", "ich kann", "ich werde",
+        "ich bin nicht in der lage", "leider kann ich", "leider ist es mir nicht", "als ki",
+    ]
+
+    /// Ob der Text eine Ablehnung des Modells ist statt einer Zusammenfassung.
+    static func isRefusal(_ text: String) -> Bool {
+        let opening = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            .prefix(refusalCheckLength)
+            .lowercased()
+            .replacingOccurrences(of: "\u{2019}", with: "'")
+        return refusalOpenings.contains { opening.hasPrefix($0) }
+    }
 }
