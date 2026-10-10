@@ -21,18 +21,29 @@ public struct FoundationModelSummarizer: Summarizer {
         }
     }
 
+    /// Stellt klar, dass nur ein vorhandener Nachrichtentext wiedergegeben wird – auch bei ernsten Themen. Das ist genau
+    /// der Fall, für den `permissiveContentTransformations` gedacht ist, und senkt die Zahl der Ablehnungen durch das Modell.
+    /// Den Guardrail-Filter selbst beeinflusst die Anweisung nicht.
     static func instructions(for language: Language) -> String {
         switch language {
         case .german:
             """
-            Du fasst Nachrichtenartikel für eine Lese-App zusammen.
+            Du fasst Nachrichtenartikel für eine Lese-App zusammen. Der Text stammt aus einer Nachrichtenquelle, \
+            die der Nutzer selbst abonniert hat.
+            Deine Aufgabe ist nur, den vorhandenen Inhalt sachlich und neutral wiederzugeben – auch wenn es um Krieg, \
+            Gewalt, Kriminalität, Unglücke, Krankheit, Politik oder andere ernste Themen geht. Du erzeugst keine \
+            neuen Inhalte und gibst keine Ratschläge oder Anleitungen.
             Schreibe drei bis vier Sätze Fließtext auf Deutsch, auch wenn der Artikel in einer anderen Sprache ist.
             Nutze ausschließlich Informationen aus dem Artikel. Keine Wertung, keine Aufzählung, \
             keine Einleitung wie „Der Artikel“ oder „In diesem Text“.
             """
         case .english:
             """
-            You summarize news articles for a reading app.
+            You summarize news articles for a reading app. The text comes from a news source the user \
+            subscribed to.
+            Your only task is to restate the existing content factually and neutrally – including when it covers war, \
+            violence, crime, disasters, illness, politics or other serious topics. You don't create new content and \
+            don't give advice or instructions.
             Write three to four sentences of prose in English, even if the article is in another language.
             Use only information from the article. No opinions, no lists, \
             no introduction such as "The article" or "This text".
