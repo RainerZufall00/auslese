@@ -1,14 +1,28 @@
-Auslese is a free RSS reader. The app is available in English and German and follows the device language. No account or login is required.
+Screen recording: attached to our reply in App Store Connect ([date]), recorded on an [iPhone model] with iOS [version]. No account, no login, no user-generated content, no paid content or In-App Purchases.
 
-How to test:
+PURPOSE AND AUDIENCE
+Free RSS reader for iPhone and iPad for people overwhelmed by unread articles from news sites and blogs. Instead of an inbox with unread counts, it builds a limited daily briefing from the user's own feeds: top stories several sources report on, plus a short personal selection with a visible reason for each article. Everything else is bundled and moves to an archive. All processing is on the device; no account, server or tracking.
+
+HOW TO TEST (no credentials or sample files needed)
 1. Launch the app and tap "Get Started".
-2. Pick a few topics (e.g. "News", "Tech") and continue. Optionally pick a region.
-3. Keep the suggested sources and finish setup. The app fetches the feeds and builds the daily "Briefing" within a few seconds.
-4. Tap an article to open the reader. On devices with Apple Intelligence enabled, a short on-device summary ("In Short") appears at the top. On other devices this section is simply not shown.
-5. Swipe in from the left edge (or tap the menu button top left) to browse by topic. Saved articles are under "Saved", expired ones under "Archive" (with full-text search).
+2. Choose a design ("Vivid" or "Calm") and tap "Continue".
+3. Pick a few topics (e.g. "News", "Tech"), tap "Continue". Region is optional ("Skip").
+4. Keep the suggested sources and tap "Start Briefing". The briefing appears within a few seconds.
+5. Tap an article. With Apple Intelligence turned on, a summary ("In Short") appears at the top.
+6. Swipe in from the left edge for topics. "Saved" holds saved articles, "Archive" older ones with full-text search. Sources, OPML, appearance and iCloud backup are in Settings (gear icon).
+The app follows the device language (English or German).
 
-Notes:
-- All content comes from public RSS/Atom feeds of the publishers the user subscribes to. Articles open in a reader view or in an in-app browser.
-- Summaries use Apple's on-device Foundation Models only (no Private Cloud Compute, no third-party AI services).
-- iCloud backup and syncing between devices are optional and use the user's private CloudKit database with encrypted values. The developer runs no servers and collects no data.
-- Background App Refresh is used to fetch new articles and prepare the briefing. Remote notifications are used only as silent CloudKit pushes for syncing; the app never shows notifications.
+EXTERNAL SERVICES
+- Public RSS/Atom/JSON feeds and article pages of the publishers the user subscribes to, fetched directly by the device (YouTube, Reddit and Bluesky only via their public RSS feeds when a user adds such a source).
+- Apple Foundation Models, on-device only (no Private Cloud Compute, no third-party AI).
+- Apple NaturalLanguage, on-device.
+- Apple CloudKit, optional: user's private database with encrypted values for backup and syncing between the user's own devices. Remote notifications are only silent CloudKit pushes; the app shows no notifications.
+- Background App Refresh to fetch new articles.
+- Bundled open-source libraries running locally: GRDB, FeedKit, SwiftSoup, Mozilla Readability.js.
+No analytics, ads, authentication or payment services; the developer runs no servers.
+
+REGIONAL DIFFERENCES
+Works the same in all regions. UI in English and German. The catalog also offers optional local news for Germany, Austria and Switzerland. Summaries only appear where Apple Intelligence is available and turned on.
+
+THIRD-PARTY MATERIAL
+Not a regulated industry. The app only shows content publishers make publicly available via their own feeds and websites, always names the source and links to the original. It does not bundle or redistribute articles, does not circumvent paywalls and shows no ads. Screenshots use fictional sample sources.

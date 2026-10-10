@@ -1,0 +1,37 @@
+Hello App Review team,
+
+Thank you for your message. Please find the requested information below. We have also added it to the Notes field of the App Review Information section.
+
+1. Screen recording
+The attached screen recording was captured on an [iPhone model] running iOS [version]. It starts with launching the app from the Home Screen and shows the typical flow: first-run setup (design, topics, region, sources), the daily briefing, reading an article with the on-device summary, browsing by topic, saved articles, archive search, adding a source and the settings.
+Auslese has no account registration or login, no user-generated content and no paid content or In-App Purchases, so none of these flows exist in the app.
+
+2. Purpose and target audience
+Auslese is a free RSS reader for iPhone and iPad. It is for people who follow news sites, blogs and specialist publications and feel overwhelmed by an ever-growing list of unread articles. Instead of an inbox with unread counts, the app builds a limited daily briefing from the user's own feeds: the top stories that several sources report on, plus a short personal selection, each with a visible reason why it was chosen. Everything else is bundled by source and quietly moves to an archive. All processing happens on the device. There is no account, no server and no tracking.
+
+3. Setup and main features
+No login, credentials or sample files are required.
+1) Launch the app and tap "Get Started".
+2) Choose a design ("Vivid" or "Calm") and tap "Continue".
+3) Pick a few topics (e.g. "News", "Tech") and tap "Continue". Choosing a region is optional ("Skip").
+4) Keep the suggested sources and tap "Start Briefing". The app fetches the feeds and shows the briefing within a few seconds.
+5) Tap an article to read it. On devices with Apple Intelligence turned on, a short summary ("In Short") appears at the top.
+6) Swipe in from the left edge (or tap the menu button at the top left) to browse by topic. Saved articles are under "Saved", older ones under "Archive" with full-text search. Sources, OPML import/export, appearance and iCloud backup are in Settings (gear icon).
+The app follows the device language (English or German). Per-app language can be changed in iOS Settings > Apps > Auslese.
+
+4. External services
+- Public RSS/Atom/JSON feeds and article pages of the publishers the user subscribes to. The device requests them directly from each publisher; there is no intermediate server. If a user adds a YouTube channel, subreddit or Bluesky profile, the app uses that service's public RSS feed.
+- Apple Foundation Models (on-device Apple Intelligence) for the optional summaries. No Private Cloud Compute and no third-party AI services.
+- Apple NaturalLanguage (on-device) to group related stories and personalize the selection.
+- Apple CloudKit (optional, the user's private iCloud database with encrypted values) for backup and for syncing saved and read articles between the user's own devices.
+- Open-source libraries bundled in the app and running locally: GRDB (SQLite), FeedKit, SwiftSoup and Mozilla Readability.js.
+The app uses no analytics, advertising, authentication or payment services, and the developer runs no servers.
+
+5. Regional differences
+The app works the same in all regions. The interface is available in English and German. The built-in source catalog also offers optional local news for regions in Germany, Austria and Switzerland; elsewhere users simply skip that step. Summaries are only shown where Apple Intelligence is available and turned on; without it the app works fully, just without summaries.
+
+6. Regulated industries and third-party material
+Auslese does not operate in a regulated industry. As a feed reader, it only shows content that publishers make publicly available through their own RSS feeds and websites, always names the source and links to the original article. The app does not bundle or redistribute articles, does not circumvent paywalls (paywalled articles are labeled and can be hidden) and shows no advertising. The built-in catalog only contains links to publicly available feeds. The App Store screenshots show the real app with fictional sample sources, so no publisher material appears in them.
+
+Kind regards,
+[Your name]
