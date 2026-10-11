@@ -91,6 +91,24 @@
         }
       }
     },
+    "Australien": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Australien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Australia"
+          }
+        }
+      }
+    },
     "Auto & Mobilität": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -127,6 +145,24 @@
         }
       }
     },
+    "Basel": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basel"
+          }
+        }
+      }
+    },
     "Bayern": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -145,6 +181,24 @@
         }
       }
     },
+    "Belgien": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belgien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belgium"
+          }
+        }
+      }
+    },
     "Berlin & Brandenburg": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -159,6 +213,78 @@
           "stringUnit": {
             "state": "translated",
             "value": "Berlin & Brandenburg"
+          }
+        }
+      }
+    },
+    "Bern": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bern"
+          }
+        }
+      }
+    },
+    "Bielefeld & Ostwestfalen-Lippe": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bielefeld & Ostwestfalen-Lippe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bielefeld & East Westphalia-Lippe"
+          }
+        }
+      }
+    },
+    "Birmingham": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birmingham"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birmingham"
+          }
+        }
+      }
+    },
+    "Bochum": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bochum"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bochum"
           }
         }
       }
@@ -195,6 +321,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bonn"
+          }
+        }
+      }
+    },
+    "Boston": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boston"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boston"
           }
         }
       }
@@ -253,6 +397,42 @@
         }
       }
     },
+    "Brisbane": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brisbane"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brisbane"
+          }
+        }
+      }
+    },
+    "British Columbia": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "British Columbia"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "British Columbia"
+          }
+        }
+      }
+    },
     "Burgenland": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -307,6 +487,42 @@
         }
       }
     },
+    "Chicago": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chicago"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chicago"
+          }
+        }
+      }
+    },
+    "Darmstadt": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darmstadt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darmstadt"
+          }
+        }
+      }
+    },
     "Design": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -343,6 +559,24 @@
         }
       }
     },
+    "Dortmund": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dortmund"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dortmund"
+          }
+        }
+      }
+    },
     "Dresden": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -357,6 +591,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dresden"
+          }
+        }
+      }
+    },
+    "Duisburg": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duisburg"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duisburg"
+          }
+        }
+      }
+    },
+    "Dänemark": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dänemark"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denmark"
           }
         }
       }
@@ -393,6 +663,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Development"
+          }
+        }
+      }
+    },
+    "Erfurt & Mittelthüringen": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erfurt & Mittelthüringen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erfurt & Central Thuringia"
+          }
+        }
+      }
+    },
+    "Europa": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Europa"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Europe"
           }
         }
       }
@@ -451,6 +757,42 @@
         }
       }
     },
+    "Finnland": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finnland"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finland"
+          }
+        }
+      }
+    },
+    "Flensburg": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flensburg"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flensburg"
+          }
+        }
+      }
+    },
     "Fotografie": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -483,6 +825,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Frankfurt am Main"
+          }
+        }
+      }
+    },
+    "Frankreich": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frankreich"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "France"
+          }
+        }
+      }
+    },
+    "Freiburg & Südbaden": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freiburg & Südbaden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freiburg & South Baden"
           }
         }
       }
@@ -595,6 +973,42 @@
         }
       }
     },
+    "Göttingen": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göttingen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göttingen"
+          }
+        }
+      }
+    },
+    "Halle (Saale)": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halle (Saale)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halle (Saale)"
+          }
+        }
+      }
+    },
     "Hamburg": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -645,6 +1059,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Heidelberg"
+          }
+        }
+      }
+    },
+    "Heilbronn": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heilbronn"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heilbronn"
           }
         }
       }
@@ -703,6 +1135,114 @@
         }
       }
     },
+    "Irland": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irland"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ireland"
+          }
+        }
+      }
+    },
+    "Italien": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Italien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Italy"
+          }
+        }
+      }
+    },
+    "Jena, Gera & Ostthüringen": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jena, Gera & Ostthüringen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jena, Gera & Eastern Thuringia"
+          }
+        }
+      }
+    },
+    "Kaiserslautern & Westpfalz": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaiserslautern & Westpfalz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaiserslautern & Western Palatinate"
+          }
+        }
+      }
+    },
+    "Kalifornien": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalifornien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "California"
+          }
+        }
+      }
+    },
+    "Kanada": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canada"
+          }
+        }
+      }
+    },
     "Karlsruhe": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -753,6 +1293,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Climate & Energy"
+          }
+        }
+      }
+    },
+    "Koblenz": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koblenz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koblenz"
           }
         }
       }
@@ -901,6 +1459,24 @@
         }
       }
     },
+    "Leverkusen": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leverkusen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leverkusen"
+          }
+        }
+      }
+    },
     "Linux & Open Source": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -915,6 +1491,132 @@
           "stringUnit": {
             "state": "translated",
             "value": "Linux & Open Source"
+          }
+        }
+      }
+    },
+    "London": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "London"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "London"
+          }
+        }
+      }
+    },
+    "Ludwigshafen & Vorderpfalz": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ludwigshafen & Vorderpfalz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ludwigshafen & Front Palatinate"
+          }
+        }
+      }
+    },
+    "Luxemburg": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luxemburg"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luxembourg"
+          }
+        }
+      }
+    },
+    "Luzern & Zentralschweiz": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luzern & Zentralschweiz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucerne & Central Switzerland"
+          }
+        }
+      }
+    },
+    "Lübeck": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lübeck"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lübeck"
+          }
+        }
+      }
+    },
+    "Lüneburger Heide": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lüneburger Heide"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lüneburg Heath"
+          }
+        }
+      }
+    },
+    "Magdeburg": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magdeburg"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magdeburg"
           }
         }
       }
@@ -951,6 +1653,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Maker & DIY"
+          }
+        }
+      }
+    },
+    "Manchester": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manchester"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manchester"
           }
         }
       }
@@ -1009,6 +1729,24 @@
         }
       }
     },
+    "Melbourne": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melbourne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melbourne"
+          }
+        }
+      }
+    },
     "Mittelhessen & Gießen": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -1023,6 +1761,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Central Hesse & Gießen"
+          }
+        }
+      }
+    },
+    "Montreal": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Montreal"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Montreal"
           }
         }
       }
@@ -1099,6 +1855,24 @@
         }
       }
     },
+    "Münster & Münsterland": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Münster & Münsterland"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Münster & Münsterland"
+          }
+        }
+      }
+    },
     "Nachrichten": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -1131,6 +1905,60 @@
           "stringUnit": {
             "state": "translated",
             "value": "News & Society"
+          }
+        }
+      }
+    },
+    "Neuseeland": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuseeland"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Zealand"
+          }
+        }
+      }
+    },
+    "New York": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New York"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New York"
+          }
+        }
+      }
+    },
+    "Niederlande": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niederlande"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Netherlands"
           }
         }
       }
@@ -1207,6 +2035,24 @@
         }
       }
     },
+    "Nordirland": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nordirland"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Northern Ireland"
+          }
+        }
+      }
+    },
     "Nordrhein-Westfalen": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -1221,6 +2067,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "North Rhine-Westphalia"
+          }
+        }
+      }
+    },
+    "Norwegen": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Norwegen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Norway"
           }
         }
       }
@@ -1315,6 +2179,24 @@
         }
       }
     },
+    "Oldenburg & Ostfriesland": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oldenburg & Ostfriesland"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oldenburg & East Frisia"
+          }
+        }
+      }
+    },
     "Osnabrück & Emsland": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -1329,6 +2211,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Osnabrück & Emsland"
+          }
+        }
+      }
+    },
+    "Ostbelgien": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostbelgien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "East Belgium"
           }
         }
       }
@@ -1369,6 +2269,42 @@
         }
       }
     },
+    "Polen": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poland"
+          }
+        }
+      }
+    },
+    "Portugal": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portugal"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portugal"
+          }
+        }
+      }
+    },
     "Potsdam": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -1401,6 +2337,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Law"
+          }
+        }
+      }
+    },
+    "Regensburg": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regensburg"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regensburg"
           }
         }
       }
@@ -1639,6 +2593,42 @@
         }
       }
     },
+    "Schottland": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schottland"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scotland"
+          }
+        }
+      }
+    },
+    "Schweden": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schweden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweden"
+          }
+        }
+      }
+    },
     "Schweiz": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -1653,6 +2643,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Switzerland"
+          }
+        }
+      }
+    },
+    "Seattle": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seattle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seattle"
           }
         }
       }
@@ -1711,6 +2719,24 @@
         }
       }
     },
+    "Spanien": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spanien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spain"
+          }
+        }
+      }
+    },
     "Sport": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -1725,6 +2751,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sports"
+          }
+        }
+      }
+    },
+    "St. Gallen & Ostschweiz": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "St. Gallen & Ostschweiz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "St. Gallen & Eastern Switzerland"
           }
         }
       }
@@ -1761,6 +2805,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stuttgart"
+          }
+        }
+      }
+    },
+    "Sydney": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sydney"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sydney"
+          }
+        }
+      }
+    },
+    "Südtirol": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Südtirol"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "South Tyrol"
           }
         }
       }
@@ -1837,6 +2917,24 @@
         }
       }
     },
+    "Toronto": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toronto"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toronto"
+          }
+        }
+      }
+    },
     "Trier, Eifel & Mosel": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -1855,6 +2953,78 @@
         }
       }
     },
+    "Tübingen & Reutlingen": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tübingen & Reutlingen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tübingen & Reutlingen"
+          }
+        }
+      }
+    },
+    "USA": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USA"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "United States"
+          }
+        }
+      }
+    },
+    "Ulm": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulm"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulm"
+          }
+        }
+      }
+    },
+    "Vereinigtes Königreich": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vereinigtes Königreich"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "United Kingdom"
+          }
+        }
+      }
+    },
     "Vorarlberg": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -1869,6 +3039,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vorarlberg"
+          }
+        }
+      }
+    },
+    "Wales": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wales"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wales"
+          }
+        }
+      }
+    },
+    "Washington, D.C.": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Washington, D.C."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Washington, D.C."
           }
         }
       }
@@ -1959,6 +3165,60 @@
           "stringUnit": {
             "state": "translated",
             "value": "Science"
+          }
+        }
+      }
+    },
+    "Wolfsburg": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wolfsburg"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wolfsburg"
+          }
+        }
+      }
+    },
+    "Wuppertal & Bergisches Land": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wuppertal & Bergisches Land"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wuppertal & Bergisches Land"
+          }
+        }
+      }
+    },
+    "Würzburg & Mainfranken": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Würzburg & Mainfranken"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Würzburg & Main Franconia"
           }
         }
       }

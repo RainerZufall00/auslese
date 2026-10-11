@@ -115,6 +115,54 @@
           "feedURL": "https://rss.orf.at/news.xml",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "FAZ",
+          "feedURL": "https://www.faz.net/rss/aktuell/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Tagesspiegel",
+          "feedURL": "https://www.tagesspiegel.de/contentexport/feed/home",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "RND",
+          "feedURL": "https://www.rnd.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "tagesschau – Inland",
+          "feedURL": "https://www.tagesschau.de/inland/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "der Freitag",
+          "feedURL": "https://www.freitag.de/@@RSS",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Cicero",
+          "feedURL": "https://www.cicero.de/rss.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "nd",
+          "feedURL": "https://www.nd-aktuell.de/rss/aktuell.php",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Bundestag – hib",
+          "feedURL": "https://www.bundestag.de/static/appdata/includes/rss/hib.rss",
+          "language": "de",
+          "role": "interest"
         }
       ]
     },
@@ -184,6 +232,189 @@
           "feedURL": "https://www.euronews.com/rss",
           "language": "en",
           "role": "interest"
+        },
+        {
+          "title": "tagesschau – Ausland",
+          "feedURL": "https://www.tagesschau.de/ausland/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "SPIEGEL Ausland",
+          "feedURL": "https://www.spiegel.de/ausland/index.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "France 24",
+          "feedURL": "https://www.france24.com/en/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Economist – International",
+          "feedURL": "https://www.economist.com/international/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Foreign Policy",
+          "feedURL": "https://foreignpolicy.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "UN News",
+          "feedURL": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Rest of World",
+          "feedURL": "https://restofworld.org/feed/latest/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Middle East Eye",
+          "feedURL": "https://www.middleeasteye.net/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Africanews",
+          "feedURL": "https://www.africanews.com/feed/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Mail & Guardian",
+          "feedURL": "https://mg.co.za/rss/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Hindu – International",
+          "feedURL": "https://www.thehindu.com/news/international/feeder/default.rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "South China Morning Post",
+          "feedURL": "https://www.scmp.com/rss/91/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Japan Times",
+          "feedURL": "https://www.japantimes.co.jp/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Yonhap",
+          "feedURL": "https://en.yna.co.kr/RSS/news.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Diplomat",
+          "feedURL": "https://thediplomat.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "MercoPress",
+          "feedURL": "https://en.mercopress.com/rss/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "europe",
+      "title": "Europa",
+      "group": "Nachrichten & Gesellschaft",
+      "symbol": "building.columns",
+      "keywords": "Europa, Europäische Union, EU-Kommission, Europaparlament, Nachbarländer, Osteuropa, Ukraine, Balkan, europäische Politik",
+      "sources": [
+        {
+          "title": "tagesschau – Europa",
+          "feedURL": "https://www.tagesschau.de/ausland/europa/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "eurotopics",
+          "feedURL": "https://www.eurotopics.net/export/de/rss.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Deutschlandfunk – Europa heute",
+          "feedURL": "https://www.deutschlandfunk.de/europa-heute-100.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "POLITICO Europe",
+          "feedURL": "https://www.politico.eu/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "EUobserver",
+          "feedURL": "https://euobserver.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "BBC News – Europe",
+          "feedURL": "https://feeds.bbci.co.uk/news/world/europe/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Guardian – Europe",
+          "feedURL": "https://www.theguardian.com/world/europe-news/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Le Monde in English",
+          "feedURL": "https://www.lemonde.fr/en/rss/une.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Kyiv Independent",
+          "feedURL": "https://kyivindependent.com/news-archive/rss/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Meduza",
+          "feedURL": "https://meduza.io/rss/en/all",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Moscow Times",
+          "feedURL": "https://www.themoscowtimes.com/rss/news",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Balkan Insight",
+          "feedURL": "https://balkaninsight.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Notes from Poland",
+          "feedURL": "https://notesfrompoland.com/feed/",
+          "language": "en",
+          "role": "interest"
         }
       ]
     },
@@ -241,6 +472,36 @@
           "feedURL": "https://www.businessinsider.de/gruenderszene/feed/",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "FAZ – Wirtschaft",
+          "feedURL": "https://www.faz.net/rss/aktuell/wirtschaft/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "SPIEGEL Wirtschaft",
+          "feedURL": "https://www.spiegel.de/wirtschaft/index.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "The Economist – Business",
+          "feedURL": "https://www.economist.com/business/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Financial Times",
+          "feedURL": "https://www.ft.com/rss/home",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Bloomberg",
+          "feedURL": "https://feeds.bloomberg.com/markets/news.rss",
+          "language": "en",
+          "role": "interest"
         }
       ]
     },
@@ -252,12 +513,6 @@
       "keywords": "Geld, Finanzen, Geldanlage, ETFs, Aktien, Sparen, Rente, Banken, Versicherungen, Verbraucher",
       "sources": [
         {
-          "title": "Madame Moneypenny",
-          "feedURL": "https://madamemoneypenny.de/feed/",
-          "language": "de",
-          "role": "interest"
-        },
-        {
           "title": "Zendepot",
           "feedURL": "https://zendepot.de/feed/",
           "language": "de",
@@ -266,6 +521,30 @@
         {
           "title": "Finanz-Heldinnen",
           "feedURL": "https://www.finanz-heldinnen.de/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Handelsblatt – Finanzen",
+          "feedURL": "https://www.handelsblatt.com/contentexport/feed/finanzen",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "FAZ – Finanzen",
+          "feedURL": "https://www.faz.net/rss/aktuell/finanzen/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "SPIEGEL – Geld",
+          "feedURL": "https://www.spiegel.de/wirtschaft/service/index.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Stiftung Warentest",
+          "feedURL": "https://www.test.de/rss/news/",
           "language": "de",
           "role": "interest"
         }
@@ -293,6 +572,12 @@
         {
           "title": "CR-online Blog",
           "feedURL": "https://www.cr-online.de/blog/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "LTO",
+          "feedURL": "https://www.lto.de/rss/feed.xml",
           "language": "de",
           "role": "interest"
         }
@@ -340,6 +625,12 @@
           "feedURL": "https://pressgazette.co.uk/feed/",
           "language": "en",
           "role": "interest"
+        },
+        {
+          "title": "DWDL",
+          "feedURL": "https://www.dwdl.de/rss/allethemen.xml",
+          "language": "de",
+          "role": "interest"
         }
       ]
     },
@@ -371,6 +662,30 @@
         {
           "title": "Noema",
           "feedURL": "https://www.noemamag.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Atlantic",
+          "feedURL": "https://www.theatlantic.com/feed/all/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The New Yorker",
+          "feedURL": "https://www.newyorker.com/feed/everything",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "ProPublica",
+          "feedURL": "https://feeds.propublica.org/propublica/main",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Aeon",
+          "feedURL": "https://aeon.co/feed.rss",
           "language": "en",
           "role": "interest"
         }
@@ -581,12 +896,6 @@
         {
           "title": "Hugging Face Blog",
           "feedURL": "https://huggingface.co/blog/feed.xml",
-          "language": "en",
-          "role": "interest"
-        },
-        {
-          "title": "The Gradient",
-          "feedURL": "https://thegradient.pub/rss/",
           "language": "en",
           "role": "interest"
         },
@@ -1180,7 +1489,7 @@
         },
         {
           "title": "wissenschaft.de",
-          "feedURL": "https://www.wissenschaft.de/feed/",
+          "feedURL": "https://www.wissenschaft.de/feed.xml",
           "language": "de",
           "role": "interest"
         },
@@ -1205,6 +1514,24 @@
         {
           "title": "Phys.org",
           "feedURL": "https://phys.org/rss-feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Max-Planck-Gesellschaft",
+          "feedURL": "https://www.mpg.de/de/forschung.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Riffreporter",
+          "feedURL": "https://www.riffreporter.de/de/rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Science News",
+          "feedURL": "https://www.sciencenews.org/feed",
           "language": "en",
           "role": "interest"
         }
@@ -1279,6 +1606,12 @@
           "feedURL": "https://kffhealthnews.org/feed/",
           "language": "en",
           "role": "interest"
+        },
+        {
+          "title": "The BMJ",
+          "feedURL": "https://www.bmj.com/rss/recent.xml",
+          "language": "en",
+          "role": "interest"
         }
       ]
     },
@@ -1296,12 +1629,6 @@
           "role": "interest"
         },
         {
-          "title": "Historisch denken",
-          "feedURL": "https://historischdenken.hypotheses.org/feed",
-          "language": "de",
-          "role": "interest"
-        },
-        {
           "title": "Archaeologik",
           "feedURL": "https://archaeologik.blogspot.com/feeds/posts/default",
           "language": "de",
@@ -1311,6 +1638,12 @@
           "title": "Smithsonian – History",
           "feedURL": "https://www.smithsonianmag.com/rss/history/",
           "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "L.I.S.A.",
+          "feedURL": "https://lisa.gerda-henkel-stiftung.de/beitraege?feed=1&type=rss",
+          "language": "de",
           "role": "interest"
         }
       ]
@@ -1579,7 +1912,7 @@
         },
         {
           "title": "Cliquenabend",
-          "feedURL": "https://www.cliquenabend.de/feed.rsshealth|i|en|The BMJ|https://www.bmj.com/rss/recent.xml",
+          "feedURL": "https://www.cliquenabend.de/feed.rss",
           "language": "de",
           "role": "interest"
         },
@@ -2155,6 +2488,12 @@
           "feedURL": "https://www.ka-news.de/rss",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "BNN",
+          "feedURL": "https://bnn.de/feed",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "bw"
@@ -2206,6 +2545,18 @@
           "feedURL": "https://www.seemoz.de/feed/",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "SWR Aktuell Studio Friedrichshafen",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/friedrichshafen/index.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Südkurier",
+          "feedURL": "https://www.suedkurier.de/rss",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "bw"
@@ -2217,6 +2568,58 @@
         {
           "title": "dieBildschirmzeitung",
           "feedURL": "https://www.diebildschirmzeitung.de/feed/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "bw"
+    },
+    {
+      "id": "freiburg",
+      "title": "Freiburg & Südbaden",
+      "sources": [
+        {
+          "title": "SWR Aktuell Studio Freiburg",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/freiburg/index.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "bw"
+    },
+    {
+      "id": "ulm",
+      "title": "Ulm",
+      "sources": [
+        {
+          "title": "SWR Aktuell Studio Ulm",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/ulm/index.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "bw"
+    },
+    {
+      "id": "heilbronn",
+      "title": "Heilbronn",
+      "sources": [
+        {
+          "title": "SWR Aktuell Studio Heilbronn",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/heilbronn/index.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "bw"
+    },
+    {
+      "id": "tuebingen",
+      "title": "Tübingen & Reutlingen",
+      "sources": [
+        {
+          "title": "SWR Aktuell Studio Tübingen",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/tuebingen/index.xml",
           "language": "de",
           "role": "interest"
         }
@@ -2236,6 +2639,12 @@
         {
           "title": "Merkur – Bayern",
           "feedURL": "https://www.merkur.de/bayern/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "BR24",
+          "feedURL": "https://feeds.br24.de/rss/nachrichten",
           "language": "de",
           "role": "interest"
         }
@@ -2472,6 +2881,32 @@
       "parent": "by"
     },
     {
+      "id": "wuerzburg",
+      "title": "Würzburg & Mainfranken",
+      "sources": [
+        {
+          "title": "Main-Post",
+          "feedURL": "https://www.mainpost.de/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "by"
+    },
+    {
+      "id": "regensburg",
+      "title": "Regensburg",
+      "sources": [
+        {
+          "title": "regensburg-digital",
+          "feedURL": "https://www.regensburg-digital.de/feed/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "by"
+    },
+    {
       "id": "berlin",
       "title": "Berlin & Brandenburg",
       "sources": [
@@ -2490,6 +2925,18 @@
         {
           "title": "Berliner Zeitung",
           "feedURL": "https://www.berliner-zeitung.de/feed.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Berliner Morgenpost",
+          "feedURL": "https://www.morgenpost.de/rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "taz – Berlin",
+          "feedURL": "https://taz.de/!p4649;rss/",
           "language": "de",
           "role": "interest"
         }
@@ -2535,6 +2982,12 @@
           "feedURL": "https://www.mopo.de/?lab_viewport=rss",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "Hamburger Abendblatt",
+          "feedURL": "https://www.abendblatt.de/rss",
+          "language": "de",
+          "role": "interest"
         }
       ]
     },
@@ -2545,6 +2998,12 @@
         {
           "title": "hessenschau",
           "feedURL": "https://www.hessenschau.de/index.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Frankfurter Rundschau – Hessen",
+          "feedURL": "https://www.fr.de/hessen/rssfeed.rdf",
           "language": "de",
           "role": "interest"
         }
@@ -2569,6 +3028,12 @@
         {
           "title": "Frankfurter Rundschau – Rhein-Main",
           "feedURL": "https://www.fr.de/rhein-main/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "FAZ – Rhein-Main",
+          "feedURL": "https://www.faz.net/rss/aktuell/rhein-main/",
           "language": "de",
           "role": "interest"
         }
@@ -2610,6 +3075,12 @@
           "feedURL": "https://www.fuldaerzeitung.de/rssfeed.rdf",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "osthessen-news",
+          "feedURL": "https://osthessen-news.de/rss_feed.xml",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "he"
@@ -2621,6 +3092,25 @@
         {
           "title": "Gießener Allgemeine",
           "feedURL": "https://www.giessener-allgemeine.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Oberhessische Presse",
+          "feedURL": "https://www.op-marburg.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "he"
+    },
+    {
+      "id": "darmstadt",
+      "title": "Darmstadt",
+      "sources": [
+        {
+          "title": "Frankfurter Rundschau – Darmstadt",
+          "feedURL": "https://www.fr.de/rhein-main/darmstadt/rssfeed.rdf",
           "language": "de",
           "role": "interest"
         }
@@ -2646,6 +3136,12 @@
         {
           "title": "Ostsee-Zeitung",
           "feedURL": "https://www.ostsee-zeitung.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "NDR – Rostock",
+          "feedURL": "https://www.ndr.de/nachrichten/mecklenburg-vorpommern/rostock/index~rss2.xml",
           "language": "de",
           "role": "interest"
         }
@@ -2679,6 +3175,12 @@
           "feedURL": "https://www.neuepresse.de/arc/outboundfeeds/rss/",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "NDR – Hannover & Weserbergland",
+          "feedURL": "https://www.ndr.de/nachrichten/niedersachsen/hannover_weser-leinegebiet/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "ni"
@@ -2692,6 +3194,12 @@
           "feedURL": "https://www.noz.de/rss",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "NDR – Osnabrück & Emsland",
+          "feedURL": "https://www.ndr.de/nachrichten/niedersachsen/osnabrueck_emsland/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "ni"
@@ -2701,8 +3209,14 @@
       "title": "Braunschweig",
       "sources": [
         {
-          "title": "Braunschweiger Zeitung",
-          "feedURL": "https://www.braunschweiger-zeitung.de/braunschweig/rss",
+          "title": "NDR – Braunschweig, Harz & Göttingen",
+          "feedURL": "https://www.ndr.de/nachrichten/niedersachsen/braunschweig_harz_goettingen/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "regionalHeute.de",
+          "feedURL": "https://regionalheute.de/feed/",
           "language": "de",
           "role": "interest"
         }
@@ -2723,12 +3237,70 @@
       "parent": "ni"
     },
     {
+      "id": "oldenburg",
+      "title": "Oldenburg & Ostfriesland",
+      "sources": [
+        {
+          "title": "NDR – Oldenburg & Ostfriesland",
+          "feedURL": "https://www.ndr.de/nachrichten/niedersachsen/oldenburg_ostfriesland/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ni"
+    },
+    {
+      "id": "goettingen",
+      "title": "Göttingen",
+      "sources": [
+        {
+          "title": "Göttinger Tageblatt",
+          "feedURL": "https://www.goettinger-tageblatt.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ni"
+    },
+    {
+      "id": "wolfsburg",
+      "title": "Wolfsburg",
+      "sources": [
+        {
+          "title": "Wolfsburger Allgemeine",
+          "feedURL": "https://www.waz-online.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ni"
+    },
+    {
+      "id": "lueneburg",
+      "title": "Lüneburger Heide",
+      "sources": [
+        {
+          "title": "NDR – Lüneburger Heide",
+          "feedURL": "https://www.ndr.de/nachrichten/niedersachsen/lueneburg_heide_unterelbe/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ni"
+    },
+    {
       "id": "nrw",
       "title": "Nordrhein-Westfalen",
       "sources": [
         {
           "title": "WDR – Nachrichten",
           "feedURL": "https://www1.wdr.de/nachrichten/uebersicht-nachrichten-100.feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "RP Online – NRW",
+          "feedURL": "https://rp-online.de/nrw/feed.rss",
           "language": "de",
           "role": "interest"
         }
@@ -2747,6 +3319,31 @@
         {
           "title": "RP Online – Köln",
           "feedURL": "https://www.rp-online.de/nrw/staedte/koeln/feed.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Kölner Stadt-Anzeiger",
+          "feedURL": "https://feed.ksta.de/feed/rss/koeln/index.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "EXPRESS",
+          "feedURL": "https://feed.express.de/feed/rss/koeln/index.rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "leverkusen",
+      "title": "Leverkusen",
+      "sources": [
+        {
+          "title": "Kölner Stadt-Anzeiger – Leverkusen",
+          "feedURL": "https://feed.ksta.de/feed/rss/region/leverkusen/index.rss",
           "language": "de",
           "role": "interest"
         }
@@ -2784,13 +3381,83 @@
         },
         {
           "title": "WAZ – Essen",
-          "feedURL": "https://www.waz.de/staedte/essen/rss",
+          "feedURL": "https://www.waz.de/lokales/essen/rss",
           "language": "de",
           "role": "interest"
         },
         {
           "title": "RUHR24",
           "feedURL": "https://www.ruhr24.de/rssfeed.rdf",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "dortmund",
+      "title": "Dortmund",
+      "sources": [
+        {
+          "title": "WDR – Dortmund",
+          "feedURL": "https://www1.wdr.de/nrw/dortmund/uebersicht-dortmund-100.feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Ruhr Nachrichten – Dortmund",
+          "feedURL": "https://www.ruhrnachrichten.de/dortmund/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Nordstadtblogger",
+          "feedURL": "https://www.nordstadtblogger.de/feed/",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "bochum",
+      "title": "Bochum",
+      "sources": [
+        {
+          "title": "WAZ – Bochum",
+          "feedURL": "https://www.waz.de/lokales/bochum/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "duisburg",
+      "title": "Duisburg",
+      "sources": [
+        {
+          "title": "WAZ – Duisburg",
+          "feedURL": "https://www.waz.de/lokales/duisburg/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "wuppertal",
+      "title": "Wuppertal & Bergisches Land",
+      "sources": [
+        {
+          "title": "WDR – Bergisches Land",
+          "feedURL": "https://www1.wdr.de/nrw/bergisches-land/uebersicht-bergisches-land-100.feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Westdeutsche Zeitung – Wuppertal",
+          "feedURL": "https://www.wz.de/nrw/wuppertal/feed.rss",
           "language": "de",
           "role": "interest"
         }
@@ -2823,6 +3490,38 @@
         {
           "title": "Aachener Zeitung",
           "feedURL": "https://www.aachener-zeitung.de/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "muenster",
+      "title": "Münster & Münsterland",
+      "sources": [
+        {
+          "title": "WDR – Münsterland",
+          "feedURL": "https://www1.wdr.de/nrw/muensterland/uebersicht-muensterland-100.feed",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "nrw"
+    },
+    {
+      "id": "owl",
+      "title": "Bielefeld & Ostwestfalen-Lippe",
+      "sources": [
+        {
+          "title": "WDR – Ostwestfalen-Lippe",
+          "feedURL": "https://www1.wdr.de/nrw/ostwestfalen-lippe/uebersicht-westfalen-lippe-100.feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Westfalen-Blatt",
+          "feedURL": "https://www.westfalen-blatt.de/rss/feed/wn_owl",
           "language": "de",
           "role": "interest"
         }
@@ -2882,6 +3581,24 @@
           "feedURL": "https://www.nrz.de/rss",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "WDR – Niederrhein",
+          "feedURL": "https://www1.wdr.de/nrw/niederrhein/uebersicht-niederrhein-100.feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "RP Online – Krefeld",
+          "feedURL": "https://rp-online.de/nrw/staedte/krefeld/feed.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "RP Online – Mönchengladbach",
+          "feedURL": "https://rp-online.de/nrw/staedte/moenchengladbach/feed.rss",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "nrw"
@@ -2920,6 +3637,51 @@
           "feedURL": "https://www.volksfreund.de/feed.rss",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "SWR Aktuell Studio Trier",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/rheinland-pfalz/trier/index.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "rp"
+    },
+    {
+      "id": "koblenz",
+      "title": "Koblenz",
+      "sources": [
+        {
+          "title": "SWR Aktuell Studio Koblenz",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/rheinland-pfalz/koblenz/index.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "rp"
+    },
+    {
+      "id": "kaiserslautern",
+      "title": "Kaiserslautern & Westpfalz",
+      "sources": [
+        {
+          "title": "SWR Aktuell Studio Kaiserslautern",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/rheinland-pfalz/kaiserslautern/index.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "rp"
+    },
+    {
+      "id": "vorderpfalz",
+      "title": "Ludwigshafen & Vorderpfalz",
+      "sources": [
+        {
+          "title": "SWR Aktuell Studio Ludwigshafen",
+          "feedURL": "https://www.swr.de/~rss/swraktuell/rheinland-pfalz/ludwigshafen/index.xml",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "rp"
@@ -2951,6 +3713,12 @@
           "feedURL": "https://www.mdr.de/nachrichten/sachsen/index~rss2.xml",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "Freie Presse – Sachsen",
+          "feedURL": "https://www.freiepresse.de/rss/rss_sachsen.php",
+          "language": "de",
+          "role": "interest"
         }
       ]
     },
@@ -2961,6 +3729,18 @@
         {
           "title": "LVZ",
           "feedURL": "https://www.lvz.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "MDR – Leipzig",
+          "feedURL": "https://www.mdr.de/nachrichten/sachsen/leipzig/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Leipziger Zeitung",
+          "feedURL": "https://www.l-iz.de/feed",
           "language": "de",
           "role": "interest"
         }
@@ -2976,6 +3756,12 @@
           "feedURL": "https://www.dnn.de/arc/outboundfeeds/rss/",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "MDR – Dresden",
+          "feedURL": "https://www.mdr.de/nachrichten/sachsen/dresden/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "sn"
@@ -2987,6 +3773,12 @@
         {
           "title": "Freie Presse – Chemnitz",
           "feedURL": "https://www.freiepresse.de/rss/rss_chemnitz.php",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "MDR – Chemnitz",
+          "feedURL": "https://www.mdr.de/nachrichten/sachsen/chemnitz/index~rss2.xml",
           "language": "de",
           "role": "interest"
         }
@@ -3004,6 +3796,38 @@
           "role": "interest"
         }
       ]
+    },
+    {
+      "id": "magdeburg",
+      "title": "Magdeburg",
+      "sources": [
+        {
+          "title": "MDR – Magdeburg",
+          "feedURL": "https://www.mdr.de/nachrichten/sachsen-anhalt/magdeburg/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "st"
+    },
+    {
+      "id": "halle",
+      "title": "Halle (Saale)",
+      "sources": [
+        {
+          "title": "MDR – Halle",
+          "feedURL": "https://www.mdr.de/nachrichten/sachsen-anhalt/halle/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "dubisthalle",
+          "feedURL": "https://dubisthalle.de/feed",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "st"
     },
     {
       "id": "sh",
@@ -3037,6 +3861,38 @@
       "parent": "sh"
     },
     {
+      "id": "luebeck",
+      "title": "Lübeck",
+      "sources": [
+        {
+          "title": "Lübecker Nachrichten",
+          "feedURL": "https://www.ln-online.de/arc/outboundfeeds/rss/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "HL-live",
+          "feedURL": "https://www.HL-live.de/aktuell/rss/HL-live.xml",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "sh"
+    },
+    {
+      "id": "flensburg",
+      "title": "Flensburg",
+      "sources": [
+        {
+          "title": "Flensburger Tageblatt",
+          "feedURL": "https://www.shz.de/lokales/flensburg/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "sh"
+    },
+    {
       "id": "th",
       "title": "Thüringen",
       "sources": [
@@ -3045,13 +3901,82 @@
           "feedURL": "https://www.mdr.de/nachrichten/thueringen/index~rss2.xml",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "Thüringer Allgemeine",
+          "feedURL": "https://www.thueringer-allgemeine.de/rss",
+          "language": "de",
+          "role": "interest"
         }
       ]
     },
     {
+      "id": "erfurt",
+      "title": "Erfurt & Mittelthüringen",
+      "sources": [
+        {
+          "title": "MDR – Mittelthüringen",
+          "feedURL": "https://www.mdr.de/nachrichten/thueringen/mitte-thueringen/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Thüringer Allgemeine – Erfurt",
+          "feedURL": "https://www.thueringer-allgemeine.de/lokales/erfurt/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "th"
+    },
+    {
+      "id": "jena",
+      "title": "Jena, Gera & Ostthüringen",
+      "sources": [
+        {
+          "title": "MDR – Ostthüringen",
+          "feedURL": "https://www.mdr.de/nachrichten/thueringen/ost-thueringen/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Ostthüringer Zeitung",
+          "feedURL": "https://www.otz.de/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "th"
+    },
+    {
       "id": "at",
       "title": "Österreich",
-      "sources": []
+      "sources": [
+        {
+          "title": "ORF News",
+          "feedURL": "https://rss.orf.at/news.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "DER STANDARD – Inland",
+          "feedURL": "https://www.derstandard.at/rss/inland",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Die Presse",
+          "feedURL": "https://www.diepresse.com/rss/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Kurier",
+          "feedURL": "https://kurier.at/xml/rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
     },
     {
       "id": "wien",
@@ -3060,6 +3985,12 @@
         {
           "title": "wien.ORF.at",
           "feedURL": "https://rss.orf.at/wien.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Falter",
+          "feedURL": "https://www.falter.at/rss",
           "language": "de",
           "role": "interest"
         }
@@ -3088,6 +4019,12 @@
           "feedURL": "https://rss.orf.at/ooe.xml",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "OÖNachrichten",
+          "feedURL": "https://www.nachrichten.at/storage/rss/rss/nachrichten.xml",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "at"
@@ -3101,6 +4038,12 @@
           "feedURL": "https://rss.orf.at/salzburg.xml",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "Salzburger Nachrichten",
+          "feedURL": "https://www.sn.at/xml/rss",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "at"
@@ -3112,6 +4055,12 @@
         {
           "title": "Tirol.ORF.at",
           "feedURL": "https://rss.orf.at/tirol.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Tiroler Tageszeitung",
+          "feedURL": "https://www.tt.com/rss/news.xml",
           "language": "de",
           "role": "interest"
         }
@@ -3138,6 +4087,12 @@
         {
           "title": "Steiermark.ORF.at",
           "feedURL": "https://rss.orf.at/steiermark.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Kleine Zeitung",
+          "feedURL": "https://www.kleinezeitung.at/rss/news",
           "language": "de",
           "role": "interest"
         }
@@ -3179,6 +4134,18 @@
           "feedURL": "https://www.srf.ch/news/bnf/rss/1890",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "NZZ – Schweiz",
+          "feedURL": "https://www.nzz.ch/schweiz.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "watson",
+          "feedURL": "https://www.watson.ch/api/1.0/rss/index.xml",
+          "language": "de",
+          "role": "interest"
         }
       ]
     },
@@ -3197,9 +4164,763 @@
           "feedURL": "https://www.tagesanzeiger.ch/zuerich/rss.html",
           "language": "de",
           "role": "interest"
+        },
+        {
+          "title": "Tsüri.ch",
+          "feedURL": "https://tsri.ch/api/rss-feed",
+          "language": "de",
+          "role": "interest"
         }
       ],
       "parent": "ch"
+    },
+    {
+      "id": "bern",
+      "title": "Bern",
+      "sources": [
+        {
+          "title": "Berner Zeitung",
+          "feedURL": "https://www.bernerzeitung.ch/rss.html",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Der Bund",
+          "feedURL": "https://www.derbund.ch/rss.html",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Hauptstadt",
+          "feedURL": "https://www.hauptstadt.be/api/rss-feed",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ch"
+    },
+    {
+      "id": "basel",
+      "title": "Basel",
+      "sources": [
+        {
+          "title": "Basler Zeitung",
+          "feedURL": "https://www.bazonline.ch/rss.html",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "bz Basel",
+          "feedURL": "https://www.bzbasel.ch/basel.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Bajour",
+          "feedURL": "https://bajour.ch/api/rss-feed",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ch"
+    },
+    {
+      "id": "luzern",
+      "title": "Luzern & Zentralschweiz",
+      "sources": [
+        {
+          "title": "Luzerner Zeitung",
+          "feedURL": "https://www.luzernerzeitung.ch/zentralschweiz.rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ch"
+    },
+    {
+      "id": "stgallen",
+      "title": "St. Gallen & Ostschweiz",
+      "sources": [
+        {
+          "title": "St. Galler Tagblatt",
+          "feedURL": "https://www.tagblatt.ch/ostschweiz.rss",
+          "language": "de",
+          "role": "interest"
+        }
+      ],
+      "parent": "ch"
+    },
+    {
+      "id": "suedtirol",
+      "title": "Südtirol",
+      "sources": [
+        {
+          "title": "Rai Südtirol",
+          "feedURL": "https://www.rainews.it/tgr/bolzano/rss/tutti",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Südtirol News",
+          "feedURL": "https://www.suedtirolnews.it/feed",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "lu",
+      "title": "Luxemburg",
+      "sources": [
+        {
+          "title": "Luxemburger Wort",
+          "feedURL": "https://www.wort.lu/de/rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Luxembourg Times",
+          "feedURL": "https://www.luxtimes.lu/rss",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ostbelgien",
+      "title": "Ostbelgien",
+      "sources": [
+        {
+          "title": "BRF Nachrichten",
+          "feedURL": "https://brf.be/feed/",
+          "language": "de",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "uk",
+      "title": "Vereinigtes Königreich",
+      "sources": [
+        {
+          "title": "BBC News – UK",
+          "feedURL": "https://feeds.bbci.co.uk/news/uk/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Guardian – UK",
+          "feedURL": "https://www.theguardian.com/uk-news/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Independent – UK",
+          "feedURL": "https://www.independent.co.uk/news/uk/rss",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "title": "London",
+      "sources": [
+        {
+          "title": "BBC News – London",
+          "feedURL": "https://feeds.bbci.co.uk/news/england/london/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Evening Standard",
+          "feedURL": "https://www.standard.co.uk/news/london/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "MyLondon",
+          "feedURL": "https://www.mylondon.news/?service=rss",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "uk"
+    },
+    {
+      "id": "manchester",
+      "title": "Manchester",
+      "sources": [
+        {
+          "title": "Manchester Evening News",
+          "feedURL": "https://www.manchestereveningnews.co.uk/?service=rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Manchester Mill",
+          "feedURL": "https://manchestermill.co.uk/feed",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "uk"
+    },
+    {
+      "id": "birmingham",
+      "title": "Birmingham",
+      "sources": [
+        {
+          "title": "Birmingham Live",
+          "feedURL": "https://www.birminghammail.co.uk/?service=rss",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "uk"
+    },
+    {
+      "id": "scotland",
+      "title": "Schottland",
+      "sources": [
+        {
+          "title": "BBC News – Scotland",
+          "feedURL": "https://feeds.bbci.co.uk/news/scotland/rss.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "uk"
+    },
+    {
+      "id": "wales",
+      "title": "Wales",
+      "sources": [
+        {
+          "title": "BBC News – Wales",
+          "feedURL": "https://feeds.bbci.co.uk/news/wales/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Nation.Cymru",
+          "feedURL": "https://nation.cymru/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "uk"
+    },
+    {
+      "id": "northernireland",
+      "title": "Nordirland",
+      "sources": [
+        {
+          "title": "BBC News – Northern Ireland",
+          "feedURL": "https://feeds.bbci.co.uk/news/northern_ireland/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Belfast Telegraph",
+          "feedURL": "https://www.belfasttelegraph.co.uk/news/northern-ireland/rss",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "uk"
+    },
+    {
+      "id": "ie",
+      "title": "Irland",
+      "sources": [
+        {
+          "title": "RTÉ News",
+          "feedURL": "https://www.rte.ie/feeds/rss/?index=/news/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Irish Times",
+          "feedURL": "https://www.irishtimes.com/arc/outboundfeeds/feed-irish-news/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "TheJournal.ie",
+          "feedURL": "https://www.thejournal.ie/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "us",
+      "title": "USA",
+      "sources": [
+        {
+          "title": "NPR – National",
+          "feedURL": "https://feeds.npr.org/1003/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "PBS News",
+          "feedURL": "https://www.pbs.org/newshour/feeds/rss/headlines",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "New York Times – U.S.",
+          "feedURL": "https://rss.nytimes.com/services/xml/rss/nyt/US.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "newyork",
+      "title": "New York",
+      "sources": [
+        {
+          "title": "Gothamist",
+          "feedURL": "https://gothamist.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "THE CITY",
+          "feedURL": "https://www.thecity.nyc/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "New York Times – N.Y.",
+          "feedURL": "https://rss.nytimes.com/services/xml/rss/nyt/NYRegion.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "us"
+    },
+    {
+      "id": "california",
+      "title": "Kalifornien",
+      "sources": [
+        {
+          "title": "CalMatters",
+          "feedURL": "https://calmatters.org/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Los Angeles Times – California",
+          "feedURL": "https://www.latimes.com/california/rss2.0.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "LAist",
+          "feedURL": "https://laist.com/index.atom",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The San Francisco Standard",
+          "feedURL": "https://sfstandard.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "us"
+    },
+    {
+      "id": "chicago",
+      "title": "Chicago",
+      "sources": [
+        {
+          "title": "Block Club Chicago",
+          "feedURL": "https://blockclubchicago.org/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Chicago Sun-Times",
+          "feedURL": "https://chicago.suntimes.com/rss/index.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "us"
+    },
+    {
+      "id": "boston",
+      "title": "Boston",
+      "sources": [
+        {
+          "title": "WBUR",
+          "feedURL": "https://www.wbur.org/feed",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "us"
+    },
+    {
+      "id": "dc",
+      "title": "Washington, D.C.",
+      "sources": [
+        {
+          "title": "WAMU",
+          "feedURL": "https://wamu.org/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Washington City Paper",
+          "feedURL": "https://washingtoncitypaper.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "us"
+    },
+    {
+      "id": "seattle",
+      "title": "Seattle",
+      "sources": [
+        {
+          "title": "The Seattle Times",
+          "feedURL": "https://www.seattletimes.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "us"
+    },
+    {
+      "id": "ca",
+      "title": "Kanada",
+      "sources": [
+        {
+          "title": "CBC News – Canada",
+          "feedURL": "https://www.cbc.ca/webfeed/rss/rss-canada",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Globe and Mail – Canada",
+          "feedURL": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Global News",
+          "feedURL": "https://globalnews.ca/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "toronto",
+      "title": "Toronto",
+      "sources": [
+        {
+          "title": "CBC News – Toronto",
+          "feedURL": "https://www.cbc.ca/webfeed/rss/rss-canada-toronto",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Local",
+          "feedURL": "https://thelocal.to/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "ca"
+    },
+    {
+      "id": "montreal",
+      "title": "Montreal",
+      "sources": [
+        {
+          "title": "CBC News – Montreal",
+          "feedURL": "https://www.cbc.ca/webfeed/rss/rss-canada-montreal",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "ca"
+    },
+    {
+      "id": "bc",
+      "title": "British Columbia",
+      "sources": [
+        {
+          "title": "CBC News – British Columbia",
+          "feedURL": "https://www.cbc.ca/webfeed/rss/rss-canada-britishcolumbia",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Tyee",
+          "feedURL": "https://thetyee.ca/rss2.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "ca"
+    },
+    {
+      "id": "au",
+      "title": "Australien",
+      "sources": [
+        {
+          "title": "ABC News",
+          "feedURL": "https://www.abc.net.au/news/feed/51120/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Guardian – Australia",
+          "feedURL": "https://www.theguardian.com/australia-news/rss",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "sydney",
+      "title": "Sydney",
+      "sources": [
+        {
+          "title": "The Sydney Morning Herald",
+          "feedURL": "https://www.smh.com.au/rss/feed.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "ABC News – Sydney",
+          "feedURL": "https://www.abc.net.au/news/feed/8057136/rss.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "au"
+    },
+    {
+      "id": "melbourne",
+      "title": "Melbourne",
+      "sources": [
+        {
+          "title": "The Age",
+          "feedURL": "https://www.theage.com.au/rss/feed.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "au"
+    },
+    {
+      "id": "brisbane",
+      "title": "Brisbane",
+      "sources": [
+        {
+          "title": "Brisbane Times",
+          "feedURL": "https://www.brisbanetimes.com.au/rss/feed.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ],
+      "parent": "au"
+    },
+    {
+      "id": "nz",
+      "title": "Neuseeland",
+      "sources": [
+        {
+          "title": "RNZ",
+          "feedURL": "https://www.rnz.co.nz/rss/national.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Stuff",
+          "feedURL": "https://www.stuff.co.nz/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "NZ Herald",
+          "feedURL": "https://www.nzherald.co.nz/arc/outboundfeeds/rss/curated/78/?outputType=xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "fr",
+      "title": "Frankreich",
+      "sources": [
+        {
+          "title": "The Local France",
+          "feedURL": "https://www.thelocal.fr/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "RFI English",
+          "feedURL": "https://www.rfi.fr/en/rss",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "es",
+      "title": "Spanien",
+      "sources": [
+        {
+          "title": "The Local Spain",
+          "feedURL": "https://www.thelocal.es/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "El País English",
+          "feedURL": "https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "it",
+      "title": "Italien",
+      "sources": [
+        {
+          "title": "The Local Italy",
+          "feedURL": "https://www.thelocal.it/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "ANSA English",
+          "feedURL": "https://www.ansa.it/english/news/english_nr_rss.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "pt",
+      "title": "Portugal",
+      "sources": [
+        {
+          "title": "The Portugal News",
+          "feedURL": "https://www.theportugalnews.com/rss",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "nl",
+      "title": "Niederlande",
+      "sources": [
+        {
+          "title": "DutchNews.nl",
+          "feedURL": "https://www.dutchnews.nl/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "be",
+      "title": "Belgien",
+      "sources": [
+        {
+          "title": "VRT NWS",
+          "feedURL": "https://www.vrt.be/vrtnws/en.rss.articles.xml",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "dk",
+      "title": "Dänemark",
+      "sources": [
+        {
+          "title": "The Local Denmark",
+          "feedURL": "https://www.thelocal.dk/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Copenhagen Post",
+          "feedURL": "https://cphpost.dk/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "se",
+      "title": "Schweden",
+      "sources": [
+        {
+          "title": "The Local Sweden",
+          "feedURL": "https://www.thelocal.se/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "no",
+      "title": "Norwegen",
+      "sources": [
+        {
+          "title": "The Local Norway",
+          "feedURL": "https://www.thelocal.no/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "News in English",
+          "feedURL": "https://www.newsinenglish.no/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "fi",
+      "title": "Finnland",
+      "sources": [
+        {
+          "title": "Yle News",
+          "feedURL": "https://feeds.yle.fi/uutiset/v1/recent.rss?publisherIds=YLE_NEWS",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "pl",
+      "title": "Polen",
+      "sources": [
+        {
+          "title": "Notes from Poland",
+          "feedURL": "https://notesfrompoland.com/feed/",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
     }
   ]
 }

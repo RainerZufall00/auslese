@@ -160,7 +160,7 @@ Anzeige als gelegentliche „Aufräumen“-Karte im Briefing mit Ein-Tipp-Aktion
 
 ### Katalog
 
-Themen-Kategorien mit Oberbegriff (`group`), dazu Regionen. Jede Quelle bekommt beim Abonnieren ihr Thema aus dem Katalog (`Source.category`); darüber lässt sich im Briefing nach Themen stöbern. Im Onboarding sind je Thema nur die ersten Quellen vorausgewählt – die in der Sprache der App zuerst (`Catalog.localized`). Neue Katalog-Feeds vorher prüfen: `LIVE_FEEDS=urls.txt swift test --filter LiveCatalogTests` im FeedCore-Package.
+Themen-Kategorien mit Oberbegriff (`group`), dazu Regionen: Bundesländer, Österreich und die Schweiz mit Städten, Südtirol, Luxemburg, Ostbelgien, dazu weitere Länder mit englischsprachigen Quellen (UK, Irland, USA, Kanada, Australien, Neuseeland, „The Local“ u. a. für Zugezogene in Europa). Im Onboarding ist jede Quelle der gewählten Region samt übergeordneter vorausgewählt – deshalb je Region nur 2–4 Quellen und keine fremdsprachigen in deutschsprachigen Regionen. Jede Quelle bekommt beim Abonnieren ihr Thema aus dem Katalog (`Source.category`); darüber lässt sich im Briefing nach Themen stöbern. Im Onboarding sind je Thema nur die ersten Quellen vorausgewählt – die in der Sprache der App zuerst (`Catalog.localized`). Neue Katalog-Feeds vorher prüfen: `LIVE_FEEDS=urls.txt swift test --filter LiveCatalogTests` im FeedCore-Package – höchstens ~30 URLs pro Lauf, sonst laufen alle parallelen Abrufe in Zeitüberschreitungen (auch `LIVE_FEEDS=1`).
 
 Liegt als `catalog.json` im App-Bundle (nicht im Code), damit später ohne Umbau eine Online-Version nachgeladen werden kann. Schema-Entwurf:
 
