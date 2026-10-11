@@ -37,4 +37,45 @@ struct CatalogLocalizationTests {
         let german = Self.catalog.localized(language: "de") { $0 }
         #expect(german.interests[0].sources.map(\.title) == ["tagesschau", "ZEIT", "BBC News", "The Guardian"])
     }
+
+    /// Im Onboarding und unter „Quellen hinzufügen“ sollen Länder in der App-Sprache oben stehen;
+    /// Unterregionen bleiben bei ihrem Land, sonst bleibt die Reihenfolge erhalten.
+    @Test func putsRegionsInAppLanguageFirstWithTheirSubregions() throws {
+        let catalog = try Catalog.decode(Data("""
+            {
+              "version": 1,
+              "interests": [],
+              "regions": [
+                { "id": "by", "title": "Bayern", "sources": [
+                  { "title": "BR", "feedURL": "https://by.example/feed", "language": "de", "role": "interest" } ] },
+                { "id": "muenchen", "title": "München", "parent": "by", "sources": [
+                  { "title": "SZ München", "feedURL": "https://m.example/feed", "language": "de", "role": "interest" } ] },
+                { "id": "at", "title": "Österreich", "sources": [
+                  { "title": "ORF", "feedURL": "https://at.example/feed", "language": "de", "role": "interest" } ] },
+                { "id": "uk", "title": "Vereinigtes Königreich", "sources": [
+                  { "title": "BBC", "feedURL": "https://uk.example/feed", "language": "en", "role": "interest" } ] },
+                { "id": "london", "title": "London", "parent": "uk", "sources": [
+                  { "title": "Evening Standard", "feedURL": "https://l.example/feed", "language": "en", "role": "interest" } ] },
+                { "id": "us", "title": "USA", "sources": [
+                  { "title": "NPR", "feedURL": "https://us.example/feed", "language": "en", "role": "interest" } ] }
+              ]
+            }
+            """.utf8))
+        let english = catalog.localized(language: "en") { $0 }
+        #expect(english.regions.map(\.id) == ["uk", "london", "us", "by", "muenchen", "at"])
+        #expect(english.topLevelRegions.map(\.id) == ["uk", "us", "by", "at"])
+        #expect(english.subregions(of: english.regions[0]).map(\.id) == ["london"])
+        let german = catalog.localized(language: "de") { $0 }
+        #expect(german.regions == catalog.regions)
+    }
+
+    @Test func realCatalogShowsEnglishCountriesFirstInEnglishAndStaysUnchangedInGerman() throws {
+        let catalog = try Catalog.load(from: LiveCatalogTests.catalogURL)
+        #expect(catalog.localized(language: "de") { $0 }.regions == catalog.regions)
+        let english = catalog.localized(language: "en") { $0 }.topLevelRegions.map(\.id)
+        let uk = try #require(english.firstIndex(of: "uk"))
+        let bavaria = try #require(english.firstIndex(of: "by"))
+        #expect(uk < bavaria)
+        #expect(english.firstIndex(of: "us")! < bavaria)
+    }
 }

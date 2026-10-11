@@ -67,7 +67,8 @@ public struct Catalog: Codable, Sendable, Hashable {
     }
 
     /// Für die Sprache der App: Titel übersetzt, und je Thema stehen Quellen in dieser Sprache vorn –
-    /// im Onboarding sind die ersten vorausgewählt. Sonst bleibt die Reihenfolge erhalten.
+    /// im Onboarding sind die ersten vorausgewählt. Ebenso stehen Länder vorn, deren Quellen (samt Unterregionen)
+    /// mindestens zur Hälfte in dieser Sprache sind. Sonst bleibt die Reihenfolge erhalten.
     public func localized(language: String, translate: (String) -> String) -> Catalog {
         var catalog = self
         catalog.interests = interests.map { interest in
@@ -78,12 +79,33 @@ public struct Catalog: Codable, Sendable, Hashable {
             interest.sources = preferred + interest.sources.filter { $0.language != language }
             return interest
         }
-        catalog.regions = regions.map { region in
+        let roots = regions.map(rootID(of:))
+        var counts: [String: (matching: Int, total: Int)] = [:]
+        for (region, root) in zip(regions, roots) {
+            counts[root, default: (0, 0)].matching += region.sources.count { $0.language == language }
+            counts[root, default: (0, 0)].total += region.sources.count
+        }
+        let isPreferred = roots.map { root in
+            counts[root].map { $0.total > 0 && 2 * $0.matching >= $0.total } ?? false
+        }
+        let sorted = zip(regions, isPreferred).filter { $1 }.map(\.0) + zip(regions, isPreferred).filter { !$1 }.map(\.0)
+        catalog.regions = sorted.map { region in
             var region = region
             region.title = translate(region.title)
             return region
         }
         return catalog
+    }
+
+    /// Kennung der obersten Region, zu der `region` gehört.
+    private func rootID(of region: Region) -> String {
+        var visited: Set<String> = [region.id]
+        var current = region
+        while let parent = current.parent.flatMap({ id in regions.first { $0.id == id } }),
+              visited.insert(parent.id).inserted {
+            current = parent
+        }
+        return current.id
     }
 
     /// Regionen ohne übergeordnete Region (Bundesländer, Länder, Stadtstaaten).
