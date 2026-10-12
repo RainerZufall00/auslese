@@ -83,20 +83,42 @@ public struct BackupPayload: Codable, Sendable, Hashable {
 public struct RestoreSummary: Sendable, Hashable {
     public var addedSources: Int
     public var updatedSources: Int
+    public var removedSources: Int
 
-    public init(addedSources: Int, updatedSources: Int) {
+    public init(addedSources: Int, updatedSources: Int, removedSources: Int = 0) {
         self.addedSources = addedSources
         self.updatedSources = updatedSources
+        self.removedSources = removedSources
     }
 }
 
+/// Was beim Ersetzen verloren ginge – für die Warnung vorher.
+public struct RestoreLosses: Sendable, Hashable {
+    /// Quellen auf diesem Gerät, die nicht im Backup stehen.
+    public var sources: [Source]
+    /// Gemerkte Artikel dieser Quellen.
+    public var savedArticles: Int
+}
+
 extension AppDatabase {
-    /// Stellt Quellen aus einem Backup wieder her. Vorhandene Quellen bleiben erhalten und übernehmen die
-    /// gesicherten Einstellungen; es wird nie etwas gelöscht. Das Profil wird nur übernommen, wenn noch keins existiert.
+    /// Stellt Quellen aus einem Backup wieder her. Vorhandene Quellen übernehmen die gesicherten Einstellungen.
+    /// - Parameter replacing: `true` macht das Gerät zum Stand des Backups: Quellen, die dort fehlen, werden samt
+    ///   ihrer Artikel entfernt, und das gesicherte Profil ersetzt das vorhandene. Nur nach ausdrücklicher Bestätigung.
+    ///   `false` ergänzt nur – nichts wird gelöscht, ein vorhandenes Profil bleibt.
     @discardableResult
-    public func restore(_ payload: BackupPayload, now: Date = .now) async throws -> RestoreSummary {
-        let existing = Dictionary(uniqueKeysWithValues: try await sources().map { ($0.feedURL, $0) })
+    public func restore(_ payload: BackupPayload, replacing: Bool = false, now: Date = .now) async throws -> RestoreSummary {
+        let current = try await sources()
+        let existing = Dictionary(uniqueKeysWithValues: current.map { ($0.feedURL, $0) })
         var summary = RestoreSummary(addedSources: 0, updatedSources: 0)
+
+        if replacing {
+            let kept = Set(payload.sources.map(\.feedURL))
+            for source in current where !kept.contains(source.feedURL) {
+                guard let id = source.id else { continue }
+                try await deleteSource(id: id)
+                summary.removedSources += 1
+            }
+        }
 
         for entry in payload.sources {
             if var source = existing[entry.feedURL] {
@@ -126,9 +148,18 @@ extension AppDatabase {
             }
         }
 
-        if let vector = payload.interestProfile, try await interestProfile() == nil {
+        let hasProfile = try await interestProfile() != nil
+        if let vector = payload.interestProfile, replacing || !hasProfile {
             try await saveInterestProfile(InterestProfile(vector: vector, lastInteractionID: 0, updatedAt: now))
         }
         return summary
+    }
+
+    /// Was `restore(_:replacing: true)` entfernen würde.
+    public func restoreLosses(_ payload: BackupPayload) async throws -> RestoreLosses {
+        let kept = Set(payload.sources.map(\.feedURL))
+        let removed = try await sources().filter { !kept.contains($0.feedURL) }
+        let saved = try await savedArticleCount(sourceIDs: removed.compactMap(\.id))
+        return RestoreLosses(sources: removed, savedArticles: saved)
     }
 }

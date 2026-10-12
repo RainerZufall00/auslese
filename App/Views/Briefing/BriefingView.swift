@@ -6,6 +6,7 @@ import SwiftUI
 struct BriefingView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.appDesign) private var design
+    @Environment(\.isMagazineLayout) private var isMagazineLayout
     @Binding var selection: Int64?
     /// Zur Seite „Alle“ wechseln.
     var showAll: () -> Void = {}
@@ -22,7 +23,7 @@ struct BriefingView: View {
 
     var body: some View {
         ScrollViewReader { proxy in
-            list
+            content
                 .onChange(of: briefing?.generatedAt) {
                     guard isShowingWaiting else { return }
                     isShowingWaiting = false
@@ -75,6 +76,34 @@ struct BriefingView: View {
         }
         .buttonStyle(.glassProminent)
         .disabled(isShowingWaiting)
+    }
+
+    /// iPad: Raster über die volle Breite, sonst die Liste. Beobachtung und Aktualisieren teilen sich beide.
+    private var content: some View {
+        Group {
+            if isMagazineLayout {
+                BriefingMagazine(
+                    briefing: briefing,
+                    suggestions: suggestions,
+                    related: related(to:),
+                    open: { selection = $0 },
+                    showAll: showAll,
+                    topID: Self.top
+                )
+            } else {
+                list
+            }
+        }
+        .navigationTitle("Briefing")
+        .modifier(BriefingTitleStyle(design: design, subtitle: subtitle))
+        .refreshable { await model.refreshByUser() }
+        .overlay { emptyState }
+        .observing(model.database.observeBriefing) { briefing = $0 }
+        .task(id: storyKey) {
+            let ids = Set(((briefing?.topStories ?? []) + (briefing?.forYou ?? [])).compactMap(\.article.clusterID))
+            storyMembers = await model.storyMembers(ids)
+        }
+        .observing(model.database.observePendingHygieneSuggestions) { suggestions = $0 }
     }
 
     private var list: some View {
@@ -153,7 +182,7 @@ struct BriefingView: View {
 
                 if !briefing.more.isEmpty {
                     Section {
-                        ForEach(groupedBySource(briefing.more), id: \.source.id) { group in
+                        ForEach(Self.groupedBySource(briefing.more), id: \.source.id) { group in
                             DisclosureGroup(isExpanded: expansion(for: group.source)) {
                                 rows(group.items, style: .compact)
                             } label: {
@@ -183,16 +212,6 @@ struct BriefingView: View {
         .focusEffectDisabled(ScreenshotDemo.isActive)
         #endif
         .environment(\.defaultMinListRowHeight, 0)
-        .navigationTitle("Briefing")
-        .modifier(BriefingTitleStyle(design: design, subtitle: subtitle))
-        .refreshable { await model.refreshByUser() }
-        .overlay { emptyState }
-        .observing(model.database.observeBriefing) { briefing = $0 }
-        .task(id: storyKey) {
-            let ids = Set(((briefing?.topStories ?? []) + (briefing?.forYou ?? [])).compactMap(\.article.clusterID))
-            storyMembers = await model.storyMembers(ids)
-        }
-        .observing(model.database.observePendingHygieneSuggestions) { suggestions = $0 }
     }
 
     private func rows(_ items: [BriefingItem], style: ArticleRow.Style, showsReason: Bool = false, card: BriefingCard? = nil) -> some View {
@@ -279,7 +298,7 @@ struct BriefingView: View {
     }
 
     /// „heise: 18 weitere“ – Gruppen in der Reihenfolge ihres jeweils am besten bewerteten Artikels.
-    private func groupedBySource(_ items: [BriefingItem]) -> [(source: Source, items: [BriefingItem])] {
+    static func groupedBySource(_ items: [BriefingItem]) -> [(source: Source, items: [BriefingItem])] {
         var order: [Int64] = []
         var groups: [Int64: (source: Source, items: [BriefingItem])] = [:]
         for item in items {
@@ -295,7 +314,7 @@ struct BriefingView: View {
 }
 
 /// Abschnittsüberschrift mit Symbol und einer Zeile Erklärung – damit die Bereiche klar unterscheidbar sind.
-private struct BriefingSectionHeader: View {
+struct BriefingSectionHeader: View {
     @Environment(\.appDesign) private var design
     let title: LocalizedStringKey
     var subtitle: LocalizedStringKey?
@@ -335,7 +354,7 @@ private struct BriefingSectionHeader: View {
 }
 
 /// Hinterlegte Karte für „Das Wichtigste“.
-private struct TopStoryCard: View {
+struct TopStoryCard: View {
     var isSelected = false
 
     var body: some View {

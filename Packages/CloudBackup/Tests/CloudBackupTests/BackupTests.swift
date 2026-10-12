@@ -57,6 +57,23 @@ struct BackupTests {
         #expect(try await db.interestProfile()?.vector == [0, 1])
     }
 
+    @Test func replacingRemovesSourcesMissingFromTheBackup() async throws {
+        let db = try AppDatabase.inMemory()
+        try await db.insertSource(source("heise"))
+        try await db.insertSource(source("lokal"))
+        try await db.saveInterestProfile(InterestProfile(vector: [0, 1], lastInteractionID: 5, updatedAt: now))
+        let payload = BackupPayload(sources: [source("heise"), source("golem")], interests: [], region: nil, briefingConfiguration: nil, interestProfile: [1, 0])
+
+        let losses = try await db.restoreLosses(payload)
+        #expect(losses.sources.map(\.title) == ["lokal"])
+        #expect(losses.savedArticles == 0)
+
+        let summary = try await db.restore(payload, replacing: true, now: now)
+        #expect(summary == RestoreSummary(addedSources: 1, updatedSources: 1, removedSources: 1))
+        #expect(Set(try await db.sources().map(\.title)) == ["heise", "golem"])
+        #expect(try await db.interestProfile()?.vector == [1, 0])
+    }
+
     @Test func storeRequiresICloud() async throws {
         let payload = BackupPayload(sources: [], interests: [], region: nil, briefingConfiguration: nil, interestProfile: nil)
         let store = InMemoryBackupStore()
