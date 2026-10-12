@@ -350,7 +350,7 @@ let german = Language(
         Shot(raw: "iphone-interests", output: "06-einrichten", headline: "In einer Minute\neingerichtet.",
              subline: "Themen wählen, passende Quellen übernehmen\noder eigene Feeds hinzufügen.", theme: .dark),
         Shot(raw: "iphone-welcome", output: "07-privat", headline: "Kein Konto.\nKein Tracking.",
-             subline: "Alles läuft auf deinem Gerät.\nKostenlos und ohne Werbung.", theme: .light),
+             subline: "Alles läuft auf deinem Gerät.\nOhne Werbung.", theme: .light),
     ],
     iPad: [
         Shot(raw: "ipad-vivid-light", output: "01-briefing", headline: "Dein Briefing.\nNicht deine Inbox.",
@@ -365,7 +365,7 @@ let german = Language(
              subline: "Kein Konto, kein Tracking: Themen wählen, Quellen übernehmen, fertig.", theme: .light),
     ],
     claim: "Dein Briefing.\nNicht deine Inbox.",
-    facts: "RSS-Reader für iPhone und iPad · kostenlos\nKein Konto · kein Tracking · alles auf dem Gerät",
+    facts: "RSS-Reader für iPhone und iPad\nKein Konto · kein Tracking · alles auf dem Gerät",
     header: ("Dein Briefing.", "Nicht deine Inbox."),
     search: ("RSS-READER", "Dein tägliches\nBriefing", "Begrenzt. Ruhig. Privat.")
 )
@@ -386,7 +386,7 @@ let english = Language(
         Shot(raw: "iphone-interests", output: "06-setup", headline: "Set up\nin a minute.",
              subline: "Pick topics, add matching sources\nor bring your own feeds.", theme: .dark),
         Shot(raw: "iphone-welcome", output: "07-private", headline: "No account.\nNo tracking.",
-             subline: "Everything runs on your device.\nFree and ad-free.", theme: .light),
+             subline: "Everything runs on your device.\nNo ads.", theme: .light),
     ],
     iPad: [
         Shot(raw: "ipad-vivid-light", output: "01-briefing", headline: "Your briefing.\nNot your inbox.",
@@ -401,7 +401,7 @@ let english = Language(
              subline: "No account, no tracking: pick topics, add sources, done.", theme: .light),
     ],
     claim: "Your briefing.\nNot your inbox.",
-    facts: "RSS reader for iPhone and iPad · free\nNo account · no tracking · all on your device",
+    facts: "RSS reader for iPhone and iPad\nNo account · no tracking · all on your device",
     header: ("Your briefing.", "Not your inbox."),
     search: ("RSS READER", "Your daily\nbriefing", "Limited. Calm. Private.")
 )
