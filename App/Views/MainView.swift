@@ -53,7 +53,7 @@ struct MainView: View {
         #if DEBUG
         .onAppear {
             switch ScreenshotDemo.screen {
-            case "topics", "topicsReader": drawerProgress = 1
+            case "topics": drawerProgress = 1
             case "saved": tab = .saved
             default: break
             }
