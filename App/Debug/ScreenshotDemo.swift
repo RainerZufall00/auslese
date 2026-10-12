@@ -7,7 +7,7 @@ import SwiftUI
 /// Feste Demo-Daten für die App-Store-Screenshots: erfundene Quellen und Artikel, gezeichnete Bilder, kein Netz.
 ///
 /// Start mit `-screenshotDemo`, dazu optional `-demoDesign calm|vivid` und
-/// `-demoScreen briefing|forYou|reader|readerForYou|topics|topicsReader|saved|welcome|design|interests`. Nur in Debug-Builds.
+/// `-demoScreen briefing|forYou|reader|readerForYou|topics|saved|welcome|design|interests`. Nur in Debug-Builds.
 enum ScreenshotDemo {
     static var isActive: Bool { ProcessInfo.processInfo.arguments.contains("-screenshotDemo") }
     static var screen: String { isActive ? UserDefaults.standard.string(forKey: "demoScreen") ?? "briefing" : "" }
@@ -35,7 +35,7 @@ enum ScreenshotDemo {
             guard let ids = try? await seed(database, images: images) else { return }
             switch screen {
             case "reader": model.pendingArticleID = ids[readerTitle]
-            case "readerForYou", "topicsReader": model.pendingArticleID = ids[forYouReaderTitle]
+            case "readerForYou": model.pendingArticleID = ids[forYouReaderTitle]
             default: break
             }
         }
