@@ -10,6 +10,8 @@ struct ArticleRow: View {
         case prominent
         case regular
         case compact
+        /// Kachel im Magazin-Raster (iPad): Bild oben über die ganze Breite statt daneben.
+        case card
     }
 
     let article: Article
@@ -24,59 +26,73 @@ struct ArticleRow: View {
     var openRelated: (Int64) -> Void = { _ in }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                meta
-                Text(article.title)
-                    .font(titleFont)
-                    .foregroundStyle(.primary)
-                    .lineLimit(style == .compact ? 2 : 4)
-                if style != .compact, let excerpt = article.excerpt, excerpt != article.title {
-                    Text(excerpt)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(style == .prominent ? 3 : 2)
-                }
-                if let reason {
-                    Label {
-                        reason.text(sourceTitle: source.title)
-                    } icon: {
-                        Image(systemName: reason.symbol).foregroundStyle(.tint)
+        Group {
+            if style == .card {
+                VStack(alignment: .leading, spacing: 10) {
+                    if let imageURL = article.imageURL {
+                        Banner(url: imageURL, cornerRadius: design == .vivid ? 16 : 10)
                     }
-                    .labelStyle(.compact)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, design == .vivid ? 10 : 0)
-                    .padding(.vertical, design == .vivid ? 4 : 0)
-                    .background(design == .vivid ? AnyShapeStyle(.tint.opacity(0.1)) : AnyShapeStyle(.clear), in: .capsule)
-                    .padding(.top, 2)
+                    text
                 }
-                if !related.isEmpty {
-                    RelatedSources(items: related, open: openRelated)
-                } else if reason == nil, clusterSize > 1 {
-                    Label {
-                        if clusterSize == 2 {
-                            Text("+1 Quelle")
-                        } else {
-                            Text("+\(clusterSize - 1) Quellen")
-                        }
-                    } icon: {
-                        Image(systemName: "square.stack")
+            } else {
+                HStack(alignment: .top, spacing: 12) {
+                    text
+                    if style != .compact, let imageURL = article.imageURL {
+                        Thumbnail(url: imageURL, size: style == .prominent ? 84 : (design == .vivid ? 76 : 64), cornerRadius: design == .vivid ? 16 : 10)
                     }
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(.tint)
-                    .padding(.top, 2)
                 }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-
-            if style != .compact, let imageURL = article.imageURL {
-                Thumbnail(url: imageURL, size: style == .prominent ? 84 : (design == .vivid ? 76 : 64), cornerRadius: design == .vivid ? 16 : 10)
             }
         }
         .padding(.vertical, style == .prominent ? 6 : 2)
         .opacity(article.isRead || article.isSponsored ? 0.55 : 1)
         .accessibilityElement(children: .combine)
+    }
+
+    private var text: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            meta
+            Text(article.title)
+                .font(titleFont)
+                .foregroundStyle(.primary)
+                .lineLimit(style == .compact ? 2 : 4)
+            if style != .compact, let excerpt = article.excerpt, excerpt != article.title {
+                Text(excerpt)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(style == .prominent ? 3 : 2)
+            }
+            if let reason {
+                Label {
+                    reason.text(sourceTitle: source.title)
+                } icon: {
+                    Image(systemName: reason.symbol).foregroundStyle(.tint)
+                }
+                .labelStyle(.compact)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, design == .vivid ? 10 : 0)
+                .padding(.vertical, design == .vivid ? 4 : 0)
+                .background(design == .vivid ? AnyShapeStyle(.tint.opacity(0.1)) : AnyShapeStyle(.clear), in: .capsule)
+                .padding(.top, 2)
+            }
+            if !related.isEmpty {
+                RelatedSources(items: related, open: openRelated)
+            } else if reason == nil, clusterSize > 1 {
+                Label {
+                    if clusterSize == 2 {
+                        Text("+1 Quelle")
+                    } else {
+                        Text("+\(clusterSize - 1) Quellen")
+                    }
+                } icon: {
+                    Image(systemName: "square.stack")
+                }
+                .font(.caption.weight(.medium))
+                .foregroundStyle(.tint)
+                .padding(.top, 2)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var meta: some View {
@@ -119,7 +135,7 @@ struct ArticleRow: View {
     private var titleFont: Font {
         switch style {
         case .prominent: .title3.weight(.semibold)
-        case .regular: .headline
+        case .regular, .card: .headline
         case .compact: .subheadline.weight(.medium)
         }
     }
@@ -229,6 +245,20 @@ private struct Thumbnail: View {
             .frame(width: size, height: size)
         .clipShape(.rect(cornerRadius: cornerRadius))
         .accessibilityHidden(true)
+    }
+}
+
+/// Bild über die ganze Breite einer Kachel, flach (2:1), damit der Titel die Kachel trägt.
+private struct Banner: View {
+    let url: URL
+    var cornerRadius: CGFloat = 10
+
+    var body: some View {
+        Color.clear
+            .aspectRatio(2, contentMode: .fit)
+            .overlay { RemoteImage(url: url, maxSize: 480) }
+            .clipShape(.rect(cornerRadius: cornerRadius))
+            .accessibilityHidden(true)
     }
 }
 

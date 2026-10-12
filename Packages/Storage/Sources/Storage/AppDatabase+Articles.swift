@@ -211,6 +211,15 @@ extension AppDatabase {
         }
     }
 
+    /// Wie viele gemerkte Artikel zu diesen Quellen gehören – für Warnungen vor dem Entfernen.
+    public func savedArticleCount(sourceIDs: [Int64]) async throws -> Int {
+        try await writer.read { db in
+            try Article
+                .filter(sourceIDs.contains(Article.Columns.sourceID) && Article.Columns.isSaved == true)
+                .fetchCount(db)
+        }
+    }
+
     public func observeSavedArticles() -> DatabaseObservation<[ArticleItem]> {
         observe { db in
             try Article

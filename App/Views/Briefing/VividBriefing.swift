@@ -78,10 +78,14 @@ struct TopStoryCarousel: View {
     }
 }
 
-private struct TopStoryPoster: View {
+/// Bildkarte einer Top-Story – im Karussell (iPhone) und im Magazin-Raster (iPad).
+struct TopStoryPoster: View {
     let item: BriefingItem
     let related: [ArticleItem]
     let open: (Int64) -> Void
+    var height: CGFloat = 380
+    /// Kleinere Kachel neben der Hauptgeschichte: kleinere Schrift, ohne „Auch bei“.
+    var isCompact = false
 
     private var sourceColor: Color { Vivid.color(forSource: item.source.title) }
 
@@ -102,8 +106,8 @@ private struct TopStoryPoster: View {
                         .opacity(0.85)
                 }
                 Text(item.article.title)
-                    .font(.title2.weight(.bold))
-                    .lineLimit(4)
+                    .font(isCompact ? .headline.weight(.bold) : .title2.weight(.bold))
+                    .lineLimit(isCompact ? 3 : 4)
                     .multilineTextAlignment(.leading)
                 if let reason = item.reason {
                     Label {
@@ -115,7 +119,7 @@ private struct TopStoryPoster: View {
                     .font(.footnote.weight(.medium))
                     .opacity(0.9)
                 }
-                if !related.isEmpty {
+                if !isCompact, !related.isEmpty {
                     HStack(spacing: 6) {
                         ForEach(related.prefix(3)) { sibling in
                             Button(sibling.source.title) { open(sibling.id) }
@@ -133,9 +137,9 @@ private struct TopStoryPoster: View {
                 }
             }
             .foregroundStyle(.white)
-            .padding(20)
+            .padding(isCompact ? 16 : 20)
         }
-        .frame(height: 380)
+        .frame(height: height)
         .clipShape(.rect(cornerRadius: 28, style: .continuous))
         .shadow(color: .black.opacity(0.15), radius: 12, y: 6)
         .contentShape(.rect(cornerRadius: 28))

@@ -148,7 +148,7 @@ private struct WelcomeStep: View {
                     }
                 }
             } message: {
-                Text("Jedes Gerät sichert für sich. Fehlende Quellen werden hinzugefügt, es wird nichts gelöscht.")
+                Text("Jedes Gerät sichert für sich. Quellen, Interessen und Einstellungen kommen aus dem gewählten Backup.")
             }
         case .none, .iCloudUnavailable:
             EmptyView()

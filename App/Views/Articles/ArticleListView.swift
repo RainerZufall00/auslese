@@ -15,6 +15,7 @@ struct ArticleListView: View {
     }
 
     @Environment(AppModel.self) private var model
+    @Environment(\.isMagazineLayout) private var isMagazineLayout
     let kind: Kind
     @Binding var selection: Int64?
     @State private var items: [ArticleItem] = []
@@ -35,6 +36,7 @@ struct ArticleListView: View {
             }
         }
         .listStyle(.plain)
+        .modifier(ReadableWidth(isActive: isMagazineLayout))
         .navigationTitle(title)
         .overlay { emptyState }
         .modifier(SearchableIfArchive(kind: kind, query: $query))
@@ -145,6 +147,22 @@ private struct SearchableIfArchive: ViewModifier {
     func body(content: Content) -> some View {
         if kind == .archive {
             content.searchable(text: $query, prompt: "Titel, Autor, Text")
+        } else {
+            content
+        }
+    }
+}
+
+/// Über die volle iPad-Breite stünden Titel und Quelle weit auseinander – die Liste bleibt auf Lesebreite, scrollt aber überall.
+private struct ReadableWidth: ViewModifier {
+    let isActive: Bool
+    @State private var margin: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        if isActive {
+            content
+                .contentMargins(.horizontal, margin, for: .scrollContent)
+                .onGeometryChange(for: CGFloat.self) { max(($0.size.width - 760) / 2, 0) } action: { margin = $0 }
         } else {
             content
         }

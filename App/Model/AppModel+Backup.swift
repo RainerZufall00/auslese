@@ -77,29 +77,37 @@ extension AppModel {
         }
     }
 
-    /// Stellt Quellen und Einstellungen wieder her. Vorhandenes bleibt erhalten, es wird nichts gelöscht.
+    /// Was beim Ersetzen durch dieses Backup verloren ginge – für die Warnung vorher.
+    func restoreLosses(_ backup: StoredBackup) async throws -> RestoreLosses {
+        try await database.restoreLosses(backup.payload)
+    }
+
+    /// Macht dieses Gerät zum Stand des Backups: Quellen, Interessen, Region und Einstellungen werden ersetzt,
+    /// Quellen, die dort fehlen, samt ihrer Artikel entfernt. Nur nach ausdrücklicher Bestätigung aufrufen.
     /// Danach ist das Onboarding abgeschlossen und das Backup eingeschaltet – dieses Gerät sichert aber
     /// weiter unter seiner eigenen Kennung, das wiederhergestellte Backup bleibt unverändert.
     @discardableResult
     func restoreFromBackup(_ backup: StoredBackup) async throws -> RestoreSummary {
-        let summary = try await applyBackup(backup)
+        let summary = try await applyBackup(backup, replacing: true)
         hasCompletedOnboarding = true
         isBackupEnabled = true
         await refresh()
         return summary
     }
 
-    /// Übernimmt Quellen, Interessen, Region und Einstellungen – ergänzt nur, löscht nie.
+    /// Übernimmt Quellen, Interessen, Region und Einstellungen.
+    /// - Parameter replacing: `true` ersetzt alles durch den Stand des Backups, `false` ergänzt nur und löscht nie
+    ///   (im Onboarding zusätzlich zur eigenen Auswahl).
     @discardableResult
-    func applyBackup(_ backup: StoredBackup) async throws -> RestoreSummary {
+    func applyBackup(_ backup: StoredBackup, replacing: Bool = false) async throws -> RestoreSummary {
         let payload = backup.payload
-        let summary = try await database.restore(payload)
+        let summary = try await database.restore(payload, replacing: replacing)
 
-        selectedInterests = Array(Set(selectedInterests).union(payload.interests)).sorted()
+        selectedInterests = replacing ? payload.interests.sorted() : Array(Set(selectedInterests).union(payload.interests)).sorted()
         defaults.set(selectedInterests, forKey: Keys.interests)
-        if selectedRegion == nil, let region = payload.region {
-            selectedRegion = region
-            defaults.set(region, forKey: Keys.region)
+        if replacing || selectedRegion == nil {
+            selectedRegion = payload.region
+            defaults.set(payload.region, forKey: Keys.region)
         }
         if let data = payload.briefingConfiguration,
            let restored = try? JSONDecoder().decode(BriefingConfiguration.self, from: data) {

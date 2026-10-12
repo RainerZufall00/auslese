@@ -49,22 +49,6 @@
         }
       }
     },
-    "%@ mit %lld Quellen. Fehlende Quellen werden hinzugefügt, es wird nichts gelöscht.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ mit %2$lld Quellen. Fehlende Quellen werden hinzugefügt, es wird nichts gelöscht."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ with %2$lld sources. Missing sources are added, nothing is deleted."
-          }
-        }
-      }
-    },
     "%@ · %@": {
       "localizations": {
         "de": {
@@ -1013,22 +997,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restore from iCloud"
-          }
-        }
-      }
-    },
-    "Aus iCloud wiederherstellen?": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aus iCloud wiederherstellen?"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restore from iCloud?"
           }
         }
       }
@@ -2603,38 +2571,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Interest"
-          }
-        }
-      }
-    },
-    "Jedes Gerät sichert für sich. Antippen stellt ein Backup auf diesem Gerät wieder her: Fehlende Quellen werden hinzugefügt, vorhandene übernehmen die gesicherten Einstellungen. Es wird nichts gelöscht.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jedes Gerät sichert für sich. Antippen stellt ein Backup auf diesem Gerät wieder her: Fehlende Quellen werden hinzugefügt, vorhandene übernehmen die gesicherten Einstellungen. Es wird nichts gelöscht."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Each device keeps its own backup. Tap one to restore it on this device: missing sources are added, existing ones take on the saved settings. Nothing is deleted."
-          }
-        }
-      }
-    },
-    "Jedes Gerät sichert für sich. Fehlende Quellen werden hinzugefügt, es wird nichts gelöscht.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jedes Gerät sichert für sich. Fehlende Quellen werden hinzugefügt, es wird nichts gelöscht."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Each device keeps its own backup. Missing sources are added, nothing is deleted."
           }
         }
       }
@@ -4705,6 +4641,202 @@
           "stringUnit": {
             "state": "translated",
             "value": "“Vivid” brings color and large image cards. “Calm” is understated and simple."
+          }
+        }
+      }
+    },
+    "Dieses Gerät ersetzen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Gerät ersetzen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace this device’s setup?"
+          }
+        }
+      }
+    },
+    "Ersetzen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ersetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace"
+          }
+        }
+      }
+    },
+    "Jedes Gerät sichert für sich. Antippen ersetzt Quellen, Interessen und Einstellungen dieses Geräts durch das Backup – vorher siehst du, was dabei wegfällt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Gerät sichert für sich. Antippen ersetzt Quellen, Interessen und Einstellungen dieses Geräts durch das Backup – vorher siehst du, was dabei wegfällt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each device keeps its own backup. Tap one to replace this device’s sources, interests and settings with it – you’ll see first what gets removed."
+          }
+        }
+      }
+    },
+    "Quellen, Interessen und Einstellungen werden durch das Backup „%@“ mit %lld Quellen ersetzt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quellen, Interessen und Einstellungen werden durch das Backup „%1$@“ mit %2$lld Quellen ersetzt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources, interests and settings will be replaced with the backup “%1$@” (%2$lld sources)."
+          }
+        }
+      }
+    },
+    "Entfernt werden %lld Quellen samt ihrer Artikel: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@sources@: %2$@"
+          },
+          "substitutions": {
+            "sources": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Entfernt wird %arg Quelle samt ihrer Artikel"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Entfernt werden %arg Quellen samt ihrer Artikel"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@sources@: %2$@"
+          },
+          "substitutions": {
+            "sources": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg source and its articles will be removed"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg sources and their articles will be removed"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Darunter %lld gemerkte Artikel.": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Darunter %lld gemerkter Artikel."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Darunter %lld gemerkte Artikel."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Including %lld saved article."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Including %lld saved articles."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Quellen hinzugefügt, %lld aktualisiert, %lld entfernt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld Quellen hinzugefügt, %2$lld aktualisiert, %3$lld entfernt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources added: %1$lld, updated: %2$lld, removed: %3$lld."
+          }
+        }
+      }
+    },
+    "Jedes Gerät sichert für sich. Quellen, Interessen und Einstellungen kommen aus dem gewählten Backup.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Gerät sichert für sich. Quellen, Interessen und Einstellungen kommen aus dem gewählten Backup."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each device keeps its own backup. Sources, interests and settings come from the one you choose."
           }
         }
       }

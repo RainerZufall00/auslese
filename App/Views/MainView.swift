@@ -9,7 +9,8 @@ enum AppTab: Hashable {
 }
 
 /// Eine Codebasis für iPhone und iPad: Tabs unten (Liquid Glass), in jedem Tab Liste → Reader.
-/// Auf dem iPad stehen Liste und Reader nebeneinander.
+/// Auf dem iPad ist das Briefing ein Magazin über die volle Breite, der Reader öffnet sich im Vollbild;
+/// in Gemerkt und Archiv stehen Liste und Reader nebeneinander.
 struct MainView: View {
     @Environment(AppModel.self) private var model
     @State private var tab = AppTab.briefing
@@ -23,7 +24,7 @@ struct MainView: View {
     var body: some View {
         TabView(selection: $tab) {
             Tab("Briefing", systemImage: "sun.horizon", value: AppTab.briefing) {
-                ControlledReadingSplit(selection: $briefingSelection, preferredColumn: $briefingColumn) { selection in
+                BriefingContainer(selection: $briefingSelection, preferredColumn: $briefingColumn) { selection in
                     BriefingPager(page: $briefingPage, selection: selection, drawerProgress: $drawerProgress)
                         .toolbar { settingsButton }
                 }
@@ -76,6 +77,30 @@ struct MainView: View {
     }
 }
 
+/// Briefing-Tab: auf dem iPad (volle Breite) ein Stapel – Magazin, darüber der Reader im Vollbild.
+/// Wird das Fenster schmal (Split View, Stage Manager), wie auf dem iPhone.
+private struct BriefingContainer<List: View>: View {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Binding var selection: Int64?
+    @Binding var preferredColumn: NavigationSplitViewColumn
+    @ViewBuilder let list: (Binding<Int64?>) -> List
+
+    var body: some View {
+        if sizeClass == .regular {
+            NavigationStack {
+                list($selection)
+                    .environment(\.isMagazineLayout, true)
+                    .navigationDestination(item: $selection) { id in
+                        ReaderView(articleID: id)
+                            .id(id)
+                    }
+            }
+        } else {
+            ControlledReadingSplit(selection: $selection, preferredColumn: $preferredColumn, list: list)
+        }
+    }
+}
+
 /// Liste links (bzw. oben im Stapel), Reader rechts – Auswahl von außen gesteuert (für Deep Links).
 private struct ControlledReadingSplit<List: View>: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -97,6 +122,8 @@ extension EnvironmentValues {
     /// Liste und Reader stehen nebeneinander (iPad), die Auswahl bleibt sichtbar.
     /// In der Seitenleiste selbst meldet `horizontalSizeClass` immer `.compact` – deshalb von außen.
     @Entry var isSplitExpanded = false
+    /// Briefing-Tab auf dem iPad: Raster über die volle Breite, Listen auf Lesebreite, Reader im Vollbild.
+    @Entry var isMagazineLayout = false
 }
 
 /// Dasselbe mit eigener Auswahl.
