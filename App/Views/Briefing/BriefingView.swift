@@ -35,9 +35,10 @@ struct BriefingView: View {
                 }
                 #if DEBUG
                 .task(id: briefing?.forYou.first?.id) {
-                    guard ["forYou", "readerForYou"].contains(ScreenshotDemo.screen), let id = briefing?.forYou.first?.id else { return }
+                    guard ["forYou", "readerForYou"].contains(ScreenshotDemo.screen), isMagazineLayout,
+                          let id = briefing?.forYou.first?.id else { return }
                     try? await Task.sleep(for: .seconds(1))
-                    proxy.scrollTo(id, anchor: UIDevice.current.userInterfaceIdiom == .pad ? UnitPoint(x: 0.5, y: 0.1) : .top)
+                    proxy.scrollTo(id, anchor: UnitPoint(x: 0.5, y: 0.1))
                 }
                 #endif
         }
@@ -120,13 +121,13 @@ struct BriefingView: View {
 
             if let briefing {
                 if design == .vivid, !briefing.isEmpty {
-                    GreetingCard(generatedAt: briefing.generatedAt, isRefreshing: model.isRefreshing)
+                    GreetingCard(generatedAt: briefing.generatedAt, isRefreshing: model.isFetching)
                         .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
                 }
 
-                if !briefing.topStories.isEmpty {
+                if !briefing.topStories.isEmpty, !hidesTopStories {
                     Section {
                         if design == .vivid {
                             TopStoryCarousel(
@@ -252,8 +253,17 @@ struct BriefingView: View {
         return bySource.values.sorted { $0.source.title.localizedCaseInsensitiveCompare($1.source.title) == .orderedAscending }
     }
 
+    /// Screenshots von „Für dich“: `List` hält Überschriften oben fest, gescrollt läge die erste Karte halb darunter.
+    private var hidesTopStories: Bool {
+        #if DEBUG
+        ScreenshotDemo.screen == "forYou"
+        #else
+        false
+        #endif
+    }
+
     private var subtitle: Text {
-        if model.isRefreshing {
+        if model.isFetching {
             Text("Wird aktualisiert …")
         } else if let generatedAt = briefing?.generatedAt {
             Text("\(Date.now, format: .dateTime.weekday(.wide).day().month(.wide)) · Stand \(generatedAt, format: .dateTime.hour().minute())")

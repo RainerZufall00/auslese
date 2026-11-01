@@ -1,1 +1,1 @@
-The first version of Auslese: your daily briefing from RSS feeds – limited, varied and without unread counts.
+Paywalled articles are now hidden reliably, even from sources that don’t mark them in their feed. New articles appear faster. Auslese now also adapts to iPhone Duo.

@@ -3,6 +3,7 @@
 // „Creative Assets“ für App Store Connect (Creative/): Kopfzeile der Produktseite (21:9) und Bild für Suchergebnisse (3:2).
 // Aufruf (im Repo-Wurzelverzeichnis): swift AppStore/Tools/compose-screenshots.swift AppStore/Screenshots/raw AppStore/Screenshots
 // Die Rohaufnahmen entstehen mit AppStore/Tools/capture-screenshots.sh (raw/de, raw/en).
+// Mit „duo“ als drittem Argument nur die Bilder fürs iPhone Duo (aus capture-duo-screenshots.sh).
 
 import AppKit
 import SwiftUI
@@ -10,6 +11,7 @@ import SwiftUI
 let arguments = CommandLine.arguments
 let rawDirectory = URL(fileURLWithPath: arguments.count > 1 ? arguments[1] : "AppStore/Screenshots/raw")
 let outputDirectory = URL(fileURLWithPath: arguments.count > 2 ? arguments[2] : "AppStore/Screenshots")
+let onlyDuo = arguments.count > 3 && arguments[3] == "duo"
 
 // MARK: - Marke
 
@@ -57,6 +59,15 @@ struct Device {
                              cornerRadius: 56, bezel: 34, headlineSize: 132, sublineSize: 54,
                              textTop: 180, textWidth: 1700)
 
+    /// iPhone Duo, äußeres Display (1398 × 2034).
+    static let duoOuter = Device(folder: "iPhone-Duo-aussen", canvas: CGSize(width: 1398, height: 2034), screenWidth: 1110,
+                                 cornerRadius: 96, bezel: 22, headlineSize: 100, sublineSize: 42,
+                                 textTop: 120, textWidth: 1240)
+    /// iPhone Duo, inneres Display (2007 × 2853).
+    static let duoInner = Device(folder: "iPhone-Duo-innen", canvas: CGSize(width: 2007, height: 2853), screenWidth: 1580,
+                                 cornerRadius: 96, bezel: 34, headlineSize: 128, sublineSize: 52,
+                                 textTop: 180, textWidth: 1700)
+
     func scaled(folder: String, to canvas: CGSize) -> Device {
         let factor = canvas.width / self.canvas.width
         return Device(folder: folder, canvas: canvas, screenWidth: screenWidth * factor, cornerRadius: cornerRadius * factor,
@@ -73,6 +84,13 @@ struct Shot {
     let headline: String
     let subline: String
     let theme: Theme
+
+    /// Dasselbe Motiv mit der Rohaufnahme eines anderen Geräts.
+    func captured(on prefix: String) -> Shot {
+        let name = raw.drop { $0 != "-" }
+        return Shot(raw: prefix + name, output: output, headline: headline,
+                    subline: subline.replacingOccurrences(of: "iPad", with: "iPhone"), theme: theme)
+    }
 }
 
 struct Poster: View {
@@ -443,7 +461,7 @@ MainActor.assumeIsolated {
     let icon = NSImage(contentsOfFile: "App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
     for language in [german, english] {
         let base = outputDirectory.appending(path: language.locale)
-        if let icon, let front = loadScreenshot("iphone-briefing-calm", language: language),
+        if !onlyDuo, let icon, let front = loadScreenshot("iphone-briefing-calm", language: language),
            let back = loadScreenshot("iphone-briefing-vivid-dark", language: language) {
             let folder = base.appending(path: "Promo")
             try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -453,7 +471,7 @@ MainActor.assumeIsolated {
             print(url.path)
         }
 
-        if let calm = loadScreenshot("iphone-briefing-calm", language: language),
+        if !onlyDuo, let calm = loadScreenshot("iphone-briefing-calm", language: language),
            let vivid = loadScreenshot("iphone-briefing-vivid-dark", language: language),
            let reader = loadScreenshot("iphone-reader", language: language) {
             let folder = base.appending(path: "Creative")
@@ -469,7 +487,10 @@ MainActor.assumeIsolated {
             }
         }
 
-        for (device, shots) in [(Device.iPhone, language.iPhone), (.iPhoneCompact, language.iPhone), (.iPad, language.iPad)] {
+        let duo = [(Device.duoOuter, language.iPhone.map { $0.captured(on: "duo-outer") }),
+                   (.duoInner, language.iPad.map { $0.captured(on: "duo-inner") })]
+        let phoneAndPad = [(Device.iPhone, language.iPhone), (.iPhoneCompact, language.iPhone), (.iPad, language.iPad)]
+        for (device, shots) in onlyDuo ? duo : phoneAndPad + duo {
             let folder = base.appending(path: device.folder)
             try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             for shot in shots {

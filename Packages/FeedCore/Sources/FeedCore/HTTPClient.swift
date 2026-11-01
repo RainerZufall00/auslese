@@ -21,6 +21,14 @@ public struct HTTPResponse: Sendable {
 
 public protocol HTTPClient: Sendable {
     func send(_ request: URLRequest) async throws -> HTTPResponse
+    /// Lädt nur den Anfang der Antwort: bis `isEnough` zustimmt oder `limit` Bytes da sind.
+    func sendPrefix(_ request: URLRequest, limit: Int, isEnough: @Sendable (Data) -> Bool) async throws -> HTTPResponse
+}
+
+extension HTTPClient {
+    public func sendPrefix(_ request: URLRequest, limit: Int, isEnough: @Sendable (Data) -> Bool) async throws -> HTTPResponse {
+        try await send(request)
+    }
 }
 
 public struct URLSessionHTTPClient: HTTPClient {
@@ -49,6 +57,26 @@ public struct URLSessionHTTPClient: HTTPClient {
 
     public func send(_ request: URLRequest) async throws -> HTTPResponse {
         let (data, response) = try await session.data(for: request)
+        return try Self.httpResponse(data, response, request: request)
+    }
+
+    public func sendPrefix(_ request: URLRequest, limit: Int, isEnough: @Sendable (Data) -> Bool) async throws -> HTTPResponse {
+        let (bytes, response) = try await session.bytes(for: request)
+        defer { bytes.task.cancel() }
+        var data = Data()
+        var lastCheck = 0
+        for try await byte in bytes {
+            data.append(byte)
+            if data.count >= limit { break }
+            if data.count - lastCheck >= 1024 {
+                lastCheck = data.count
+                if isEnough(data) { break }
+            }
+        }
+        return try Self.httpResponse(data, response, request: request)
+    }
+
+    private static func httpResponse(_ data: Data, _ response: URLResponse, request: URLRequest) throws -> HTTPResponse {
         guard let http = response as? HTTPURLResponse else {
             throw URLError(.badServerResponse)
         }

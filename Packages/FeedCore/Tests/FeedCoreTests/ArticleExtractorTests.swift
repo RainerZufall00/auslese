@@ -41,6 +41,21 @@ struct ArticleExtractorTests {
         #expect(result.isAccessibleForFree == nil)
     }
 
+    @Test func checksPaywallsWithoutReadingThePage() async throws {
+        let locked = "https://news.example/plus", free = "https://news.example/frei", silent = "https://news.example/still"
+        let http = MockHTTPClient([
+            locked: .init(body: #"<script>{"isAccessibleForFree":false}</script>"#),
+            free: .init(body: #"<script>{"isAccessibleForFree":true}</script>"#),
+            silent: .init(body: "<html></html>"),
+        ])
+        let extractor = ArticleExtractor(http: http)
+        #expect(try await extractor.isAccessibleForFree(URL(string: locked)!) == false)
+        #expect(try await extractor.isAccessibleForFree(URL(string: free)!) == true)
+        #expect(try await extractor.isAccessibleForFree(URL(string: silent)!) == nil)
+        // Gesperrte Seiten sind keine Netzfehler: `nil`, damit es nicht bei jedem Abruf neu versucht wird.
+        #expect(try await extractor.isAccessibleForFree(URL(string: "https://news.example/404")!) == nil)
+    }
+
     @Test func paywallTeasersAreDiscardedButReported() throws {
         let paywalled = Self.page.replacingOccurrences(of: "<script>trackEverything()</script>", with: #"<script type="application/ld+json">{"isAccessibleForFree":false}</script>"#)
         let result = try ArticleExtractor.extract(html: paywalled, url: URL(string: "https://news.example/artikel/1")!)

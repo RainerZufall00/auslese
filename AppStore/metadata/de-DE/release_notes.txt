@@ -1,1 +1,1 @@
-Die erste Version von Auslese: dein tägliches Briefing aus RSS-Feeds – begrenzt, abwechslungsreich und ohne Ungelesen-Zähler.
+Bezahlartikel werden jetzt zuverlässig ausgeblendet, auch bei Quellen wie SPIEGEL, die sie im Feed nicht kennzeichnen. Neue Artikel erscheinen schneller. Außerdem passt sich Auslese an das iPhone Duo an.

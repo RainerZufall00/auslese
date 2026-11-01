@@ -2,7 +2,7 @@ import Intelligence
 import Storage
 import SwiftUI
 
-/// Das Briefing auf dem iPad: volle Breite, Kacheln im Raster statt einer Liste neben leerem Reader.
+/// Das Briefing auf dem iPad und dem aufgeklappten iPhone Duo: volle Breite, Kacheln im Raster statt einer Liste neben leerem Reader.
 /// Ein Tipp öffnet den Reader im Vollbild (siehe `BriefingStack`). Inhalt und Reihenfolge wie in der Liste.
 struct BriefingMagazine: View {
     @Environment(AppModel.self) private var model
@@ -18,9 +18,9 @@ struct BriefingMagazine: View {
     /// Aufgeklappte Quelle unter „Weitere“.
     @State private var expandedSource: Int64?
 
-    private static let margin: CGFloat = 24
+    nonisolated private static let margin: CGFloat = 24
     private static let spacing: CGFloat = 16
-    /// Mindestbreite einer Kachel: Querformat drei Spalten, Hochformat zwei.
+    /// Mindestbreite einer Kachel: iPad quer drei Spalten, hochkant zwei.
     private static let cardWidth: CGFloat = 320
 
     var body: some View {
@@ -30,7 +30,7 @@ struct BriefingMagazine: View {
 
                 if let briefing {
                     if design == .vivid, !briefing.isEmpty {
-                        GreetingCard(generatedAt: briefing.generatedAt, isRefreshing: model.isRefreshing)
+                        GreetingCard(generatedAt: briefing.generatedAt, isRefreshing: model.isFetching)
                     }
 
                     if !briefing.topStories.isEmpty {
@@ -208,7 +208,8 @@ struct BriefingMagazine: View {
         minWidth: CGFloat = cardWidth,
         @ViewBuilder cell: @escaping (Item) -> Cell
     ) -> some View {
-        let columns = max(1, Int((width + Self.spacing) / (minWidth + Self.spacing)))
+        // Mindestens zwei: Das aufgeklappte iPhone Duo (621 pt nutzbar) bliebe sonst einspaltig – mit riesigen Bildern.
+        let columns = max(2, Int((width + Self.spacing) / (minWidth + Self.spacing)))
         let rows = stride(from: 0, to: items.count, by: columns).map { Array(items[$0..<min($0 + columns, items.count)]) }
         return VStack(spacing: Self.spacing) {
             ForEach(rows.indices, id: \.self) { index in

@@ -77,8 +77,8 @@ struct MainView: View {
     }
 }
 
-/// Briefing-Tab: auf dem iPad (volle Breite) ein Stapel – Magazin, darüber der Reader im Vollbild.
-/// Wird das Fenster schmal (Split View, Stage Manager), wie auf dem iPhone.
+/// Briefing-Tab: auf dem iPad und dem aufgeklappten iPhone Duo (volle Breite) ein Stapel – Magazin, darüber der
+/// Reader im Vollbild. Wird das Fenster schmal (Split View, Stage Manager, Zuklappen), wie auf dem iPhone.
 private struct BriefingContainer<List: View>: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Binding var selection: Int64?
@@ -86,17 +86,23 @@ private struct BriefingContainer<List: View>: View {
     @ViewBuilder let list: (Binding<Int64?>) -> List
 
     var body: some View {
-        if sizeClass == .regular {
-            NavigationStack {
-                list($selection)
-                    .environment(\.isMagazineLayout, true)
-                    .navigationDestination(item: $selection) { id in
-                        ReaderView(articleID: id)
-                            .id(id)
-                    }
+        Group {
+            if sizeClass == .regular {
+                NavigationStack {
+                    list($selection)
+                        .environment(\.isMagazineLayout, true)
+                        .navigationDestination(item: $selection) { id in
+                            ReaderView(articleID: id)
+                                .id(id)
+                        }
+                }
+            } else {
+                ControlledReadingSplit(selection: $selection, preferredColumn: $preferredColumn, list: list)
             }
-        } else {
-            ControlledReadingSplit(selection: $selection, preferredColumn: $preferredColumn, list: list)
+        }
+        // Der Stapel kennt keine Spalten: Beim Zuklappen bliebe sonst ein offener Artikel unsichtbar.
+        .onChange(of: sizeClass) {
+            preferredColumn = selection == nil ? .sidebar : .detail
         }
     }
 }

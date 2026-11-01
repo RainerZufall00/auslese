@@ -22,15 +22,7 @@ extension AppDatabase {
         try await writer.write { db in
             var inserted: [Article] = []
             for var article in articles {
-                var sameIdentity = Article.Columns.guid == article.guid
-                if let url = article.url {
-                    sameIdentity = sameIdentity || Article.Columns.url == url
-                }
-                let isDuplicate = try !Article
-                    .filter(Article.Columns.sourceID == article.sourceID)
-                    .filter(sameIdentity)
-                    .isEmpty(db)
-                if isDuplicate { continue }
+                if try Self.isKnown(article, db) { continue }
                 // Derselbe kurze Titel immer wieder („tagesschau in 100 Sekunden“, „Presseschau“): eine Sendung, kein Artikel.
                 if article.wordCount < Article.nonArticleMaxWords {
                     let sameTitle = Article
@@ -57,6 +49,22 @@ extension AppDatabase {
             }
             return inserted
         }
+    }
+
+    private static func isKnown(_ article: Article, _ db: Database) throws -> Bool {
+        var sameIdentity = Article.Columns.guid == article.guid
+        if let url = article.url {
+            sameIdentity = sameIdentity || Article.Columns.url == url
+        }
+        return try !Article
+            .filter(Article.Columns.sourceID == article.sourceID)
+            .filter(sameIdentity)
+            .isEmpty(db)
+    }
+
+    /// Die Artikel, die `insertNewArticles` tatsächlich speichern würde.
+    public func unknownArticles(_ articles: [Article]) async throws -> [Article] {
+        try await writer.read { db in try articles.filter { try !Self.isKnown($0, db) } }
     }
 
     /// Veröffentlichungsdaten der neuesten Artikel einer Quelle, für die Velocity-Schätzung.
@@ -152,6 +160,49 @@ extension AppDatabase {
         }
     }
 
+    /// Wie viele Artikel der Quelle seit `date` auf der Artikelseite geprüft wurden und wie viele davon Bezahlartikel waren.
+    public func paywallHistory(sourceID: Int64, since date: Date) async throws -> (checked: Int, locked: Int) {
+        try await writer.read { db in
+            let row = try Row.fetchOne(
+                db,
+                sql: """
+                SELECT COUNT(paywallCheckedAt) AS checked, COALESCE(SUM(paywallCheckedAt IS NOT NULL AND isPaywalled), 0) AS locked
+                FROM article WHERE sourceId = ? AND fetchedAt >= ?
+                """,
+                arguments: [sourceID, date]
+            )
+            return (row?["checked"] ?? 0, row?["locked"] ?? 0)
+        }
+    }
+
+    /// Aktuelle Anrisse ohne Auskunft der Artikelseite, neueste zuerst – ohne Quellen mit Abo.
+    public func articlesNeedingPaywallCheck(maxWordCount: Int, now: Date = .now) async throws -> [Article] {
+        try await writer.read { db in
+            try Article
+                .select(Article.listColumns)
+                .filter(Article.Columns.expiresAt > now)
+                .filter(Article.Columns.isPaywalled == false)
+                .filter(Article.Columns.paywallCheckedAt == nil)
+                .filter(Column("wordCount") < maxWordCount)
+                .filter(Article.Columns.url != nil)
+                .joining(required: Article.source.filter(Column("hasSubscription") == false))
+                .order(Article.Columns.publishedAt.desc)
+                .fetchAll(db)
+        }
+    }
+
+    /// Speichert die Auskunft der Artikelseiten. `nil` = die Seite sagt nichts, der Artikel gilt trotzdem als geprüft.
+    public func savePaywallChecks(_ checks: [Int64: Bool?], at date: Date = .now) async throws {
+        guard !checks.isEmpty else { return }
+        try await writer.write { db in
+            for (id, isFree) in checks {
+                var assignments = [Article.Columns.paywallCheckedAt.set(to: date)]
+                if let isFree { assignments.append(Article.Columns.isPaywalled.set(to: !isFree)) }
+                _ = try Article.filter(id: id).updateAll(db, assignments)
+            }
+        }
+    }
+
     /// Speichert das Ergebnis des Lesemodus. `isAccessibleForFree` überschreibt die Einschätzung aus dem Feed.
     public func saveFullText(articleID: Int64, content: String?, isAccessibleForFree: Bool?, at date: Date = .now) async throws {
         try await saveFullTexts([FullTextResult(articleID: articleID, content: content, isAccessibleForFree: isAccessibleForFree)], at: date)
@@ -164,7 +215,10 @@ extension AppDatabase {
             for result in results {
                 var assignments = [Article.Columns.fullTextFetchedAt.set(to: date)]
                 if let content = result.content { assignments.append(Column("fullContent").set(to: content)) }
-                if let free = result.isAccessibleForFree { assignments.append(Column("isPaywalled").set(to: !free)) }
+                if let free = result.isAccessibleForFree {
+                    assignments.append(Article.Columns.isPaywalled.set(to: !free))
+                    assignments.append(Article.Columns.paywallCheckedAt.set(to: date))
+                }
                 _ = try Article.filter(id: result.articleID).updateAll(db, assignments)
             }
         }

@@ -17,6 +17,9 @@ nonisolated struct RefreshPipeline: Sendable {
     let embedder: any Embedder
     /// Lesemodus für Vorab-Downloads (respektiert den Datensparmodus).
     let prefetchExtractor: ArticleExtractor
+    /// Fragt Artikelseiten nach Bezahlschranken. Lädt nur einige KB, deshalb auch im Datensparmodus –
+    /// sonst stünden dort lauter Bezahlartikel im Briefing.
+    let paywallChecker: ArticleExtractor
 
     /// Artikel älter als das hier können durch keine Velocity-Stufe mehr im Briefing landen.
     static let maximumLifetime = Velocity.evergreen.shifted(by: 2).lifetime
@@ -27,21 +30,49 @@ nonisolated struct RefreshPipeline: Sendable {
     /// Unter dieser Wortzahl liefert der Feed nur einen Anriss – dann lohnt sich der Lesemodus.
     static let teaserWordCount = 150
     static let maxPrefetchPerRun = 25
+    /// Fällt ein Bezahlartikel weg, rückt ein ungeprüfter nach – so oft wird nachgeprüft.
+    static let maxPrefetchRounds = 3
+    /// So lange zählen frühere Paywall-Funde einer Quelle.
+    static let paywallMemory: TimeInterval = 60 * 86400
+    static let maxPaywallRechecks = 60
+    /// Hängt eine Quelle (bis zu 20 s), erscheint das Übrige trotzdem.
+    static let interimBriefingDelay: Duration = .seconds(5)
 
     /// Einbetten und Clustern laufen nacheinander, auch wenn „Mehr davon“ mitten in einen Abruf fällt –
     /// sonst betten beide dieselben Artikel ein und legen für dieselbe Geschichte zwei Cluster an.
     private let classification = SerialRunner()
 
-    /// - Parameter holdChanges: siehe `HoldPolicy`; `nil` zeigt jedes neue Briefing sofort.
+    /// - Parameters:
+    ///   - holdChanges: siehe `HoldPolicy`; `nil` zeigt jedes neue Briefing sofort.
+    ///   - feedsDone: Die neuen Artikel stehen im Briefing; was folgt, sortiert nur noch leise nach.
     /// - Returns: Die Änderung, die auf einen Tipp wartet; `nil`, wenn das Briefing gezeigt wird.
     @concurrent @discardableResult
-    func refresh(configuration: BriefingConfiguration, embeddingLimit: Int = 400, holdChanges: HoldPolicy? = nil) async throws -> BriefingChange? {
-        try await provider.refresh { try await store($0) }
+    func refresh(
+        configuration: BriefingConfiguration,
+        embeddingLimit: Int = 400,
+        holdChanges: HoldPolicy? = nil,
+        feedsDone: (@Sendable () async -> Void)? = nil
+    ) async throws -> BriefingChange? {
+        let interimBriefing = Task {
+            try await Task.sleep(for: Self.interimBriefingDelay)
+            try await rebuildBriefing(configuration: configuration, holdChanges: holdChanges)
+        }
+        do {
+            try await provider.refresh { try await store($0) }
+        } catch {
+            interimBriefing.cancel()
+            throw error
+        }
+        interimBriefing.cancel()
+        _ = await interimBriefing.result
         _ = try await rebuildBriefing(configuration: configuration, holdChanges: holdChanges)
+        await feedsDone?()
+        async let rechecked: Void = recheckPaywalls()
         try await classify(limit: embeddingLimit)
+        try await rechecked
         var update = try await rebuildBriefing(configuration: configuration, holdChanges: holdChanges)
-        if try await prefetchFullText(among: update.entries.filter { $0.section != .more }.map(\.articleID)) {
-            // Erst die Artikelseite verrät viele Bezahlschranken (SPIEGEL, ZEIT, SZ …).
+        for _ in 0..<Self.maxPrefetchRounds {
+            guard try await prefetchFullText(among: update.entries.filter { $0.section != .more }.map(\.articleID)) else { break }
             update = try await rebuildBriefing(configuration: configuration, holdChanges: holdChanges)
         }
         return update.waiting
@@ -50,7 +81,8 @@ nonisolated struct RefreshPipeline: Sendable {
     // MARK: - Lesemodus
 
     /// Lädt für die Artikel oben im Briefing (auch einem zurückgehaltenen) den Volltext vorab, wenn der Feed nur
-    /// einen Anriss liefert. So öffnen sie sofort, und Bezahlschranken sind schon im Briefing erkennbar.
+    /// einen Anriss liefert. So öffnen sie sofort, und das Fangnetz für Bezahlschranken, die `isAccessibleForFree`
+    /// erst weit hinten in der Seite nennt.
     /// - Returns: Ob sich dabei eine Paywall-Einschätzung geändert hat.
     @concurrent
     func prefetchFullText(among ids: [Int64], now: Date = .now) async throws -> Bool {
@@ -59,17 +91,29 @@ nonisolated struct RefreshPipeline: Sendable {
 
         var changed = false
         var results: [FullTextResult] = []
-        try await withThrowingTaskGroup(of: (Int64, ExtractedArticle?).self) { group in
+        try await withThrowingTaskGroup(of: FullTextResult?.self) { group in
             var queue = pending[...]
             func startNext() {
                 guard let article = queue.popFirst(), let id = article.id, let url = article.url else { return }
                 let feedText = [article.title, article.excerpt].compactMap { $0 }.joined(separator: " ")
-                group.addTask { (id, try? await prefetchExtractor.extract(from: url, feedText: feedText)) }
+                group.addTask {
+                    do {
+                        let result = try await prefetchExtractor.extract(from: url, feedText: feedText)
+                        return FullTextResult(articleID: id, content: result.contentHTML, isAccessibleForFree: result.isAccessibleForFree)
+                    } catch is URLError {
+                        // Netz weg oder Datensparmodus: Der Artikel bleibt offen fürs nächste Mal.
+                        return nil
+                    } catch {
+                        return FullTextResult(articleID: id, content: nil, isAccessibleForFree: nil)
+                    }
+                }
             }
             for _ in 0..<4 { startNext() }
-            while let (id, result) = try await group.next() {
-                results.append(FullTextResult(articleID: id, content: result?.contentHTML, isAccessibleForFree: result?.isAccessibleForFree))
-                if let free = result?.isAccessibleForFree, !free != wasPaywalled[id] { changed = true }
+            while let finished = try await group.next() {
+                if let result = finished {
+                    results.append(result)
+                    if let free = result.isAccessibleForFree, !free != wasPaywalled[result.articleID] { changed = true }
+                }
                 startNext()
             }
         }
@@ -78,6 +122,79 @@ nonisolated struct RefreshPipeline: Sendable {
         return changed
     }
 
+    // MARK: - Bezahlschranken
+
+    /// Feeds verschweigen Bezahlartikel oft (siehe `ContentFlags`), die Artikelseite nennt sie. Geprüft wird vor dem
+    /// Speichern: So taucht nichts Ungeprüftes auf, auch nicht kurz und nicht unter „Weitere“ oder „Alle Artikel“.
+    private func checkingPaywalls(of articles: [Article], source: Source, now: Date) async throws -> [Article] {
+        guard !source.hasSubscription, let sourceID = source.id else { return articles }
+        var new = try await database.unknownArticles(articles)
+        let candidates = new.indices
+            .filter { !new[$0].isPaywalled && new[$0].url != nil && new[$0].wordCount < Self.teaserWordCount }
+            .sorted { new[$0].publishedAt > new[$1].publishedAt }
+        guard !candidates.isEmpty else { return new }
+
+        let answers = try await paywallAnswers(for: candidates.map { new[$0] }, sourceID: sourceID, now: now)
+        for index in candidates {
+            guard let url = new[index].url, let isFree = answers[url] else { continue }
+            new[index].paywallCheckedAt = now
+            if let isFree { new[index].isPaywalled = !isFree }
+        }
+        return new
+    }
+
+    /// Holt nach, was beim Speichern nicht ging, und fragt auch bereits gespeicherte Artikel: Sonst bliebe eine Quelle
+    /// unentdeckt, wenn die Stichprobe neuer Artikel zufällig nur freie traf – und stünde stundenlang unter „Weitere“.
+    private func recheckPaywalls(now: Date = .now) async throws {
+        let pending = try await database.articlesNeedingPaywallCheck(maxWordCount: Self.teaserWordCount, now: now)
+        var budget = Self.maxPaywallRechecks
+        var checks: [Int64: Bool?] = [:]
+        // Wo am meisten offen ist, fehlt die Auskunft am meisten.
+        let bySource = Dictionary(grouping: pending, by: \.sourceID).sorted { $0.value.count > $1.value.count }
+        for (sourceID, articles) in bySource where budget > 0 {
+            let answers = try await paywallAnswers(for: articles, sourceID: sourceID, now: now, limit: budget)
+            budget -= answers.count
+            for article in articles {
+                if let id = article.id, let url = article.url, let isFree = answers[url] { checks[id] = .some(isFree) }
+            }
+        }
+        try await database.savePaywallChecks(checks, at: now)
+    }
+
+    /// Fragt die neuesten Artikel einer Quelle, so viele `PaywallSampling` vorsieht – alle, sobald einer gesperrt ist.
+    private func paywallAnswers(for articles: [Article], sourceID: Int64, now: Date, limit: Int = .max) async throws -> [URL: Bool?] {
+        let history = try await database.paywallHistory(sourceID: sourceID, since: now.addingTimeInterval(-Self.paywallMemory))
+        let count = min(limit, PaywallSampling.checks(checked: history.checked, locked: history.locked, pending: articles.count))
+        var answers = await paywallAnswers(for: articles.prefix(count).compactMap(\.url))
+        if count < limit, answers.values.contains(false) {
+            answers.merge(await paywallAnswers(for: articles.dropFirst(count).prefix(limit - count).compactMap(\.url))) { $1 }
+        }
+        return answers
+    }
+
+    /// - Returns: Die Auskunft je URL (`nil` = die Seite sagt nichts). Scheitert das Netz, fehlt die URL.
+    private func paywallAnswers(for urls: [URL]) async -> [URL: Bool?] {
+        var answers: [URL: Bool?] = [:]
+        await withTaskGroup(of: (URL, Bool?)?.self) { group in
+            var queue = urls[...]
+            func startNext() {
+                guard let url = queue.popFirst() else { return }
+                group.addTask {
+                    do {
+                        return (url, try await paywallChecker.isAccessibleForFree(url))
+                    } catch {
+                        return nil
+                    }
+                }
+            }
+            for _ in 0..<4 { startNext() }
+            while let finished = await group.next() {
+                if let (url, isFree) = finished { answers[url] = .some(isFree) }
+                startNext()
+            }
+        }
+        return answers
+    }
 
     // MARK: - Speichern
 
@@ -105,7 +222,7 @@ nonisolated struct RefreshPipeline: Sendable {
             }
             let base = source.velocityOverride ?? velocity
 
-            articles += items.map { item in
+            let new = items.map { item in
                 let published = min(item.publishedAt ?? now, now)
                 return Article(
                     sourceID: sourceID,
@@ -125,6 +242,7 @@ nonisolated struct RefreshPipeline: Sendable {
                     isNonArticle: item.flags.isNonArticle
                 )
             }
+            articles += try await checkingPaywalls(of: new, source: source, now: now)
         }
         try await database.insertNewArticles(articles)
         // Hat sich die Einschätzung geändert, altern auch die bereits gespeicherten Artikel nach der neuen Stufe.

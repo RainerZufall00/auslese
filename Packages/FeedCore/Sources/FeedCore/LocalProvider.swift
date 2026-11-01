@@ -7,7 +7,7 @@ public struct LocalProvider: FeedProvider {
     private let fetcher: FeedFetcher
     private let maxConcurrentFetches: Int
 
-    public init(database: AppDatabase, http: any HTTPClient = URLSessionHTTPClient(), maxConcurrentFetches: Int = 6) {
+    public init(database: AppDatabase, http: any HTTPClient = URLSessionHTTPClient(), maxConcurrentFetches: Int = 12) {
         self.database = database
         self.fetcher = FeedFetcher(http: http)
         self.maxConcurrentFetches = maxConcurrentFetches

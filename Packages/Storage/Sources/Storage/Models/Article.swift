@@ -28,6 +28,8 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
     public var isSponsored: Bool
     /// Nur mit Abo lesbar (aus dem Feed oder von der Artikelseite erkannt).
     public var isPaywalled: Bool
+    /// Wann die Artikelseite nach einer Bezahlschranke gefragt wurde und geantwortet hat.
+    public var paywallCheckedAt: Date?
     /// Volltext aus dem Lesemodus, falls der Feed nur einen Anriss liefert.
     public var fullContent: String?
     /// Wann der Lesemodus es versucht hat – auch bei Misserfolg, damit es nicht ständig neu versucht wird.
@@ -59,6 +61,7 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
         clusterID: Int64? = nil,
         isSponsored: Bool = false,
         isPaywalled: Bool = false,
+        paywallCheckedAt: Date? = nil,
         fullContent: String? = nil,
         fullTextFetchedAt: Date? = nil,
         isNonArticle: Bool = false,
@@ -84,6 +87,7 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
         self.clusterID = clusterID
         self.isSponsored = isSponsored
         self.isPaywalled = isPaywalled
+        self.paywallCheckedAt = paywallCheckedAt
         self.fullContent = fullContent
         self.fullTextFetchedAt = fullTextFetchedAt
         self.isNonArticle = isNonArticle
@@ -126,6 +130,8 @@ extension Article: FetchableRecord, MutablePersistableRecord {
         public static let embedding = Column(CodingKeys.embedding)
         public static let clusterID = Column(CodingKeys.clusterID)
         public static let isSponsored = Column(CodingKeys.isSponsored)
+        public static let isPaywalled = Column(CodingKeys.isPaywalled)
+        public static let paywallCheckedAt = Column(CodingKeys.paywallCheckedAt)
         public static let fullTextFetchedAt = Column(CodingKeys.fullTextFetchedAt)
         public static let isNonArticle = Column(CodingKeys.isNonArticle)
         public static let title = Column(CodingKeys.title)

@@ -37,6 +37,42 @@ struct ContentFlagsStorageTests {
         #expect(try await db.articlesNeedingFullText(among: [short.id!], maxWordCount: 150).isEmpty)
     }
 
+    @Test func knownArticlesAreNotCheckedAgain() async throws {
+        let stored = try await insert("alt")
+        let fresh = Article(sourceID: stored.sourceID, guid: "neu", title: "Neu", publishedAt: now, expiresAt: now)
+        var sameURL = fresh
+        sameURL.guid = "andere-guid"
+        sameURL.url = stored.url
+        #expect(try await db.unknownArticles([fresh, sameURL, stored]).map(\.guid) == ["neu"])
+    }
+
+    @Test func paywallHistoryCountsOnlyCheckedArticles() async throws {
+        let locked = try await insert("gesperrt")
+        let free = try await insert("frei")
+        _ = try await insert("ungeprüft")
+        try await db.savePaywallChecks([locked.id!: false, free.id!: nil], at: now)
+        let history = try await db.paywallHistory(sourceID: locked.sourceID, since: now.addingTimeInterval(-60))
+        #expect(history.checked == 2)
+        #expect(history.locked == 1)
+        #expect(try await db.article(id: locked.id!)?.article.isPaywalled == true)
+        #expect(try await db.article(id: free.id!)?.article.isPaywalled == false)
+    }
+
+    @Test func recheckCoversUncheckedCurrentTeasersWithoutSubscriptions() async throws {
+        let checked = try await insert("geprüft")
+        let open = try await insert("offen")
+        _ = try await insert("lang", wordCount: 800)
+        try await db.savePaywallChecks([checked.id!: true], at: now)
+        var abo = try await db.insertSource(Source(feedURL: URL(string: "https://abo.example/feed")!, title: "Abo", createdAt: now))
+        abo.hasSubscription = true
+        try await db.updateSource(abo)
+        _ = try await db.insertNewArticles([Article(
+            sourceID: abo.id!, guid: "abo", url: URL(string: "https://abo.example/1"), title: "Abo",
+            wordCount: 20, publishedAt: now, fetchedAt: now, expiresAt: now.addingTimeInterval(3600)
+        )])
+        #expect(try await db.articlesNeedingPaywallCheck(maxWordCount: 150, now: now).map(\.guid) == [open.guid])
+    }
+
     @Test func failedAttemptsAreNotRetried() async throws {
         let article = try await insert("fehler")
         try await db.saveFullText(articleID: article.id!, content: nil, isAccessibleForFree: nil, at: now)

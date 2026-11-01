@@ -31,6 +31,8 @@ final class AppModel {
     var pendingArticleID: Int64?
 
     private(set) var isRefreshing = false
+    /// Die Feeds werden gerade geholt („Wird aktualisiert …“). Einbetten und Vorladen laufen danach still weiter.
+    private(set) var isFetching = false
     @ObservationIgnored private var refreshTask: Task<Void, Never>?
     @ObservationIgnored private var needsAnotherRefresh = false
     /// Darf der laufende Abruf ein geändertes Briefing zurückhalten? Eigene Aktionen heben das auf.
@@ -142,7 +144,8 @@ final class AppModel {
             database: database,
             provider: provider,
             embedder: ContextualEmbedder(),
-            prefetchExtractor: ArticleExtractor(http: URLSessionHTTPClient(session: URLSessionHTTPClient.makeSession(respectsLowDataMode: true)))
+            prefetchExtractor: ArticleExtractor(http: URLSessionHTTPClient(session: URLSessionHTTPClient.makeSession(respectsLowDataMode: true))),
+            paywallChecker: extractor
         )
         self.hasCompletedOnboarding = defaults.bool(forKey: Keys.onboarding)
         self.selectedInterests = defaults.stringArray(forKey: Keys.interests) ?? []
@@ -233,10 +236,12 @@ final class AppModel {
         isRefreshing = true
         defer {
             isRefreshing = false
+            isFetching = false
             refreshTask = nil
         }
         repeat {
             needsAnotherRefresh = false
+            isFetching = true
             do {
                 await assignCategories()
                 try? await pipeline.updateInterestSeeds(chosenInterests)
@@ -246,7 +251,8 @@ final class AppModel {
                     holdChanges: { @MainActor [weak self] in
                         guard let self else { return false }
                         return holdsChanges && isInReadingSession
-                    }
+                    },
+                    feedsDone: { @MainActor [weak self] in self?.isFetching = false }
                 )
                 lastRefreshAt = .now
                 defaults.set(lastRefreshAt, forKey: Keys.lastRefresh)

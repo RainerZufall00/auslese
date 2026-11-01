@@ -111,3 +111,25 @@ struct PaywallDetectorTests {
         #expect(PaywallDetector.isAccessibleForFree(html: #"<meta property="article:content_tier" content="locked">"#) == false)
     }
 }
+
+struct PaywallSamplingTests {
+    @Test func sourcesWithPaywallsAreCheckedCompletely() {
+        #expect(PaywallSampling.checks(checked: 40, locked: 1, pending: 30) == 30)
+    }
+
+    @Test func otherSourcesAreSampledUntilTheyCountAsFree() {
+        #expect(PaywallSampling.checks(checked: 0, locked: 0, pending: 30) == 3)
+        #expect(PaywallSampling.checks(checked: 0, locked: 0, pending: 1) == 1)
+        #expect(PaywallSampling.checks(checked: 10, locked: 0, pending: 30) == 2)
+        #expect(PaywallSampling.checks(checked: 12, locked: 0, pending: 30) == 0)
+    }
+}
+
+struct PaywallMarkerTests {
+    @Test func theCheckStopsOnlyOnceTheValueHasArrived() {
+        let head = Data(#"<script>{"isAccessibleForFree":false,"#.utf8)
+        #expect(!PaywallDetector.hasMarker(Data("<html><head>".utf8)))
+        #expect(!PaywallDetector.hasMarker(head))
+        #expect(PaywallDetector.hasMarker(head + Data(repeating: 32, count: 512)))
+    }
+}

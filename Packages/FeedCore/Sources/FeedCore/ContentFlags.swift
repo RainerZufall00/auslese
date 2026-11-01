@@ -112,9 +112,31 @@ public struct ContentFlags: Sendable, Hashable {
     static let paywallPathFragments = ["/plus/", "/zplus/", "/premium/"]
 }
 
+/// Wie viele neue Artikel einer Quelle auf der Artikelseite geprüft werden. Quellen mit Bezahlartikeln komplett,
+/// alle anderen stichprobenartig – bis feststeht, dass dort nichts zu finden ist.
+public enum PaywallSampling {
+    static let perRefresh = 3
+    static let freeAfter = 12
+
+    /// - Parameters:
+    ///   - checked: Bisher geprüfte Artikel der Quelle.
+    ///   - locked: Davon Bezahlartikel.
+    public static func checks(checked: Int, locked: Int, pending: Int) -> Int {
+        locked > 0 ? pending : min(pending, perRefresh, max(freeAfter - checked, 0))
+    }
+}
+
 /// Erkennt Bezahlschranken auf der Artikelseite über strukturierte Daten.
 /// SPIEGEL, ZEIT, SZ, heise, Tagesspiegel u. a. setzen `isAccessibleForFree` (schema.org) auf jeder Artikelseite.
 public enum PaywallDetector {
+    private static let marker = Data("isAccessibleForFree".utf8)
+
+    /// Steht die Angabe samt Wert schon im geladenen Anfang der Seite?
+    static func hasMarker(_ data: Data) -> Bool {
+        guard let range = data.range(of: marker) else { return false }
+        return data.endIndex - range.upperBound >= 512
+    }
+
     /// `false` = Bezahlartikel, `true` = frei, `nil` = die Seite sagt nichts.
     public static func isAccessibleForFree(html: String) -> Bool? {
         var sawTrue = false

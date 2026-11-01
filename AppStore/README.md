@@ -14,6 +14,8 @@ AppStore/
       iPhone-6.9/         7 Bilder, 1320 × 2868
       iPhone-6.3/         7 Bilder, 1206 × 2622 – für das Feld „6,1″/6,3″“ in App Store Connect
       iPad-13/            6 Bilder, 2064 × 2752 – Hochformat, Briefing als Magazin
+      iPhone-Duo-aussen/  7 Bilder, 1398 × 2034 – zugeklappt
+      iPhone-Duo-innen/   6 Bilder, 2007 × 2853 – aufgeklappt, Briefing als Magazin
       Promo/              Querformat 1920 × 1080 für Website, Social Media, Presse
       Creative/           „Creative Assets“ (seit Oktober 2026 in App Store Connect, Bereich „Asset-Bibliothek“):
                           header-3840x1646.png – Kopfzeile der Produktseite (21:9)
@@ -21,6 +23,7 @@ AppStore/
     raw/de, raw/en        Rohaufnahmen (nicht im Repo)
   Tools/
     capture-screenshots.sh     Rohaufnahmen im Simulator mit Demo-Daten
+    capture-duo-screenshots.sh dasselbe fürs iPhone Duo, je Display ein Lauf (Falten von Hand im Device Hub)
     compose-screenshots.swift  Überschrift, Rahmen, Hintergrund
     make-website.py            baut Website/site aus Datenschutz.md, Privacy.md und contact.json
     publish-website.sh         veröffentlicht Website/site auf GitHub Pages
@@ -50,7 +53,7 @@ Jede Ansicht wird auf Deutsch und Englisch aufgenommen (`-AppleLanguages`). Die 
 - [ ] **Review-Kontakt**: Name, E-Mail, Telefon in `review_information/`.
 - [ ] **Name prüfen**: Ist „Auslese – Dein RSS-Briefing“ im App Store frei? Beim Anlegen der App sagt App Store Connect Bescheid.
 - [ ] **CloudKit nach Production deployen**: Die Record-Typen `Backup` und `ArticleState` in der CloudKit Console von Development nach Production übernehmen. Sonst schlagen Backup und Abgleich in der App-Store-Version fehl.
-- [ ] **Version**: `MARKETING_VERSION` steht jetzt auf 1.0, Build 12. Für den Upload einen neuen Build hochzählen, archivieren und hochladen.
+- [ ] **Version**: `MARKETING_VERSION` steht jetzt auf 1.1, Build 21. Für den Upload einen neuen Build hochzählen, archivieren und hochladen.
 
 ### App Store Connect – Angaben
 

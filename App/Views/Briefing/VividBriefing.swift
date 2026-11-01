@@ -57,6 +57,8 @@ struct TopStoryCarousel: View {
     let open: (Int64) -> Void
     let appeared: (BriefingItem) -> Void
 
+    private static let shadowRoom: CGFloat = 24
+
     var body: some View {
         ScrollView(.horizontal) {
             LazyHStack(spacing: 12) {
@@ -70,11 +72,14 @@ struct TopStoryCarousel: View {
                 }
             }
             .scrollTargetLayout()
+            .padding(.vertical, Self.shadowRoom)
         }
         .contentMargins(.horizontal, 16, for: .scrollContent)
         .scrollTargetBehavior(.viewAligned)
         .scrollIndicators(.hidden)
-        .scrollClipDisabled()
+        // Bewusst beschnitten: Auf dem iPhone Duo liegen Statusleiste und Tabs rechts neben dem sicheren Bereich,
+        // die Karten dürfen dort nicht darunter hindurchlaufen. Oben und unten bleibt Platz für den Schatten.
+        .padding(.vertical, -Self.shadowRoom)
     }
 }
 

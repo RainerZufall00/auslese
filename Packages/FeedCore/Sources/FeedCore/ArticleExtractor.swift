@@ -28,6 +28,8 @@ public struct ArticleExtractor: Sendable {
     static let minimumWordCount = 40
     /// Metered-Paywalls (z. B. The Verge) liefern trotzdem den vollen Text; darunter ist es nur der Anriss.
     static let minimumPaywalledWordCount = 250
+    /// Die Paywall-Angabe steht im Seitenkopf: SPIEGEL nach 4 KB, WELT und NZZ nach 30 KB, FAZ nach 160 KB.
+    static let paywallCheckLimit = 200_000
 
     private let http: any HTTPClient
 
@@ -38,11 +40,7 @@ public struct ArticleExtractor: Sendable {
     /// - Parameter feedText: Titel und Anriss aus dem Feed. Der extrahierte Text muss dazu passen –
     ///   sonst war es die falsche Seite (Übersicht, Einwilligung, Fehlerseite) und der Feed-Text bleibt.
     public func extract(from url: URL, feedText: String? = nil) async throws -> ExtractedArticle {
-        var request = URLRequest(url: url)
-        request.setValue("text/html,application/xhtml+xml;q=0.9,*/*;q=0.5", forHTTPHeaderField: "Accept")
-        // Manche Verlage (z. B. ZEIT) sperren unbekannte Clients aus; die App bleibt über den Zusatz erkennbar.
-        request.setValue(Self.userAgent, forHTTPHeaderField: "User-Agent")
-        let response = try await http.send(request)
+        let response = try await http.send(pageRequest(for: url))
         guard (200..<300).contains(response.statusCode) else {
             throw ArticleExtractionError.httpStatus(response.statusCode)
         }
@@ -51,6 +49,23 @@ public struct ArticleExtractor: Sendable {
         }
         let html = Self.decode(response.data, contentType: response.header("Content-Type"))
         return try Self.extract(html: html, url: response.url, feedText: feedText)
+    }
+
+    /// Fragt nur nach der Bezahlschranke, ohne die ganze Seite zu laden und zu lesen.
+    /// - Returns: `false` = Bezahlartikel, `true` = frei, `nil` = die Seite sagt nichts oder lässt uns nicht hinein.
+    /// - Throws: Nur, wenn das Netz scheitert – dann lohnt ein zweiter Versuch.
+    public func isAccessibleForFree(_ url: URL) async throws -> Bool? {
+        let response = try await http.sendPrefix(pageRequest(for: url), limit: Self.paywallCheckLimit, isEnough: PaywallDetector.hasMarker)
+        guard (200..<300).contains(response.statusCode), !Self.isConsentPage(response.url, requested: url) else { return nil }
+        return PaywallDetector.isAccessibleForFree(html: Self.decode(response.data, contentType: response.header("Content-Type")))
+    }
+
+    private func pageRequest(for url: URL) -> URLRequest {
+        var request = URLRequest(url: url)
+        request.setValue("text/html,application/xhtml+xml;q=0.9,*/*;q=0.5", forHTTPHeaderField: "Accept")
+        // Manche Verlage (z. B. ZEIT) sperren unbekannte Clients aus; die App bleibt über den Zusatz erkennbar.
+        request.setValue(Self.userAgent, forHTTPHeaderField: "User-Agent")
+        return request
     }
 
     static let userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1 Auslese/1.0"

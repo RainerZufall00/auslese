@@ -207,6 +207,17 @@ extension AppDatabase {
             }
         }
 
+        migrator.registerMigration("v8") { db in
+            try db.alter(table: "article") { t in
+                t.add(column: "paywallCheckedAt", .datetime)
+            }
+            // Vom Lesemodus erkannte Bezahlartikel zählen mit – sonst gälte SPIEGEL nach dem Update als unbekannt.
+            try db.execute(sql: "UPDATE article SET paywallCheckedAt = fullTextFetchedAt WHERE isPaywalled = 1 AND fullTextFetchedAt IS NOT NULL")
+            // `sourceStats` zählt je Quelle – ohne diesen Index wächst jedes Briefing mit den Impressionen.
+            try db.create(index: "interaction_on_sourceId_type_timestamp", on: "interaction", columns: ["sourceId", "type", "timestamp"])
+            try db.drop(index: "interaction_on_sourceId")
+        }
+
         return migrator
     }
 }

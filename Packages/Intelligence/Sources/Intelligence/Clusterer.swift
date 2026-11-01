@@ -55,6 +55,8 @@ public enum Clusterer {
     public static func isSameStory(_ a: Item, _ b: Item, configuration: Configuration = Configuration()) -> Bool {
         guard abs(a.publishedAt.timeIntervalSince(b.publishedAt)) <= configuration.timeWindow else { return false }
         let similarity = VectorMath.dot(a.vector, b.vector)
+        // Die Schnittmenge ist viel teurer als das Skalarprodukt und bei den meisten Paaren unnötig.
+        guard configuration.tiers.contains(where: { similarity >= $0.similarity }) else { return false }
         let shared = a.stems.intersection(b.stems).count
         return configuration.tiers.contains { similarity >= $0.similarity && shared >= $0.sharedStems }
     }
