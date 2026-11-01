@@ -1,1 +1,1 @@
-Bezahlartikel werden jetzt zuverlässig ausgeblendet, auch bei Quellen wie SPIEGEL, die sie im Feed nicht kennzeichnen. Neue Artikel erscheinen schneller. Außerdem passt sich Auslese an das iPhone Duo an.
+Bezahlartikel werden jetzt zuverlässig ausgeblendet, auch bei Quellen wie SPIEGEL, die sie im Feed nicht kennzeichnen. „Das Wichtigste“ zeigt besser, was heute wirklich zählt. Neue Artikel erscheinen schneller. Außerdem passt sich Auslese an das iPhone Duo an.

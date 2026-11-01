@@ -84,13 +84,6 @@ struct Shot {
     let headline: String
     let subline: String
     let theme: Theme
-
-    /// Dasselbe Motiv mit der Rohaufnahme eines anderen Geräts.
-    func captured(on prefix: String) -> Shot {
-        let name = raw.drop { $0 != "-" }
-        return Shot(raw: prefix + name, output: output, headline: headline,
-                    subline: subline.replacingOccurrences(of: "iPad", with: "iPhone"), theme: theme)
-    }
 }
 
 struct Poster: View {
@@ -345,6 +338,9 @@ struct Language {
     let locale: String
     let iPhone: [Shot]
     let iPad: [Shot]
+    /// Fürs iPhone Duo: außen und innen je fünf, kein Motiv doppelt.
+    let duoOuter: [Shot]
+    let duoInner: [Shot]
     let claim: String
     let facts: String
     /// Kopfzeile: zwei kurze Zeilen. Suchergebnisse: Stichwort, Titel, Unterzeile.
@@ -384,6 +380,30 @@ let german = Language(
         Shot(raw: "ipad-interests", output: "06-einrichten", headline: "In einer Minute eingerichtet.",
              subline: "Kein Konto, kein Tracking: Themen wählen, Quellen übernehmen, fertig.", theme: .dark),
     ],
+    duoOuter: [
+        Shot(raw: "duo-outer-briefing-calm", output: "01-das-wichtigste", headline: "Das Wichtigste\nzuerst.",
+             subline: "Worüber mehrere Quellen berichten,\nsteht ganz oben.", theme: .light),
+        Shot(raw: "duo-outer-reader", output: "02-kurz-gesagt", headline: "Kurz gesagt.",
+             subline: "Zusammenfassungen, erstellt direkt\nauf deinem iPhone. Ohne Cloud.", theme: .dark),
+        Shot(raw: "duo-outer-saved", output: "03-gemerkt", headline: "Für später gemerkt.",
+             subline: "Was dich interessiert, bleibt –\nauf Wunsch auf all deinen Geräten.", theme: .light),
+        Shot(raw: "duo-outer-interests", output: "04-einrichten", headline: "In einer Minute\neingerichtet.",
+             subline: "Themen wählen, passende Quellen übernehmen\noder eigene Feeds hinzufügen.", theme: .dark),
+        Shot(raw: "duo-outer-welcome", output: "05-privat", headline: "Kein Konto.\nKein Tracking.",
+             subline: "Alles läuft auf deinem Gerät.\nOhne Werbung.", theme: .light),
+    ],
+    duoInner: [
+        Shot(raw: "duo-inner-briefing-vivid", output: "01-briefing", headline: "Dein Briefing.\nNicht deine Inbox.",
+             subline: "Eine begrenzte Auswahl aus deinen Quellen – jeden Tag neu.", theme: .light),
+        Shot(raw: "duo-inner-foryou", output: "02-fuer-dich", headline: "Für dich ausgewählt.",
+             subline: "Und bei jedem Artikel siehst du, warum er dabei ist.", theme: .dark),
+        Shot(raw: "duo-inner-reader", output: "03-lesen", headline: "Lesen mit Platz.",
+             subline: "Aufgeklappt füllt der Artikel das ganze Display.", theme: .light),
+        Shot(raw: "duo-inner-briefing-calm-dark", output: "04-gestaltung", headline: "Ruhig oder lebendig.",
+             subline: "Zwei Gestaltungen zur Wahl – hell wie dunkel.", theme: .dark),
+        Shot(raw: "duo-inner-topics", output: "05-themen", headline: "Stöbern nach Themen.",
+             subline: "Tech, Kochen, Weltraum, Lokales – alles an einem ruhigen Ort.", theme: .light),
+    ],
     claim: "Dein Briefing.\nNicht deine Inbox.",
     facts: "RSS-Reader für iPhone und iPad\nKein Konto · kein Tracking · alles auf dem Gerät",
     header: ("Dein Briefing.", "Nicht deine Inbox."),
@@ -421,6 +441,30 @@ let english = Language(
              subline: "Tech, cooking, space, local news – all in one calm place.", theme: .light),
         Shot(raw: "ipad-interests", output: "06-setup", headline: "Set up in a minute.",
              subline: "No account, no tracking: pick topics, add sources, done.", theme: .dark),
+    ],
+    duoOuter: [
+        Shot(raw: "duo-outer-briefing-calm", output: "01-top-stories", headline: "Top stories first.",
+             subline: "What several sources are covering\nrises to the top.", theme: .light),
+        Shot(raw: "duo-outer-reader", output: "02-in-short", headline: "In short.",
+             subline: "Summaries created right\non your iPhone. No cloud.", theme: .dark),
+        Shot(raw: "duo-outer-saved", output: "03-saved", headline: "Saved for later.",
+             subline: "What matters to you stays –\non all your devices if you like.", theme: .light),
+        Shot(raw: "duo-outer-interests", output: "04-setup", headline: "Set up\nin a minute.",
+             subline: "Pick topics, add matching sources\nor bring your own feeds.", theme: .dark),
+        Shot(raw: "duo-outer-welcome", output: "05-private", headline: "No account.\nNo tracking.",
+             subline: "Everything runs on your device.\nNo ads.", theme: .light),
+    ],
+    duoInner: [
+        Shot(raw: "duo-inner-briefing-vivid", output: "01-briefing", headline: "Your briefing.\nNot your inbox.",
+             subline: "A limited selection from your sources – fresh every day.", theme: .light),
+        Shot(raw: "duo-inner-foryou", output: "02-for-you", headline: "Picked for you.",
+             subline: "And every article shows you why it made the cut.", theme: .dark),
+        Shot(raw: "duo-inner-reader", output: "03-reading", headline: "Room to read.",
+             subline: "Unfolded, the article fills the entire display.", theme: .light),
+        Shot(raw: "duo-inner-briefing-calm-dark", output: "04-design", headline: "Calm or vivid.",
+             subline: "Two designs to choose from – in light and dark.", theme: .dark),
+        Shot(raw: "duo-inner-topics", output: "05-topics", headline: "Browse by topic.",
+             subline: "Tech, cooking, space, local news – all in one calm place.", theme: .light),
     ],
     claim: "Your briefing.\nNot your inbox.",
     facts: "RSS reader for iPhone and iPad\nNo account · no tracking · all on your device",
@@ -487,8 +531,7 @@ MainActor.assumeIsolated {
             }
         }
 
-        let duo = [(Device.duoOuter, language.iPhone.map { $0.captured(on: "duo-outer") }),
-                   (.duoInner, language.iPad.map { $0.captured(on: "duo-inner") })]
+        let duo = [(Device.duoOuter, language.duoOuter), (.duoInner, language.duoInner)]
         let phoneAndPad = [(Device.iPhone, language.iPhone), (.iPhoneCompact, language.iPhone), (.iPad, language.iPad)]
         for (device, shots) in onlyDuo ? duo : phoneAndPad + duo {
             let folder = base.appending(path: device.folder)

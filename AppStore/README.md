@@ -14,8 +14,8 @@ AppStore/
       iPhone-6.9/         7 Bilder, 1320 × 2868
       iPhone-6.3/         7 Bilder, 1206 × 2622 – für das Feld „6,1″/6,3″“ in App Store Connect
       iPad-13/            6 Bilder, 2064 × 2752 – Hochformat, Briefing als Magazin
-      iPhone-Duo-aussen/  7 Bilder, 1398 × 2034 – zugeklappt
-      iPhone-Duo-innen/   6 Bilder, 2007 × 2853 – aufgeklappt, Briefing als Magazin
+      iPhone-Duo-aussen/  5 Bilder, 1398 × 2034 – zugeklappt, andere Motive als innen
+      iPhone-Duo-innen/   5 Bilder, 2007 × 2853 – aufgeklappt, Briefing als Magazin
       Promo/              Querformat 1920 × 1080 für Website, Social Media, Presse
       Creative/           „Creative Assets“ (seit Oktober 2026 in App Store Connect, Bereich „Asset-Bibliothek“):
                           header-3840x1646.png – Kopfzeile der Produktseite (21:9)

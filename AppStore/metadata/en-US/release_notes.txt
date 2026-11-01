@@ -1,1 +1,1 @@
-Paywalled articles are now hidden reliably, even from sources that don’t mark them in their feed. New articles appear faster. Auslese now also adapts to iPhone Duo.
+Paywalled articles are now hidden reliably, even from sources that don’t mark them in their feed. “Top Stories” now does a better job of showing what really matters today. New articles appear faster. Auslese now also adapts to iPhone Duo.
