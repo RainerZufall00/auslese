@@ -15,6 +15,8 @@ public struct BriefingCandidate: Sendable, Hashable {
     public var clusterSourceCount: Int
     /// Hinter einer Bezahlschranke, für die der Nutzer kein Abo hat.
     public var isPaywalled: Bool
+    /// Verlag hinter der Quelle (siehe `Source.publisher`): Zwei Feeds desselben Hauses sind keine zwei Stimmen.
+    public var publisher: String
 
     public init(
         articleID: Int64,
@@ -26,7 +28,8 @@ public struct BriefingCandidate: Sendable, Hashable {
         vector: [Float]? = nil,
         clusterID: Int64? = nil,
         clusterSourceCount: Int = 1,
-        isPaywalled: Bool = false
+        isPaywalled: Bool = false,
+        publisher: String = ""
     ) {
         self.articleID = articleID
         self.sourceID = sourceID
@@ -38,6 +41,7 @@ public struct BriefingCandidate: Sendable, Hashable {
         self.clusterID = clusterID
         self.clusterSourceCount = clusterSourceCount
         self.isPaywalled = isPaywalled
+        self.publisher = publisher.isEmpty ? "quelle:\(sourceID)" : publisher
     }
 }
 
@@ -194,6 +198,10 @@ public enum BriefingSelector {
 
     /// Unter dieser Ähnlichkeit gilt eine Interessen-Kachel nicht als passende Begründung.
     static let seedMatchThreshold: Float = 0.2
+    /// Nach dieser Zeit ohne neuen Bericht zählt eine Geschichte für „Das Wichtigste“ nur noch halb.
+    static let importanceHalfLife: TimeInterval = 12 * 3600
+    /// Gewicht eines Verlags ohne Überblicksquelle: Sechs Apple-Blogs machen keine Weltnachricht.
+    static let specialistWeight = 0.25
     /// Bis hierhin füllen Einzelmeldungen „Das Wichtigste“ auf – an ruhigen Tagen und solange es noch keine Cluster gibt.
     static let minimumTopStories = 3
 
@@ -208,33 +216,35 @@ public enum BriefingSelector {
         var usedClusters: Set<Int64> = []
 
         // „Das Wichtigste“: Geschichten mit mindestens einem Artikel aus einer Überblicksquelle,
-        // sortiert nach Wichtigkeit (Quellen im Cluster), dann Frische – bewusst nicht nach Interesse.
+        // sortiert nach Wichtigkeit (siehe `importance`) – bewusst nicht nach Interesse.
         // Worüber mehrere Quellen berichten, kommt bis zum Limit hinein; Einzelmeldungen nur, bis es
         // `minimumTopStories` sind. Sonst stünde oben, was zufällig zuletzt erschien.
+        // Ausgeblendete Bezahlartikel zeigen wir nicht, berichtet haben ihre Verlage trotzdem.
+        let reports = Dictionary(grouping: candidates.filter { $0.expiresAt > now }, by: storyKey)
         let overviewStories = Dictionary(grouping: alive.filter { $0.role == .overview }, by: storyKey)
-            .values
-            .compactMap { members in members.max { $0.publishedAt < $1.publishedAt } }
-            .sorted { ($0.clusterSourceCount, $0.publishedAt, $0.articleID) > ($1.clusterSourceCount, $1.publishedAt, $1.articleID) }
-        let overviewSourceCount = Set(overviewStories.map(\.sourceID)).count
-        // Keine Quelle belegt alle Plätze.
-        func perSource(_ slots: Int) -> Int {
-            overviewSourceCount == 0 ? 0 : Int((Double(slots) / Double(overviewSourceCount)).rounded(.up))
+            .map { key, members in importance(of: reports[key] ?? members, overview: members, now: now) }
+            .sorted { ($0.score, $0.latest, $0.overview[0].articleID) > ($1.score, $1.latest, $1.overview[0].articleID) }
+        let overviewPublisherCount = Set(overviewStories.flatMap { $0.overview.map(\.publisher) }).count
+        // Kein Verlag belegt alle Plätze.
+        func perPublisher(_ slots: Int) -> Int {
+            overviewPublisherCount == 0 ? 0 : Int((Double(slots) / Double(overviewPublisherCount)).rounded(.up))
         }
         let minimumTopStories = min(Self.minimumTopStories, configuration.topStoriesLimit)
 
         var topStories: [BriefingPick] = []
-        var topCountBySource: [Int64: Int] = [:]
+        var topCountByPublisher: [String: Int] = [:]
         for story in overviewStories where topStories.count < configuration.topStoriesLimit {
-            let isShared = story.clusterSourceCount > 1
-            if !isShared, topStories.count >= minimumTopStories { break }
+            let isShared = story.publishers > 1
+            if !isShared, topStories.count >= minimumTopStories { continue }
             let slots = isShared ? configuration.topStoriesLimit : minimumTopStories
-            guard topCountBySource[story.sourceID, default: 0] < perSource(slots) else { continue }
-            topCountBySource[story.sourceID, default: 0] += 1
-            if let clusterID = story.clusterID { usedClusters.insert(clusterID) }
+            // Hat ein Verlag schon seinen Platz, zeigt ein anderer die Geschichte – sie fällt deshalb nicht weg.
+            guard let lead = story.overview.first(where: { topCountByPublisher[$0.publisher, default: 0] < perPublisher(slots) }) else { continue }
+            topCountByPublisher[lead.publisher, default: 0] += 1
+            if let clusterID = lead.clusterID { usedClusters.insert(clusterID) }
             topStories.append(BriefingPick(
-                articleID: story.articleID,
-                reason: story.clusterSourceCount > 1 ? .sourcesReporting(story.clusterSourceCount) : .overview,
-                clusterSize: story.clusterSourceCount
+                articleID: lead.articleID,
+                reason: isShared ? .sourcesReporting(story.publishers) : .overview,
+                clusterSize: story.publishers
             ))
         }
 
@@ -277,6 +287,33 @@ public enum BriefingSelector {
             .map { BriefingPick(articleID: $0.articleID, clusterSize: $0.clusterSourceCount) }
 
         return BriefingSelection(topStories: topStories, forYou: forYou, more: more)
+    }
+
+    private struct TopStory {
+        /// Die zeigbaren Berichte aus Überblicksquellen, neueste zuerst.
+        var overview: [BriefingCandidate]
+        var latest: Date
+        /// So viele verschiedene Verlage berichten gerade.
+        var publishers: Int
+        var score: Double
+    }
+
+    /// Unabhängige Redaktionen, die gerade berichten: Abgelaufenes zählt nicht, zwei Feeds eines Verlags zählen einmal,
+    /// Fachquellen nur wenig. Mit dem letzten Bericht verliert die Geschichte an Gewicht.
+    private static func importance(of reports: [BriefingCandidate], overview: [BriefingCandidate], now: Date) -> TopStory {
+        var isOverview: [String: Bool] = [:]
+        for report in reports {
+            isOverview[report.publisher, default: false] = isOverview[report.publisher, default: false] || report.role == .overview
+        }
+        let weight = isOverview.values.reduce(0) { $0 + ($1 ? 1 : specialistWeight) }
+        let latest = reports.map(\.publishedAt).max() ?? now
+        let age = max(now.timeIntervalSince(latest), 0)
+        return TopStory(
+            overview: overview.sorted { $0.publishedAt > $1.publishedAt },
+            latest: latest,
+            publishers: isOverview.count,
+            score: weight * pow(0.5, age / importanceHalfLife)
+        )
     }
 
     private enum StoryKey: Hashable {

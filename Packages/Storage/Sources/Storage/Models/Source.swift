@@ -75,6 +75,17 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
     /// Bezahlartikel dieser Quelle werden nie ausgeblendet – mit Abo oder weil der Nutzer sie sehen will.
     public var allowsPaywalled: Bool { hasSubscription || showsPaywalled }
 
+    /// Der Verlag hinter der Quelle, erkannt an der Domain: „tagesschau“ und „tagesschau Wirtschaft“ sind eine Stimme.
+    public var publisher: String {
+        let host = (siteURL ?? feedURL).host()?.lowercased() ?? feedURL.absoluteString
+        let labels = host.split(separator: ".")
+        let suffix = labels.suffix(2).joined(separator: ".")
+        let keep = Self.twoPartSuffixes.contains(suffix) ? 3 : 2
+        return labels.suffix(keep).joined(separator: ".")
+    }
+
+    private static let twoPartSuffixes: Set = ["co.uk", "org.uk", "ac.uk", "com.au", "net.au", "org.au", "co.nz", "co.at", "or.at"]
+
     /// Die tatsächlich verwendete Velocity.
     public var effectiveVelocity: Velocity { velocityOverride ?? velocity }
 }

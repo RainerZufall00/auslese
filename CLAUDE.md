@@ -90,7 +90,7 @@ Zusätzlich: `BGAppRefreshTask` für gelegentliches Fetching und `BGProcessingTa
 
 ### Struktur des Briefings
 
-- **„Das Wichtigste“** (3–5 Storys): aus Quellen mit Rolle `overview`, sortiert nach Wichtigkeit (Anzahl Quellen im Cluster), **nicht** nach persönlichem Interesse. Geschichten, über die mehrere Quellen berichten, füllen bis zu 5 Plätze; Einzelmeldungen nur, bis 3 dastehen (`BriefingSelector.minimumTopStories`) – an ruhigen Tagen und solange es noch keine Cluster gibt.
+- **„Das Wichtigste“** (3–5 Storys): aus Quellen mit Rolle `overview`, sortiert nach Wichtigkeit, **nicht** nach persönlichem Interesse. Wichtigkeit = verschiedene Verlage (`Source.publisher`, zwei Feeds eines Hauses zählen einmal) mit noch aktuellen Berichten, Überblicksverlage 1, Fachquellen 0,25, halbiert sich alle 12 h ohne neuen Bericht (`BriefingSelector.importance`). Geschichten, über die mehrere Verlage berichten, füllen bis zu 5 Plätze; Einzelmeldungen nur, bis 3 dastehen (`BriefingSelector.minimumTopStories`) – an ruhigen Tagen und solange es noch keine Cluster gibt.
 - **„Für dich“** (Standard-Limit 15, einstellbar): persönliches Ranking.
 - **„Weitere“**: alles, was nicht ins Limit passt, sortiert und pro Quelle gebündelt („heise: 18 weitere“). Läuft nach Ablauf der Lebensdauer still ab.
 

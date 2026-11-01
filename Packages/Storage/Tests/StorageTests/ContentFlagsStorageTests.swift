@@ -37,6 +37,16 @@ struct ContentFlagsStorageTests {
         #expect(try await db.articlesNeedingFullText(among: [short.id!], maxWordCount: 150).isEmpty)
     }
 
+    @Test func feedsOfOneHouseShareAPublisher() {
+        func publisher(_ feed: String, site: String? = nil) -> String {
+            Source(feedURL: URL(string: feed)!, siteURL: site.flatMap(URL.init(string:)), title: "S").publisher
+        }
+        #expect(publisher("https://www.tagesschau.de/index~rss2.xml") == "tagesschau.de")
+        #expect(publisher("https://rss.dw.com/rdf/rss-de-all") == publisher("https://rss.dw.com/rdf/rss-en-all"))
+        #expect(publisher("https://feeds.bbci.co.uk/news/rss.xml", site: "https://www.bbc.co.uk/news") == "bbc.co.uk")
+        #expect(publisher("https://feeds.feedburner.com/x", site: "https://www.heise.de/") == "heise.de")
+    }
+
     @Test func knownArticlesAreNotCheckedAgain() async throws {
         let stored = try await insert("alt")
         let fresh = Article(sourceID: stored.sourceID, guid: "neu", title: "Neu", publishedAt: now, expiresAt: now)

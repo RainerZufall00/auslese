@@ -64,16 +64,19 @@ struct BriefingSelectorTests {
 
     @Test mutating func sharedStoriesCrowdOutSingleReports() {
         var shared: [BriefingCandidate] = []
+        var leads: [Int64] = []
         for i in 0..<4 {
-            shared.append(candidate(source: Int64(1 + i % 2), role: .overview, ageMinutes: Double(60 + i), cluster: Int64(100 + i), clusterSources: 3))
+            let lead = candidate(source: Int64(1 + i % 2), role: .overview, ageMinutes: Double(60 + i), cluster: Int64(100 + i))
+            leads.append(lead.articleID)
+            shared += [lead, candidate(source: 10, ageMinutes: 90, cluster: Int64(100 + i)), candidate(source: 11, ageMinutes: 90, cluster: Int64(100 + i))]
         }
         let single = candidate(source: 1, role: .overview, ageMinutes: 1)
         let selection = BriefingSelector.select(shared + [single], configuration: .init(topStoriesLimit: 5), now: now)
-        #expect(selection.topStories.map(\.articleID) == shared.map(\.articleID))
+        #expect(selection.topStories.map(\.articleID) == leads)
         #expect(selection.topStories.allSatisfy { $0.reason == .sourcesReporting(3) })
 
-        let one = BriefingSelector.select(Array(shared.prefix(1)) + [single], configuration: .init(topStoriesLimit: 5), now: now)
-        #expect(one.topStories.map(\.articleID) == [shared[0].articleID, single.articleID], "Bis drei füllen Einzelmeldungen auf")
+        let one = BriefingSelector.select(Array(shared.prefix(3)) + [single], configuration: .init(topStoriesLimit: 5), now: now)
+        #expect(one.topStories.map(\.articleID) == [leads[0], single.articleID], "Bis drei füllen Einzelmeldungen auf")
     }
 
     @Test mutating func expiredArticlesAreDropped() {
@@ -87,11 +90,68 @@ struct BriefingSelectorTests {
 
     @Test mutating func topStoriesAreSortedByImportanceNotRecency() {
         let fresh = candidate(source: 1, role: .overview, ageMinutes: 1)
-        let big = candidate(source: 2, role: .overview, ageMinutes: 120, cluster: 7, clusterSources: 5)
-        let selection = BriefingSelector.select([fresh, big], now: now)
-        #expect(selection.topStories.map(\.articleID) == [big.articleID, fresh.articleID])
+        let big = candidate(source: 2, role: .overview, ageMinutes: 120, cluster: 7)
+        let reports = (3..<7).map { candidate(source: Int64($0), role: .overview, ageMinutes: 120, cluster: 7) }
+        let selection = BriefingSelector.select([fresh, big] + reports, configuration: .init(perSourceLimit: 3), now: now)
         #expect(selection.topStories.first?.reason == .sourcesReporting(5))
         #expect(selection.topStories.first?.clusterSize == 5)
+        #expect(selection.topStories.map(\.articleID).contains(fresh.articleID))
+    }
+
+    @Test mutating func twoFeedsOfOnePublisherAreOneVoice() {
+        var doubled = candidate(source: 1, role: .overview, ageMinutes: 1, cluster: 1)
+        var alsoDoubled = candidate(source: 2, role: .overview, ageMinutes: 1, cluster: 1)
+        doubled.publisher = "theguardian.com"
+        alsoDoubled.publisher = "theguardian.com"
+        let a = candidate(source: 3, role: .overview, ageMinutes: 60, cluster: 2)
+        let b = candidate(source: 4, role: .overview, ageMinutes: 60, cluster: 2)
+        let selection = BriefingSelector.select([doubled, alsoDoubled, a, b], now: now)
+        #expect(selection.topStories.first?.reason == .sourcesReporting(2))
+        #expect(selection.topStories.first?.articleID == a.articleID || selection.topStories.first?.articleID == b.articleID)
+    }
+
+    @Test mutating func aStoryMovesToAnotherPublisherWhenOneIsFull() {
+        var picks: [BriefingCandidate] = []
+        // Quelle 1 ist bei jeder Geschichte die neueste – trotzdem soll keine wegfallen.
+        for story in 0..<3 {
+            picks.append(candidate(source: 1, role: .overview, ageMinutes: Double(story + 1), cluster: Int64(story + 1)))
+            picks.append(candidate(source: Int64(story + 2), role: .overview, ageMinutes: 20, cluster: Int64(story + 1)))
+        }
+        let selection = BriefingSelector.select(picks, configuration: .init(topStoriesLimit: 3), now: now)
+        #expect(selection.topStories.count == 3)
+        #expect(selection.topStories.filter { pick in picks.first { $0.articleID == pick.articleID }?.sourceID == 1 }.count == 1)
+    }
+
+    @Test mutating func specialistsCountLessThanNewsrooms() {
+        let blog = candidate(source: 1, role: .overview, ageMinutes: 1, cluster: 1)
+        let blogs = (2..<6).map { candidate(source: Int64($0), ageMinutes: 1, cluster: 1) }
+        let world = (6..<9).map { candidate(source: Int64($0), role: .overview, ageMinutes: 1, cluster: 2) }
+        let selection = BriefingSelector.select([blog] + blogs + world, now: now)
+        #expect(selection.topStories.first.map { pick in world.contains { $0.articleID == pick.articleID } } == true)
+    }
+
+    @Test mutating func expiredReportsDoNotCount() {
+        let lead = candidate(source: 1, role: .overview, ageMinutes: 1, cluster: 1)
+        let gone = (2..<6).map { candidate(source: Int64($0), role: .overview, ageMinutes: 900, expired: true, cluster: 1) }
+        let selection = BriefingSelector.select([lead] + gone, now: now)
+        #expect(selection.topStories.first?.reason == .overview)
+    }
+
+    @Test mutating func oldStoriesMakeWayForNewOnes() {
+        let old = (1..<4).map { candidate(source: Int64($0), role: .overview, ageMinutes: 30 * 60, cluster: 1) }
+            .map { var late = $0; late.expiresAt = now.addingTimeInterval(3600); return late }
+        let new = (4..<6).map { candidate(source: Int64($0), role: .overview, ageMinutes: 10, cluster: 2) }
+        let selection = BriefingSelector.select(old + new, now: now)
+        #expect(selection.topStories.first.map { pick in new.contains { $0.articleID == pick.articleID } } == true)
+    }
+
+    @Test mutating func hiddenPaywalledReportsStillCount() {
+        var paid = candidate(source: 1, role: .overview, ageMinutes: 1, cluster: 1)
+        paid.isPaywalled = true
+        let free = candidate(source: 2, role: .overview, ageMinutes: 1, cluster: 1)
+        let selection = BriefingSelector.select([paid, free], configuration: .init(hidePaywalled: true), now: now)
+        #expect(selection.topStories.map(\.articleID) == [free.articleID])
+        #expect(selection.topStories.first?.reason == .sourcesReporting(2))
     }
 
     @Test mutating func oneCardPerCluster() {

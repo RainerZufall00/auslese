@@ -361,7 +361,8 @@ nonisolated struct RefreshPipeline: Sendable {
                 vector: raw[id].map { VectorMath.centered($0, mean: mean) },
                 clusterID: item.article.clusterID,
                 clusterSourceCount: item.article.clusterID.flatMap { clusterSizes[$0] } ?? 1,
-                isPaywalled: item.article.isPaywalled && !item.source.allowsPaywalled
+                isPaywalled: item.article.isPaywalled && !item.source.allowsPaywalled,
+                publisher: item.source.publisher
             )
         }
 
