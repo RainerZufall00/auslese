@@ -1,0 +1,3 @@
+// Nach Config/Local.xcconfig kopieren (wird von Git ignoriert) und das eigene Team eintragen
+// (Xcode → Settings → Accounts). Nur nötig, um auf einem Gerät zu starten oder zu archivieren.
+DEVELOPMENT_TEAM = ABCDE12345

@@ -93,8 +93,9 @@ This repository holds the app's source code as well as its website, support page
 
 ## 🛠 Build
 
-Open `Auslese.xcodeproj` in Xcode 27 or later and run the `Auslese` scheme. iCloud backup needs your own team and
-an iCloud container. Store builds are made with Xcode Cloud; every push and pull request is compiled by GitHub
+Open `Auslese.xcodeproj` in Xcode 27 or later and run the `Auslese` scheme. To run it on a device, copy
+`Config/Local.xcconfig.example` to `Config/Local.xcconfig` and enter your own team; iCloud backup also needs your
+own iCloud container. Store builds are made with Xcode Cloud; every push and pull request is compiled by GitHub
 Actions (`.github/workflows/ci.yml`). `CLAUDE.md` describes the architecture in detail (German).
 
 ## 📄 License

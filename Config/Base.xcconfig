@@ -1,0 +1,6 @@
+// Gemeinsame Einstellungen fürs Projekt. Das eigene Developer-Team steht in
+// Local.xcconfig, die nicht eingecheckt wird (Vorlage: Local.xcconfig.example).
+// Xcode Cloud schreibt sie selbst (ci_scripts/ci_post_clone.sh).
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

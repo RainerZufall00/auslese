@@ -13,3 +13,6 @@ DerivedData/
 
 # Rohaufnahmen für die App-Store-Screenshots (AppStore/Tools/capture-screenshots.sh)
 AppStore/Screenshots/raw/
+
+# Eigenes Developer-Team (Vorlage: Config/Local.xcconfig.example)
+Config/Local.xcconfig
