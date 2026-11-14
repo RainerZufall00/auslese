@@ -5,7 +5,7 @@ Quelle der Datenschutztexte sind AppStore/Datenschutz.md und AppStore/Privacy.md
 AppStore/Website/contact.json (nicht im Repo, falls privat) bzw. bleiben als Platzhalter stehen.
 
 Aufruf im Repo-Wurzelverzeichnis: python3 AppStore/Tools/make-website.py
-Ergebnis: AppStore/Website/site/ – so wie es auf GitHub Pages o. Ä. veröffentlicht wird.
+Ergebnis: docs/ – GitHub Pages veröffentlicht den Ordner direkt aus main (/docs).
 """
 import html
 import json
@@ -13,7 +13,7 @@ import os
 import re
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-SITE = os.path.join(ROOT, "Website", "site")
+SITE = os.path.join(ROOT, "..", "docs")  # GitHub Pages: main, /docs
 
 contact_path = os.path.join(ROOT, "Website", "contact.json")
 contact = json.load(open(contact_path)) if os.path.exists(contact_path) else {}

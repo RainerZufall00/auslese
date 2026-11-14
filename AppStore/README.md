@@ -25,11 +25,10 @@ AppStore/
     capture-screenshots.sh     Rohaufnahmen im Simulator mit Demo-Daten
     capture-duo-screenshots.sh dasselbe fürs iPhone Duo, je Display ein Lauf (Falten von Hand im Device Hub)
     compose-screenshots.swift  Überschrift, Rahmen, Hintergrund
-    make-website.py            baut Website/site aus Datenschutz.md, Privacy.md und contact.json
-    publish-website.sh         veröffentlicht Website/site auf GitHub Pages
+    make-website.py            baut docs/ (GitHub Pages) aus Datenschutz.md, Privacy.md und contact.json
   Datenschutz.md          Datenschutzerklärung (Deutsch) – Quelle für die Website
   Privacy.md              dieselbe auf Englisch
-  Website/                Öffentliche Seiten für Support und Datenschutz (contact.json = Kontaktdaten, site/ = Ergebnis)
+  Website/contact.json    Kontaktdaten für die Seiten (Ergebnis landet in docs/)
 ```
 
 ## Screenshots neu erzeugen
