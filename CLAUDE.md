@@ -224,3 +224,15 @@ Jede Phase ist für sich nutzbar. Nicht vorgreifen.
 - Listen laden ohne die großen Spalten (`Article.listColumns`) und melden nur echte Änderungen (`removeDuplicates`); dieselbe Seite aus mehreren Feeds erscheint nur einmal (`storyKey`, Überblicksquelle bevorzugt). Der Aktualisierungsablauf läuft mit Priorität `.utility`.
 - App-Store-Eintrag liegt unter `AppStore/` (Texte im fastlane-Layout, Screenshots, Datenschutzerklärung, Checkliste in `AppStore/README.md`). Screenshots entstehen auf Deutsch und Englisch mit erfundenen Demo-Daten: Debug-Build mit `-screenshotDemo` (`App/Debug/ScreenshotDemo.swift`), Aufnahme per `AppStore/Tools/capture-screenshots.sh`, Gestaltung per `compose-screenshots.swift`.
 - Widget liest einen JSON-Auszug (`WidgetSnapshot`) aus dem App-Group-Container statt der Datenbank – bewusst, um geteilten SQLite-Zugriff zwischen Prozessen zu vermeiden.
+
+## Bauen ohne Mac
+
+Cloud-Sessions laufen auf Linux und können kein iOS bauen. Deshalb:
+
+- Jeder Push startet `.github/workflows/ci.yml` (Simulator-Build mit Xcode 27.2, ohne Signatur). Nach dem Push
+  das Ergebnis abwarten und Build-Fehler beheben, bevor die Arbeit als fertig gilt (`gh run watch`,
+  `gh run view --log-failed`).
+- TestFlight- und App-Store-Builds macht Xcode Cloud, nur von Hand in App Store Connect gestartet. Das Team steht
+  im Projekt, die Build-Nummer vergibt Xcode Cloud.
+- Getestet wird über TestFlight (Release-Build, CloudKit **Production**). Neue Record-Typen oder Felder müssen in
+  der CloudKit Console nach Production deployt werden – in der Zusammenfassung ausdrücklich darauf hinweisen.
