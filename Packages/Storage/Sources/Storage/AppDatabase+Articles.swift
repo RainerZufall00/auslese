@@ -62,6 +62,30 @@ extension AppDatabase {
             .isEmpty(db)
     }
 
+    /// Merkt sich nach einem Abruf, wo jeder Artikel im Feed steht (`Article.feedRank`), und ob der Feed redaktionell
+    /// sortiert ist. Artikel, die nicht mehr im Feed stehen, verlieren ihre Position.
+    /// - Parameter ranks: Position je GUID bzw. URL, wie in `insertNewArticles` zugeordnet.
+    public func updateFeedRanks(sourceID: Int64, ranks: [(guid: String, url: URL?, rank: Int)], isEditorial: Bool) async throws {
+        try await writer.write { db in
+            try Article
+                .filter(Article.Columns.sourceID == sourceID && Article.Columns.feedRank != nil)
+                .updateAll(db, Article.Columns.feedRank.set(to: nil))
+            for entry in ranks {
+                var sameIdentity = Article.Columns.guid == entry.guid
+                if let url = entry.url {
+                    sameIdentity = sameIdentity || Article.Columns.url == url
+                }
+                try Article
+                    .filter(Article.Columns.sourceID == sourceID)
+                    .filter(sameIdentity)
+                    .updateAll(db, Article.Columns.feedRank.set(to: entry.rank))
+            }
+            try Source
+                .filter(id: sourceID)
+                .updateAll(db, Column("isEditorial").set(to: isEditorial))
+        }
+    }
+
     /// Die Artikel, die `insertNewArticles` tatsächlich speichern würde.
     public func unknownArticles(_ articles: [Article]) async throws -> [Article] {
         try await writer.read { db in try articles.filter { try !Self.isKnown($0, db) } }

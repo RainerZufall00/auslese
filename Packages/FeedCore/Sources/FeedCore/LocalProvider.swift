@@ -38,7 +38,7 @@ public struct LocalProvider: FeedProvider {
             let outcome = try await fetcher.fetch(source.feedURL, etag: source.etag, lastModified: source.lastModified)
             SourceFetchState.applySuccess(outcome, to: &updated)
             if case let .updated(feed, _, _) = outcome, let sourceID = source.id {
-                articles = feed.items.map { FetchedArticle(sourceID: sourceID, item: $0) }
+                articles = feed.items.enumerated().map { FetchedArticle(sourceID: sourceID, item: $1, position: $0) }
             }
         } catch is CancellationError {
             throw CancellationError()

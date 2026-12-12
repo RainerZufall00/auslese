@@ -27,6 +27,9 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
     public var category: String?
     /// Bezahlartikel dieser Quelle trotzdem zeigen, auch wenn sie sonst ausgeblendet werden (gekennzeichnet).
     public var showsPaywalled: Bool
+    /// Der Feed ist wie eine Startseite nach Wichtigkeit sortiert, nicht nach Zeit – beim letzten Abruf erkannt
+    /// (`FeedOrder.isEditorial`). Dann zählt die Position eines Artikels (`Article.feedRank`) für „Das Wichtigste“.
+    public var isEditorial: Bool
 
     public init(
         id: Int64? = nil,
@@ -48,7 +51,8 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
         createdAt: Date = .now,
         hasSubscription: Bool = false,
         category: String? = nil,
-        showsPaywalled: Bool = false
+        showsPaywalled: Bool = false,
+        isEditorial: Bool = false
     ) {
         self.id = id
         self.feedURL = feedURL
@@ -70,6 +74,7 @@ public struct Source: Codable, Sendable, Hashable, Identifiable {
         self.hasSubscription = hasSubscription
         self.category = category
         self.showsPaywalled = showsPaywalled
+        self.isEditorial = isEditorial
     }
 
     /// Bezahlartikel dieser Quelle werden nie ausgeblendet – mit Abo oder weil der Nutzer sie sehen will.

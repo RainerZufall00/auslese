@@ -21,6 +21,8 @@ extension BriefingReason {
         case .highlight: Text("Herausragend bei \(sourceTitle)")
         case .travel(let count) where count > 1: Text("\(count) Quellen berichten")
         case .travel: Text("Vom Reiseziel")
+        case .leading(let count) where count > 1: Text("Oben bei \(count) Redaktionen")
+        case .leading: Text("Oben bei \(sourceTitle)")
         }
     }
 
@@ -35,6 +37,7 @@ extension BriefingReason {
         case .fresh: "clock"
         case .highlight: "star"
         case .travel(let count): count > 1 ? "square.stack" : "airplane"
+        case .leading: "arrow.up.to.line"
         }
     }
 }

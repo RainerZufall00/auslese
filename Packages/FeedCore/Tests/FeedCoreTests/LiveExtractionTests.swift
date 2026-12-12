@@ -22,7 +22,7 @@ struct LiveExtractionTests {
 
     static let defaultFeeds = [
         "https://www.tagesschau.de/index~rss2.xml",
-        "https://www.spiegel.de/schlagzeilen/index.rss",
+        "https://www.spiegel.de/index.rss",
         "https://newsfeed.zeit.de/index",
         "https://rss.sueddeutsche.de/rss/Topthemen",
         "https://www.heise.de/rss/heise-atom.xml",
@@ -30,7 +30,7 @@ struct LiveExtractionTests {
         "https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/stuttgart/index.xml",
         "https://www.theverge.com/rss/index.xml",
         "https://www.deutschlandfunk.de/nachrichten-100.rss",
-        "https://www.nzz.ch/recent.rss",
+        "https://www.nzz.ch/startseite.rss",
     ]
 
     private func check(_ feed: String) async throws {

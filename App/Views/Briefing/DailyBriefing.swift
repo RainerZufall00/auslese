@@ -57,9 +57,13 @@ struct DailyBriefingNote: View {
 }
 
 extension BriefingSectionHeader {
-    static let topStories = BriefingSectionHeader(
-        title: "Das Wichtigste",
-        subtitle: "Worüber deine Überblicksquellen gerade berichten",
-        systemImage: "newspaper"
-    )
+    /// - Parameter openDaily: Mit Tageslage: öffnet „Kurz gefasst“.
+    static func topStories(openDaily: (() -> Void)?) -> BriefingSectionHeader {
+        BriefingSectionHeader(
+            title: "Das Wichtigste",
+            subtitle: "Was deine Redaktionen gerade oben führen",
+            systemImage: "newspaper",
+            action: openDaily.map { BriefingSectionHeader.Action(title: "Kurz gefasst", systemImage: "text.quote", perform: $0) }
+        )
+    }
 }

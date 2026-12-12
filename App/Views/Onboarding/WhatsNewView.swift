@@ -20,15 +20,15 @@ struct WhatsNewView: View {
                 title: "Neu in Auslese \(WhatsNew.version)",
                 text: "Drei Neuerungen, kurz durchgeklickt.",
                 points: [
-                    Point(symbol: "text.quote", text: "Die Tageslage – das Wichtigste, kurz zusammengefasst"),
+                    Point(symbol: "text.quote", text: "„Das Wichtigste“ – so, wie es die Redaktionen gewichten, auf Wunsch kurz zusammengefasst"),
                     Point(symbol: "waveform", text: "Vorlesen lassen, etwa nach dem Wecker"),
                     Point(symbol: "airplane", text: "Urlaubsmodus – Nachrichten vom Reiseziel"),
                 ]
             ),
             Page(
                 symbol: "text.quote",
-                title: "Die Tageslage",
-                text: "Ein eigener Reiter neben dem Briefing: die wichtigsten Storys, je drei, vier Sätze. Erstellt mit Apple Intelligence auf diesem Gerät – nichts verlässt es.",
+                title: "Das Wichtigste, neu gewichtet",
+                text: "„Das Wichtigste“ folgt jetzt dem, was die Redaktionen deiner Hauptquellen oben führen. Ein Tipp auf „Kurz gefasst“ zeigt die Storys mit je drei, vier Sätzen – erstellt mit Apple Intelligence auf diesem Gerät, nichts verlässt es.",
                 points: [
                     Point(symbol: "powerplug", text: "Liegt das iPhone nachts am Ladekabel, ist die Tageslage morgens schon fertig."),
                     Point(symbol: "newspaper", text: "Welche Quellen sie anführen, wählst du unter Einstellungen → Briefing → Hauptquellen."),

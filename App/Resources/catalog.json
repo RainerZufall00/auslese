@@ -16,7 +16,7 @@
         },
         {
           "title": "DER SPIEGEL",
-          "feedURL": "https://www.spiegel.de/schlagzeilen/index.rss",
+          "feedURL": "https://www.spiegel.de/index.rss",
           "language": "de",
           "role": "overview"
         },
@@ -175,7 +175,7 @@
       "sources": [
         {
           "title": "NZZ",
-          "feedURL": "https://www.nzz.ch/recent.rss",
+          "feedURL": "https://www.nzz.ch/startseite.rss",
           "language": "de",
           "role": "overview"
         },
@@ -433,7 +433,7 @@
         },
         {
           "title": "Handelsblatt",
-          "feedURL": "https://www.handelsblatt.com/contentexport/feed/schlagzeilen",
+          "feedURL": "https://www.handelsblatt.com/contentexport/feed/top-themen",
           "language": "de",
           "role": "overview"
         },

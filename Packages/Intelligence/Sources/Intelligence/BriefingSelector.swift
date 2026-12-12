@@ -26,6 +26,9 @@ public struct BriefingCandidate: Sendable, Hashable {
     /// nur unter „Vor Ort“ und auf der Seite des Reiseziels, sonst gar nicht im Briefing.
     public var travelDestination: String?
     public var isTravel: Bool { travelDestination != nil }
+    /// Position im redaktionell sortierten Feed der Quelle (0 = ganz oben, siehe `FeedOrder`); `nil` bei
+    /// chronologischen Feeds oder wenn der Artikel nicht mehr im Feed steht.
+    public var editorialRank: Int?
 
     public init(
         articleID: Int64,
@@ -41,7 +44,8 @@ public struct BriefingCandidate: Sendable, Hashable {
         publisher: String = "",
         inAppLanguage: Bool = true,
         isMainSource: Bool = false,
-        travelDestination: String? = nil
+        travelDestination: String? = nil,
+        editorialRank: Int? = nil
     ) {
         self.articleID = articleID
         self.sourceID = sourceID
@@ -57,6 +61,7 @@ public struct BriefingCandidate: Sendable, Hashable {
         self.inAppLanguage = inAppLanguage
         self.isMainSource = isMainSource
         self.travelDestination = travelDestination
+        self.editorialRank = editorialRank
     }
 }
 
@@ -144,6 +149,8 @@ public enum BriefingReason: Sendable, Hashable {
     case highlight
     /// Vom Reiseziel, unter „Vor Ort“.
     case travel(Int)
+    /// „Oben bei tagesschau“ bzw. „Oben bei 3 Redaktionen“ – steht weit oben in redaktionell sortierten Feeds.
+    case leading(Int)
 
     public var kind: String {
         switch self {
@@ -155,12 +162,13 @@ public enum BriefingReason: Sendable, Hashable {
         case .fresh: "fresh"
         case .highlight: "highlight"
         case .travel: "travel"
+        case .leading: "leading"
         }
     }
 
     public var value: String? {
         switch self {
-        case .sourcesReporting(let count), .travel(let count): String(count)
+        case .sourcesReporting(let count), .travel(let count), .leading(let count): String(count)
         case .matchesInterest(let title): title
         default: nil
         }
@@ -176,6 +184,7 @@ public enum BriefingReason: Sendable, Hashable {
         case "fresh": self = .fresh
         case "highlight": self = .highlight
         case "travel": self = .travel(value.flatMap(Int.init) ?? 1)
+        case "leading": self = .leading(value.flatMap(Int.init) ?? 1)
         default: return nil
         }
     }
@@ -267,9 +276,19 @@ public enum BriefingSelector {
         // Ausgeblendete Bezahlartikel zeigen wir nicht, berichtet haben ihre Verlage trotzdem.
         let reports = Dictionary(grouping: candidates.filter { $0.expiresAt > now && !$0.isTravel }, by: storyKey)
         let isLead = leadFilter(alive: alive)
-        let overviewStories = Dictionary(grouping: alive.filter(isLead), by: storyKey)
+        // Sortieren Redaktionen ihre Feeds wie eine Startseite, entscheiden sie, was wichtig ist: Was bei mehreren weit
+        // oben steht, kommt zuerst (`editorialScore`). Wie viele Verlage berichten, gibt nur noch den Ausschlag.
+        // Sonst – ohne solche Feeds – zählt wie bisher, wie viele Verlage berichten.
+        let leads = alive.filter(isLead)
+        let isEditorial = leads.contains { $0.editorialRank != nil }
+        let overviewStories = Dictionary(grouping: leads, by: storyKey)
             .map { key, members in importance(of: reports[key] ?? members, overview: members, now: now) }
-            .sorted { ($0.score, $0.latest, $0.overview[0].articleID) > ($1.score, $1.latest, $1.overview[0].articleID) }
+            .filter { !isEditorial || $0.editorial > 0 }
+            .sorted { lhs, rhs in
+                let left = isEditorial ? lhs.editorial + consensusBonus * Double(min(lhs.publishers - 1, 4)) : lhs.score
+                let right = isEditorial ? rhs.editorial + consensusBonus * Double(min(rhs.publishers - 1, 4)) : rhs.score
+                return (left, lhs.score, lhs.latest, lhs.overview[0].articleID) > (right, rhs.score, rhs.latest, rhs.overview[0].articleID)
+            }
         let overviewPublisherCount = Set(overviewStories.flatMap { $0.overview.map(\.publisher) }).count
         // Kein Verlag belegt alle Plätze.
         func perPublisher(_ slots: Int) -> Int {
@@ -280,18 +299,21 @@ public enum BriefingSelector {
         var topStories: [BriefingPick] = []
         var topCountByPublisher: [String: Int] = [:]
         for story in overviewStories where topStories.count < configuration.topStoriesLimit {
-            let isShared = story.publishers > 1
+            let isShared = story.publishers > 1 || isEditorial
             if !isShared, topStories.count >= minimumTopStories { continue }
             let slots = isShared ? configuration.topStoriesLimit : minimumTopStories
             // Hat ein Verlag schon seinen Platz, zeigt ein anderer die Geschichte – sie fällt deshalb nicht weg.
             guard let lead = story.overview.first(where: { topCountByPublisher[$0.publisher, default: 0] < perPublisher(slots) }) else { continue }
             topCountByPublisher[lead.publisher, default: 0] += 1
             if let clusterID = lead.clusterID { usedClusters.insert(clusterID) }
-            topStories.append(BriefingPick(
-                articleID: lead.articleID,
-                reason: isShared ? .sourcesReporting(story.publishers) : .overview,
-                clusterSize: story.publishers
-            ))
+            let reason: BriefingReason = if story.leadingPublishers > 0 {
+                .leading(story.leadingPublishers)
+            } else if story.publishers > 1 {
+                .sourcesReporting(story.publishers)
+            } else {
+                .overview
+            }
+            topStories.append(BriefingPick(articleID: lead.articleID, reason: reason, clusterSize: story.publishers))
         }
 
         // „Für dich“: bester verbleibender Kandidat, der alle Regeln erfüllt.
@@ -353,7 +375,7 @@ public enum BriefingSelector {
     static func travelStories(_ candidates: [BriefingCandidate], limit: Int, now: Date) -> [BriefingPick] {
         let stories = Dictionary(grouping: candidates, by: storyKey)
             .map { _, members in importance(of: members, overview: members, now: now, equalWeights: true) }
-            .sorted { ($0.score, $0.latest, $0.overview[0].articleID) > ($1.score, $1.latest, $1.overview[0].articleID) }
+            .sorted { ($0.editorial, $0.score, $0.latest, $0.overview[0].articleID) > ($1.editorial, $1.score, $1.latest, $1.overview[0].articleID) }
         var picks: [BriefingPick] = []
         var countByPublisher: [String: Int] = [:]
         for story in stories where picks.count < limit {
@@ -380,6 +402,20 @@ public enum BriefingSelector {
         /// So viele verschiedene Verlage berichten gerade.
         var publishers: Int
         var score: Double
+        /// Wie weit oben die Redaktionen die Geschichte führen, über alle Verlage summiert (`editorialPoints`).
+        var editorial: Double = 0
+        /// So viele Verlage führen sie in ihrem redaktionellen Feed.
+        var leadingPublishers: Int = 0
+    }
+
+    /// Bis zu dieser Position im redaktionellen Feed zählt ein Artikel als „oben“.
+    static let editorialDepth = 12
+    /// Je weiterer Verlag, der berichtet, ein kleiner Zuschlag – bei bis zu vier weiteren.
+    static let consensusBonus = 0.15
+
+    /// Ganz oben 1, an Position `editorialDepth` 0.
+    static func editorialPoints(rank: Int) -> Double {
+        max(0, 1 - Double(rank) / Double(editorialDepth))
     }
 
     /// Unabhängige Redaktionen, die gerade berichten: Abgelaufenes zählt nicht, zwei Feeds eines Verlags zählen einmal,
@@ -393,11 +429,25 @@ public enum BriefingSelector {
         let weight = equalWeights ? Double(isOverview.count) : isOverview.values.reduce(0) { $0 + ($1 ? 1 : specialistWeight) }
         let latest = reports.map(\.publishedAt).max() ?? now
         let age = max(now.timeIntervalSince(latest), 0)
+        // Je Verlag zählt sein am weitesten oben stehender Bericht.
+        var bestPoints: [String: Double] = [:]
+        for report in overview {
+            guard let rank = report.editorialRank else { continue }
+            let points = editorialPoints(rank: rank)
+            guard points > 0 else { continue }
+            bestPoints[report.publisher] = max(bestPoints[report.publisher] ?? 0, points)
+        }
         return TopStory(
-            overview: overview.sorted { ($0.inAppLanguage ? 1 : 0, $0.publishedAt) > ($1.inAppLanguage ? 1 : 0, $1.publishedAt) },
+            // Der Bericht in der Sprache der App vorn, dann der, den seine Redaktion am weitesten oben führt.
+            overview: overview.sorted {
+                ($0.inAppLanguage ? 1 : 0, -($0.editorialRank ?? Int.max), $0.publishedAt)
+                    > ($1.inAppLanguage ? 1 : 0, -($1.editorialRank ?? Int.max), $1.publishedAt)
+            },
             latest: latest,
             publishers: isOverview.count,
-            score: weight * pow(0.5, age / importanceHalfLife)
+            score: weight * pow(0.5, age / importanceHalfLife),
+            editorial: bestPoints.values.reduce(0, +),
+            leadingPublishers: bestPoints.count
         )
     }
 

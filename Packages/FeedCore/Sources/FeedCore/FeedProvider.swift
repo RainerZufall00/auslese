@@ -14,8 +14,10 @@ public struct FetchedArticle: Sendable, Hashable {
     public var publishedAt: Date?
     public var wordCount: Int
     public var flags: ContentFlags
+    /// Position im Feed (0 = ganz oben).
+    public var position: Int
 
-    public init(sourceID: Int64, item: ParsedItem) {
+    public init(sourceID: Int64, item: ParsedItem, position: Int = 0) {
         self.sourceID = sourceID
         self.guid = item.guid
         self.url = item.url
@@ -27,6 +29,7 @@ public struct FetchedArticle: Sendable, Hashable {
         self.publishedAt = item.publishedAt
         self.wordCount = item.wordCount
         self.flags = item.flags
+        self.position = position
     }
 }
 

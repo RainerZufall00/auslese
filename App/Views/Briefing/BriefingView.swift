@@ -18,6 +18,7 @@ struct BriefingView: View {
     @State private var storyMembers: [Int64: [ArticleItem]] = [:]
     /// Nach dem Tipp auf den Hinweis: Spinner, bis das neue Briefing da ist, dann nach oben scrollen.
     @State private var isShowingWaiting = false
+    @State private var isShowingDaily = false
 
     /// Unsichtbarer Anker ganz oben – `List` kennt kein `ScrollPosition`.
     private static let top = "top"
@@ -51,6 +52,14 @@ struct BriefingView: View {
             }
         }
         .animation(.snappy, value: model.waitingChange != nil)
+        .sheet(isPresented: $isShowingDaily) {
+            DailyBriefingView()
+        }
+    }
+
+    /// „Kurz gefasst“ an „Das Wichtigste“ – nur mit Tageslage.
+    private var openDaily: (() -> Void)? {
+        model.isDailyBriefingActive ? { isShowingDaily = true } : nil
     }
 
     /// Ein geändertes Briefing wartet, statt die Liste beim Lesen umzubauen – erst ein Tipp zeigt es.
@@ -90,6 +99,7 @@ struct BriefingView: View {
                     related: related(to:),
                     open: { selection = $0 },
                     showAll: showAll,
+                    openDaily: openDaily,
                     topID: Self.top
                 )
             } else {
@@ -146,7 +156,7 @@ struct BriefingView: View {
                                 .listRowInsets(EdgeInsets(top: 16, leading: 30, bottom: 16, trailing: 30))
                         }
                     } header: {
-                        BriefingSectionHeader.topStories
+                        BriefingSectionHeader.topStories(openDaily: openDaily)
                     }
                 }
 
@@ -331,12 +341,40 @@ struct BriefingView: View {
 
 /// Abschnittsüberschrift mit Symbol und einer Zeile Erklärung – damit die Bereiche klar unterscheidbar sind.
 struct BriefingSectionHeader: View {
+    /// Ein Knopf rechts in der Überschrift, etwa „Kurz gefasst“.
+    struct Action {
+        let title: LocalizedStringKey
+        let systemImage: String
+        let perform: () -> Void
+    }
+
     @Environment(\.appDesign) private var design
     let title: LocalizedStringKey
     var subtitle: LocalizedStringKey?
     let systemImage: String
+    var action: Action?
 
     var body: some View {
+        HStack(alignment: .center, spacing: 12) {
+            heading
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if let action {
+                Button(action: action.perform) {
+                    Label(action.title, systemImage: action.systemImage)
+                        .font(.subheadline.weight(.semibold))
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .controlSize(.small)
+                .textCase(nil)
+            }
+        }
+        .textCase(nil)
+        .padding(.top, 10)
+        .padding(.bottom, 4)
+    }
+
+    private var heading: some View {
         VStack(alignment: .leading, spacing: 2) {
             if design == .vivid {
                 HStack(spacing: 10) {
@@ -363,9 +401,6 @@ struct BriefingSectionHeader: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .textCase(nil)
-        .padding(.top, 10)
-        .padding(.bottom, 4)
     }
 }
 

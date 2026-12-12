@@ -268,6 +268,7 @@ final class AppModel {
             needsAnotherRefresh = false
             isFetching = true
             do {
+                await moveRenamedFeeds()
                 await assignCategories()
                 try? await pipeline.updateInterestSeeds(chosenInterests)
                 waitingChange = try await pipeline.refresh(

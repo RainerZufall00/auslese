@@ -2,7 +2,8 @@ import Intelligence
 import Storage
 import SwiftUI
 
-/// Hauptquellen für „Das Wichtigste“ bzw. die Tageslage. Standard: alle Überblicksquellen.
+/// Hauptquellen für „Das Wichtigste“ und die Tageslage. Standard: alle Überblicksquellen.
+/// Je Quelle steht dabei, ob ihr Feed von der Redaktion sortiert ist – nur dann zählt, was sie oben führt.
 struct MainSourcesView: View {
     @Environment(AppModel.self) private var model
     @State private var sources: [Source] = []
@@ -29,9 +30,15 @@ struct MainSourcesView: View {
                         row(isOn: isChosen(source)) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(source.title)
-                                Text(source.role.title)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                Group {
+                                    if source.isEditorial {
+                                        Text("\(Text(source.role.title)) · von der Redaktion sortiert")
+                                    } else {
+                                        Text("\(Text(source.role.title)) · nach Zeit sortiert")
+                                    }
+                                }
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
                             }
                         }
                     }
@@ -39,7 +46,7 @@ struct MainSourcesView: View {
             } header: {
                 Text("Quellen")
             } footer: {
-                Text("Oben im Briefing stehen nur Storys dieser Quellen – wie wichtig eine Story ist, zählen aber alle deine Quellen. Für die Tageslage eignen sich Quellen mit frei lesbaren Artikeln, etwa tagesschau oder Deutschlandfunk; bei Bezahlartikeln gibt es nur den Anriss.")
+                Text("Oben im Briefing stehen nur Storys dieser Quellen. Wichtig ist, was ihre Redaktionen oben führen – das zeigen Feeds, die von der Redaktion sortiert sind, etwa tagesschau, ZDFheute oder BBC. Bei Feeds, die nur nach Zeit sortiert sind, zählt, wie viele Verlage berichten. Für die Tageslage eignen sich Quellen mit frei lesbaren Artikeln; bei Bezahlartikeln gibt es nur den Anriss.")
             }
         }
         .navigationTitle("Hauptquellen")

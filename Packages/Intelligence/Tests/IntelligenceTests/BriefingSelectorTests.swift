@@ -18,7 +18,8 @@ struct BriefingSelectorTests {
         cluster: Int64? = nil,
         clusterSources: Int = 1,
         travel: Bool = false,
-        destination: String = "es"
+        destination: String = "es",
+        rank: Int? = nil
     ) -> BriefingCandidate {
         nextID += 1
         let published = now.addingTimeInterval(-ageMinutes * 60)
@@ -32,7 +33,8 @@ struct BriefingSelectorTests {
             vector: vector.map(VectorMath.normalized),
             clusterID: cluster,
             clusterSourceCount: clusterSources,
-            travelDestination: travel ? destination : nil
+            travelDestination: travel ? destination : nil,
+            editorialRank: rank
         )
     }
 
@@ -299,6 +301,45 @@ struct BriefingSelectorTests {
         let configuration = try JSONDecoder().decode(BriefingConfiguration.self, from: Data(old.utf8))
         #expect(configuration.forYouLimit == 20)
         #expect(configuration.diversityThreshold == BriefingConfiguration.default.diversityThreshold)
+    }
+
+    // MARK: Redaktionell sortierte Feeds
+
+    @Test mutating func editorsDecideOverHowManyReport() {
+        // Über GTA 6 berichten vier Verlage, die tagesschau führt aber etwas anderes ganz oben.
+        let loud = (1...4).map { candidate(source: Int64($0), role: .overview, ageMinutes: 30, cluster: 9, clusterSources: 4) }
+        let lead = candidate(source: 5, role: .overview, ageMinutes: 120, rank: 0)
+        let selection = BriefingSelector.select(loud + [lead], now: now)
+        #expect(selection.topStories.map(\.articleID) == [lead.articleID])
+        #expect(selection.topStories.first?.reason == .leading(1))
+        // Die viel berichtete Geschichte fällt nicht weg, sie kommt nur nicht nach oben.
+        #expect(selection.forYou.contains { pick in loud.contains { $0.articleID == pick.articleID } })
+    }
+
+    @Test mutating func storiesNearTheTopAtSeveralEditorsComeFirst() {
+        let onlyFirst = candidate(source: 1, role: .overview, ageMinutes: 10, rank: 0)
+        let shared = [
+            candidate(source: 2, role: .overview, ageMinutes: 20, cluster: 3, clusterSources: 2, rank: 2),
+            candidate(source: 3, role: .overview, ageMinutes: 25, cluster: 3, clusterSources: 2, rank: 1),
+        ]
+        let farDown = candidate(source: 4, role: .overview, ageMinutes: 5, rank: BriefingSelector.editorialDepth + 3)
+        let selection = BriefingSelector.select([onlyFirst, farDown] + shared, now: now)
+        let ids = selection.topStories.map(\.articleID)
+        #expect(ids.count == 2) // Was weit unten steht, gilt nicht als wichtig.
+        #expect(shared.contains { $0.articleID == ids.first })
+        #expect(selection.topStories.first?.reason == .leading(2))
+        #expect(ids.last == onlyFirst.articleID)
+    }
+
+    @Test func feedOrderTellsEditorialFromChronological() {
+        let base = Date(timeIntervalSince1970: 1_800_000_000)
+        let chronological = (0..<20).map { base.addingTimeInterval(Double(-$0) * 1800) }
+        #expect(!FeedOrder.isEditorial(dates: chronological))
+        // Startseite: Aufmacher von heute früh, dazwischen Neues und ein Hintergrund von gestern.
+        let hours: [Double] = [6, 1, 9, 2, 26, 3, 4, 14, 5, 1, 30, 7]
+        #expect(FeedOrder.isEditorial(dates: hours.map { base.addingTimeInterval(-$0 * 3600) }))
+        #expect(!FeedOrder.isEditorial(dates: Array(hours.prefix(3)).map { base.addingTimeInterval(-$0 * 3600) }))
+        #expect(BriefingReason(kind: "leading", value: "3") == .leading(3))
     }
 
     // MARK: Urlaubsmodus

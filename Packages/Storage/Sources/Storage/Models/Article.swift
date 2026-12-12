@@ -40,6 +40,9 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
     public var summary: String?
     /// Wann eine Zusammenfassung versucht wurde – auch bei Misserfolg, damit es nicht ständig neu versucht wird.
     public var summaryAttemptedAt: Date?
+    /// Position im Feed beim letzten Abruf (0 = ganz oben), `nil`, wenn er nicht mehr darin steht. Bei redaktionell
+    /// sortierten Feeds (`Source.isEditorial`) zeigt sie, was die Redaktion gerade für wichtig hält.
+    public var feedRank: Int?
 
     public init(
         id: Int64? = nil,
@@ -66,7 +69,8 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
         fullTextFetchedAt: Date? = nil,
         isNonArticle: Bool = false,
         summary: String? = nil,
-        summaryAttemptedAt: Date? = nil
+        summaryAttemptedAt: Date? = nil,
+        feedRank: Int? = nil
     ) {
         self.id = id
         self.sourceID = sourceID
@@ -93,6 +97,7 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
         self.isNonArticle = isNonArticle
         self.summary = summary
         self.summaryAttemptedAt = summaryAttemptedAt
+        self.feedRank = feedRank
     }
 
     /// Bis zu dieser Textlänge kann ein Eintrag als „kein eigener Artikel“ gelten.
@@ -135,6 +140,7 @@ extension Article: FetchableRecord, MutablePersistableRecord {
         public static let fullTextFetchedAt = Column(CodingKeys.fullTextFetchedAt)
         public static let isNonArticle = Column(CodingKeys.isNonArticle)
         public static let title = Column(CodingKeys.title)
+        public static let feedRank = Column(CodingKeys.feedRank)
     }
 
     public mutating func didInsert(_ inserted: InsertionSuccess) {
@@ -149,7 +155,7 @@ extension Article {
     public static let listColumns: [Column] = [
         "id", "sourceID", "guid", "url", "title", "author", "excerpt", "imageURL", "wordCount", "publishedAt",
         "fetchedAt", "expiresAt", "readAt", "isSaved", "clusterID", "isSponsored", "isPaywalled", "fullTextFetchedAt",
-        "isNonArticle", "summaryAttemptedAt",
+        "isNonArticle", "summaryAttemptedAt", "feedRank",
     ].map { Column($0) }
 
     /// Dieselbe Seite, auch wenn sie in mehreren Feeds steckt (tagesschau und tagesschau Wirtschaft) –

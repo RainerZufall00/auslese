@@ -4,7 +4,7 @@ import Storage
 import SwiftUI
 
 /// Im Urlaubsmodus eine eigene Seite je Reiseziel im Briefing-Tab: oben, worüber die Quellen dort gerade berichten
-/// (dieselben Storys wie „Vor Ort“ in der Tageslage), darunter alles Aktuelle von dort. Überschriften übersetzt.
+/// („Kurz gefasst“ zeigt sie mit Zusammenfassung), darunter alles Aktuelle von dort. Überschriften übersetzt.
 struct DestinationPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.isMagazineLayout) private var isMagazineLayout
@@ -12,6 +12,7 @@ struct DestinationPage: View {
     @Binding var selection: Int64?
     @State private var briefing: Briefing?
     @State private var items: [ArticleItem] = []
+    @State private var isShowingDaily = false
 
     var body: some View {
         List(selection: $selection) {
@@ -25,7 +26,10 @@ struct DestinationPage: View {
                     BriefingSectionHeader(
                         title: "Das Wichtigste vor Ort",
                         subtitle: "Worüber die Quellen dort gerade berichten",
-                        systemImage: "airplane"
+                        systemImage: "airplane",
+                        action: model.isDailyBriefingActive
+                            ? .init(title: "Kurz gefasst", systemImage: "text.quote") { isShowingDaily = true }
+                            : nil
                     )
                 }
             }
@@ -62,6 +66,9 @@ struct DestinationPage: View {
         .observing(model.database.observeBriefing) { briefing = $0 }
         .observing({ [feeds] in model.database.observeCurrentArticles(feeds: feeds) }, id: feeds) { items = $0 }
         .modifier(TravelTranslation(articles: articles))
+        .sheet(isPresented: $isShowingDaily) {
+            DailyBriefingView(scope: .destination(destination))
+        }
     }
 
     private var feeds: Set<URL> {

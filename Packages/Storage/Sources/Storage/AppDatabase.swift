@@ -218,6 +218,15 @@ extension AppDatabase {
             try db.drop(index: "interaction_on_sourceId")
         }
 
+        migrator.registerMigration("v9") { db in
+            try db.alter(table: "article") { t in
+                t.add(column: "feedRank", .integer)
+            }
+            try db.alter(table: "source") { t in
+                t.add(column: "isEditorial", .boolean).notNull().defaults(to: false)
+            }
+        }
+
         return migrator
     }
 }

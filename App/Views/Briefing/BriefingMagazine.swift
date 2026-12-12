@@ -13,6 +13,8 @@ struct BriefingMagazine: View {
     let related: (BriefingItem) -> [ArticleItem]
     let open: (Int64) -> Void
     let showAll: () -> Void
+    /// Öffnet „Kurz gefasst“; `nil` ohne Tageslage.
+    let openDaily: (() -> Void)?
     /// Anker ganz oben, für „N neue Artikel“.
     let topID: String
     @State private var width: CGFloat = 0
@@ -38,7 +40,7 @@ struct BriefingMagazine: View {
                         section {
                             topStories(briefing.topStories)
                         } header: {
-                            BriefingSectionHeader.topStories
+                            BriefingSectionHeader.topStories(openDaily: openDaily)
                         }
                     }
 

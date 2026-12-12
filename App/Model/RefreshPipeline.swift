@@ -203,6 +203,7 @@ nonisolated struct RefreshPipeline: Sendable {
     func store(_ fetched: [FetchedArticle], now: Date = .now) async throws {
         var articles: [Article] = []
         var reestimated: [Source] = []
+        var positions: [(Int64, [FetchedArticle])] = []
         for (sourceID, items) in Dictionary(grouping: fetched, by: \.sourceID) {
             guard let source = try await database.source(id: sourceID) else { continue }
 
@@ -243,8 +244,18 @@ nonisolated struct RefreshPipeline: Sendable {
                 )
             }
             articles += try await checkingPaywalls(of: new, source: source, now: now)
+            positions.append((sourceID, items))
         }
         try await database.insertNewArticles(articles)
+        // Erst nach dem Speichern: Auch neue Artikel bekommen ihre Position im Feed.
+        for (sourceID, items) in positions {
+            let ordered = items.sorted { $0.position < $1.position }
+            try await database.updateFeedRanks(
+                sourceID: sourceID,
+                ranks: ordered.map { (guid: $0.guid, url: $0.url, rank: $0.position) },
+                isEditorial: FeedOrder.isEditorial(dates: ordered.compactMap(\.publishedAt))
+            )
+        }
         // Hat sich die Einschätzung geändert, altern auch die bereits gespeicherten Artikel nach der neuen Stufe.
         for source in reestimated {
             try await recomputeExpiry(for: source, now: now)
@@ -380,7 +391,8 @@ nonisolated struct RefreshPipeline: Sendable {
                 publisher: item.source.publisher,
                 inAppLanguage: detected.map { $0 == appLanguage } ?? true,
                 isMainSource: isMainSource,
-                travelDestination: travelDestination
+                travelDestination: travelDestination,
+                editorialRank: item.source.isEditorial ? item.article.feedRank : nil
             )
         }
 

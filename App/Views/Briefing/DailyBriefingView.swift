@@ -3,31 +3,38 @@ import Intelligence
 import Storage
 import SwiftUI
 
-/// Der Reiter „Tageslage“: die wichtigsten Storys als ruhiger Lesetext – je Story Überschrift und Zusammenfassung,
-/// die Quelle nur klein darunter. Im Urlaub danach „Vor Ort“. Ein Tipp auf eine Story öffnet den Artikel.
+/// „Kurz gefasst“: die Storys aus „Das Wichtigste“ als ruhiger Lesetext – je Story Überschrift und Zusammenfassung,
+/// die Quelle nur klein darunter. Öffnet sich als Blatt über dem Briefing (bzw. über der Seite eines Reiseziels mit
+/// dessen „Vor Ort“). Ein Tipp auf eine Story öffnet den Artikel.
 /// Eine Seite statt einer Liste: Die Texte entstehen Wort für Wort und dürfen dabei wachsen, ohne dass
 /// Zeilen übereinanderrutschen.
 struct DailyBriefingView: View {
+    enum Scope: Hashable {
+        /// „Das Wichtigste“ – die Tageslage.
+        case home
+        /// „Das Wichtigste vor Ort“ an einem Reiseziel.
+        case destination(Catalog.Destination)
+    }
+
     @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
     @State private var briefing: Briefing?
     @State private var selection: Int64?
-    let openSettings: () -> Void
+    var scope: Scope = .home
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    if let briefing, !briefing.topStories.isEmpty {
+                    if let briefing, !items(of: briefing).isEmpty {
                         header(briefing)
-                        stories(briefing.topStories)
-                        ForEach(model.tripDestinations) { destination in
-                            let items = briefing.travel.filter { model.tripDestination(of: $0)?.id == destination.id }
-                            if !items.isEmpty {
-                                travel(items, destination: destination)
-                            }
+                        if case .destination(let destination) = scope {
+                            TravelNote(articles: items(of: briefing).map(\.article), destination: destination)
+                                .padding(.bottom, 20)
                         }
+                        stories(items(of: briefing))
                         DailyBriefingNote()
-                            .padding(.top, 8)
+                            .padding(.top, 28)
                             .padding(.bottom, 32)
                     }
                 }
@@ -35,17 +42,16 @@ struct DailyBriefingView: View {
                 .padding(.horizontal, 20)
                 .frame(maxWidth: .infinity)
             }
-            .navigationTitle("Tageslage")
+            .navigationTitle("Kurz gefasst")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Einstellungen", systemImage: "gearshape", action: openSettings)
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Fertig") { dismiss() }
                 }
             }
-            .refreshable { await model.refreshByUser() }
             .overlay { emptyState }
             .observing(model.database.observeBriefing) { briefing = $0 }
-            .modifier(TravelTranslation(articles: briefing?.travel.map(\.article) ?? []))
+            .modifier(TravelTranslation(articles: briefing.map { items(of: $0).map(\.article) } ?? []))
             .navigationDestination(item: $selection) { id in
                 ReaderView(articleID: id)
                     .id(id)
@@ -54,9 +60,23 @@ struct DailyBriefingView: View {
         }
     }
 
+    private func items(of briefing: Briefing) -> [BriefingItem] {
+        switch scope {
+        case .home: briefing.topStories
+        case .destination(let destination): briefing.travel.filter { model.tripDestination(of: $0)?.id == destination.id }
+        }
+    }
+
+    private var title: LocalizedStringKey {
+        switch scope {
+        case .home: "Die Tageslage"
+        case .destination(let destination): "Vor Ort · \(destination.name())"
+        }
+    }
+
     @ViewBuilder
     private var emptyState: some View {
-        if briefing?.topStories.isEmpty ?? false {
+        if let briefing, items(of: briefing).isEmpty {
             ContentUnavailableView(
                 "Noch keine Tageslage",
                 systemImage: "text.quote",
@@ -67,7 +87,7 @@ struct DailyBriefingView: View {
 
     private func header(_ briefing: Briefing) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Die Tageslage")
+            Text(title)
                 .font(.largeTitle.bold())
             Text(dateLine(briefing.generatedAt))
                 .font(.subheadline)
@@ -88,22 +108,6 @@ struct DailyBriefingView: View {
         ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
             if index > 0 { Divider().padding(.vertical, 20) }
             story(item)
-        }
-    }
-
-    private func travel(_ items: [BriefingItem], destination: Catalog.Destination) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Label {
-                Text("Vor Ort · \(destination.name())")
-            } icon: {
-                Image(systemName: "airplane")
-            }
-            .font(.title2.bold())
-            .padding(.top, 36)
-            .padding(.bottom, 4)
-            TravelNote(articles: items.map(\.article), destination: destination)
-                .padding(.bottom, 20)
-            stories(items)
         }
     }
 

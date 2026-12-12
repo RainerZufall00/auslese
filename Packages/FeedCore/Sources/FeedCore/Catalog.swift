@@ -76,6 +76,16 @@ public struct Catalog: Codable, Sendable, Hashable {
     /// Thema für Quellen, die für eine Reise abonniert wurden – sie zählen nicht für Profil und Hygiene.
     public static let travelCategory = "travel"
 
+    /// Katalog-Feeds, die auf eine andere Adresse umgezogen sind – bestehende Abos ziehen beim Aktualisieren mit
+    /// (`AppModel.moveRenamedFeeds`). Hier: von der Zeitleiste auf den von der Redaktion sortierten Feed, damit
+    /// „Das Wichtigste“ sieht, was sie oben führt.
+    public static let movedFeeds: [URL: URL] = [
+        URL(string: "https://www.spiegel.de/schlagzeilen/index.rss")!: URL(string: "https://www.spiegel.de/index.rss")!,
+        URL(string: "https://www.nzz.ch/recent.rss")!: URL(string: "https://www.nzz.ch/startseite.rss")!,
+        URL(string: "https://www.handelsblatt.com/contentexport/feed/schlagzeilen")!:
+            URL(string: "https://www.handelsblatt.com/contentexport/feed/top-themen")!,
+    ]
+
     public struct Region: Codable, Sendable, Hashable, Identifiable {
         public var id: String
         public var title: String

@@ -11,6 +11,15 @@ extension AppModel {
         try? await database.assignMissingCategories { catalog.category(forFeedURL: $0) }
     }
 
+    /// Zieht Abos umgezogener Katalog-Feeds mit (`Catalog.movedFeeds`), auch nach einem älteren Backup;
+    /// gewählte Hauptquellen folgen. Läuft bei jedem Aktualisieren und tut meist nichts.
+    func moveRenamedFeeds() async {
+        guard let moved = try? await database.moveFeeds(Catalog.movedFeeds), !moved.isEmpty,
+              let feeds = configuration.mainSourceFeeds else { return }
+        let updated = Set(feeds.map { moved[$0] ?? $0 })
+        if updated != feeds { configuration.mainSourceFeeds = updated }
+    }
+
     /// Pseudo-Thema für Quellen ohne Katalog-Thema (z. B. per URL hinzugefügt).
     static let uncategorized = "_ohneThema"
 

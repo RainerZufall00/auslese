@@ -58,6 +58,26 @@ extension AppDatabase {
         }
     }
 
+    /// Zieht Abos auf neue Feed-Adressen um (alt → neu). Conditional-GET-Stand wird verworfen; Artikel bleiben
+    /// bei ihrer Quelle. Ist die neue Adresse schon abonniert, bleibt die alte Quelle, wie sie ist.
+    /// - Returns: die tatsächlich umgezogenen Adressen.
+    @discardableResult
+    public func moveFeeds(_ moves: [URL: URL]) async throws -> [URL: URL] {
+        try await writer.write { db in
+            var moved: [URL: URL] = [:]
+            for (old, new) in moves {
+                guard let source = try Source.filter(Source.Columns.feedURL == old).fetchOne(db), let id = source.id,
+                      try Source.filter(Source.Columns.feedURL == new).fetchCount(db) == 0 else { continue }
+                _ = try Source.filter(id: id).updateAll(db,
+                    Source.Columns.feedURL.set(to: new),
+                    Column("etag").set(to: nil),
+                    Column("lastModified").set(to: nil))
+                moved[old] = new
+            }
+            return moved
+        }
+    }
+
     public func updateVelocity(_ velocity: Velocity, sourceID: Int64) async throws {
         try await writer.write { db in
             _ = try Source.filter(id: sourceID).updateAll(db, Column("velocity").set(to: velocity))
