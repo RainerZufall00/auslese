@@ -1,2 +1,54 @@
 # Neue Kandidaten für Reiseziele, vor der Aufnahme in catalog.json prüfen.
 # Land	Sprache	Titel	Feed-URL
+de	de	tagesschau	https://www.tagesschau.de/index~rss2.xml
+de	de	tagesschau – Alle Meldungen	https://www.tagesschau.de/infoservices/alle-meldungen-100~rss2.xml
+de	de	DER SPIEGEL – Schlagzeilen	https://www.spiegel.de/schlagzeilen/index.rss
+de	de	DER SPIEGEL – Top-Meldungen	https://www.spiegel.de/schlagzeilen/tops/index.rss
+de	de	DER SPIEGEL – Startseite	https://www.spiegel.de/index.rss
+de	de	ZEIT ONLINE	https://newsfeed.zeit.de/index
+de	de	ZEIT ONLINE – Startseite	https://newsfeed.zeit.de/all
+de	de	Süddeutsche – Topthemen	https://rss.sueddeutsche.de/rss/Topthemen
+de	de	Deutschlandfunk – Nachrichten	https://www.deutschlandfunk.de/nachrichten-100.rss
+de	de	Deutschlandfunk – Die Nachrichten	https://www.deutschlandfunk.de/die-nachrichten-100.rss
+de	de	taz	https://taz.de/!p4608;rss/
+de	de	WELT – Latest	https://www.welt.de/feeds/latest.rss
+de	de	WELT – Topnews	https://www.welt.de/feeds/topnews.rss
+de	de	n-tv	https://www.n-tv.de/rss
+de	de	n-tv – Topmeldungen	https://www.n-tv.de/topmeldungen/rss
+de	de	ZDFheute	https://www.zdf.de/rss/zdf/nachrichten
+de	de	ZDFheute – Top	https://www.zdfheute.de/rss/zdf/nachrichten
+de	de	FAZ – Aktuell	https://www.faz.net/rss/aktuell/
+de	de	FAZ – Startseite	https://www.faz.net/rss/aktuell/politik/
+de	de	Tagesspiegel	https://www.tagesspiegel.de/contentexport/feed/home
+de	de	Handelsblatt – Schlagzeilen	https://www.handelsblatt.com/contentexport/feed/schlagzeilen
+de	de	Handelsblatt – Top-Themen	https://www.handelsblatt.com/contentexport/feed/top-themen
+de	de	BR24	https://www.br.de/nachrichten/meldungen,QXAPkQJ/rss
+de	de	MDR	https://www.mdr.de/nachrichten/index-rss.xml
+de	de	NDR	https://www.ndr.de/nachrichten/index-rss.xml
+de	de	DW – Themen des Tages	https://rss.dw.com/rdf/rss-de-top
+de	de	DW – Alle	https://rss.dw.com/rdf/rss-de-all
+de	de	stern	https://www.stern.de/feed/standard/alle-nachrichten/
+de	de	RND	https://www.rnd.de/arc/outboundfeeds/rss/
+at	de	ORF	https://rss.orf.at/news.xml
+at	de	DER STANDARD	https://www.derstandard.at/rss
+at	de	Die Presse	https://www.diepresse.com/rss/home
+ch	de	NZZ – Neueste	https://www.nzz.ch/recent.rss
+ch	de	NZZ – Startseite	https://www.nzz.ch/startseite.rss
+ch	de	SRF News	https://www.srf.ch/news/bnf/rss/1646
+ch	de	Tages-Anzeiger	https://www.tagesanzeiger.ch/rss.html
+gb	en	BBC News – Top Stories	https://feeds.bbci.co.uk/news/rss.xml
+gb	en	BBC News – World	https://feeds.bbci.co.uk/news/world/rss.xml
+gb	en	The Guardian – International	https://www.theguardian.com/international/rss
+gb	en	The Guardian – UK	https://www.theguardian.com/uk/rss
+gb	en	Sky News	https://feeds.skynews.com/feeds/rss/home.xml
+us	en	NYT – Home Page	https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml
+us	en	NPR – News	https://feeds.npr.org/1001/rss.xml
+us	en	CNN – Top Stories	http://rss.cnn.com/rss/edition.rss
+us	en	Washington Post – World	https://feeds.washingtonpost.com/rss/world
+us	en	AP – Top News	https://apnews.com/index.rss
+de	en	DW – Top Stories	https://rss.dw.com/rdf/rss-en-top
+qa	en	Al Jazeera	https://www.aljazeera.com/xml/rss/all.xml
+ca	en	CBC – Top Stories	https://www.cbc.ca/webfeed/rss/rss-topstories
+au	en	ABC News Australia – Top	https://www.abc.net.au/news/feed/45910/rss.xml
+ie	en	RTÉ News	https://www.rte.ie/feeds/rss/?index=/news/
+nz	en	RNZ	https://www.rnz.co.nz/rss/national.xml

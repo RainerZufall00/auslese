@@ -18,6 +18,17 @@ def rows(path):
         if line.strip() and not line.startswith("#"):
             yield line.rstrip("\n").split("\t")
 
+def order(stamps):
+    """Redaktionell oder chronologisch sortiert? Anteil der Paare, bei denen ein älterer Eintrag über einem neueren
+    steht – chronologische Feeds liegen bei 0 %, redaktionelle (Startseite, Top-Meldungen) deutlich darüber.
+    Dazu, wie alt die ersten fünf Einträge sind."""
+    pairs = [(a, b) for i, a in enumerate(stamps) for b in stamps[i + 1:]]
+    inverted = sum(1 for a, b in pairs if a < b)
+    ratio = inverted / len(pairs) if pairs else 0
+    kind = "EDITORIAL" if ratio >= 0.1 else "chrono"
+    top = ",".join(f"{(time.time() - t) / 3600:.0f}" for t in stamps[:5])
+    return f"order {kind} {ratio:.0%} (top5 ages h: {top})"
+
 def check(row):
     cc, lang, title, url = row
     try:
@@ -32,6 +43,7 @@ def check(row):
         stamps = [calendar.timegm(t) for e in entries for t in [e.get("published_parsed") or e.get("updated_parsed")] if t]
         age = (time.time() - max(stamps)) / 3600 if stamps else None
         info = f"{len(entries)} items, {len(stamps)} dated, newest {age:.0f} h" if age is not None else f"{len(entries)} items, undated"
+        info += f", {order(stamps)}"
         if final != url:
             info += f", -> {final}"
         fresh = age is not None and (age < 24 * 30 or "gov.uk/foreign-travel-advice" in url)
