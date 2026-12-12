@@ -65,6 +65,38 @@
         }
       }
     },
+    "Automatisch erstellt – kann Fehler enthalten. Ein Tipp öffnet den ganzen Artikel." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch erstellt – kann Fehler enthalten. Ein Tipp öffnet den ganzen Artikel."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generated automatically – may contain errors. Tap to open the full article."
+          }
+        }
+      }
+    },
+    "Braucht Apple Intelligence – auf diesem Gerät gerade nicht verfügbar." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Braucht Apple Intelligence – auf diesem Gerät gerade nicht verfügbar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requires Apple Intelligence, which isn’t available on this device right now."
+          }
+        }
+      }
+    },
     "Das Wichtigste vor Ort" : {
       "localizations" : {
         "de" : {
@@ -129,6 +161,22 @@
         }
       }
     },
+    "Die Tageslage – das Wichtigste, kurz zusammengefasst" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Tageslage – das Wichtigste, kurz zusammengefasst"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The daily rundown – the top stories, briefly summarized"
+          }
+        }
+      }
+    },
     "Die für die Reise abonnierten Quellen entfernen oder behalten? Behaltene erscheinen danach wie alle anderen im Briefing." : {
       "localizations" : {
         "de" : {
@@ -141,6 +189,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove or keep the sources added for the trip? Kept sources then appear in the briefing like all others."
+          }
+        }
+      }
+    },
+    "Drei Neuerungen, kurz durchgeklickt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drei Neuerungen, kurz durchgeklickt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three new features in a quick tour."
+          }
+        }
+      }
+    },
+    "Ein eigener Reiter neben dem Briefing: die wichtigsten Storys, je drei, vier Sätze. Erstellt mit Apple Intelligence auf diesem Gerät – nichts verlässt es." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein eigener Reiter neben dem Briefing: die wichtigsten Storys, je drei, vier Sätze. Erstellt mit Apple Intelligence auf diesem Gerät – nichts verlässt es."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A tab of its own next to your briefing: the top stories in three or four sentences each. Created with Apple Intelligence on this device – nothing leaves it."
           }
         }
       }
@@ -161,6 +241,38 @@
         }
       }
     },
+    "In der App Kurzbefehle als Automation, etwa wenn der Wecker klingelt: Aktion „Tageslage vorlesen“." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der App Kurzbefehle als Automation, etwa wenn der Wecker klingelt: Aktion „Tageslage vorlesen“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As an automation in the Shortcuts app, for example when your alarm goes off: use the “Read Daily Rundown” action."
+          }
+        }
+      }
+    },
+    "Liegt das iPhone nachts am Ladekabel, ist die Tageslage morgens schon fertig." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liegt das iPhone nachts am Ladekabel, ist die Tageslage morgens schon fertig."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If your iPhone charges overnight, the daily rundown is ready in the morning."
+          }
+        }
+      }
+    },
     "Mehrere Ziele, etwa eine Rundreise: Zu jedem lässt sich im Briefing umschalten." : {
       "localizations" : {
         "de" : {
@@ -177,6 +289,22 @@
         }
       }
     },
+    "Mit den Reise- und Sicherheitshinweisen des Auswärtigen Amts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit den Reise- und Sicherheitshinweisen des Auswärtigen Amts."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With travel and safety advice from the German Federal Foreign Office."
+          }
+        }
+      }
+    },
     "Nachrichten" : {
       "localizations" : {
         "de" : {
@@ -189,6 +317,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "News"
+          }
+        }
+      }
+    },
+    "Neu in Auslese %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu in Auslese %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New in Auslese %@"
           }
         }
       }
@@ -237,6 +381,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You can now switch between home and your destination at the top of your briefing."
+          }
+        }
+      }
+    },
+    "Oben im Briefing schaltest du zwischen Zuhause und dem Reiseziel um." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oben im Briefing schaltest du zwischen Zuhause und dem Reiseziel um."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch between home and your destination at the top of your briefing."
           }
         }
       }
@@ -333,6 +493,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finish Trip"
+          }
+        }
+      }
+    },
+    "Reise planen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reise planen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan a Trip"
           }
         }
       }
@@ -449,6 +625,22 @@
         }
       }
     },
+    "Sag „Tageslage aus Auslese“ – dann hörst du die Storys mit ihren Zusammenfassungen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sag „Tageslage aus Auslese“ – dann hörst du die Storys mit ihren Zusammenfassungen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say “Daily rundown from Auslese” to hear the stories with their summaries."
+          }
+        }
+      }
+    },
     "Sie zählen nicht für deine Interessen und erscheinen nur bei den Reisezielen. Nach der Reise fragt das Briefing, ob du sie behalten möchtest." : {
       "localizations" : {
         "de" : {
@@ -561,6 +753,22 @@
         }
       }
     },
+    "Urlaubsmodus – Nachrichten vom Reiseziel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Urlaubsmodus – Nachrichten vom Reiseziel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travel mode – news from your destination"
+          }
+        }
+      }
+    },
     "Vom Reiseziel" : {
       "localizations" : {
         "de" : {
@@ -625,6 +833,54 @@
         }
       }
     },
+    "Vorgelesen wird, was schon fertig ist – nichts muss erst warten." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorgelesen wird, was schon fertig ist – nichts muss erst warten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It reads what’s already finished – nothing has to wait."
+          }
+        }
+      }
+    },
+    "Vorlesen lassen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorlesen lassen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Have It Read Aloud"
+          }
+        }
+      }
+    },
+    "Vorlesen lassen, etwa nach dem Wecker" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorlesen lassen, etwa nach dem Wecker"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Have it read aloud, for example after your alarm"
+          }
+        }
+      }
+    },
     "Weiteres Reiseziel" : {
       "localizations" : {
         "de" : {
@@ -637,6 +893,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add Destination"
+          }
+        }
+      }
+    },
+    "Welche Quellen sie anführen, wählst du unter Einstellungen → Briefing → Hauptquellen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welche Quellen sie anführen, wählst du unter Einstellungen → Briefing → Hauptquellen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose which sources lead it in Settings → Briefing → Main Sources."
+          }
+        }
+      }
+    },
+    "Wissen, was am Reiseziel los ist: Reiseziele und Zeitraum wählen – über 100 Länder, auch mehrere auf einer Reise." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wissen, was am Reiseziel los ist: Reiseziele und Zeitraum wählen – über 100 Länder, auch mehrere auf einer Reise."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Know what’s going on where you’re headed: choose destinations and dates – over 100 countries, several per trip if you like."
           }
         }
       }
@@ -717,6 +1005,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Headlines translated automatically"
+          }
+        }
+      }
+    },
+    "Überschriften werden übersetzt, die Tageslage fasst auch „Vor Ort“ zusammen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überschriften werden übersetzt, die Tageslage fasst auch „Vor Ort“ zusammen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Headlines are translated, and the daily rundown also summarizes “On Location”."
           }
         }
       }

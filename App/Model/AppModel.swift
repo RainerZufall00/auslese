@@ -47,8 +47,15 @@ final class AppModel {
     var refreshError: String?
 
     var hasCompletedOnboarding: Bool {
-        didSet { defaults.set(hasCompletedOnboarding, forKey: Keys.onboarding) }
+        didSet {
+            defaults.set(hasCompletedOnboarding, forKey: Keys.onboarding)
+            // Wer gerade erst eingerichtet hat, braucht keine Neuerungen.
+            if hasCompletedOnboarding { defaults.set(WhatsNew.version, forKey: Keys.whatsNew) }
+        }
     }
+
+    /// „Neu in Version …“ nach einem Update einmal zeigen (`WhatsNewView`).
+    var isShowingWhatsNew = false
 
     /// Im Onboarding gewählte Interessen – Kaltstart fürs Interessenprofil (Phase 2).
     var selectedInterests: [String]
@@ -164,6 +171,7 @@ final class AppModel {
             paywallChecker: extractor
         )
         self.hasCompletedOnboarding = defaults.bool(forKey: Keys.onboarding)
+        self.isShowingWhatsNew = defaults.bool(forKey: Keys.onboarding) && defaults.string(forKey: Keys.whatsNew) != WhatsNew.version
         self.selectedInterests = defaults.stringArray(forKey: Keys.interests) ?? []
         self.selectedRegion = defaults.string(forKey: Keys.region)
         self.lastRefreshAt = defaults.object(forKey: Keys.lastRefresh) as? Date
@@ -210,6 +218,7 @@ final class AppModel {
         static let backupID = "backupID"
         static let syncEnabled = "isSyncEnabled"
         static let onboarding = "hasCompletedOnboarding"
+        static let whatsNew = "whatsNewSeenVersion"
         static let interests = "selectedInterests"
         static let region = "selectedRegion"
         static let lastRefresh = "lastRefreshAt"
@@ -397,5 +406,13 @@ final class AppModel {
 
     var chosenInterests: [Catalog.Interest] {
         catalog.interests.filter { selectedInterests.contains($0.id) }
+    }
+}
+
+extension AppModel {
+    /// Neuerungen gesehen – erst mit der nächsten Version wieder.
+    func dismissWhatsNew() {
+        isShowingWhatsNew = false
+        defaults.set(WhatsNew.version, forKey: Keys.whatsNew)
     }
 }

@@ -1,0 +1,204 @@
+import SwiftUI
+
+/// Welche Version die Neuerungen beschreiben. Steht sie höher als die zuletzt gesehene, erscheint `WhatsNewView`
+/// nach dem Update einmal; neu Eingerichtete sehen sie nicht (siehe `AppModel.hasCompletedOnboarding`).
+enum WhatsNew {
+    static let version = "1.2"
+}
+
+/// „Neu in Version 1.2“: einmal nach dem Update kurz durchklicken – Tageslage, Vorlesen, Urlaubsmodus.
+struct WhatsNewView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var page = 0
+
+    private var pages: [Page] {
+        [
+            Page(
+                symbol: "sparkles",
+                title: "Neu in Auslese \(WhatsNew.version)",
+                text: "Drei Neuerungen, kurz durchgeklickt.",
+                points: [
+                    Point(symbol: "text.quote", text: "Die Tageslage – das Wichtigste, kurz zusammengefasst"),
+                    Point(symbol: "waveform", text: "Vorlesen lassen, etwa nach dem Wecker"),
+                    Point(symbol: "airplane", text: "Urlaubsmodus – Nachrichten vom Reiseziel"),
+                ]
+            ),
+            Page(
+                symbol: "text.quote",
+                title: "Die Tageslage",
+                text: "Ein eigener Reiter neben dem Briefing: die wichtigsten Storys, je drei, vier Sätze. Erstellt mit Apple Intelligence auf diesem Gerät – nichts verlässt es.",
+                points: [
+                    Point(symbol: "powerplug", text: "Liegt das iPhone nachts am Ladekabel, ist die Tageslage morgens schon fertig."),
+                    Point(symbol: "newspaper", text: "Welche Quellen sie anführen, wählst du unter Einstellungen → Briefing → Hauptquellen."),
+                    Point(symbol: "exclamationmark.bubble", text: "Automatisch erstellt – kann Fehler enthalten. Ein Tipp öffnet den ganzen Artikel."),
+                ],
+                note: model.summarizer.status.isAvailable ? nil : "Braucht Apple Intelligence – auf diesem Gerät gerade nicht verfügbar."
+            ),
+            Page(
+                symbol: "waveform",
+                title: "Vorlesen lassen",
+                text: "Sag „Tageslage aus Auslese“ – dann hörst du die Storys mit ihren Zusammenfassungen.",
+                points: [
+                    Point(symbol: "alarm", text: "In der App Kurzbefehle als Automation, etwa wenn der Wecker klingelt: Aktion „Tageslage vorlesen“."),
+                    Point(symbol: "checkmark.circle", text: "Vorgelesen wird, was schon fertig ist – nichts muss erst warten."),
+                ]
+            ),
+            Page(
+                symbol: "airplane",
+                title: "Urlaubsmodus",
+                text: "Wissen, was am Reiseziel los ist: Reiseziele und Zeitraum wählen – über 100 Länder, auch mehrere auf einer Reise.",
+                points: [
+                    Point(symbol: "arrow.left.arrow.right", text: "Oben im Briefing schaltest du zwischen Zuhause und dem Reiseziel um."),
+                    Point(symbol: "translate", text: "Überschriften werden übersetzt, die Tageslage fasst auch „Vor Ort“ zusammen."),
+                    Point(symbol: "exclamationmark.shield", text: "Mit den Reise- und Sicherheitshinweisen des Auswärtigen Amts."),
+                ],
+                action: .planTrip
+            ),
+        ]
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                TabView(selection: $page.animation()) {
+                    ForEach(Array(pages.enumerated()), id: \.offset) { index, page in
+                        PageView(page: page)
+                            .tag(index)
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: .never))
+
+                footer
+            }
+            .toolbar {
+                if page < pages.count - 1 {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Überspringen") { dismiss() }
+                    }
+                }
+            }
+            .navigationDestination(for: Page.Action.self) { _ in
+                TripView()
+            }
+        }
+        .interactiveDismissDisabled(page < pages.count - 1)
+    }
+
+    private var footer: some View {
+        VStack(spacing: 14) {
+            HStack(spacing: 8) {
+                ForEach(pages.indices, id: \.self) { index in
+                    Capsule()
+                        .fill(index == page ? AnyShapeStyle(.tint) : AnyShapeStyle(.quaternary))
+                        .frame(width: index == page ? 22 : 8, height: 8)
+                }
+            }
+            .accessibilityHidden(true)
+
+            if pages[page].action == .planTrip {
+                NavigationLink(value: Page.Action.planTrip) {
+                    Text("Reise planen")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+            }
+
+            Button {
+                if page < pages.count - 1 {
+                    withAnimation { page += 1 }
+                } else {
+                    dismiss()
+                }
+            } label: {
+                Text(page < pages.count - 1 ? "Weiter" : "Los geht’s")
+                    .fontWeight(.semibold)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+        }
+        .padding(.horizontal, 24)
+        .padding(.bottom, 16)
+        .frame(maxWidth: 520)
+    }
+}
+
+private struct Point: Hashable {
+    let symbol: String
+    let text: LocalizedStringKey
+
+    static func == (lhs: Point, rhs: Point) -> Bool { lhs.symbol == rhs.symbol }
+    func hash(into hasher: inout Hasher) { hasher.combine(symbol) }
+}
+
+private struct Page {
+    enum Action: Hashable {
+        case planTrip
+    }
+
+    let symbol: String
+    let title: LocalizedStringKey
+    let text: LocalizedStringKey
+    var points: [Point] = []
+    var note: LocalizedStringKey?
+    var action: Action?
+}
+
+private struct PageView: View {
+    @Environment(\.appDesign) private var design
+    let page: Page
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                Image(systemName: page.symbol)
+                    .font(.system(size: 34, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 76, height: 76)
+                    .background(iconBackground, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(page.title)
+                        .font(.largeTitle.bold())
+                    Text(page.text)
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                VStack(alignment: .leading, spacing: 18) {
+                    ForEach(page.points, id: \.self) { point in
+                        HStack(alignment: .top, spacing: 14) {
+                            Image(systemName: point.symbol)
+                                .font(.title3)
+                                .foregroundStyle(.tint)
+                                .frame(width: 30)
+                                .accessibilityHidden(true)
+                            Text(point.text)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+                .padding(.top, 6)
+
+                if let note = page.note {
+                    Label(note, systemImage: "info.circle")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: 520, alignment: .leading)
+            .padding(.horizontal, 28)
+            .padding(.top, 24)
+            .frame(maxWidth: .infinity)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
+    private var iconBackground: AnyShapeStyle {
+        design == .vivid ? AnyShapeStyle(Vivid.gradient) : AnyShapeStyle(Color.accentColor)
+    }
+}
