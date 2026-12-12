@@ -1,4 +1,5 @@
 import AppIntents
+import FeedCore
 import Foundation
 import Storage
 

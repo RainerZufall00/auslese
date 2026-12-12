@@ -1,3 +1,4 @@
+import FeedCore
 import Intelligence
 import Storage
 import SwiftUI
