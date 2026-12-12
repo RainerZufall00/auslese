@@ -12,16 +12,19 @@ public struct WidgetSnapshot: Codable, Sendable, Hashable {
         public var isPaywalled: Bool
         /// Anzahl Quellen, die über dieselbe Geschichte berichten.
         public var clusterSize: Int
+        /// Zusammenfassung aus der Tageslage, falls schon erstellt.
+        public var summary: String?
 
         public var id: Int64 { articleID }
 
-        public init(articleID: Int64, title: String, source: String, publishedAt: Date, isPaywalled: Bool = false, clusterSize: Int = 1) {
+        public init(articleID: Int64, title: String, source: String, publishedAt: Date, isPaywalled: Bool = false, clusterSize: Int = 1, summary: String? = nil) {
             self.articleID = articleID
             self.title = title
             self.source = source
             self.publishedAt = publishedAt
             self.isPaywalled = isPaywalled
             self.clusterSize = clusterSize
+            self.summary = summary
         }
     }
 
@@ -49,7 +52,8 @@ public struct WidgetSnapshot: Codable, Sendable, Hashable {
             .appending(path: fileName)
     }
 
-    public init(briefing: Briefing, limit: Int = 8) {
+    /// - Parameter includesSummaries: Nur wenn die Tageslage eingeschaltet ist, zeigt das Widget ihre Zusammenfassungen.
+    public init(briefing: Briefing, limit: Int = 8, includesSummaries: Bool = false) {
         func item(_ entry: BriefingItem) -> Item? {
             guard let id = entry.article.id else { return nil }
             return Item(
@@ -58,7 +62,8 @@ public struct WidgetSnapshot: Codable, Sendable, Hashable {
                 source: entry.source.title,
                 publishedAt: entry.article.publishedAt,
                 isPaywalled: entry.article.isLocked(in: entry.source),
-                clusterSize: entry.briefingEntry.clusterSize
+                clusterSize: entry.briefingEntry.clusterSize,
+                summary: includesSummaries && entry.section == .topStories ? entry.article.summary : nil
             )
         }
         self.init(

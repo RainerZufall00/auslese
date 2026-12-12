@@ -1,0 +1,52 @@
+import AppIntents
+import Foundation
+
+/// „Tageslage vorlesen“ für Siri und Kurzbefehle – etwa als Automation nach dem Wecker. Liest nur, was schon da ist:
+/// Zusammenfassen kann die App per Kurzbefehl nicht, dort drosselt iOS das Modell (Messung 12.12.2026).
+nonisolated struct DailyBriefingIntent: AppIntent {
+    static var title: LocalizedStringResource { "Tageslage vorlesen" }
+
+    static var description: IntentDescription {
+        IntentDescription("Die wichtigsten Storys aus Auslese mit ihren Zusammenfassungen – als Text für Siri oder einen Kurzbefehl.")
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        let text = await AppModel.current?.dailyBriefingText()
+            ?? String(localized: "Gerade gibt es keine Tageslage. Öffne Auslese, um dein Briefing zu aktualisieren.")
+        return .result(value: text, dialog: IntentDialog(stringLiteral: text))
+    }
+}
+
+/// Ohne Einrichtung bei Siri und in Spotlight.
+nonisolated struct AusleseShortcuts: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(
+            intent: DailyBriefingIntent(),
+            phrases: [
+                "\(.applicationName) Tageslage",
+                "Tageslage aus \(.applicationName)",
+                "Lies die Tageslage aus \(.applicationName) vor",
+            ],
+            shortTitle: "Tageslage",
+            systemImageName: "text.quote"
+        )
+    }
+}
+
+extension AppModel {
+    /// Die Tageslage als Vorlesetext: Überschrift und Zusammenfassung jeder Story, ohne Zusammenfassung nur die Überschrift.
+    func dailyBriefingText() async -> String {
+        guard let briefing = try? await database.briefing(), !briefing.topStories.isEmpty else {
+            return String(localized: "Gerade gibt es keine Tageslage. Öffne Auslese, um dein Briefing zu aktualisieren.")
+        }
+        let time = (briefing.generatedAt ?? .now).formatted(date: .omitted, time: .shortened)
+        var parts = [String(localized: "Die Tageslage, Stand \(time).")]
+        for item in briefing.topStories {
+            let title = item.article.title.trimmingCharacters(in: .whitespacesAndNewlines)
+            parts.append(".!?".contains(title.last ?? ".") ? title : title + ".")
+            if let summary = item.article.summary { parts.append(summary) }
+        }
+        return parts.joined(separator: "\n\n")
+    }
+}

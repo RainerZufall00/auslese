@@ -349,8 +349,15 @@ nonisolated struct RefreshPipeline: Sendable {
             return (id, EmbeddingCodec.decode(data))
         })
         let mean = VectorMath.mean(Array(raw.values))
+        // Nur wer „Das Wichtigste“ anführen kann, braucht die Sprache (siehe `BriefingCandidate.inAppLanguage`).
+        let language = TextLanguage()
+        let appLanguage = FoundationModelSummarizer.Language.app.code
+        let mainSources = configuration.mainSourceFeeds ?? []
         let candidates = items.compactMap { item -> BriefingCandidate? in
             guard let id = item.article.id, let sourceID = item.source.id else { return nil }
+            let isMainSource = mainSources.contains(item.source.feedURL)
+            let canLead = item.source.role == .overview || isMainSource
+            let detected = canLead ? language.code(of: item.article.embeddingText) : nil
             return BriefingCandidate(
                 articleID: id,
                 sourceID: sourceID,
@@ -362,7 +369,9 @@ nonisolated struct RefreshPipeline: Sendable {
                 clusterID: item.article.clusterID,
                 clusterSourceCount: item.article.clusterID.flatMap { clusterSizes[$0] } ?? 1,
                 isPaywalled: item.article.isPaywalled && !item.source.allowsPaywalled,
-                publisher: item.source.publisher
+                publisher: item.source.publisher,
+                inAppLanguage: detected.map { $0 == appLanguage } ?? true,
+                isMainSource: isMainSource
             )
         }
 
@@ -383,13 +392,15 @@ nonisolated struct RefreshPipeline: Sendable {
             return BriefingUpdate(entries: entries, waiting: change)
         }
         try await database.replaceBriefing(with: entries)
-        try await updateWidget()
+        try await updateWidget(configuration: configuration)
         return BriefingUpdate(entries: entries, waiting: nil)
     }
 
     /// Schreibt den Auszug fürs Widget; nur bei geändertem Inhalt wird das Widget neu geladen.
-    private func updateWidget() async throws {
-        let snapshot = WidgetSnapshot(briefing: try await database.briefing())
+    /// Auch nach neuen Zusammenfassungen der Tageslage (siehe `AppModel+Daily`).
+    @concurrent
+    func updateWidget(configuration: BriefingConfiguration) async throws {
+        let snapshot = WidgetSnapshot(briefing: try await database.briefing(), includesSummaries: configuration.showsDailyBriefing)
         if (try? snapshot.write()) == true {
             await MainActor.run { WidgetCenter.shared.reloadTimelines(ofKind: "BriefingWidget") }
         }

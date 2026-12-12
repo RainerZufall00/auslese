@@ -13,10 +13,10 @@ struct AusleseApp: App {
         let model = AppModel.live()
         #endif
         _model = State(initialValue: model)
+        AppModel.current = model
+        model.registerPreparationTask()
         let probe = ModelProbe(database: model.database)
         probe.registerProcessingTask()
-        // Für die Kurzbefehl-Aktion des KI-Tests, die auch ohne sichtbares Fenster läuft.
-        ModelProbe.current = probe
         _probe = State(initialValue: probe)
     }
 

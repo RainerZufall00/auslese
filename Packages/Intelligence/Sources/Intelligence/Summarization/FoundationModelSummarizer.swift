@@ -13,7 +13,8 @@ public struct FoundationModelSummarizer: Summarizer {
             Bundle.main.preferredLocalizations.first?.hasPrefix("en") == true ? .english : .german
         }
 
-        var code: String {
+        /// ISO-Code der Sprache, z. B. „de“.
+        public var code: String {
             switch self {
             case .german: "de"
             case .english: "en"

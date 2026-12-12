@@ -91,12 +91,15 @@ struct BriefingWidgetView: View {
         .widgetURL(DeepLink.article(item.articleID))
     }
 
+    /// Groß mit Tageslage: die erste Story mit ihrer Zusammenfassung, dafür zwei Überschriften weniger.
     private func list(_ snapshot: WidgetSnapshot, count: Int) -> some View {
-        VStack(alignment: .leading, spacing: family == .systemLarge ? 10 : 7) {
+        let leadSummary = family == .systemLarge ? snapshot.items(limit: 1).first?.summary : nil
+        let items = snapshot.items(limit: leadSummary == nil ? count : count - 2)
+        return VStack(alignment: .leading, spacing: family == .systemLarge ? 10 : 7) {
             header(compact: false)
-            ForEach(snapshot.items(limit: count)) { item in
+            ForEach(items) { item in
                 Link(destination: DeepLink.article(item.articleID)) {
-                    ItemView(item: item, titleLines: 2)
+                    ItemView(item: item, titleLines: 2, summaryLines: item.id == items.first?.id && leadSummary != nil ? 5 : 0)
                 }
             }
             Spacer(minLength: 0)
@@ -132,6 +135,8 @@ struct BriefingWidgetView: View {
 private struct ItemView: View {
     let item: WidgetSnapshot.Item
     let titleLines: Int
+    /// Zusammenfassung aus der Tageslage darunter, höchstens so viele Zeilen (0 = keine).
+    var summaryLines = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -154,6 +159,14 @@ private struct ItemView: View {
                 .foregroundStyle(.primary)
                 .lineLimit(titleLines)
                 .multilineTextAlignment(.leading)
+            if summaryLines > 0, let summary = item.summary {
+                Text(summary)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(summaryLines)
+                    .multilineTextAlignment(.leading)
+                    .padding(.top, 1)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

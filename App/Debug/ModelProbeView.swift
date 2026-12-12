@@ -49,7 +49,6 @@ struct ModelProbeView: View {
                     }
                     Text("Parallel: Vergleicht die Gesamtzeit mit „10 Artikel zusammenfassen“ – lohnt es, mehrere Zusammenfassungen gleichzeitig anzufragen?")
                     Text("BGProcessingTask: Nach dem Einplanen die App schließen und das iPhone über Nacht gesperrt ans Ladekabel legen. Wann und ob der Task läuft, entscheidet iOS. Er versucht 20 Artikel und hört nach 3 Fehlschlägen in Folge auf.")
-                    Text("Kurzbefehl: In der App Kurzbefehle unter Automation → Tageszeit eine Automation mit der Aktion „KI-Test ausführen“ anlegen und „Sofort ausführen“ wählen. Am besten zu einer Zeit, zu der das iPhone gesperrt ist. Das Ergebnis erscheint unten.")
                     #if DEBUG
                     Text("Sofort auslösen (aus Xcode gestartet): App in den Hintergrund, in Xcode pausieren und in der Konsole eingeben:")
                     Text(verbatim: "e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWithIdentifier:@\"\(ModelProbe.taskIdentifier)\"]")

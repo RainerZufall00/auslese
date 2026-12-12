@@ -111,6 +111,18 @@ final class AppModel {
     /// Zuletzt für „Kurz gesagt“ zerlegter Artikeltext – der Reader fragt beim Öffnen mehrmals nach.
     @ObservationIgnored var summaryParagraphsCache: (key: String, paragraphs: [String])?
 
+    // MARK: Tageslage (siehe AppModel+Daily)
+
+    /// Zusammenfassungen der Tageslage, während sie entstehen (Artikel-ID → bisheriger Text, leer = wartet aufs erste Wort).
+    var summaryDrafts: [Int64: String] = [:]
+    @ObservationIgnored var dailyTask: Task<Void, Never>?
+    @ObservationIgnored var needsAnotherDailyPass = false
+    /// Während der Vorbereitung am Ladekabel darf das Modell auch im Hintergrund arbeiten.
+    @ObservationIgnored var allowsBackgroundSummaries = false
+
+    /// Die laufende App – für Kurzbefehle, die ohne View-Umgebung starten (`DailyBriefingIntent`).
+    static weak var current: AppModel?
+
     init(
         database: AppDatabase,
         catalog: Catalog,
@@ -257,6 +269,8 @@ final class AppModel {
                 lastRefreshAt = .now
                 defaults.set(lastRefreshAt, forKey: Keys.lastRefresh)
                 refreshError = nil
+                // Im Hintergrund fasst `prepareInBackground` selbst zusammen (und sonst darf das Modell dort nicht).
+                if !inBackground { prepareDailyBriefing() }
             } catch is CancellationError {
                 return
             } catch {
@@ -304,6 +318,7 @@ final class AppModel {
             : nil
         guard let update = try? await pipeline.rebuildBriefing(configuration: configuration, holdChanges: holdChanges) else { return false }
         waitingChange = update.waiting
+        if update.waiting == nil { prepareDailyBriefing() }
         return update.waiting == nil
     }
 
@@ -323,12 +338,15 @@ final class AppModel {
     func didEnterBackground() {
         backgroundedAt = .now
         scheduleBackgroundRefresh()
+        scheduleBriefingPreparation()
     }
 
     /// Nach einer längeren Pause liest niemand mehr mitten in der Liste – das nächste Briefing erscheint gleich.
     func didBecomeActive() {
         isReading = isInReadingSession
         backgroundedAt = nil
+        // Was die Nacht nicht geschafft hat: gleich mit dem gespeicherten Briefing anfangen, der Abruf läuft parallel.
+        prepareDailyBriefing()
     }
 
     private var isInReadingSession: Bool {

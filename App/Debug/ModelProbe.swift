@@ -7,7 +7,8 @@ import Storage
 import UIKit
 
 /// Phase 3, Schritt 0: Misst, wie schnell und zuverlässig das On-Device-Modell Artikel zusammenfasst –
-/// im Vordergrund, mit der App im Hintergrund, in einem `BGProcessingTask` und per Kurzbefehl (`ModelProbeIntent`).
+/// im Vordergrund, mit der App im Hintergrund und in einem `BGProcessingTask`. Die Kurzbefehl-Aktion für die Messung
+/// vom 12.12.2026 ist wieder entfernt (dort drosselt iOS sofort); `Mode.shortcut` bleibt für gespeicherte Läufe.
 /// Für die geplante Tageslage zählt vor allem: Wie viele Zusammenfassungen schafft die App am Stück, ohne im
 /// Vordergrund zu sein – und helfen mehrere gleichzeitige Anfragen im Vordergrund?
 /// Sichtbar nur in Debug- und TestFlight-Builds (siehe `TestBuild`).
@@ -85,9 +86,6 @@ final class ModelProbe {
         var title: String
         var outcome: String
     }
-
-    /// Die Instanz der laufenden App – für `ModelProbeIntent`, der ohne View-Umgebung startet.
-    static weak var current: ModelProbe?
 
     static let taskIdentifier = (Bundle.main.bundleIdentifier ?? "app.auslese.Auslese") + ".modelprobe"
     private static let storageKey = "debug.modelProbe.runs"

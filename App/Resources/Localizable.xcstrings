@@ -1465,70 +1465,6 @@
         }
       }
     },
-    "Kurzbefehl: In der App Kurzbefehle unter Automation → Tageszeit eine Automation mit der Aktion „KI-Test ausführen“ anlegen und „Sofort ausführen“ wählen. Am besten zu einer Zeit, zu der das iPhone gesperrt ist. Das Ergebnis erscheint unten." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kurzbefehl: In der App Kurzbefehle unter Automation → Tageszeit eine Automation mit der Aktion „KI-Test ausführen“ anlegen und „Sofort ausführen“ wählen. Am besten zu einer Zeit, zu der das iPhone gesperrt ist. Das Ergebnis erscheint unten."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shortcut: In the Shortcuts app, create an automation under Automation → Time of Day with the action “Run AI Test” and choose “Run Immediately”. Ideally at a time when the iPhone is locked. The result appears below."
-          }
-        }
-      }
-    },
-    "KI-Test ausführen" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "KI-Test ausführen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Run AI Test"
-          }
-        }
-      }
-    },
-    "Nur in TestFlight-Builds: fasst 5 Artikel im Hintergrund zusammen und misst, wie lange es dauert." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nur in TestFlight-Builds: fasst 5 Artikel im Hintergrund zusammen und misst, wie lange es dauert."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TestFlight builds only: summarizes 5 articles in the background and measures how long it takes."
-          }
-        }
-      }
-    },
-    "Nur in TestFlight-Builds verfügbar." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nur in TestFlight-Builds verfügbar."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Only available in TestFlight builds."
-          }
-        }
-      }
-    },
     "Briefing" : {
       "localizations" : {
         "de" : {
@@ -3785,22 +3721,6 @@
         }
       }
     },
-    "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Three or four sentences with the key points appear at the top of the article – generated on this iPhone with Apple Intelligence. Nothing leaves your device."
-          }
-        }
-      }
-    },
     "Ohne Auswahl weiter" : {
       "localizations" : {
         "de" : {
@@ -4969,6 +4889,262 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sync Between Devices"
+          }
+        }
+      }
+    },
+    "Die Tageslage" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Tageslage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily Rundown"
+          }
+        }
+      }
+    },
+    "Das Wichtigste, kurz zusammengefasst" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Wichtigste, kurz zusammengefasst"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top stories, briefly summarized"
+          }
+        }
+      }
+    },
+    "Wird zusammengefasst …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird zusammengefasst …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Summarizing …"
+          }
+        }
+      }
+    },
+    "Tageslage im Briefing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tageslage im Briefing"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily Rundown in Briefing"
+          }
+        }
+      }
+    },
+    "Hauptquellen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hauptquellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Main Sources"
+          }
+        }
+      }
+    },
+    "Alle Überblicksquellen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Überblicksquellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Overview Sources"
+          }
+        }
+      }
+    },
+    "Standard: alle Quellen mit der Rolle „Überblick“." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard: alle Quellen mit der Rolle „Überblick“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default: all sources with the “Overview” role."
+          }
+        }
+      }
+    },
+    "Oben im Briefing stehen nur Storys dieser Quellen – wie wichtig eine Story ist, zählen aber alle deine Quellen. Für die Tageslage eignen sich Quellen mit frei lesbaren Artikeln, etwa tagesschau oder Deutschlandfunk; bei Bezahlartikeln gibt es nur den Anriss." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oben im Briefing stehen nur Storys dieser Quellen – wie wichtig eine Story ist, zählen aber alle deine Quellen. Für die Tageslage eignen sich Quellen mit frei lesbaren Artikeln, etwa tagesschau oder Deutschlandfunk; bei Bezahlartikeln gibt es nur den Anriss."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only stories from these sources appear at the top of your briefing – but all your sources count toward how important a story is. For the daily rundown, sources with freely readable articles work best, such as BBC News or DW; paywalled articles only offer a teaser."
+          }
+        }
+      }
+    },
+    "Überblicksquellen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überblicksquellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overview sources"
+          }
+        }
+      }
+    },
+    "%lld Quellen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Quellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sources"
+          }
+        }
+      }
+    },
+    "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät. Die Tageslage fasst so auch die wichtigsten Storys oben im Briefing zusammen – am Ladekabel schon im Voraus, sonst beim Öffnen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät. Die Tageslage fasst so auch die wichtigsten Storys oben im Briefing zusammen – am Ladekabel schon im Voraus, sonst beim Öffnen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three or four sentences with the key points appear at the top of the article – generated on this iPhone with Apple Intelligence. Nothing leaves your device. The daily rundown summarizes the top stories of your briefing the same way – ahead of time while charging, otherwise when you open the app."
+          }
+        }
+      }
+    },
+    "Tageslage vorlesen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tageslage vorlesen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read Daily Rundown"
+          }
+        }
+      }
+    },
+    "Die wichtigsten Storys aus Auslese mit ihren Zusammenfassungen – als Text für Siri oder einen Kurzbefehl." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die wichtigsten Storys aus Auslese mit ihren Zusammenfassungen – als Text für Siri oder einen Kurzbefehl."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The top stories from Auslese with their summaries – as text for Siri or a shortcut."
+          }
+        }
+      }
+    },
+    "Gerade gibt es keine Tageslage. Öffne Auslese, um dein Briefing zu aktualisieren." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerade gibt es keine Tageslage. Öffne Auslese, um dein Briefing zu aktualisieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There’s no daily rundown right now. Open Auslese to update your briefing."
+          }
+        }
+      }
+    },
+    "Die Tageslage, Stand %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Tageslage, Stand %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The daily rundown, as of %@."
+          }
+        }
+      }
+    },
+    "Tageslage" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tageslage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily Rundown"
           }
         }
       }

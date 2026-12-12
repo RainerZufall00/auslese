@@ -129,7 +129,18 @@ struct BriefingView: View {
 
                 if !briefing.topStories.isEmpty, !hidesTopStories {
                     Section {
-                        if design == .vivid {
+                        if model.isDailyBriefingActive {
+                            rows(briefing.topStories, style: .prominent, showsReason: true, card: design == .vivid ? .vivid : .topStory, summarized: true)
+                                .listRowSeparator(.hidden)
+                                .listRowInsets(design == .vivid
+                                    ? EdgeInsets(top: 14, leading: 28, bottom: 14, trailing: 28)
+                                    : EdgeInsets(top: 16, leading: 30, bottom: 16, trailing: 30))
+                            DailyBriefingNote()
+                                .listRowSeparator(.hidden)
+                                .listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets(top: 4, leading: 28, bottom: 12, trailing: 28))
+                                .selectionDisabled()
+                        } else if design == .vivid {
                             TopStoryCarousel(
                                 items: briefing.topStories,
                                 related: related(to:),
@@ -145,11 +156,7 @@ struct BriefingView: View {
                                 .listRowInsets(EdgeInsets(top: 16, leading: 30, bottom: 16, trailing: 30))
                         }
                     } header: {
-                        BriefingSectionHeader(
-                            title: "Das Wichtigste",
-                            subtitle: "Worüber deine Überblicksquellen gerade berichten",
-                            systemImage: "newspaper"
-                        )
+                        BriefingSectionHeader.topStories(daily: model.isDailyBriefingActive)
                     }
                 }
 
@@ -215,7 +222,14 @@ struct BriefingView: View {
         .environment(\.defaultMinListRowHeight, 0)
     }
 
-    private func rows(_ items: [BriefingItem], style: ArticleRow.Style, showsReason: Bool = false, card: BriefingCard? = nil) -> some View {
+    /// - Parameter summarized: Tageslage – mit Zusammenfassung statt Anriss.
+    private func rows(
+        _ items: [BriefingItem],
+        style: ArticleRow.Style,
+        showsReason: Bool = false,
+        card: BriefingCard? = nil,
+        summarized: Bool = false
+    ) -> some View {
         ForEach(items) { item in
             ArticleRow(
                 article: item.article,
@@ -224,7 +238,8 @@ struct BriefingView: View {
                 clusterSize: item.briefingEntry.clusterSize,
                 reason: showsReason ? item.reason : nil,
                 related: showsReason ? related(to: item) : [],
-                openRelated: { selection = $0 }
+                openRelated: { selection = $0 },
+                summary: summarized ? DailySummary.of(item, drafts: model.summaryDrafts) : nil
             )
                 .tag(item.id)
                 .modifier(BriefingCardRow(card: card, isSelected: selection == item.id))

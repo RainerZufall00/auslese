@@ -17,6 +17,11 @@ public struct BriefingCandidate: Sendable, Hashable {
     public var isPaywalled: Bool
     /// Verlag hinter der Quelle (siehe `Source.publisher`): Zwei Feeds desselben Hauses sind keine zwei Stimmen.
     public var publisher: String
+    /// In der Sprache der App geschrieben. Für „Das Wichtigste“ steht dann dieser Bericht vorn – die Tageslage fasst
+    /// ihn zusammen, und Übersetzungen des Modells sind fehleranfälliger (Messung 12.12.2026).
+    public var inAppLanguage: Bool
+    /// Eine der gewählten Hauptquellen (siehe `BriefingConfiguration.mainSourceFeeds`).
+    public var isMainSource: Bool
 
     public init(
         articleID: Int64,
@@ -29,7 +34,9 @@ public struct BriefingCandidate: Sendable, Hashable {
         clusterID: Int64? = nil,
         clusterSourceCount: Int = 1,
         isPaywalled: Bool = false,
-        publisher: String = ""
+        publisher: String = "",
+        inAppLanguage: Bool = true,
+        isMainSource: Bool = false
     ) {
         self.articleID = articleID
         self.sourceID = sourceID
@@ -42,6 +49,8 @@ public struct BriefingCandidate: Sendable, Hashable {
         self.clusterSourceCount = clusterSourceCount
         self.isPaywalled = isPaywalled
         self.publisher = publisher.isEmpty ? "quelle:\(sourceID)" : publisher
+        self.inAppLanguage = inAppLanguage
+        self.isMainSource = isMainSource
     }
 }
 
@@ -58,6 +67,11 @@ public struct BriefingConfiguration: Sendable, Hashable, Codable {
     public var diversityThreshold: Float
     /// Bezahlartikel gar nicht erst ins Briefing nehmen – außer von Quellen, die sie zeigen dürfen (Abo o. ä.).
     public var hidePaywalled: Bool
+    /// Hauptquellen für „Das Wichtigste“ bzw. die Tageslage, als Feed-Adressen (übersteht Backup und Wiederherstellen
+    /// auf einem anderen Gerät); `nil` = alle Überblicksquellen. Die Pipeline markiert sie als `isMainSource`.
+    public var mainSourceFeeds: Set<URL>?
+    /// Tageslage: „Das Wichtigste“ mit je einer Zusammenfassung pro Story (nur mit Apple Intelligence).
+    public var showsDailyBriefing: Bool
 
     public init(
         topStoriesLimit: Int = 5,
@@ -65,7 +79,9 @@ public struct BriefingConfiguration: Sendable, Hashable, Codable {
         perSourceLimit: Int = 3,
         highlightsTopFraction: Double = 0.1,
         diversityThreshold: Float = 0.8,
-        hidePaywalled: Bool = true
+        hidePaywalled: Bool = true,
+        mainSourceFeeds: Set<URL>? = nil,
+        showsDailyBriefing: Bool = true
     ) {
         self.topStoriesLimit = topStoriesLimit
         self.forYouLimit = forYouLimit
@@ -73,6 +89,8 @@ public struct BriefingConfiguration: Sendable, Hashable, Codable {
         self.highlightsTopFraction = highlightsTopFraction
         self.diversityThreshold = diversityThreshold
         self.hidePaywalled = hidePaywalled
+        self.mainSourceFeeds = mainSourceFeeds
+        self.showsDailyBriefing = showsDailyBriefing
     }
 
     public init(from decoder: any Decoder) throws {
@@ -85,6 +103,8 @@ public struct BriefingConfiguration: Sendable, Hashable, Codable {
         highlightsTopFraction = try container.decodeIfPresent(Double.self, forKey: .highlightsTopFraction) ?? defaults.highlightsTopFraction
         diversityThreshold = try container.decodeIfPresent(Float.self, forKey: .diversityThreshold) ?? defaults.diversityThreshold
         hidePaywalled = try container.decodeIfPresent(Bool.self, forKey: .hidePaywalled) ?? defaults.hidePaywalled
+        mainSourceFeeds = try container.decodeIfPresent(Set<URL>.self, forKey: .mainSourceFeeds)
+        showsDailyBriefing = try container.decodeIfPresent(Bool.self, forKey: .showsDailyBriefing) ?? defaults.showsDailyBriefing
     }
 
     public static let `default` = BriefingConfiguration()
@@ -215,13 +235,14 @@ public enum BriefingSelector {
         let ranked = Ranker.rank(alive, signals: context.signals, now: now)
         var usedClusters: Set<Int64> = []
 
-        // „Das Wichtigste“: Geschichten mit mindestens einem Artikel aus einer Überblicksquelle,
-        // sortiert nach Wichtigkeit (siehe `importance`) – bewusst nicht nach Interesse.
+        // „Das Wichtigste“: Geschichten mit mindestens einem Artikel aus einer Überblicksquelle (bzw. einer der
+        // gewählten Hauptquellen), sortiert nach Wichtigkeit (siehe `importance`) – bewusst nicht nach Interesse.
         // Worüber mehrere Quellen berichten, kommt bis zum Limit hinein; Einzelmeldungen nur, bis es
         // `minimumTopStories` sind. Sonst stünde oben, was zufällig zuletzt erschien.
         // Ausgeblendete Bezahlartikel zeigen wir nicht, berichtet haben ihre Verlage trotzdem.
         let reports = Dictionary(grouping: candidates.filter { $0.expiresAt > now }, by: storyKey)
-        let overviewStories = Dictionary(grouping: alive.filter { $0.role == .overview }, by: storyKey)
+        let isLead = leadFilter(alive: alive)
+        let overviewStories = Dictionary(grouping: alive.filter(isLead), by: storyKey)
             .map { key, members in importance(of: reports[key] ?? members, overview: members, now: now) }
             .sorted { ($0.score, $0.latest, $0.overview[0].articleID) > ($1.score, $1.latest, $1.overview[0].articleID) }
         let overviewPublisherCount = Set(overviewStories.flatMap { $0.overview.map(\.publisher) }).count
@@ -289,8 +310,17 @@ public enum BriefingSelector {
         return BriefingSelection(topStories: topStories, forYou: forYou, more: more)
     }
 
+    /// Wer „Das Wichtigste“ anführen darf: die gewählten Hauptquellen, solange sie etwas Aktuelles haben, sonst alle
+    /// Überblicksquellen. Gezählt wird die Wichtigkeit trotzdem über alle Verlage.
+    private static func leadFilter(alive: [BriefingCandidate]) -> (BriefingCandidate) -> Bool {
+        if alive.contains(where: \.isMainSource) {
+            return { $0.isMainSource }
+        }
+        return { $0.role == .overview }
+    }
+
     private struct TopStory {
-        /// Die zeigbaren Berichte aus Überblicksquellen, neueste zuerst.
+        /// Die zeigbaren Berichte aus Überblicksquellen, die in der Sprache der App zuerst, sonst die neuesten.
         var overview: [BriefingCandidate]
         var latest: Date
         /// So viele verschiedene Verlage berichten gerade.
@@ -309,7 +339,7 @@ public enum BriefingSelector {
         let latest = reports.map(\.publishedAt).max() ?? now
         let age = max(now.timeIntervalSince(latest), 0)
         return TopStory(
-            overview: overview.sorted { $0.publishedAt > $1.publishedAt },
+            overview: overview.sorted { ($0.inAppLanguage ? 1 : 0, $0.publishedAt) > ($1.inAppLanguage ? 1 : 0, $1.publishedAt) },
             latest: latest,
             publishers: isOverview.count,
             score: weight * pow(0.5, age / importanceHalfLife)

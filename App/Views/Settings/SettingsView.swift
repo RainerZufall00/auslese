@@ -11,7 +11,7 @@ struct SettingsView: View {
     @State private var isTestBuild = false
     @State private var isWorkingOnBackup = false
     @State private var browserDataCleared = false
-    @State private var sourceCount = 0
+    @State private var sources: [Source] = []
 
     var body: some View {
         @Bindable var model = model
@@ -22,7 +22,7 @@ struct SettingsView: View {
                         SourceListView()
                     } label: {
                         LabeledContent {
-                            Text("\(sourceCount)")
+                            Text("\(sources.count)")
                         } label: {
                             Label("Quellen", systemImage: "dot.radiowaves.up.forward")
                         }
@@ -40,6 +40,11 @@ struct SettingsView: View {
                     }
                     Stepper(value: $model.configuration.perSourceLimit, in: 1...5) {
                         LabeledContent("Pro Quelle höchstens", value: "\(model.configuration.perSourceLimit)")
+                    }
+                    NavigationLink {
+                        MainSourcesView()
+                    } label: {
+                        LabeledContent("Hauptquellen", value: model.mainSourcesLabel(among: sources))
                     }
                 } header: {
                     Text("Briefing")
@@ -73,6 +78,8 @@ struct SettingsView: View {
                 Section {
                     Toggle("„Kurz gesagt“ im Artikel", isOn: $model.summariesEnabled)
                         .disabled(!model.summarizer.status.isAvailable)
+                    Toggle("Tageslage im Briefing", isOn: $model.configuration.showsDailyBriefing)
+                        .disabled(!model.summarizer.status.isAvailable || !model.summariesEnabled)
                 } header: {
                     Text("Zusammenfassungen")
                 } footer: {
@@ -157,7 +164,7 @@ struct SettingsView: View {
             }
             .inAppBrowserHost()
             .task { isTestBuild = await TestBuild.isActive() }
-            .observing(model.database.observeSources) { sourceCount = $0.count }
+            .observing(model.database.observeSources) { sources = $0 }
             .navigationTitle("Einstellungen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -171,7 +178,7 @@ struct SettingsView: View {
     private var summaryFooter: String {
         switch model.summarizer.status {
         case .available:
-            String(localized: "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät.")
+            String(localized: "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät. Die Tageslage fasst so auch die wichtigsten Storys oben im Briefing zusammen – am Ladekabel schon im Voraus, sonst beim Öffnen.")
         case .appleIntelligenceNotEnabled:
             String(localized: "Dafür muss Apple Intelligence in den Systemeinstellungen eingeschaltet sein.")
         case .modelNotReady:

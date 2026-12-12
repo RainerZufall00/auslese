@@ -1,0 +1,54 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "${applicationName} Tageslage" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} Tageslage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} daily rundown"
+          }
+        }
+      }
+    },
+    "Tageslage aus ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tageslage aus ${applicationName}"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily rundown from ${applicationName}"
+          }
+        }
+      }
+    },
+    "Lies die Tageslage aus ${applicationName} vor" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lies die Tageslage aus ${applicationName} vor"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read the daily rundown from ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

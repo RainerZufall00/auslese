@@ -34,3 +34,9 @@ jobs:
           -destination 'generic/platform=iOS Simulator'
           CODE_SIGNING_ALLOWED=NO -quiet
           build
+      # Die reinen Funktionen (Auswahl, Ranking, Zusammenfassungs-Eingabe) – ohne Modell, Netz oder Simulator.
+      - name: Intelligence-Tests
+        run: >
+          swift test --package-path Packages/Intelligence
+          --filter 'BriefingSelectorTests|BriefingChangeTests|RankingTests|SummaryInputTests|SummaryRefusalTests'
+          --quiet

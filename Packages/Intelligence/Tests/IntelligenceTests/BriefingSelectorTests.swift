@@ -154,6 +154,50 @@ struct BriefingSelectorTests {
         #expect(selection.topStories.first?.reason == .sourcesReporting(2))
     }
 
+    // MARK: Hauptquellen und Sprache (Tageslage)
+
+    @Test mutating func chosenMainSourcesLeadTopStories() {
+        var chosen = candidate(source: 1, role: .overview, ageMinutes: 30)
+        chosen.isMainSource = true
+        let other = candidate(source: 2, role: .overview, ageMinutes: 1)
+        let selection = BriefingSelector.select([chosen, other], now: now)
+        #expect(selection.topStories.map(\.articleID) == [chosen.articleID])
+        #expect(selection.forYou.map(\.articleID) == [other.articleID])
+    }
+
+    @Test mutating func reportsOfOtherSourcesStillCountForMainSources() {
+        var lead = candidate(source: 1, role: .overview, ageMinutes: 30, cluster: 1)
+        lead.isMainSource = true
+        let echoes = (2..<4).map { candidate(source: Int64($0), role: .overview, ageMinutes: 5, cluster: 1) }
+        let selection = BriefingSelector.select([lead] + echoes, now: now)
+        #expect(selection.topStories.map(\.articleID) == [lead.articleID])
+        #expect(selection.topStories.first?.reason == .sourcesReporting(3))
+    }
+
+    @Test mutating func quietMainSourcesFallBackToAllOverviewSources() {
+        let overview = candidate(source: 2, role: .overview, ageMinutes: 1)
+        var gone = candidate(source: 1, role: .overview, ageMinutes: 1, expired: true)
+        gone.isMainSource = true
+        let selection = BriefingSelector.select([overview, gone], now: now)
+        #expect(selection.topStories.map(\.articleID) == [overview.articleID])
+    }
+
+    @Test mutating func reportInAppLanguageLeadsTheStory() {
+        var foreign = candidate(source: 1, role: .overview, ageMinutes: 1, cluster: 1)
+        foreign.inAppLanguage = false
+        let native = candidate(source: 2, role: .overview, ageMinutes: 40, cluster: 1)
+        let selection = BriefingSelector.select([foreign, native], now: now)
+        #expect(selection.topStories.map(\.articleID) == [native.articleID])
+    }
+
+    @Test func configurationWithoutMainSourcesDecodes() throws {
+        let data = Data(#"{"topStoriesLimit":4,"forYouLimit":10}"#.utf8)
+        let configuration = try JSONDecoder().decode(BriefingConfiguration.self, from: data)
+        #expect(configuration.mainSourceFeeds == nil)
+        #expect(configuration.showsDailyBriefing)
+        #expect(configuration.topStoriesLimit == 4)
+    }
+
     @Test mutating func oneCardPerCluster() {
         let overview = candidate(source: 1, role: .overview, ageMinutes: 5, cluster: 9, clusterSources: 3)
         let sibling = candidate(source: 2, ageMinutes: 1, cluster: 9, clusterSources: 3)

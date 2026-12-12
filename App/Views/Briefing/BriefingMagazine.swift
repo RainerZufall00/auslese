@@ -35,13 +35,15 @@ struct BriefingMagazine: View {
 
                     if !briefing.topStories.isEmpty {
                         section {
-                            topStories(briefing.topStories)
+                            if model.isDailyBriefingActive {
+                                // Tageslage: Text statt großer Bilder, zwei Spalten auf Lesebreite.
+                                grid(briefing.topStories, minWidth: 420) { card($0, style: .regular, showsReason: true, isTopStory: true, summarized: true) }
+                                DailyBriefingNote()
+                            } else {
+                                topStories(briefing.topStories)
+                            }
                         } header: {
-                            BriefingSectionHeader(
-                                title: "Das Wichtigste",
-                                subtitle: "Worüber deine Überblicksquellen gerade berichten",
-                                systemImage: "newspaper"
-                            )
+                            BriefingSectionHeader.topStories(daily: model.isDailyBriefingActive)
                         }
                     }
 
@@ -177,7 +179,7 @@ struct BriefingMagazine: View {
         RoundedRectangle(cornerRadius: design == .vivid ? 22 : 16, style: .continuous)
     }
 
-    private func card(_ item: BriefingItem, style: ArticleRow.Style, showsReason: Bool, isTopStory: Bool = false) -> some View {
+    private func card(_ item: BriefingItem, style: ArticleRow.Style, showsReason: Bool, isTopStory: Bool = false, summarized: Bool = false) -> some View {
         ArticleRow(
             article: item.article,
             source: item.source,
@@ -185,7 +187,8 @@ struct BriefingMagazine: View {
             clusterSize: item.briefingEntry.clusterSize,
             reason: showsReason ? item.reason : nil,
             related: showsReason ? related(item) : [],
-            openRelated: open
+            openRelated: open,
+            summary: summarized ? DailySummary.of(item, drafts: model.summaryDrafts) : nil
         )
         .padding(style == .compact ? 12 : 16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
