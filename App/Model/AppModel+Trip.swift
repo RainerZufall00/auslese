@@ -2,7 +2,7 @@ import FeedCore
 import Foundation
 import Intelligence
 import Storage
-import Translation
+@preconcurrency import Translation
 
 /// Urlaubsmodus: Reiseziel und Zeitraum wählen, dann steht „Vor Ort“ im Briefing. Die Quellen des Ziels werden dafür
 /// abonniert (Thema `Catalog.travelCategory`, zählen nicht für Profil und Hygiene); nach der Reise fragt eine Karte,

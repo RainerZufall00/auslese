@@ -2,7 +2,7 @@ import FeedCore
 import Intelligence
 import Storage
 import SwiftUI
-import Translation
+@preconcurrency import Translation
 
 extension BriefingSectionHeader {
     /// „Vor Ort“ im Urlaubsmodus.
