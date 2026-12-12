@@ -4,6 +4,8 @@ import SwiftUI
 
 enum AppTab: Hashable {
     case briefing
+    /// Nur mit Tageslage (`AppModel.isDailyBriefingActive`).
+    case daily
     case saved
     case search
 }
@@ -29,6 +31,11 @@ struct MainView: View {
                         .toolbar { settingsButton }
                 }
             }
+            if model.isDailyBriefingActive {
+                Tab("Tageslage", systemImage: "text.quote", value: AppTab.daily) {
+                    DailyBriefingView { isShowingSettings = true }
+                }
+            }
             Tab("Gemerkt", systemImage: "bookmark", value: AppTab.saved) {
                 ReadingSplit { selection in
                     ArticleListView(kind: .saved, selection: selection)
@@ -42,6 +49,9 @@ struct MainView: View {
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
+        .onChange(of: model.isDailyBriefingActive) {
+            if !model.isDailyBriefingActive, tab == .daily { tab = .briefing }
+        }
         .overlay {
             if tab == .briefing {
                 TopicDrawer(progress: $drawerProgress, page: $briefingPage)

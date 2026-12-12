@@ -24,8 +24,6 @@ struct ArticleRow: View {
     /// Dieselbe Geschichte bei anderen Quellen, je Quelle ein Artikel.
     var related: [ArticleItem] = []
     var openRelated: (Int64) -> Void = { _ in }
-    /// Tageslage: Zusammenfassung statt Anriss.
-    var summary: DailySummary?
     /// Übersetzte Überschrift (Urlaubsmodus, siehe `TravelTranslation`).
     var translatedTitle: String?
 
@@ -59,10 +57,7 @@ struct ArticleRow: View {
                 .font(titleFont)
                 .foregroundStyle(.primary)
                 .lineLimit(style == .compact ? 2 : 4)
-            if let summary {
-                DailySummaryText(summary: summary)
-                    .padding(.top, 2)
-            } else if style != .compact, let excerpt = article.excerpt, excerpt != article.title {
+            if style != .compact, let excerpt = article.excerpt, excerpt != article.title {
                 Text(excerpt)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)

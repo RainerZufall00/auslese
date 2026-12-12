@@ -113,6 +113,22 @@
         }
       }
     },
+    "Noch keine Tageslage" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Tageslage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Daily Rundown Yet"
+          }
+        }
+      }
+    },
     "Quellen behalten" : {
       "localizations" : {
         "de" : {
@@ -285,6 +301,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "They don’t count toward your interests and only appear under “On Location”. After the trip, the briefing asks whether you want to keep them."
+          }
+        }
+      }
+    },
+    "Sobald dein Briefing da ist, stehen hier die wichtigsten Storys, kurz zusammengefasst." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobald dein Briefing da ist, stehen hier die wichtigsten Storys, kurz zusammengefasst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As soon as your briefing is ready, the top stories appear here, briefly summarized."
           }
         }
       }
@@ -5373,22 +5405,6 @@
         }
       }
     },
-    "Das Wichtigste, kurz zusammengefasst" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Wichtigste, kurz zusammengefasst"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Top stories, briefly summarized"
-          }
-        }
-      }
-    },
     "Wird zusammengefasst …" : {
       "localizations" : {
         "de" : {
@@ -5405,18 +5421,18 @@
         }
       }
     },
-    "Tageslage im Briefing" : {
+    "Tageslage als eigener Reiter" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tageslage im Briefing"
+            "value" : "Tageslage als eigener Reiter"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Daily Rundown in Briefing"
+            "value" : "Daily Rundown as Its Own Tab"
           }
         }
       }
@@ -5517,18 +5533,18 @@
         }
       }
     },
-    "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät. Die Tageslage fasst so auch die wichtigsten Storys oben im Briefing zusammen – am Ladekabel schon im Voraus, sonst beim Öffnen." : {
+    "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät. Die Tageslage fasst so die wichtigsten Storys in einem eigenen Reiter zusammen – am Ladekabel schon im Voraus, sonst beim Öffnen." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät. Die Tageslage fasst so auch die wichtigsten Storys oben im Briefing zusammen – am Ladekabel schon im Voraus, sonst beim Öffnen."
+            "value" : "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät. Die Tageslage fasst so die wichtigsten Storys in einem eigenen Reiter zusammen – am Ladekabel schon im Voraus, sonst beim Öffnen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Three or four sentences with the key points appear at the top of the article – generated on this iPhone with Apple Intelligence. Nothing leaves your device. The daily rundown summarizes the top stories of your briefing the same way – ahead of time while charging, otherwise when you open the app."
+            "value" : "Three or four sentences with the key points appear at the top of the article – generated on this iPhone with Apple Intelligence. Nothing leaves your device. The daily rundown summarizes the top stories the same way in a tab of its own – ahead of time while charging, otherwise when you open the app."
           }
         }
       }

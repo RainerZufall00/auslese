@@ -57,10 +57,9 @@ struct DailyBriefingNote: View {
 }
 
 extension BriefingSectionHeader {
-    /// „Die Tageslage“ statt „Das Wichtigste“, wenn die Storys zusammengefasst werden.
-    static func topStories(daily: Bool) -> BriefingSectionHeader {
-        daily
-            ? BriefingSectionHeader(title: "Die Tageslage", subtitle: "Das Wichtigste, kurz zusammengefasst", systemImage: "text.quote")
-            : BriefingSectionHeader(title: "Das Wichtigste", subtitle: "Worüber deine Überblicksquellen gerade berichten", systemImage: "newspaper")
-    }
+    static let topStories = BriefingSectionHeader(
+        title: "Das Wichtigste",
+        subtitle: "Worüber deine Überblicksquellen gerade berichten",
+        systemImage: "newspaper"
+    )
 }

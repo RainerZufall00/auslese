@@ -92,7 +92,7 @@ struct SettingsView: View {
                 Section {
                     Toggle("„Kurz gesagt“ im Artikel", isOn: $model.summariesEnabled)
                         .disabled(!model.summarizer.status.isAvailable)
-                    Toggle("Tageslage im Briefing", isOn: $model.configuration.showsDailyBriefing)
+                    Toggle("Tageslage als eigener Reiter", isOn: $model.configuration.showsDailyBriefing)
                         .disabled(!model.summarizer.status.isAvailable || !model.summariesEnabled)
                 } header: {
                     Text("Zusammenfassungen")
@@ -192,7 +192,7 @@ struct SettingsView: View {
     private var summaryFooter: String {
         switch model.summarizer.status {
         case .available:
-            String(localized: "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät. Die Tageslage fasst so auch die wichtigsten Storys oben im Briefing zusammen – am Ladekabel schon im Voraus, sonst beim Öffnen.")
+            String(localized: "Oben im Artikel erscheinen drei, vier Sätze mit dem Wichtigsten – erzeugt auf diesem iPhone mit Apple Intelligence. Nichts verlässt das Gerät. Die Tageslage fasst so die wichtigsten Storys in einem eigenen Reiter zusammen – am Ladekabel schon im Voraus, sonst beim Öffnen.")
         case .appleIntelligenceNotEnabled:
             String(localized: "Dafür muss Apple Intelligence in den Systemeinstellungen eingeschaltet sein.")
         case .modelNotReady:

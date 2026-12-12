@@ -130,18 +130,7 @@ struct BriefingView: View {
 
                 if !briefing.topStories.isEmpty, !hidesTopStories {
                     Section {
-                        if model.isDailyBriefingActive {
-                            rows(briefing.topStories, style: .prominent, showsReason: true, card: design == .vivid ? .vivid : .topStory, summarized: true)
-                                .listRowSeparator(.hidden)
-                                .listRowInsets(design == .vivid
-                                    ? EdgeInsets(top: 14, leading: 28, bottom: 14, trailing: 28)
-                                    : EdgeInsets(top: 16, leading: 30, bottom: 16, trailing: 30))
-                            DailyBriefingNote()
-                                .listRowSeparator(.hidden)
-                                .listRowBackground(Color.clear)
-                                .listRowInsets(EdgeInsets(top: 4, leading: 28, bottom: 12, trailing: 28))
-                                .selectionDisabled()
-                        } else if design == .vivid {
+                        if design == .vivid {
                             TopStoryCarousel(
                                 items: briefing.topStories,
                                 related: related(to:),
@@ -157,18 +146,18 @@ struct BriefingView: View {
                                 .listRowInsets(EdgeInsets(top: 16, leading: 30, bottom: 16, trailing: 30))
                         }
                     } header: {
-                        BriefingSectionHeader.topStories(daily: model.isDailyBriefingActive)
+                        BriefingSectionHeader.topStories
                     }
                 }
 
                 if !briefing.travel.isEmpty {
                     Section {
                         if design == .vivid {
-                            rows(briefing.travel, style: .regular, showsReason: true, card: .vivid, summarized: model.isDailyBriefingActive)
+                            rows(briefing.travel, style: .regular, showsReason: true, card: .vivid)
                                 .listRowSeparator(.hidden)
                                 .listRowInsets(EdgeInsets(top: 14, leading: 28, bottom: 14, trailing: 28))
                         } else {
-                            rows(briefing.travel, style: .regular, showsReason: true, summarized: model.isDailyBriefingActive)
+                            rows(briefing.travel, style: .regular, showsReason: true)
                         }
                         TravelNote(items: briefing.travel)
                             .listRowSeparator(.hidden)
@@ -246,13 +235,11 @@ struct BriefingView: View {
         .environment(\.defaultMinListRowHeight, 0)
     }
 
-    /// - Parameter summarized: Tageslage – mit Zusammenfassung statt Anriss.
     private func rows(
         _ items: [BriefingItem],
         style: ArticleRow.Style,
         showsReason: Bool = false,
-        card: BriefingCard? = nil,
-        summarized: Bool = false
+        card: BriefingCard? = nil
     ) -> some View {
         ForEach(items) { item in
             ArticleRow(
@@ -263,7 +250,6 @@ struct BriefingView: View {
                 reason: showsReason ? item.reason : nil,
                 related: showsReason ? related(to: item) : [],
                 openRelated: { selection = $0 },
-                summary: summarized ? DailySummary.of(item, drafts: model.summaryDrafts) : nil,
                 translatedTitle: model.translatedTitles[item.id]
             )
                 .tag(item.id)
