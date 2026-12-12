@@ -1,3 +1,4 @@
+import Intelligence
 import SwiftUI
 
 /// Welche Version die Neuerungen beschreiben. Steht sie höher als die zuletzt gesehene, erscheint `WhatsNewView`
