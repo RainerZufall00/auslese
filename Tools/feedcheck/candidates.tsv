@@ -1,38 +1,22 @@
 # Land	Sprache	Titel	Feed-URL
 es	de	Mallorca Zeitung	https://www.mallorcazeitung.es/rss
-es	de	Mallorca Magazin	https://www.mallorcamagazin.com/rss
-es	de	Costa Nachrichten	https://www.costanachrichten.com/feed/
 es	de	Wochenblatt Kanaren	https://www.wochenblatt.es/feed/
-es	en	Majorca Daily Bulletin	https://www.majorcadailybulletin.com/rss
 es	en	Sur in English	https://www.surinenglish.com/rss/2.0/portada
 es	en	The Olive Press	https://www.theolivepress.es/feed/
-es	en	Canarian Weekly	https://www.canarianweekly.com/feed/
-es	es	RTVE Noticias	https://api2.rtve.es/rss/temas_noticias.xml
 es	es	El País	https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada
 es	es	20minutos	https://www.20minutos.es/rss/
-it	de	Rai Südtirol	https://www.rainews.it/tgr/bolzano/rss/tutti
-it	en	Wanted in Rome	https://www.wantedinrome.com/feed
-it	en	Wanted in Milan	https://www.wantedinmilan.com/feed
 it	it	ANSA	https://www.ansa.it/sito/ansait_rss.xml
 it	it	Rai News	https://www.rainews.it/rss/tutti
-it	it	Corriere della Sera	https://xml2.corriereobjects.it/rss/homepage.xml
 it	it	la Repubblica	https://www.repubblica.it/rss/homepage/rss2.0.xml
 hr	en	Croatia Week	https://www.croatiaweek.com/feed/
 hr	en	Total Croatia News	https://total-croatia-news.com/feed/
-hr	en	HRT English	https://www.hrt.hr/en/rss
 hr	hr	Index.hr	https://www.index.hr/rss
-hr	hr	HRT Vijesti	https://vijesti.hrt.hr/rss
 hr	hr	Jutarnji list	https://www.jutarnji.hr/feed
 hr	hr	Večernji list	https://www.vecernji.hr/feeds/latest
-gr	de	Griechenland Zeitung	https://www.griechenland.net/feed
 gr	en	Keep Talking Greece	https://www.keeptalkinggreece.com/feed/
-gr	en	ekathimerini	https://www.ekathimerini.com/rss
 gr	en	Greek Reporter	https://greekreporter.com/feed/
 gr	en	tovima.com	https://www.tovima.com/feed/
-gr	el	Kathimerini	https://www.kathimerini.gr/rss
 gr	el	ERT News	https://www.ertnews.gr/feed/
-fr	de	Paris-Journal	https://www.paris-journal.de/feed/
-fr	en	The Connexion	https://www.connexionfrance.com/feed
 fr	en	France 24 – France	https://www.france24.com/en/france/rss
 fr	fr	franceinfo	https://www.francetvinfo.fr/titres.rss
 fr	fr	Le Monde	https://www.lemonde.fr/rss/une.xml
@@ -47,28 +31,19 @@ at	de	tirol.ORF.at	https://rss.orf.at/tirol.xml
 at	de	salzburg.ORF.at	https://rss.orf.at/salzburg.xml
 at	de	kaernten.ORF.at	https://rss.orf.at/kaernten.xml
 ch	de	SRF News	https://www.srf.ch/news/bnf/rss/1890
-ch	en	Swissinfo	https://www.swissinfo.ch/eng/rss
 ch	en	The Local Switzerland	https://www.thelocal.ch/feeds/rss.php
-nl	en	NL Times	https://nltimes.nl/rss
 nl	nl	NOS	https://feeds.nos.nl/nosnieuwsalgemeen
-be	en	The Brussels Times	https://www.brusselstimes.com/feed
 be	fr	RTBF	https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml
 dk	da	DR Nyheder	https://www.dr.dk/nyheder/service/feeds/allenyheder
 se	sv	SVT Nyheter	https://www.svt.se/nyheter/rss.xml
-se	en	Radio Sweden	https://sverigesradio.se/rss/2054
 no	no	NRK	https://www.nrk.no/toppsaker.rss
 fi	fi	Yle Uutiset	https://feeds.yle.fi/uutiset/v1/recent.rss?publisherIds=YLE_UUTISET
 is	en	Iceland Review	https://www.icelandreview.com/feed/
-is	en	Iceland Monitor	https://icelandmonitor.mbl.is/rss/
 is	en	RÚV English	https://www.ruv.is/rss/english
 is	en	Reykjavík Grapevine	https://grapevine.is/feed/
 is	is	RÚV	https://www.ruv.is/rss/frettir
-pl	en	TVP World	https://tvpworld.com/rss
 pl	pl	TVN24	https://tvn24.pl/najnowsze.xml
 pl	pl	Rzeczpospolita	https://www.rp.pl/rss_main
-cz	en	Radio Prague International	https://english.radio.cz/rss
-cz	de	Radio Prag	https://deutsch.radio.cz/rss
-cz	en	Expats.cz	https://www.expats.cz/rss
 cz	cs	iROZHLAS	https://www.irozhlas.cz/rss/irozhlas
 cz	cs	ČT24	https://ct24.ceskatelevize.cz/rss/hlavni-zpravy
 hu	de	Budapester Zeitung	https://www.budapester.hu/feed/
@@ -76,37 +51,23 @@ hu	en	Hungary Today	https://hungarytoday.hu/feed/
 hu	en	Daily News Hungary	https://dailynewshungary.com/feed/
 hu	hu	Telex	https://telex.hu/rss
 hu	hu	HVG	https://hvg.hu/rss
-si	en	Slovenia Times	https://sloveniatimes.com/feed/
 si	en	RTV SLO English	https://www.rtvslo.si/feeds/01.xml
 si	sl	RTV SLO	https://img.rtvslo.si/feeds/00.xml
 sk	en	The Slovak Spectator	https://spectator.sme.sk/rss
 sk	sk	SME	https://www.sme.sk/rss-title
 sk	sk	Aktuality.sk	https://www.aktuality.sk/rss/
-me	en	CdM English	https://www.cdm.me/english/feed/
 me	sr	Vijesti	https://www.vijesti.me/rss
-me	sr	RTCG	https://rtcg.me/rss/
-al	en	Albanian Daily News	https://albaniandailynews.com/rss
 al	en	Euronews Albania	https://euronews.al/en/feed/
-al	sq	Top Channel	https://top-channel.tv/feed/
-bg	en	Novinite	https://www.novinite.com/rss
-bg	en	BTA English	https://www.bta.bg/en/news/rss
 bg	en	Sofia Globe	https://sofiaglobe.com/feed/
 bg	bg	Dnevnik	https://www.dnevnik.bg/rss/
-ro	de	ADZ Rumänien	https://adz.ro/feed
-ro	en	Romania Insider	https://www.romania-insider.com/rss
 ro	ro	Digi24	https://www.digi24.ro/rss
 ro	ro	HotNews	https://www.hotnews.ro/rss
 mt	en	Times of Malta	https://timesofmalta.com/rss
-mt	en	Malta Today	https://www.maltatoday.com.mt/rss
 mt	en	The Shift	https://theshiftnews.com/feed/
-mt	en	Malta Independent	https://www.independent.com.mt/rss
 cy	en	Cyprus Mail	https://cyprus-mail.com/feed/
 cy	en	in-cyprus	https://in-cyprus.philenews.com/feed/
 cy	el	Philenews	https://www.philenews.com/feed/
-tr	de	TRT Deutsch	https://www.trtdeutsch.com/rss
-tr	de	Türkische Allgemeine	https://www.turkische-allgemeine.de/feed/
 tr	en	Daily Sabah	https://www.dailysabah.com/rssFeed/turkey
-tr	en	Hürriyet Daily News	https://www.hurriyetdailynews.com/rss
 tr	en	Turkish Minute	https://www.turkishminute.com/feed/
 tr	en	bianet English	https://bianet.org/english/rss
 tr	tr	BBC Türkçe	https://feeds.bbci.co.uk/turkce/rss.xml
@@ -116,241 +77,379 @@ ee	et	ERR	https://www.err.ee/rss
 lv	en	LSM English	https://eng.lsm.lv/rss/
 lv	lv	LSM	https://www.lsm.lv/rss/
 lt	en	LRT English	https://www.lrt.lt/en/news-in-english?rss
-lt	en	LRT English	https://www.lrt.lt/tema/news-in-english?rss
-lt	lt	LRT	https://www.lrt.lt/naujienos?rss
 lt	lt	15min	https://www.15min.lt/rss
-rs	en	N1 Serbia English	https://n1info.rs/english/feed/
 rs	en	Serbian Monitor	https://www.serbianmonitor.com/en/feed/
 rs	sr	N1 Srbija	https://n1info.rs/feed/
 rs	sr	RTS	https://www.rts.rs/page/stories/sr/rss.html
 ba	en	Sarajevo Times	https://sarajevotimes.com/feed/
 ba	bs	Klix	https://www.klix.ba/rss
 ba	bs	N1 BiH	https://n1info.ba/feed/
-mk	en	MIA English	https://mia.mk/en/rss
-mk	mk	MIA	https://mia.mk/rss
 lu	de	Luxemburger Wort	https://www.wort.lu/de/rss
-ad	en	Andorra – All Andorra	https://www.allandorra.com/feed/
-ad	ca	Diari d'Andorra	https://www.diariandorra.ad/rss
-eg	de	Ägypten aktuell	https://www.aegypten-aktuell.com/feed/
-eg	en	Ahram Online	https://english.ahram.org.eg/rss.aspx
 eg	en	Egypt Independent	https://www.egyptindependent.com/feed/
 eg	en	Mada Masr	https://www.madamasr.com/en/feed/
 eg	en	Daily News Egypt	https://www.dailynewsegypt.com/feed/
-ma	en	Morocco World News	https://www.moroccoworldnews.com/feed/
 ma	en	Hespress English	https://en.hespress.com/feed
-ma	fr	Le360	https://fr.le360.ma/rss
 ma	fr	Hespress FR	https://fr.hespress.com/feed
-tn	en	TAP English	https://www.tap.info.tn/en/rss
 tn	fr	Kapitalis	https://kapitalis.com/tunisie/feed/
-tn	fr	Business News	https://www.businessnews.com.tn/rss.xml
 tn	fr	La Presse	https://lapresse.tn/feed/
-za	en	News24	https://feeds.news24.com/articles/news24/TopStories/rss
 za	en	Daily Maverick	https://www.dailymaverick.co.za/dmrss/
-za	en	Mail & Guardian	https://mg.co.za/feed/
 za	en	IOL	https://iol.co.za/rss
-za	en	EWN	https://ewn.co.za/RSS%20Feeds/Latest%20News
-na	de	Allgemeine Zeitung	https://www.az.com.na/rss
-na	de	Allgemeine Zeitung	https://www.az.com.na/feed
 na	en	The Namibian	https://www.namibian.com.na/feed/
 na	en	New Era	https://neweralive.na/feed/
-bw	en	Mmegi	https://www.mmegi.bw/rss
-bw	en	Sunday Standard	https://www.sundaystandard.info/feed/
-ke	en	The Star Kenya	https://www.the-star.co.ke/rss
 ke	en	Capital FM Kenya	https://www.capitalfm.co.ke/news/feed/
 ke	en	Nation	https://nation.africa/kenya/rss.xml
 ke	en	Kenyans.co.ke	https://www.kenyans.co.ke/feeds/news
 tz	en	The Citizen	https://www.thecitizen.co.tz/tanzania/rss.xml
 tz	en	Daily News Tanzania	https://dailynews.co.tz/feed/
-tz	en	IPP Media	https://www.ippmedia.com/en/rss.xml
 mu	en	News Moris	https://newsmoris.com/feed/
-mu	fr	Le Mauricien	https://www.lemauricien.com/feed/
 mu	fr	Defimedia	https://defimedia.info/rss.xml
-mu	fr	lexpress.mu	https://lexpress.mu/rss.xml
-sc	en	Seychelles News Agency	http://www.seychellesnewsagency.com/rss
-sc	en	Seychelles Nation	https://www.nation.sc/rss
 cv	pt	Expresso das Ilhas	https://expressodasilhas.cv/rss
-cv	pt	A Semana	https://www.asemana.publ.cv/spip.php?page=backend
-cv	pt	Inforpress	https://inforpress.cv/feed/
 ae	en	The National	https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml
-ae	en	Gulf News	https://gulfnews.com/rss
-ae	en	Khaleej Times	https://www.khaleejtimes.com/rss
-ae	en	Gulf Today	https://www.gulftoday.ae/rss
-il	en	Times of Israel	https://www.timesofisrael.com/feed/
 il	en	Haaretz	https://www.haaretz.com/srv/haaretz-latest-headlines
-il	en	Jerusalem Post	https://www.jpost.com/rss/rssfeedsheadlines.aspx
-il	en	i24NEWS	https://www.i24news.tv/en/rss
-jo	en	Jordan Times	https://jordantimes.com/rss.xml
 jo	en	Roya News English	https://en.royanews.tv/rss
-om	en	Times of Oman	https://timesofoman.com/rss
-om	en	Muscat Daily	https://www.muscatdaily.com/feed/
 om	en	Oman Observer	https://www.omanobserver.om/rssFeed/0
-qa	en	The Peninsula	https://thepeninsulaqatar.com/rss
 qa	en	Doha News	https://dohanews.co/feed/
-qa	en	Gulf Times	https://www.gulf-times.com/rss
 th	de	Wochenblitz	https://www.wochenblitz.com/feed
 th	de	Wochenblitz	https://www.wochenblitz.com/rss
-th	de	Thailand-Tip	https://thailandtip.info/feed/
 th	de	Der Farang	https://der-farang.com/de/rss
 th	en	Bangkok Post	https://www.bangkokpost.com/rss/data/most-recent.xml
 th	en	Bangkok Post	https://www.bangkokpost.com/rss/data/topstories.xml
 th	en	Khaosod English	https://www.khaosodenglish.com/feed/
-th	en	Thai PBS World	https://www.thaipbsworld.com/feed/
 th	en	The Thaiger	https://thethaiger.com/feed
-th	en	Pattaya Mail	https://www.pattayamail.com/feed
-th	en	The Nation Thailand	https://www.nationthailand.com/rss
 vn	en	VnExpress International	https://e.vnexpress.net/rss/news.rss
-vn	en	Tuoi Tre News	https://tuoitrenews.vn/rss
-vn	en	Vietnam News	https://vietnamnews.vn/rss/home.rss
-vn	en	VietnamPlus English	https://en.vietnamplus.vn/rss/news.rss
-vn	vi	VnExpress	https://vnexpress.net/rss/tin-moi-nhat.rss
-id	en	Jakarta Post	https://www.thejakartapost.com/feed
-id	en	Jakarta Globe	https://jakartaglobe.id/feed
 id	en	Antara English	https://en.antaranews.com/rss/news.xml
-id	en	Coconuts Bali	https://coconuts.co/bali/feed/
-id	en	Bali Sun	https://thebalisun.com/feed/
-id	en	Tempo English	https://en.tempo.co/rss
-id	id	Kompas	https://rss.kompas.com/api/feed/social?apikey=bc58c81819dff4b8d5c53540a2fc7ffd83e6314a
 id	id	Antara	https://www.antaranews.com/rss/terkini.xml
 my	en	Malay Mail	https://www.malaymail.com/feed/rss/malaysia
-my	en	The Star Malaysia	https://www.thestar.com.my/rss/News/Nation
 my	en	Free Malaysia Today	https://www.freemalaysiatoday.com/feed/
-my	en	The Edge Malaysia	https://theedgemalaysia.com/rss
 sg	en	CNA	https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml
 sg	en	CNA Singapore	https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416
 sg	en	The Straits Times	https://www.straitstimes.com/news/singapore/rss.xml
-sg	en	Mothership	https://mothership.sg/feed/
 ph	en	Rappler	https://www.rappler.com/feed/
 ph	en	Inquirer	https://www.inquirer.net/fullfeed
 ph	en	Philstar	https://www.philstar.com/rss/headlines
 ph	en	GMA News	https://data.gmanetwork.com/gno/rss/news/feed.xml
-jp	en	NHK World	https://www3.nhk.or.jp/nhkworld/en/news/rss.xml
-jp	en	NHK World	https://www3.nhk.or.jp/rss/news/cat0.xml
 jp	en	The Japan Times	https://www.japantimes.co.jp/feed/
 jp	en	Japan Today	https://japantoday.com/feed
-jp	en	The Mainichi	https://mainichi.jp/rss/etc/mainichi-english.rss
-jp	en	Kyodo News	https://english.kyodonews.net/rss/all.xml
-jp	ja	NHK	https://www3.nhk.or.jp/rss/news/cat0.xml
 kr	en	Yonhap	https://en.yna.co.kr/RSS/news.xml
-kr	en	Korea JoongAng Daily	https://koreajoongangdaily.joins.com/xmls/joins_news.xml
 kr	en	The Korea Herald	https://www.koreaherald.com/rss/newsAll
 kr	en	The Korea Times	https://www.koreatimes.co.kr/www/rss/nation.xml
 kr	en	KBS World	https://world.kbs.co.kr/rss/rss_news.htm?lang=e
 kr	ko	Yonhap	https://www.yna.co.kr/rss/news.xml
-cn	en	Sixth Tone	https://www.sixthtone.com/rss
 cn	en	SCMP China	https://www.scmp.com/rss/4/feed
-cn	en	China Daily	https://www.chinadaily.com.cn/rss/china_rss.xml
 cn	en	CGTN	https://www.cgtn.com/subscribe/rss/section/china.xml
 hk	en	Hong Kong Free Press	https://hongkongfp.com/feed/
 hk	en	SCMP Hong Kong	https://www.scmp.com/rss/2/feed
 hk	en	RTHK English	https://rthk.hk/rthk/news/rss/e_expressnews_elocal.xml
-hk	en	The Standard	https://www.thestandard.com.hk/newsfeed/latest/news.xml
-tw	en	Focus Taiwan	https://focustaiwan.tw/rss/aall.xml
 tw	en	Taipei Times	https://www.taipeitimes.com/xml/index.rss
-tw	en	Taiwan News	https://www.taiwannews.com.tw/en/rss
 in	en	The Hindu	https://www.thehindu.com/news/national/feeder/default.rss
-in	en	Indian Express	https://indianexpress.com/section/india/feed/
 in	en	Hindustan Times	https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml
 in	en	Scroll.in	https://feeds.feedburner.com/ScrollinArticles.rss
 in	en	NDTV	https://feeds.feedburner.com/ndtvnews-india-news
 in	en	Times of India	https://timesofindia.indiatimes.com/rssfeedstopstories.cms
-lk	en	Daily Mirror Sri Lanka	https://www.dailymirror.lk/RSS_Feeds/breaking-news
 lk	en	EconomyNext	https://economynext.com/feed/
-lk	en	Ada Derana	https://www.adaderana.lk/rss.php
-lk	en	Newsfirst	https://www.newsfirst.lk/feed/
-lk	en	Daily FT	https://www.ft.lk/rss
-mv	en	The Edition	https://edition.mv/feed
-mv	en	Sun Online	https://en.sun.mv/rss
-mv	en	Maldives Independent	https://maldivesindependent.com/feed
-mv	en	PSM News	https://psmnews.mv/en/rss
-mv	en	Avas English	https://avas.mv/en/rss
-np	en	The Kathmandu Post	https://kathmandupost.com/rss
-np	en	The Himalayan Times	https://thehimalayantimes.com/feed
 np	en	Onlinekhabar English	https://english.onlinekhabar.com/feed
-np	en	Republica	https://myrepublica.nagariknetwork.com/rss
-kh	en	Khmer Times	https://www.khmertimeskh.com/feed/
-kh	en	Phnom Penh Post	https://www.phnompenhpost.com/rss
 kh	en	CamboJA News	https://cambojanews.com/feed/
 la	en	Laotian Times	https://laotiantimes.com/feed/
-la	en	Vientiane Times	https://www.vientianetimes.org.la/rss.xml
 ge	en	Civil.ge	https://civil.ge/feed
 ge	en	OC Media	https://oc-media.org/feed/
-ge	en	Agenda.ge	https://agenda.ge/en/rss
-ge	en	Georgia Today	https://georgiatoday.ge/feed/
 uz	en	Kun.uz English	https://kun.uz/en/news/rss
 uz	en	Gazeta.uz English	https://www.gazeta.uz/en/rss/
-ae	en	Arabian Business	https://www.arabianbusiness.com/feed
-mx	de	Mexiko – amerika21	https://amerika21.de/rss/mexiko
 mx	en	Mexico News Daily	https://mexiconewsdaily.com/feed/
 mx	en	Riviera Maya News	https://riviera-maya-news.com/feed
-mx	es	El Universal	https://www.eluniversal.com.mx/rss.xml
-mx	es	Animal Político	https://www.animalpolitico.com/feed/
-mx	es	Aristegui Noticias	https://aristeguinoticias.com/feed/
 cu	en	Havana Times	https://havanatimes.org/feed/
 cu	en	CubaHeadlines	https://en.cibercuba.com/rss.xml
 cu	es	14ymedio	https://www.14ymedio.com/rss/
 cu	es	CiberCuba	https://www.cibercuba.com/rss.xml
 do	en	Dominican Today	https://dominicantoday.com/feed/
 do	es	Diario Libre	https://www.diariolibre.com/rss/portada.xml
-do	es	Listín Diario	https://listindiario.com/rss/portada.xml
 cr	en	Tico Times	https://ticotimes.net/feed
 cr	en	Q Costa Rica	https://qcostarica.com/feed/
-cr	es	CRHoy	https://www.crhoy.com/feed/
 cr	es	La Nación	https://www.nacion.com/arc/outboundfeeds/rss/?outputType=xml
-br	de	Brasilien – amerika21	https://amerika21.de/rss/brasilien
 br	en	Agência Brasil English	https://agenciabrasil.ebc.com.br/en/rss/ultimasnoticias/feed.xml
 br	en	Rio Times	https://www.riotimesonline.com/feed/
-br	en	Brazilian Report	https://brazilian.report/feed/
 br	pt	Agência Brasil	https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml
 br	pt	G1	https://g1.globo.com/rss/g1/
 br	pt	Folha de S.Paulo	https://feeds.folha.uol.com.br/emcimadahora/rss091.xml
 ar	en	Buenos Aires Times	https://www.batimes.com.ar/feed
 ar	en	Buenos Aires Herald	https://buenosairesherald.com/feed
 ar	es	La Nación	https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml
-ar	es	Página/12	https://www.pagina12.com.ar/rss/portada
 ar	es	Clarín	https://www.clarin.com/rss/lo-ultimo/
 ar	de	Argentinisches Tageblatt	https://www.tageblatt.com.ar/feed/
-cl	en	Santiago Times	https://santiagotimes.cl/feed/
-cl	es	BioBioChile	https://www.biobiochile.cl/static/google-news-sitemap.xml
 cl	es	Cooperativa	https://www.cooperativa.cl/noticias/site/tax/port/all/rss_3___1.xml
 cl	es	La Tercera	https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml
-cl	es	El Mostrador	https://www.elmostrador.cl/feed/
 pe	en	Peru Reports	https://perureports.com/feed/
 pe	es	RPP	https://rpp.pe/feed
-pe	es	La República	https://larepublica.pe/rss/
 pe	es	El Comercio	https://elcomercio.pe/arcio/rss/
 pe	es	Andina	https://andina.pe/agencia/rss.aspx
 co	en	Colombia One	https://colombiaone.com/feed/
 co	en	The City Paper Bogotá	https://thecitypaperbogota.com/feed/
 co	es	El Tiempo	https://www.eltiempo.com/rss/colombia.xml
-co	es	El Espectador	https://www.elespectador.com/arc/outboundfeeds/rss/?outputType=xml
 co	es	Semana	https://www.semana.com/arc/outboundfeeds/rss/?outputType=xml
 jm	en	Jamaica Gleaner	https://jamaica-gleaner.com/feed/rss.xml
 jm	en	Jamaica Observer	https://www.jamaicaobserver.com/feed/
 ec	en	Cuenca High Life	https://cuencahighlife.com/feed/
-ec	es	Primicias	https://www.primicias.ec/feed/
 ec	es	El Universo	https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml
-pa	en	Newsroom Panama	https://www.newsroompanama.com/feed
-pa	es	La Prensa Panamá	https://www.prensa.com/arc/outboundfeeds/rss/?outputType=xml
 bb	en	Barbados Today	https://barbadostoday.bb/feed/
-bb	en	Nation News	https://www.nationnews.com/feed/
 bs	en	The Tribune	https://www.tribune242.com/rss/headlines/
-bs	en	Eyewitness News	https://ewnews.com/feed
-us	en	AP Top News	https://apnews.com/index.rss
-us	de	USA – amerika21	https://amerika21.de/rss/usa
 ca	fr	Radio-Canada	https://ici.radio-canada.ca/rss/4159
-au	en	SBS News	https://www.sbs.com.au/news/feed
-au	de	SBS Deutsch	https://www.sbs.com.au/language/german/de/podcast-collection/rss
-au	de	SBS German	https://www.sbs.com.au/language/german/feed
 nz	en	1News	https://www.1news.co.nz/arc/outboundfeeds/rss/?outputType=xml
-fj	en	Fiji Times	https://www.fijitimes.com.fj/feed/
-fj	en	Fiji Village	https://www.fijivillage.com/feed/
 fj	en	FBC News	https://www.fbcnews.com.fj/feed/
 fj	en	RNZ Pacific	https://www.rnz.co.nz/rss/pacific.xml
-pf	fr	Radio1 Tahiti	https://www.radio1.pf/feed/
-pf	fr	TNTV	https://www.tntv.pf/feed/
-uk	en	BBC News – England	https://feeds.bbci.co.uk/news/england/rss.xml
-uk	en	BBC News – Scotland	https://feeds.bbci.co.uk/news/scotland/rss.xml
+gb	en	BBC News – England	https://feeds.bbci.co.uk/news/england/rss.xml
+gb	en	BBC News – Scotland	https://feeds.bbci.co.uk/news/scotland/rss.xml
 ie	en	Irish Examiner	https://www.irishexaminer.com/feed/35-top_news.xml
-de	en	The Local Germany	https://www.thelocal.de/feeds/rss.php
-de	en	DW – Germany	https://rss.dw.com/rdf/rss-en-ger
 ma	de	Marokko – Qantara	https://qantara.de/rss.xml
+at	de	DER STANDARD – Inland	https://www.derstandard.at/rss/inland
+at	de	Die Presse	https://www.diepresse.com/rss/
+at	de	Kurier	https://kurier.at/xml/rss
+ch	de	NZZ – Schweiz	https://www.nzz.ch/schweiz.rss
+ch	de	watson	https://www.watson.ch/api/1.0/rss/index.xml
+lu	en	Luxembourg Times	https://www.luxtimes.lu/rss
+gb	en	BBC News – UK	https://feeds.bbci.co.uk/news/uk/rss.xml
+gb	en	The Guardian – UK	https://www.theguardian.com/uk-news/rss
+gb	en	The Independent – UK	https://www.independent.co.uk/news/uk/rss
+ie	en	RTÉ News	https://www.rte.ie/feeds/rss/?index=/news/
+ie	en	The Irish Times	https://www.irishtimes.com/arc/outboundfeeds/feed-irish-news/
+ie	en	TheJournal.ie	https://www.thejournal.ie/feed/
+us	en	NPR – National	https://feeds.npr.org/1003/rss.xml
+us	en	PBS News	https://www.pbs.org/newshour/feeds/rss/headlines
+us	en	New York Times – U.S.	https://rss.nytimes.com/services/xml/rss/nyt/US.xml
+ca	en	CBC News – Canada	https://www.cbc.ca/webfeed/rss/rss-canada
+ca	en	The Globe and Mail – Canada	https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/
+ca	en	Global News	https://globalnews.ca/feed/
+au	en	ABC News	https://www.abc.net.au/news/feed/51120/rss.xml
+au	en	The Guardian – Australia	https://www.theguardian.com/australia-news/rss
+nz	en	RNZ	https://www.rnz.co.nz/rss/national.xml
+nz	en	Stuff	https://www.stuff.co.nz/rss
+nz	en	NZ Herald	https://www.nzherald.co.nz/arc/outboundfeeds/rss/curated/78/?outputType=xml
+fr	en	The Local France	https://www.thelocal.fr/feeds/rss.php
+fr	en	RFI English	https://www.rfi.fr/en/rss
+es	en	The Local Spain	https://www.thelocal.es/feeds/rss.php
+es	en	El País English	https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada
+it	en	The Local Italy	https://www.thelocal.it/feeds/rss.php
+it	en	ANSA English	https://www.ansa.it/english/news/english_nr_rss.xml
+nl	en	DutchNews.nl	https://www.dutchnews.nl/feed/
+be	en	VRT NWS	https://www.vrt.be/vrtnws/en.rss.articles.xml
+dk	en	The Local Denmark	https://www.thelocal.dk/feeds/rss.php
+dk	en	The Copenhagen Post	https://cphpost.dk/feed/
+se	en	The Local Sweden	https://www.thelocal.se/feeds/rss.php
+no	en	The Local Norway	https://www.thelocal.no/feeds/rss.php
+no	en	News in English	https://www.newsinenglish.no/feed/
+fi	en	Yle News	https://feeds.yle.fi/uutiset/v1/recent.rss?publisherIds=YLE_NEWS
+pl	en	Notes from Poland	https://notesfrompoland.com/feed/
+es	de	Mallorca Magazin	https://www.mallorcamagazin.com/rss/
+gr	de	Griechenland Zeitung	https://www.griechenland.net/?format=feed&type=rss
+gr	de	Griechenland Zeitung	https://www.griechenland.net/nachrichten?format=feed&type=rss
+tr	en	Türkiye Today	https://www.turkiyetoday.com/feed/
+tr	de	TRT Deutsch	https://www.trtdeutsch.com/rss.xml
+cz	en	Radio Prague International	https://english.radio.cz/rcz-rss/en
+cz	de	Radio Prag	https://deutsch.radio.cz/rcz-rss/de
+pl	en	TVP World	https://tvpworld.com/rss.xml
+ro	de	ADZ	https://adz.ro/rss.xml
+ro	en	Romania Insider	https://www.romania-insider.com/rss
+bg	en	Novinite	https://www.novinite.com/services/news_rdf.php
+si	en	STA English	https://english.sta.si/rss
+al	en	Exit News	https://exit.al/en/feed/
+al	en	Tirana Times	https://www.tiranatimes.com/?feed=rss2
+mk	en	Meta.mk English	https://meta.mk/en/feed/
+mk	en	Republika English	https://english.republika.mk/feed/
+mk	mk	Meta.mk	https://meta.mk/feed/
+mk	mk	Sloboden Pečat	https://www.slobodenpecat.mk/feed/
+mk	mk	Nova Makedonija	https://www.novamakedonija.com.mk/feed/
+xk	en	Prishtina Insight	https://prishtinainsight.com/feed/
+xk	sq	Koha	https://www.koha.net/rss
+xk	sq	Kallxo	https://kallxo.com/feed/
+ad	ca	Bondia	https://www.bondia.ad/rss.xml
+ad	ca	Altaveu	https://www.altaveu.com/rss
+ad	ca	Ara Andorra	https://www.ara.ad/rss
+ad	ca	Diari d'Andorra	https://www.diariandorra.ad/rss/
+be	en	The Brussels Times	https://www.brusselstimes.com/feed/
+be	nl	HLN	https://www.hln.be/home/rss.xml
+be	fr	Le Soir	https://www.lesoir.be/rss/81853/cible_principale
+lu	en	RTL Today	https://today.rtl.lu/rss
+lu	en	RTL Today	https://today.rtl.lu/rss/headlines
+se	en	Radio Sweden	https://api.sr.se/api/rss/program/2054
+me	en	CdM	https://www.cdm.me/feed/
+za	en	News24	https://feeds.capi24.com/v1/Search/articles/news24/TopStories/rss
+za	en	TimesLIVE	https://www.timeslive.co.za/rss/
+na	de	Allgemeine Zeitung	https://www.az.com.na/rss.xml
+na	de	Allgemeine Zeitung	https://www.az.com.na/feed.xml
+bw	en	Mmegi	https://www.mmegi.bw/rss/
+bw	en	The Voice Botswana	https://www.thevoicebw.com/feed/
+bw	en	Weekend Post	https://www.weekendpost.co.bw/feed/
+bw	en	Daily News Botswana	https://dailynews.gov.bw/rss
+sc	en	Seychelles News Agency	https://www.seychellesnewsagency.com/rss
+sc	en	Seychelles Nation	https://www.nation.sc/feed
+sc	en	Seychelles Weekly	https://www.seychellesweekly.com/feed/
+mv	en	The Edition	https://edition.mv/rss
+mv	en	Sun Online	https://en.sun.mv/feed
+mv	en	Atoll Times	https://atolltimes.mv/feed
+mv	en	Atoll Times	https://atolltimes.mv/rss
+mv	en	Corporate Maldives	https://corporatemaldives.com/feed/
+mv	en	Raajje.mv	https://raajje.mv/feed
+pa	en	Newsroom Panama	https://www.newsroompanama.com/feed/
+pa	es	La Estrella de Panamá	https://www.laestrella.com.pa/rss
+pa	es	Panamá América	https://www.panamaamerica.com.pa/rss.xml
+pa	es	Crítica	https://www.critica.com.pa/rss.xml
+pa	es	TVN Noticias	https://www.tvn-2.com/rss/
+pf	fr	Tahiti Infos	https://www.tahiti-infos.com/xml/syndication.rss
+pf	fr	Polynésie la 1ère	https://la1ere.francetvinfo.fr/polynesie/rss
+re	fr	Réunion la 1ère	https://la1ere.francetvinfo.fr/reunion/rss
+re	fr	Clicanoo	https://www.clicanoo.re/rss
+re	fr	Zinfos974	https://www.zinfos974.com/xml/syndication.rss
+gp	fr	Guadeloupe la 1ère	https://la1ere.francetvinfo.fr/guadeloupe/rss
+mq	fr	Martinique la 1ère	https://la1ere.francetvinfo.fr/martinique/rss
+bs	en	The Nassau Guardian	https://thenassauguardian.com/feed/
+bb	en	Loop Barbados	https://barbados.loopnews.com/rss.xml
+lb	en	L'Orient Today	https://today.lorientlejour.com/rss
+lb	en	Naharnet	https://www.naharnet.com/stories/en/rss
+sa	en	Arab News	https://www.arabnews.com/cat/1/rss.xml
+sa	en	Saudi Gazette	https://saudigazette.com.sa/rssFeed/74
+kw	en	Kuwait Times	https://kuwaittimes.com/feed/
+kw	en	Arab Times	https://www.arabtimesonline.com/rss
+bh	en	GDN Online	https://www.gdnonline.com/rss
+bh	en	News of Bahrain	https://www.newsofbahrain.com/rss
+ae	en	Khaleej Times	https://www.khaleejtimes.com/arc/outboundfeeds/rss/?outputType=xml
+ae	en	Gulf News	https://gulfnews.com/feed
+il	en	Ynetnews	https://www.ynetnews.com/Integration/StoryRss3082.xml
+il	en	Jerusalem Post	https://www.jpost.com/rss/rssfeedsfrontpage.aspx
+jo	en	Jordan News	https://www.jordannews.jo/rss
+om	en	Oman Observer	https://www.omanobserver.om/rssFeed/1
+qa	en	Qatar Tribune	https://www.qatar-tribune.com/rss
+kh	en	Kiripost	https://kiripost.com/feed
+kh	en	Cambodianess	https://cambodianess.com/feed
+la	en	Lao News Agency	https://kpl.gov.la/En/rss.aspx
+lk	en	Daily News Sri Lanka	https://www.dailynews.lk/feed/
+lk	en	Newswire	https://www.newswire.lk/feed/
+lk	en	The Morning	https://www.themorning.lk/feed
+np	en	Nepali Times	https://nepalitimes.com/feed
+np	en	Rising Nepal	https://risingnepaldaily.com/rss
+np	en	Kathmandu Post	https://kathmandupost.com/rss/national
+vn	en	VietnamNet English	https://vietnamnet.vn/en/rss/home.rss
+vn	en	Saigoneer	https://saigoneer.com/?format=feed&type=rss
+vn	vi	Tuổi Trẻ	https://tuoitre.vn/rss/tin-moi-nhat.rss
+vn	vi	Thanh Niên	https://thanhnien.vn/rss/home.rss
+tw	en	Focus Taiwan	https://feeds.feedburner.com/rsscna/engnews/
+tw	en	Taiwan News	https://taiwannews.com.tw/rss
+jp	en	Kyodo News	https://english.kyodonews.net/rss/news.xml
+jp	en	The Asahi Shimbun AJW	https://www.asahi.com/rss/asahi/ajw.rdf
+jp	ja	NHK	https://www.nhk.or.jp/rss/news/cat0.xml
+id	en	Jakarta Post	https://www.thejakartapost.com/rss
+id	id	Detik	https://rss.detik.com/index.php/detikcom
+id	id	CNN Indonesia	https://www.cnnindonesia.com/nasional/rss
+id	en	Bali Discovery	https://www.balidiscovery.com/feed/
+my	en	The Star	https://www.thestar.com.my/rss/News
+my	en	New Straits Times	https://www.nst.com.my/feed
+kz	en	The Astana Times	https://astanatimes.com/feed/
+kz	en	Kazinform	https://en.inform.kz/rss/
+am	en	CivilNet	https://www.civilnet.am/en/feed/
+am	en	Armenpress	https://armenpress.am/en/rss
+am	en	Azatutyun English	https://www.azatutyun.am/api/zmgqpqeoui
+az	en	Azernews	https://www.azernews.az/feed.php
+az	en	Trend	https://en.trend.az/feeds/index.rss
+mn	en	Montsame	https://montsame.mn/en/rss
+mn	en	UB Post	https://www.ubpost.mn/feed/
+bt	en	Kuensel	https://kuenselonline.com/feed/
+bt	en	The Bhutanese	https://thebhutanese.bt/feed/
+ug	en	Daily Monitor	https://www.monitor.co.ug/uganda/rss.xml
+ug	en	ChimpReports	https://chimpreports.com/feed/
+ug	en	New Vision	https://www.newvision.co.ug/rss
+rw	en	The New Times	https://www.newtimes.co.rw/rss
+rw	en	KT Press	https://www.ktpress.rw/feed/
+et	en	Addis Standard	https://addisstandard.com/feed/
+et	en	The Reporter Ethiopia	https://www.thereporterethiopia.com/feed/
+gh	en	MyJoyOnline	https://www.myjoyonline.com/feed/
+gh	en	Citi Newsroom	https://citinewsroom.com/feed/
+gh	en	GhanaWeb	https://www.ghanaweb.com/feed/newsfeed.xml
+sn	fr	APS	https://aps.sn/feed/
+sn	fr	Seneweb	https://www.seneweb.com/feed
+sn	fr	Le Quotidien	https://lequotidien.sn/feed/
+gm	en	Foroyaa	https://foroyaa.net/feed/
+gm	en	The Point	https://thepoint.gm/rss
+gm	en	The Standard Gambia	https://standard.gm/feed/
+mg	fr	Midi Madagasikara	https://midi-madagasikara.mg/feed/
+mg	fr	L'Express de Madagascar	https://lexpress.mg/feed/
+mg	fr	Newsmada	https://www.newsmada.com/feed/
+zw	en	NewZimbabwe	https://www.newzimbabwe.com/feed/
+zw	en	The Herald	https://www.herald.co.zw/feed/
+zw	en	NewsDay	https://www.newsday.co.zw/feed/
+zm	en	Lusaka Times	https://www.lusakatimes.com/feed/
+zm	en	Zambia Monitor	https://www.zambiamonitor.com/feed/
+mz	pt	Club of Mozambique	https://clubofmozambique.com/feed/
+mz	pt	O País	https://opais.co.mz/feed/
+uy	es	Montevideo Portal	https://www.montevideo.com.uy/anxml.aspx?59
+uy	es	El Observador	https://www.elobservador.com.uy/rss/home.xml
+uy	es	la diaria	https://ladiaria.com.uy/feeds/articulos/
+bo	es	Los Tiempos	https://www.lostiempos.com/rss.xml
+bo	es	El Deber	https://eldeber.com.bo/rss/
+bo	es	Opinión	https://www.opinion.com.bo/rss/
+py	es	ABC Color	https://www.abc.com.py/arc/outboundfeeds/rss/?outputType=xml
+py	es	Última Hora	https://www.ultimahora.com/rss
+gt	es	Prensa Libre	https://www.prensalibre.com/feed/
+gt	es	Plaza Pública	https://www.plazapublica.com.gt/rss.xml
+bz	en	Amandala	https://amandala.com.bz/news/feed/
+bz	en	Breaking Belize News	https://www.breakingbelizenews.com/feed/
+bz	en	San Pedro Sun	https://www.sanpedrosun.com/feed/
+ni	es	Confidencial	https://confidencial.digital/feed/
+ni	es	La Prensa Nicaragua	https://www.laprensani.com/feed/
+sv	es	El Faro	https://elfaro.net/es/rss
+sv	es	La Prensa Gráfica	https://www.laprensagrafica.com/rss/
+hn	es	La Prensa Honduras	https://www.laprensa.hn/rss/
+pr	en	News is my Business	https://newsismybusiness.com/feed/
+pr	es	El Nuevo Día	https://www.elnuevodia.com/arc/outboundfeeds/rss/?outputType=xml
+pr	es	NotiCel	https://www.noticel.com/arc/outboundfeeds/rss/?outputType=xml
+tt	en	Newsday Trinidad	https://newsday.co.tt/feed/
+tt	en	Trinidad Express	https://trinidadexpress.com/search/?f=rss
+tt	en	Trinidad Guardian	https://www.guardian.co.tt/rss
+lc	en	St Lucia Times	https://stluciatimes.com/feed/
+aw	en	Aruba Today	https://www.arubatoday.com/feed/
+cw	en	Curaçao Chronicle	https://www.curacaochronicle.com/feed/
+mx	en	Yucatán Magazine	https://yucatanmagazine.com/feed/
+mx	es	Proceso	https://www.proceso.com.mx/rss/
+mx	es	La Jornada	https://www.jornada.com.mx/rss/edicion.xml?v=1
+mx	es	El Financiero	https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml
+ve	es	Efecto Cocuyo	https://efectococuyo.com/feed/
+cl	es	BioBioChile	https://www.biobiochile.cl/lista/categorias/nacional/feed
+cl	es	El Mostrador	https://www.elmostrador.cl/destacado/feed/
+cl	es	24horas	https://www.24horas.cl/rss
+ar	es	Página/12	https://www.pagina12.com.ar/arc/outboundfeeds/rss/?outputType=xml
+ar	es	Infobae	https://www.infobae.com/arc/outboundfeeds/rss/?outputType=xml
+co	es	El Espectador	https://www.elespectador.com/arc/outboundfeeds/rss/colombia/?outputType=xml
+co	es	El Colombiano	https://www.elcolombiano.com/rss/colombia.xml
+au	en	SBS News	https://www.sbs.com.au/news/topic/latest/feed
+au	en	The Conversation AU	https://theconversation.com/au/articles.atom
+us	en	CBS News	https://www.cbsnews.com/latest/rss/us
+fj	en	Fiji Times	https://www.fijitimes.com.fj/rss
+fj	en	Islands Business	https://islandsbusiness.com/feed/
+ws	en	Samoa Observer	https://www.samoaobserver.ws/rss
+nc	fr	Nouvelle-Calédonie la 1ère	https://la1ere.francetvinfo.fr/nouvellecaledonie/rss
+nc	fr	Les Nouvelles Calédoniennes	https://www.lnc.nc/rss.xml
+mt	en	Newsbook	https://newsbook.com.mt/en/feed/
+mt	en	Lovin Malta	https://lovinmalta.com/feed/
+cu	en	OnCubaNews	https://oncubanews.com/en/feed/
+do	es	Listín Diario	https://listindiario.com/rss/portada
+cv	pt	RTC Cabo Verde	https://www.rtc.cv/feed/
+cv	en	Cape Verde – Club Mozambique	https://expressodasilhas.cv/rss.xml
+eg	en	Egyptian Streets	https://egyptianstreets.com/feed/
+ma	fr	Médias24	https://medias24.com/feed/
+tn	fr	Webdo	https://www.webdo.tn/feed/
+ke	en	The Standard Kenya	https://www.standardmedia.co.ke/rss/headlines.php
+tz	en	The Chanzo	https://thechanzo.com/feed/
+tz	en	Zanzibar Daily	https://dailynews.co.tz/category/zanzibar/feed/
+mu	en	Mauritius Times	https://www.mauritiustimes.com/feed/
+mu	fr	Le Mauricien	https://www.lemauricien.com/feed/?post_type=post
+th	en	Thai PBS World	https://world.thaipbs.or.th/rss
+ph	en	BusinessWorld	https://www.bworldonline.com/feed/
+in	en	The Wire	https://thewire.in/rss
+lk	en	Sunday Times LK	https://www.sundaytimes.lk/feed
+uz	en	Daryo	https://daryo.uz/en/feed
+ge	en	Interpressnews	https://www.interpressnews.ge/en/rss/
+hk	en	The Standard HK	https://www.thestandard.com.hk/newsfeed/latest/news.xml
+cn	en	Sixth Tone	https://api.sixthtone.com/cont/output/rssApi
+sg	en	Mothership	https://mothership.sg/feed
+kr	en	Korea JoongAng Daily	https://koreajoongangdaily.joins.com/xmls/rss/joongang_news.xml
+gr	en	ekathimerini	https://www.ekathimerini.com/feed/
+hr	en	Croatia Times	https://croatia-times.com/feed/
+hr	en	The Dubrovnik Times	https://www.thedubrovniktimes.com/news/croatia?format=feed&type=rss
+me	en	Montenegro – Bankar	https://bankar.me/feed/
+is	en	Iceland Monitor	https://icelandmonitor.mbl.is/rss/news.xml

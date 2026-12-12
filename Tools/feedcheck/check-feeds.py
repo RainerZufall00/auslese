@@ -48,18 +48,43 @@ def main():
     print("\n== Funktionierende Nachrichtenfeeds je Land ==")
     for cc in sorted({r[1] for r in results}):
         print(cc, len(good.get(cc, [])), ", ".join(good.get(cc, [])))
+    aa_probe([cc for cc, _ in rows("advisories.tsv")])
+
+def aa_probe(codes):
+    """Reisehinweise des Auswärtigen Amts: Kennung je Land und welche Web-Adresse darauf führt."""
+    def get(url):
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.read(), r.geturl()
     try:
-        req = urllib.request.Request("https://www.auswaertiges-amt.de/opendata/travelwarning", headers={"User-Agent": UA})
-        data = json.load(urllib.request.urlopen(req, timeout=20))
-        items = data.get("response", data)
-        print("\n== Auswärtiges Amt opendata ==")
-        sample = next(iter(v for k, v in items.items() if isinstance(v, dict)), None)
-        print(json.dumps(sample, ensure_ascii=False)[:1500])
-        for k, v in items.items():
-            if isinstance(v, dict):
-                print(k, v.get("countryCode"), v.get("iso3CountryCode"), v.get("countryName"), v.get("title"))
+        body, _ = get("https://www.auswaertiges-amt.de/opendata/travelwarning")
+        items = {v["countryCode"].lower(): (k, v) for k, v in json.loads(body)["response"].items() if isinstance(v, dict)}
     except Exception as e:
-        print("AA opendata:", e)
+        print("AA opendata:", e); return
+    print("\n== Auswärtiges Amt ==")
+    first = True
+    for cc in codes:
+        if cc not in items:
+            print("AA", cc, "fehlt"); continue
+        cid, v = items[cc]
+        flags = [f for f in ("warning", "partialWarning", "situationWarning", "situationPartWarning") if v.get(f)]
+        line = f"AA\t{cc}\t{cid}\t{v['countryName']}\t{','.join(flags)}"
+        if first:
+            first = False
+            try:
+                detail, _ = get(f"https://www.auswaertiges-amt.de/opendata/travelwarning/{cid}")
+                d = json.loads(detail)["response"][cid]
+                print("Detail-Felder:", {k: (str(x)[:120]) for k, x in d.items()})
+            except Exception as e:
+                print("Detail:", e)
+            for url in (f"https://www.auswaertiges-amt.de/de/service/laender/-/{cid}",
+                        f"https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/{cid}",
+                        f"https://www.auswaertiges-amt.de/de/aussenpolitik/laender/-/{cid}"):
+                try:
+                    _, final = get(url); print("  ", url, "->", final)
+                except Exception as e:
+                    print("  ", url, "FAIL", e)
+        print(line)
 
 if __name__ == "__main__":
     main()
