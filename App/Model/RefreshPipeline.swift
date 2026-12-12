@@ -359,12 +359,12 @@ nonisolated struct RefreshPipeline: Sendable {
         let language = TextLanguage()
         let appLanguage = FoundationModelSummarizer.Language.app.code
         let mainSources = configuration.mainSourceFeeds ?? []
-        let travelFeeds = configuration.trip?.feeds ?? []
+        let trip = configuration.trip
         let candidates = items.compactMap { item -> BriefingCandidate? in
             guard let id = item.article.id, let sourceID = item.source.id else { return nil }
             let isMainSource = mainSources.contains(item.source.feedURL)
-            let isTravel = travelFeeds.contains(item.source.feedURL)
-            let canLead = item.source.role == .overview || isMainSource || isTravel
+            let travelDestination = trip?.destination(of: item.source.feedURL)
+            let canLead = item.source.role == .overview || isMainSource || travelDestination != nil
             let detected = canLead ? language.code(of: item.article.embeddingText) : nil
             return BriefingCandidate(
                 articleID: id,
@@ -380,7 +380,7 @@ nonisolated struct RefreshPipeline: Sendable {
                 publisher: item.source.publisher,
                 inAppLanguage: detected.map { $0 == appLanguage } ?? true,
                 isMainSource: isMainSource,
-                isTravel: isTravel
+                travelDestination: travelDestination
             )
         }
 

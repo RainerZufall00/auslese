@@ -4,22 +4,11 @@ import Storage
 import SwiftUI
 @preconcurrency import Translation
 
-extension BriefingSectionHeader {
-    /// „Vor Ort“ im Urlaubsmodus.
-    static func travel(destination: String?) -> BriefingSectionHeader {
-        let title: LocalizedStringKey = if let destination { "Vor Ort · \(destination)" } else { "Vor Ort" }
-        return BriefingSectionHeader(
-            title: title,
-            subtitle: "Was am Reiseziel gerade wichtig ist",
-            systemImage: "airplane"
-        )
-    }
-}
-
 /// Unter „Vor Ort“: Hinweis auf die Übersetzung und die Reisehinweise des Auswärtigen Amts.
 struct TravelNote: View {
     @Environment(AppModel.self) private var model
-    let items: [BriefingItem]
+    let articles: [Article]
+    let destination: Catalog.Destination?
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
@@ -32,10 +21,10 @@ struct TravelNote: View {
 
     @ViewBuilder
     private var content: some View {
-        if items.contains(where: { model.translatedTitles[$0.id] != nil }) {
+        if articles.contains(where: { $0.id.map { model.translatedTitles[$0] != nil } ?? false }) {
             Label("Überschriften automatisch übersetzt", systemImage: "translate")
         }
-        if let url = model.tripDestination?.advisoryURL {
+        if let url = destination?.advisoryURL {
             Link(destination: url) {
                 Label("Reise- und Sicherheitshinweise", systemImage: "exclamationmark.shield")
             }
@@ -47,20 +36,20 @@ struct TravelNote: View {
 /// Fehlt ein Sprachpaket, fragt iOS selbst, ob es geladen werden soll.
 struct TravelTranslation: ViewModifier {
     @Environment(AppModel.self) private var model
-    let items: [BriefingItem]
+    let articles: [Article]
     @State private var configuration: TranslationSession.Configuration?
 
     func body(content: Content) -> some View {
         content
-            .task(id: items.map(\.id)) { advance() }
+            .task(id: articles.map(\.id)) { advance() }
             .translationTask(configuration) { session in
-                await model.translateTitles(items, session: session)
+                await model.translateTitles(articles, session: session)
                 advance()
             }
     }
 
     private func advance() {
-        let next = model.nextTranslation(for: items)
+        let next = model.nextTranslation(for: articles)
         if next != nil, next == configuration {
             configuration?.invalidate()
         } else {
@@ -98,7 +87,7 @@ struct TripEndedRow: View {
     }
 
     private var message: String {
-        let name = model.tripDestination?.name() ?? ""
+        let name = model.tripDestinationNames
         return String(localized: "Die Reise ist vorbei – \(name). Sollen die Quellen von dort bleiben?")
     }
 

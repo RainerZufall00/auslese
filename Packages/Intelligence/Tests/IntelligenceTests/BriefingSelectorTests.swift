@@ -17,7 +17,8 @@ struct BriefingSelectorTests {
         vector: [Float]? = nil,
         cluster: Int64? = nil,
         clusterSources: Int = 1,
-        travel: Bool = false
+        travel: Bool = false,
+        destination: String = "es"
     ) -> BriefingCandidate {
         nextID += 1
         let published = now.addingTimeInterval(-ageMinutes * 60)
@@ -31,7 +32,7 @@ struct BriefingSelectorTests {
             vector: vector.map(VectorMath.normalized),
             clusterID: cluster,
             clusterSourceCount: clusterSources,
-            isTravel: travel
+            travelDestination: travel ? destination : nil
         )
     }
 
@@ -302,9 +303,9 @@ struct BriefingSelectorTests {
 
     // MARK: Urlaubsmodus
 
-    private func trip(startingInDays days: Double, length: Double = 7) -> Trip {
+    private func trip(startingInDays days: Double, length: Double = 7, destinations: [String] = ["es"]) -> Trip {
         let start = now.addingTimeInterval(days * 86400)
-        return Trip(destination: "es", start: start, end: start.addingTimeInterval(length * 86400), feeds: [], addedFeeds: [])
+        return Trip(destinations: destinations, start: start, end: start.addingTimeInterval(length * 86400), feedsByDestination: [:], addedFeeds: [])
     }
 
     @Test mutating func travelArticlesStandOnlyUnderVorOrtDuringATrip() {
@@ -317,8 +318,8 @@ struct BriefingSelectorTests {
         #expect(selection.travel.allSatisfy { travelIDs.contains($0.articleID) })
         #expect(selection.forYou.allSatisfy { !travelIDs.contains($0.articleID) })
         #expect(selection.topStories.allSatisfy { !travelIDs.contains($0.articleID) })
-        // Der Rest vom Reiseziel landet in „Weitere“.
-        #expect(selection.more.filter { travelIDs.contains($0.articleID) }.count == travel.count - configuration.travelLimit)
+        // Der Rest vom Reiseziel steht auf dessen eigener Seite, nicht in „Weitere“.
+        #expect(selection.more.allSatisfy { !travelIDs.contains($0.articleID) })
         #expect(selection.travel.allSatisfy { if case .travel = $0.reason { true } else { false } })
     }
 
@@ -343,7 +344,18 @@ struct BriefingSelectorTests {
         #expect(selection.travel.count == 2) // eine Karte pro Geschichte
         #expect(selection.travel.first?.reason == .travel(3))
         #expect(selection.travel.last?.articleID == single.articleID)
-        #expect(selection.more.isEmpty) // Geschwister der gezeigten Geschichte nicht noch einmal
+        #expect(selection.more.isEmpty)
+    }
+
+    @Test mutating func severalDestinationsGetTheirOwnStoriesInTravelOrder() {
+        let spain = (0..<5).map { candidate(source: 10 + Int64($0), ageMinutes: Double($0) + 1, travel: true, destination: "es") }
+        let portugal = (0..<5).map { candidate(source: 20 + Int64($0), ageMinutes: Double($0), travel: true, destination: "pt") }
+        let configuration = BriefingConfiguration(trip: trip(startingInDays: -1, destinations: ["es", "pt"]))
+        let selection = BriefingSelector.select(spain + portugal, configuration: configuration, now: now)
+        let limit = BriefingSelector.travelLimitPerDestination
+        #expect(selection.travel.count == 2 * limit)
+        #expect(selection.travel.prefix(limit).allSatisfy { pick in spain.contains { $0.articleID == pick.articleID } })
+        #expect(selection.travel.suffix(limit).allSatisfy { pick in portugal.contains { $0.articleID == pick.articleID } })
     }
 
     @Test func tripCoversWholeDaysAndStartsTheDayBefore() throws {
@@ -351,7 +363,7 @@ struct BriefingSelectorTests {
         calendar.timeZone = try #require(TimeZone(identifier: "Europe/Berlin"))
         let first = try #require(calendar.date(from: DateComponents(year: 2027, month: 7, day: 10, hour: 15)))
         let last = try #require(calendar.date(from: DateComponents(year: 2027, month: 7, day: 17, hour: 9)))
-        let trip = Trip(destination: "hr", firstDay: first, lastDay: last, feeds: [], addedFeeds: [], calendar: calendar)
+        let trip = Trip(destinations: ["hr"], firstDay: first, lastDay: last, feedsByDestination: [:], addedFeeds: [], calendar: calendar)
         let dayBefore = try #require(calendar.date(from: DateComponents(year: 2027, month: 7, day: 9, hour: 8)))
         let twoDaysBefore = try #require(calendar.date(from: DateComponents(year: 2027, month: 7, day: 8, hour: 23)))
         let lastEvening = try #require(calendar.date(from: DateComponents(year: 2027, month: 7, day: 17, hour: 23)))
@@ -366,9 +378,20 @@ struct BriefingSelectorTests {
 
     @Test func tripSurvivesEncoding() throws {
         let url = try #require(URL(string: "https://example.com/feed"))
-        let configuration = BriefingConfiguration(trip: Trip(destination: "gr", start: now, end: now.addingTimeInterval(86400), feeds: [url], addedFeeds: [url]))
+        let trip = Trip(destinations: ["gr", "cy"], start: now, end: now.addingTimeInterval(86400), feedsByDestination: ["gr": [url], "cy": []], addedFeeds: [url])
+        let configuration = BriefingConfiguration(trip: trip)
         let decoded = try JSONDecoder().decode(BriefingConfiguration.self, from: JSONEncoder().encode(configuration))
         #expect(decoded == configuration)
+        #expect(trip.feeds == [url])
+        #expect(trip.destination(of: url) == "gr")
         #expect(BriefingReason(kind: "travel", value: "2") == .travel(2))
+    }
+
+    /// Reisen aus Version 1.2 vor mehreren Reisezielen (Backup, gespeicherte Einstellungen) lesen sich weiter.
+    @Test func tripWithOneDestinationFromEarlierBuildsStillDecodes() throws {
+        let json = #"{"destination":"my","start":0,"end":86400,"feeds":["https:\/\/example.com\/feed"],"addedFeeds":[]}"#
+        let trip = try JSONDecoder().decode(Trip.self, from: Data(json.utf8))
+        #expect(trip.destinations == ["my"])
+        #expect(trip.feedsByDestination["my"]?.map(\.absoluteString) == ["https://example.com/feed"])
     }
 }

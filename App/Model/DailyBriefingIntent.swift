@@ -54,9 +54,11 @@ extension AppModel {
         read(briefing.topStories)
         // Im Urlaub: danach „Vor Ort“, aber nur Storys mit Zusammenfassung – fremdsprachige Überschriften liest Siri schlecht.
         let travel = briefing.travel.filter { $0.article.summary != nil }
-        if !travel.isEmpty, let name = tripDestination?.name() {
-            parts.append(String(localized: "Vor Ort: \(name)."))
-            read(travel)
+        for destination in tripDestinations {
+            let stories = travel.filter { tripDestination(of: $0)?.id == destination.id }
+            guard !stories.isEmpty else { continue }
+            parts.append(String(localized: "Vor Ort: \(destination.name())."))
+            read(stories)
         }
         return parts.joined(separator: "\n\n")
     }

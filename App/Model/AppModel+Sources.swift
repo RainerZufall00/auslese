@@ -18,7 +18,7 @@ extension AppModel {
     func categoryTitle(_ id: String) -> String {
         if id == Self.uncategorized { return String(localized: "Weitere Quellen") }
         if id == Catalog.travelCategory {
-            return tripDestination.map { String(localized: "Reise: \($0.name())") } ?? String(localized: "Reise")
+            return trip == nil ? String(localized: "Reise") : String(localized: "Reise: \(tripDestinationNames)")
         }
         if id == Catalog.regionalCategory {
             return selectedRegion.flatMap { region in catalog.regions.first { $0.id == region }?.title } ?? String(localized: "Lokales")
@@ -35,7 +35,9 @@ extension AppModel {
 
     /// Die Themen zum Durchblättern im Briefing – wie `orderedCategories`, dazu am Ende die Quellen ohne Thema.
     func browsableTopics(of sources: [Source]) -> [String] {
-        orderedCategories(of: sources) + (sources.contains { $0.category == nil } ? [Self.uncategorized] : [])
+        // Während der Reise stehen die Reiseziele einzeln unter „Vor Ort“ in der Themenleiste.
+        let topics = orderedCategories(of: sources).filter { !(isTraveling && $0 == Catalog.travelCategory) }
+        return topics + (sources.contains { $0.category == nil } ? [Self.uncategorized] : [])
     }
 
     func categorySymbol(_ id: String) -> String {

@@ -154,7 +154,7 @@ private struct SearchableIfArchive: ViewModifier {
 }
 
 /// Über die volle iPad-Breite stünden Titel und Quelle weit auseinander – die Liste bleibt auf Lesebreite, scrollt aber überall.
-private struct ReadableWidth: ViewModifier {
+struct ReadableWidth: ViewModifier {
     let isActive: Bool
     @State private var margin: CGFloat = 0
 

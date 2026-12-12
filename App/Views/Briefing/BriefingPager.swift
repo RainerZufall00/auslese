@@ -1,12 +1,14 @@
+import FeedCore
 import Storage
 import SwiftUI
 import UIKit
 
-/// Eine Seite im Briefing-Tab: das Briefing selbst, alles Aktuelle oder ein Thema.
+/// Eine Seite im Briefing-Tab: das Briefing selbst, alles Aktuelle, ein Thema oder – im Urlaubsmodus – ein Reiseziel.
 enum BriefingPage: Hashable {
     case briefing
     case all
     case topic(String)
+    case destination(String)
 }
 
 /// Der Inhalt des Briefing-Tabs: die gewählte Seite. Die Themen liegen in einer Leiste links
@@ -37,7 +39,30 @@ struct BriefingPager: View {
                         withAnimation(.snappy) { drawerProgress = 1 }
                     }
                 }
+                if showsTravelSwitcher {
+                    ToolbarItem(placement: .principal) {
+                        TravelSwitcher(page: $page.animation())
+                    }
+                }
             }
+            .onChange(of: model.trip, initial: true) {
+                // Reise beendet oder Ziel gestrichen: zurück zum Briefing.
+                if case .destination = page, destination == nil { page = .briefing }
+            }
+    }
+
+    /// Während der Reise oben zwischen Zuhause und den Reisezielen umschalten.
+    private var showsTravelSwitcher: Bool {
+        guard model.isTraveling else { return false }
+        switch page {
+        case .briefing, .destination: return true
+        case .all, .topic: return false
+        }
+    }
+
+    private var destination: Catalog.Destination? {
+        guard case .destination(let id) = page, model.isTraveling else { return nil }
+        return model.tripDestinations.first { $0.id == id }
     }
 
     @ViewBuilder
@@ -53,6 +78,10 @@ struct BriefingPager: View {
         case .topic(let id):
             ArticleListView(kind: .category(id), selection: $selection)
                 .refreshable { await model.refreshByUser() }
+        case .destination:
+            if let destination {
+                DestinationPage(destination: destination, selection: $selection)
+            }
         }
     }
 }
@@ -112,6 +141,18 @@ struct TopicDrawer: View {
             VStack(alignment: .leading, spacing: 2) {
                 row(.briefing, title: String(localized: "Briefing"), systemImage: "sun.horizon")
                 row(.all, title: String(localized: "Alle Artikel"), systemImage: "list.bullet")
+
+                if model.isTraveling {
+                    Text("Vor Ort")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 14)
+                        .padding(.top, 20)
+                        .padding(.bottom, 4)
+                    ForEach(model.tripDestinations) { destination in
+                        row(.destination(destination.id), title: destination.name(), systemImage: "airplane")
+                    }
+                }
 
                 if !topics.isEmpty {
                     Text("Themen")

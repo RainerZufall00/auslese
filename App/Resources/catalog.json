@@ -6903,6 +6903,54 @@
           "role": "interest"
         },
         {
+          "title": "New Straits Times",
+          "feedURL": "https://www.nst.com.my/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Malaysiakini",
+          "feedURL": "https://www.malaysiakini.com/en/rss/news.rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Vibes",
+          "feedURL": "https://www.thevibes.com/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Sarawak Tribune",
+          "feedURL": "https://www.sarawaktribune.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Free Malaysia Today – Leisure",
+          "feedURL": "https://www.freemalaysiatoday.com/category/leisure/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "TheSmartLocal Malaysia",
+          "feedURL": "https://thesmartlocal.my/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Sinar Harian",
+          "feedURL": "https://www.sinarharian.com.my/rssFeed/211",
+          "language": "ms",
+          "role": "interest"
+        },
+        {
+          "title": "Utusan Malaysia",
+          "feedURL": "https://www.utusan.com.my/feed/",
+          "language": "ms",
+          "role": "interest"
+        },
+        {
           "title": "GOV.UK – Malaysia travel advice",
           "feedURL": "https://www.gov.uk/foreign-travel-advice/malaysia.atom",
           "language": "en",
@@ -6924,6 +6972,42 @@
         {
           "title": "The Straits Times",
           "feedURL": "https://www.straitstimes.com/news/singapore/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Independent Singapore",
+          "feedURL": "https://theindependent.sg/feed.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Mustsharenews",
+          "feedURL": "https://mustsharenews.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Business Times – Singapore",
+          "feedURL": "https://www.businesstimes.com.sg/rss/singapore",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "TheSmartLocal",
+          "feedURL": "https://thesmartlocal.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Honeycombers Singapore",
+          "feedURL": "https://thehoneycombers.com/singapore/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Eatbook",
+          "feedURL": "https://eatbook.sg/feed/",
           "language": "en",
           "role": "interest"
         },

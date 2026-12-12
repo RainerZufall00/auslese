@@ -1,18 +1,34 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
-    "Ab dem Tag vor der Abreise steht im Briefing „Vor Ort“: was am Reiseziel wichtig ist, Überschriften übersetzt und mit Zusammenfassung." : {
+    "Ab dem Tag vor der Abreise kannst du oben im Briefing zum Reiseziel umschalten." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ab dem Tag vor der Abreise steht im Briefing „Vor Ort“: was am Reiseziel wichtig ist, Überschriften übersetzt und mit Zusammenfassung."
+            "value" : "Ab dem Tag vor der Abreise kannst du oben im Briefing zum Reiseziel umschalten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "From the day before you leave, the briefing shows “On Location”: what matters at your destination, with translated headlines and summaries."
+            "value" : "From the day before you leave, you can switch to your destination at the top of your briefing."
+          }
+        }
+      }
+    },
+    "Ab dem Tag vor der Abreise kannst du oben im Briefing zwischen Zuhause und den Reisezielen umschalten. Die Tageslage zeigt dann auch „Vor Ort“: Überschriften übersetzt und mit Zusammenfassung." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ab dem Tag vor der Abreise kannst du oben im Briefing zwischen Zuhause und den Reisezielen umschalten. Die Tageslage zeigt dann auch „Vor Ort“: Überschriften übersetzt und mit Zusammenfassung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the day before you leave, you can switch between home and your destinations at the top of your briefing. The daily rundown then also shows “On Location”: headlines translated and summarized."
           }
         }
       }
@@ -49,6 +65,22 @@
         }
       }
     },
+    "Das Wichtigste vor Ort" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Wichtigste vor Ort"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top Stories There"
+          }
+        }
+      }
+    },
     "Die Reise ist vorbei – %@. Sollen die Quellen von dort bleiben?" : {
       "localizations" : {
         "de" : {
@@ -77,6 +109,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The trip is over."
+          }
+        }
+      }
+    },
+    "Die Reise- und Sicherheitshinweise kommen vom Auswärtigen Amt und öffnen die Website." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Reise- und Sicherheitshinweise kommen vom Auswärtigen Amt und öffnen die Website."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travel and safety advice comes from the German Federal Foreign Office and opens its website."
           }
         }
       }
@@ -113,6 +161,54 @@
         }
       }
     },
+    "Mehrere Ziele, etwa eine Rundreise: Zu jedem lässt sich im Briefing umschalten." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehrere Ziele, etwa eine Rundreise: Zu jedem lässt sich im Briefing umschalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Several destinations, such as a round trip: you can switch to each one in your briefing."
+          }
+        }
+      }
+    },
+    "Nachrichten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachrichten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "News"
+          }
+        }
+      }
+    },
+    "Neueste zuerst" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neueste zuerst"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Newest first"
+          }
+        }
+      }
+    },
     "Noch keine Tageslage" : {
       "localizations" : {
         "de" : {
@@ -125,6 +221,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No Daily Rundown Yet"
+          }
+        }
+      }
+    },
+    "Oben im Briefing kannst du jetzt zwischen Zuhause und dem Reiseziel umschalten." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oben im Briefing kannst du jetzt zwischen Zuhause und dem Reiseziel umschalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can now switch between home and your destination at the top of your briefing."
           }
         }
       }
@@ -177,18 +289,18 @@
         }
       }
     },
-    "Quellen vor Ort" : {
+    "Quellen · %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quellen vor Ort"
+            "value" : "Quellen · %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Sources"
+            "value" : "Sources · %@"
           }
         }
       }
@@ -273,6 +385,54 @@
         }
       }
     },
+    "Reiseziel wählen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reiseziel wählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Destination"
+          }
+        }
+      }
+    },
+    "Reiseziele" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reiseziele"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destinations"
+          }
+        }
+      }
+    },
+    "Reiseziele und Quellen ändern" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reiseziele und Quellen ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change Destinations and Sources"
+          }
+        }
+      }
+    },
     "Rückreise" : {
       "localizations" : {
         "de" : {
@@ -289,18 +449,18 @@
         }
       }
     },
-    "Sie zählen nicht für deine Interessen und erscheinen nur unter „Vor Ort“. Nach der Reise fragt das Briefing, ob du sie behalten möchtest." : {
+    "Sie zählen nicht für deine Interessen und erscheinen nur bei den Reisezielen. Nach der Reise fragt das Briefing, ob du sie behalten möchtest." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sie zählen nicht für deine Interessen und erscheinen nur unter „Vor Ort“. Nach der Reise fragt das Briefing, ob du sie behalten möchtest."
+            "value" : "Sie zählen nicht für deine Interessen und erscheinen nur bei den Reisezielen. Nach der Reise fragt das Briefing, ob du sie behalten möchtest."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "They don’t count toward your interests and only appear under “On Location”. After the trip, the briefing asks whether you want to keep them."
+            "value" : "They don’t count toward your interests and only appear with your destinations. After the trip, your briefing asks whether you want to keep them."
           }
         }
       }
@@ -317,6 +477,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As soon as your briefing is ready, the top stories appear here, briefly summarized."
+          }
+        }
+      }
+    },
+    "Sobald die Quellen vom Reiseziel abgerufen sind, stehen ihre Artikel hier." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobald die Quellen vom Reiseziel abgerufen sind, stehen ihre Artikel hier."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Articles from your destination appear here once its sources have been fetched."
           }
         }
       }
@@ -385,22 +561,6 @@
         }
       }
     },
-    "Vom Auswärtigen Amt, öffnet die Website." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vom Auswärtigen Amt, öffnet die Website."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "From the German Federal Foreign Office (in German), opens the website."
-          }
-        }
-      }
-    },
     "Vom Reiseziel" : {
       "localizations" : {
         "de" : {
@@ -465,18 +625,50 @@
         }
       }
     },
-    "Was am Reiseziel gerade wichtig ist" : {
+    "Weiteres Reiseziel" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Was am Reiseziel gerade wichtig ist"
+            "value" : "Weiteres Reiseziel"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What matters at your destination right now"
+            "value" : "Add Destination"
+          }
+        }
+      }
+    },
+    "Worüber die Quellen dort gerade berichten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Worüber die Quellen dort gerade berichten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What local sources are reporting right now"
+          }
+        }
+      }
+    },
+    "Zuhause" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuhause"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
           }
         }
       }
@@ -493,6 +685,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "·"
+          }
+        }
+      }
+    },
+    "Änderungen übernehmen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen übernehmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply Changes"
           }
         }
       }
@@ -5625,38 +5833,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Daily Rundown"
-          }
-        }
-      }
-    },
-    "„Vor Ort“ erscheint am Tag vor der Abreise im Briefing." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„Vor Ort“ erscheint am Tag vor der Abreise im Briefing."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“On Location” appears in the briefing the day before you leave."
-          }
-        }
-      }
-    },
-    "„Vor Ort“ steht jetzt oben im Briefing." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„Vor Ort“ steht jetzt oben im Briefing."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“On Location” now appears near the top of the briefing."
           }
         }
       }

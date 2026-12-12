@@ -20,8 +20,11 @@ struct DailyBriefingView: View {
                     if let briefing, !briefing.topStories.isEmpty {
                         header(briefing)
                         stories(briefing.topStories)
-                        if !briefing.travel.isEmpty {
-                            travel(briefing.travel)
+                        ForEach(model.tripDestinations) { destination in
+                            let items = briefing.travel.filter { model.tripDestination(of: $0)?.id == destination.id }
+                            if !items.isEmpty {
+                                travel(items, destination: destination)
+                            }
                         }
                         DailyBriefingNote()
                             .padding(.top, 8)
@@ -42,7 +45,7 @@ struct DailyBriefingView: View {
             .refreshable { await model.refreshByUser() }
             .overlay { emptyState }
             .observing(model.database.observeBriefing) { briefing = $0 }
-            .modifier(TravelTranslation(items: briefing?.travel ?? []))
+            .modifier(TravelTranslation(articles: briefing?.travel.map(\.article) ?? []))
             .navigationDestination(item: $selection) { id in
                 ReaderView(articleID: id)
                     .id(id)
@@ -88,17 +91,17 @@ struct DailyBriefingView: View {
         }
     }
 
-    private func travel(_ items: [BriefingItem]) -> some View {
+    private func travel(_ items: [BriefingItem], destination: Catalog.Destination) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Label {
-                Text(model.tripDestination.map { String(localized: "Vor Ort · \($0.name())") } ?? String(localized: "Vor Ort"))
+                Text("Vor Ort · \(destination.name())")
             } icon: {
                 Image(systemName: "airplane")
             }
             .font(.title2.bold())
             .padding(.top, 36)
             .padding(.bottom, 4)
-            TravelNote(items: items)
+            TravelNote(articles: items.map(\.article), destination: destination)
                 .padding(.bottom, 20)
             stories(items)
         }

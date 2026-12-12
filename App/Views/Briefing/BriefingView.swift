@@ -150,26 +150,6 @@ struct BriefingView: View {
                     }
                 }
 
-                if !briefing.travel.isEmpty {
-                    Section {
-                        if design == .vivid {
-                            rows(briefing.travel, style: .regular, showsReason: true, card: .vivid)
-                                .listRowSeparator(.hidden)
-                                .listRowInsets(EdgeInsets(top: 14, leading: 28, bottom: 14, trailing: 28))
-                        } else {
-                            rows(briefing.travel, style: .regular, showsReason: true)
-                        }
-                        TravelNote(items: briefing.travel)
-                            .listRowSeparator(.hidden)
-                            .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets(top: 4, leading: 28, bottom: 12, trailing: 28))
-                            .selectionDisabled()
-                    } header: {
-                        BriefingSectionHeader.travel(destination: model.tripDestination?.name())
-                    }
-                    .modifier(TravelTranslation(items: briefing.travel))
-                }
-
                 if !suggestions.isEmpty || model.hasFinishedTrip {
                     Section {
                         if model.hasFinishedTrip {

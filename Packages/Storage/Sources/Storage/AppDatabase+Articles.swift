@@ -304,6 +304,23 @@ extension AppDatabase {
         }
     }
 
+    /// Alles Aktuelle aus bestimmten Quellen, neueste zuerst – die Seite eines Reiseziels im Urlaubsmodus.
+    public func observeCurrentArticles(feeds: Set<URL>, now: @escaping @Sendable () -> Date = { .now }, limit: Int = 300) -> DatabaseObservation<[ArticleItem]> {
+        observe { db in
+            try Article
+                .filter(Article.Columns.expiresAt > now())
+                .filter(Article.Columns.isSponsored == false)
+                .filter(Article.Columns.isNonArticle == false)
+                .select(Article.listColumns)
+                .including(required: Article.source.filter(feeds.contains(Source.Columns.feedURL)))
+                .order(Article.Columns.publishedAt.desc)
+                .limit(limit)
+                .asRequest(of: ArticleItem.self)
+                .fetchAll(db)
+                .uniquedByStory()
+        }
+    }
+
     /// Ohne Suchbegriff: was nicht mehr aktuell ist, neueste zuerst. Mit Suchbegriff: alle Artikel über den
     /// Volltextindex (Präfixsuche auf allen Wörtern).
     public func observeArchive(matching query: String? = nil, now: @escaping @Sendable () -> Date = { .now }, limit: Int = 500) -> DatabaseObservation<[ArticleItem]> {

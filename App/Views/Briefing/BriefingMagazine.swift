@@ -42,16 +42,6 @@ struct BriefingMagazine: View {
                         }
                     }
 
-                    if !briefing.travel.isEmpty {
-                        section {
-                            grid(briefing.travel, minWidth: 420) { card($0, style: .regular, showsReason: true) }
-                            TravelNote(items: briefing.travel)
-                        } header: {
-                            BriefingSectionHeader.travel(destination: model.tripDestination?.name())
-                        }
-                        .modifier(TravelTranslation(items: briefing.travel))
-                    }
-
                     if model.hasFinishedTrip {
                         TripEndedRow()
                             .padding(16)

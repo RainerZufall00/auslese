@@ -22,9 +22,10 @@ public struct BriefingCandidate: Sendable, Hashable {
     public var inAppLanguage: Bool
     /// Eine der gewählten Hauptquellen (siehe `BriefingConfiguration.mainSourceFeeds`).
     public var isMainSource: Bool
-    /// Von einer Quelle des Reiseziels (siehe `Trip.feeds`): steht während der Reise nur unter „Vor Ort“ und in
-    /// „Weitere“, sonst gar nicht im Briefing.
-    public var isTravel: Bool
+    /// Reiseziel, zu dem die Quelle gehört (siehe `Trip.destination(of:)`): Solche Artikel stehen während der Reise
+    /// nur unter „Vor Ort“ und auf der Seite des Reiseziels, sonst gar nicht im Briefing.
+    public var travelDestination: String?
+    public var isTravel: Bool { travelDestination != nil }
 
     public init(
         articleID: Int64,
@@ -40,7 +41,7 @@ public struct BriefingCandidate: Sendable, Hashable {
         publisher: String = "",
         inAppLanguage: Bool = true,
         isMainSource: Bool = false,
-        isTravel: Bool = false
+        travelDestination: String? = nil
     ) {
         self.articleID = articleID
         self.sourceID = sourceID
@@ -55,7 +56,7 @@ public struct BriefingCandidate: Sendable, Hashable {
         self.publisher = publisher.isEmpty ? "quelle:\(sourceID)" : publisher
         self.inAppLanguage = inAppLanguage
         self.isMainSource = isMainSource
-        self.isTravel = isTravel
+        self.travelDestination = travelDestination
     }
 }
 
@@ -331,19 +332,21 @@ public enum BriefingSelector {
             .filter { candidate in candidate.clusterID.map { !usedClusters.contains($0) } ?? true }
             .map { BriefingPick(articleID: $0.articleID, clusterSize: $0.clusterSourceCount) }
 
-        guard isTraveling else {
+        guard isTraveling, let trip = configuration.trip else {
             return BriefingSelection(topStories: topStories, forYou: forYou, more: more)
         }
-        let travelCandidates = shown.filter(\.isTravel)
-        let travel = travelStories(travelCandidates, limit: configuration.travelLimit, now: now)
-        let travelTaken = Set(travel.map(\.articleID))
-        let travelClusters = Set(travelCandidates.filter { travelTaken.contains($0.articleID) }.compactMap(\.clusterID))
-        let travelMore = Ranker.rank(travelCandidates, signals: context.signals, now: now)
-            .map(\.candidate)
-            .filter { !travelTaken.contains($0.articleID) && $0.clusterID.map { !travelClusters.contains($0) } ?? true }
-            .map { BriefingPick(articleID: $0.articleID, clusterSize: $0.clusterSourceCount) }
-        return BriefingSelection(topStories: topStories, travel: travel, forYou: forYou, more: more + travelMore)
+        // „Vor Ort“ je Reiseziel in Reihenfolge der Reise; bei mehreren Zielen je Ziel weniger Storys. Alles Übrige
+        // vom Reiseziel steht auf dessen eigener Seite im Briefing-Tab, nicht in „Weitere“.
+        let byDestination = Dictionary(grouping: shown.filter(\.isTravel)) { $0.travelDestination ?? "" }
+        let perDestination = trip.destinations.count > 1 ? min(configuration.travelLimit, Self.travelLimitPerDestination) : configuration.travelLimit
+        let travel = trip.destinations.flatMap { destination in
+            travelStories(byDestination[destination] ?? [], limit: perDestination, now: now)
+        }
+        return BriefingSelection(topStories: topStories, travel: travel, forYou: forYou, more: more)
     }
+
+    /// „Vor Ort“ je Reiseziel, wenn die Reise mehrere hat.
+    static let travelLimitPerDestination = 3
 
     /// „Vor Ort“: die wichtigsten Geschichten vom Reiseziel – worüber mehrere Quellen dort berichten zuerst, sonst
     /// die neuesten. Höchstens zwei je Verlag, damit die Mischung aus Lokalpresse und Reisehinweisen bleibt.
