@@ -1,5 +1,6 @@
 import AppIntents
 import Foundation
+import Storage
 
 /// „Tageslage vorlesen“ für Siri und Kurzbefehle – etwa als Automation nach dem Wecker. Liest nur, was schon da ist:
 /// Zusammenfassen kann die App per Kurzbefehl nicht, dort drosselt iOS das Modell (Messung 12.12.2026).
