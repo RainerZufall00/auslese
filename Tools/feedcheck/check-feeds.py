@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Prüft Feed-Kandidaten für den Urlaubsmodus: erreichbar, parsebar, aktuell.
+"""Prüft die Quellen der Reiseziele (`destinations` in App/Resources/catalog.json) und neue Kandidaten aus
+candidates.tsv: erreichbar, parsebar, aktuell. Dazu die Kennungen der Reisehinweise des Auswärtigen Amts.
 
 Läuft in GitHub Actions (`.github/workflows/feedcheck.yml`), weil Cloud-Sessions Nachrichtenseiten nicht erreichen.
 Ausgabe: eine Zeile pro Feed (OK/FAIL), danach je Land die Zahl funktionierender Feeds.
+Manche Seiten sperren Rechenzentren (403, Cloudflare-Seite statt XML) und gehen auf dem iPhone trotzdem –
+einzelne Fehlschläge also vor dem Entfernen noch einmal prüfen. GOV.UK-Reisehinweise ändern sich selten und gelten
+deshalb auch mit älterem letzten Eintrag als OK.
 """
 import calendar, concurrent.futures as cf, sys, time, urllib.request, json
 import feedparser
@@ -30,28 +34,31 @@ def check(row):
         info = f"{len(entries)} items, {len(stamps)} dated, newest {age:.0f} h" if age is not None else f"{len(entries)} items, undated"
         if final != url:
             info += f", -> {final}"
-        ok = titled >= len(entries) / 2 and len(stamps) >= len(entries) / 2 and age is not None and age < 24 * 30
+        fresh = age is not None and (age < 24 * 30 or "gov.uk/foreign-travel-advice" in url)
+        ok = titled >= len(entries) / 2 and len(stamps) >= len(entries) / 2 and fresh
         return ("OK" if ok else "FAIL", cc, lang, title, url, info + ("" if ok else f", titled {titled}"))
     except Exception as e:
         return ("FAIL", cc, lang, title, url, f"{type(e).__name__}: {e}"[:200])
 
 def main():
-    candidates = list(rows("candidates.tsv"))
-    candidates += [(cc, "en", "GOV.UK Travel Advice", f"https://www.gov.uk/foreign-travel-advice/{slug}.atom") for cc, slug in rows("advisories.tsv")]
+    catalog = json.load(open("../../App/Resources/catalog.json", encoding="utf-8"))
+    destinations = catalog.get("destinations", [])
+    candidates = [(d["id"], s["language"], s["title"], s["feedURL"]) for d in destinations for s in d["sources"]]
+    candidates += list(rows("candidates.tsv"))
     with cf.ThreadPoolExecutor(16) as pool:
         results = list(pool.map(check, candidates))
     good = {}
     for r in results:
         print("\t".join(r))
-        if r[0] == "OK" and r[3] != "GOV.UK Travel Advice":
+        if r[0] == "OK" and not r[3].startswith("GOV.UK"):
             good.setdefault(r[1], []).append(r[3])
     print("\n== Funktionierende Nachrichtenfeeds je Land ==")
     for cc in sorted({r[1] for r in results}):
         print(cc, len(good.get(cc, [])), ", ".join(good.get(cc, [])))
-    aa_probe([cc for cc, _ in rows("advisories.tsv")])
+    aa_probe([d["id"] for d in destinations if "advisory" not in d])
 
 def aa_probe(codes):
-    """Reisehinweise des Auswärtigen Amts: Kennung je Land und welche Web-Adresse darauf führt."""
+    """Kennungen der Reisehinweise des Auswärtigen Amts für Ziele ohne `advisory` (Link: …/de/service/laender/-/<Kennung>)."""
     def get(url):
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=20) as r:
@@ -62,28 +69,12 @@ def aa_probe(codes):
     except Exception as e:
         print("AA opendata:", e); return
     print("\n== Auswärtiges Amt ==")
-    first = True
     for cc in codes:
         if cc not in items:
             print("AA", cc, "fehlt"); continue
         cid, v = items[cc]
         flags = [f for f in ("warning", "partialWarning", "situationWarning", "situationPartWarning") if v.get(f)]
         line = f"AA\t{cc}\t{cid}\t{v['countryName']}\t{','.join(flags)}"
-        if first:
-            first = False
-            try:
-                detail, _ = get(f"https://www.auswaertiges-amt.de/opendata/travelwarning/{cid}")
-                d = json.loads(detail)["response"][cid]
-                print("Detail-Felder:", {k: (str(x)[:120]) for k, x in d.items()})
-            except Exception as e:
-                print("Detail:", e)
-            for url in (f"https://www.auswaertiges-amt.de/de/service/laender/-/{cid}",
-                        f"https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/{cid}",
-                        f"https://www.auswaertiges-amt.de/de/aussenpolitik/laender/-/{cid}"):
-                try:
-                    _, final = get(url); print("  ", url, "->", final)
-                except Exception as e:
-                    print("  ", url, "FAIL", e)
         print(line)
 
 if __name__ == "__main__":

@@ -4922,5 +4922,3280 @@
         }
       ]
     }
+  ],
+  "destinations": [
+    {
+      "id": "es",
+      "group": "Europa",
+      "advisory": "210534",
+      "sources": [
+        {
+          "title": "Mallorca Zeitung",
+          "feedURL": "https://www.mallorcazeitung.es/rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Wochenblatt Kanaren",
+          "feedURL": "https://www.wochenblatt.es/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Sur in English",
+          "feedURL": "https://www.surinenglish.com/rss/2.0/portada",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Olive Press",
+          "feedURL": "https://www.theolivepress.es/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Local Spain",
+          "feedURL": "https://www.thelocal.es/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "El País",
+          "feedURL": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Spain travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/spain.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "it",
+      "group": "Europa",
+      "advisory": "211322",
+      "sources": [
+        {
+          "title": "The Local Italy",
+          "feedURL": "https://www.thelocal.it/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "ANSA English",
+          "feedURL": "https://www.ansa.it/english/news/english_nr_rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "ANSA",
+          "feedURL": "https://www.ansa.it/sito/ansait_rss.xml",
+          "language": "it",
+          "role": "interest"
+        },
+        {
+          "title": "Rai News",
+          "feedURL": "https://www.rainews.it/rss/tutti",
+          "language": "it",
+          "role": "interest"
+        },
+        {
+          "title": "la Repubblica",
+          "feedURL": "https://www.repubblica.it/rss/homepage/rss2.0.xml",
+          "language": "it",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Italy travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/italy.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "hr",
+      "group": "Europa",
+      "advisory": "210072",
+      "sources": [
+        {
+          "title": "Croatia Week",
+          "feedURL": "https://www.croatiaweek.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Total Croatia News",
+          "feedURL": "https://total-croatia-news.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Index.hr",
+          "feedURL": "https://www.index.hr/rss",
+          "language": "hr",
+          "role": "interest"
+        },
+        {
+          "title": "Jutarnji list",
+          "feedURL": "https://www.jutarnji.hr/feed",
+          "language": "hr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Croatia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/croatia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "gr",
+      "group": "Europa",
+      "advisory": "211534",
+      "sources": [
+        {
+          "title": "Griechenland Zeitung",
+          "feedURL": "https://www.griechenland.net/?format=feed&type=rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Keep Talking Greece",
+          "feedURL": "https://www.keeptalkinggreece.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Greek Reporter",
+          "feedURL": "https://greekreporter.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "tovima.com",
+          "feedURL": "https://www.tovima.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "ERT News",
+          "feedURL": "https://www.ertnews.gr/feed/",
+          "language": "el",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Greece travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/greece.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "pt",
+      "group": "Europa",
+      "advisory": "210900",
+      "sources": [
+        {
+          "title": "ESA – Entdecken Sie Algarve",
+          "feedURL": "https://entdecken-sie-algarve.com/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Portugal Resident",
+          "feedURL": "https://www.portugalresident.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Portugal News",
+          "feedURL": "https://www.theportugalnews.com/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Público",
+          "feedURL": "https://feeds.feedburner.com/PublicoRSS",
+          "language": "pt",
+          "role": "interest"
+        },
+        {
+          "title": "RTP Notícias",
+          "feedURL": "https://www.rtp.pt/noticias/rss",
+          "language": "pt",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Portugal travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/portugal.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "fr",
+      "group": "Europa",
+      "advisory": "209524",
+      "sources": [
+        {
+          "title": "France 24 – France",
+          "feedURL": "https://www.france24.com/en/france/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Local France",
+          "feedURL": "https://www.thelocal.fr/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "RFI English",
+          "feedURL": "https://www.rfi.fr/en/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "franceinfo",
+          "feedURL": "https://www.francetvinfo.fr/titres.rss",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "Le Monde",
+          "feedURL": "https://www.lemonde.fr/rss/une.xml",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – France travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/france.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "at",
+      "group": "Europa",
+      "advisory": "210962",
+      "sources": [
+        {
+          "title": "ORF News",
+          "feedURL": "https://rss.orf.at/news.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "DER STANDARD – Inland",
+          "feedURL": "https://www.derstandard.at/rss/inland",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Die Presse",
+          "feedURL": "https://www.diepresse.com/rss/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Kurier",
+          "feedURL": "https://kurier.at/xml/rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "tirol.ORF.at",
+          "feedURL": "https://rss.orf.at/tirol.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Austria travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/austria.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ch",
+      "group": "Europa",
+      "advisory": "206208",
+      "sources": [
+        {
+          "title": "SRF – Schweiz",
+          "feedURL": "https://www.srf.ch/news/bnf/rss/1890",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "NZZ – Schweiz",
+          "feedURL": "https://www.nzz.ch/schweiz.rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "watson",
+          "feedURL": "https://www.watson.ch/api/1.0/rss/index.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "The Local Switzerland",
+          "feedURL": "https://www.thelocal.ch/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Switzerland travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/switzerland.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "nl",
+      "group": "Europa",
+      "advisory": "211084",
+      "sources": [
+        {
+          "title": "DutchNews.nl",
+          "feedURL": "https://www.dutchnews.nl/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "NOS",
+          "feedURL": "https://feeds.nos.nl/nosnieuwsalgemeen",
+          "language": "nl",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Netherlands travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/netherlands.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "be",
+      "group": "Europa",
+      "advisory": "200382",
+      "sources": [
+        {
+          "title": "VRT NWS",
+          "feedURL": "https://www.vrt.be/vrtnws/en.rss.articles.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "RTBF",
+          "feedURL": "https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "HLN",
+          "feedURL": "https://www.hln.be/home/rss.xml",
+          "language": "nl",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Belgium travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/belgium.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "dk",
+      "group": "Europa",
+      "advisory": "211724",
+      "sources": [
+        {
+          "title": "The Local Denmark",
+          "feedURL": "https://www.thelocal.dk/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Copenhagen Post",
+          "feedURL": "https://cphpost.dk/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "DR Nyheder",
+          "feedURL": "https://www.dr.dk/nyheder/service/feeds/allenyheder",
+          "language": "da",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Denmark travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/denmark.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "se",
+      "group": "Europa",
+      "advisory": "210708",
+      "sources": [
+        {
+          "title": "The Local Sweden",
+          "feedURL": "https://www.thelocal.se/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Radio Sweden",
+          "feedURL": "https://api.sr.se/api/rss/program/2054",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "SVT Nyheter",
+          "feedURL": "https://www.svt.se/nyheter/rss.xml",
+          "language": "sv",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Sweden travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/sweden.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "no",
+      "group": "Europa",
+      "advisory": "205878",
+      "sources": [
+        {
+          "title": "The Local Norway",
+          "feedURL": "https://www.thelocal.no/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "News in English",
+          "feedURL": "https://www.newsinenglish.no/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "NRK",
+          "feedURL": "https://www.nrk.no/toppsaker.rss",
+          "language": "no",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Norway travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/norway.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "fi",
+      "group": "Europa",
+      "advisory": "211624",
+      "sources": [
+        {
+          "title": "Yle News",
+          "feedURL": "https://feeds.yle.fi/uutiset/v1/recent.rss?publisherIds=YLE_NEWS",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Yle Uutiset",
+          "feedURL": "https://feeds.yle.fi/uutiset/v1/recent.rss?publisherIds=YLE_UUTISET",
+          "language": "fi",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Finland travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/finland.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "is",
+      "group": "Europa",
+      "advisory": "223400",
+      "sources": [
+        {
+          "title": "Iceland Review",
+          "feedURL": "https://www.icelandreview.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "RÚV English",
+          "feedURL": "https://www.ruv.is/rss/english",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Reykjavík Grapevine",
+          "feedURL": "https://grapevine.is/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "RÚV",
+          "feedURL": "https://www.ruv.is/rss/frettir",
+          "language": "is",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Iceland travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/iceland.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ie",
+      "group": "Europa",
+      "advisory": "211460",
+      "sources": [
+        {
+          "title": "Irish Examiner",
+          "feedURL": "https://www.irishexaminer.com/feed/35-top_news.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "RTÉ News",
+          "feedURL": "https://www.rte.ie/feeds/rss/?index=/news/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Irish Times",
+          "feedURL": "https://www.irishtimes.com/arc/outboundfeeds/feed-irish-news/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Ireland travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/ireland.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "gb",
+      "group": "Europa",
+      "sources": [
+        {
+          "title": "BBC News – UK",
+          "feedURL": "https://feeds.bbci.co.uk/news/uk/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Guardian – UK",
+          "feedURL": "https://www.theguardian.com/uk-news/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Independent – UK",
+          "feedURL": "https://www.independent.co.uk/news/uk/rss",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "pl",
+      "group": "Europa",
+      "advisory": "199124",
+      "sources": [
+        {
+          "title": "Notes from Poland",
+          "feedURL": "https://notesfrompoland.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "TVN24",
+          "feedURL": "https://tvn24.pl/najnowsze.xml",
+          "language": "pl",
+          "role": "interest"
+        },
+        {
+          "title": "Rzeczpospolita",
+          "feedURL": "https://www.rp.pl/rss_main",
+          "language": "pl",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Poland travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/poland.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "cz",
+      "group": "Europa",
+      "advisory": "210456",
+      "sources": [
+        {
+          "title": "Radio Prag",
+          "feedURL": "https://deutsch.radio.cz/rcz-rss/de",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Radio Prague International",
+          "feedURL": "https://english.radio.cz/rcz-rss/en",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "iROZHLAS",
+          "feedURL": "https://www.irozhlas.cz/rss/irozhlas",
+          "language": "cs",
+          "role": "interest"
+        },
+        {
+          "title": "ČT24",
+          "feedURL": "https://ct24.ceskatelevize.cz/rss/hlavni-zpravy",
+          "language": "cs",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Czech Republic travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/czech-republic.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "hu",
+      "group": "Europa",
+      "advisory": "210332",
+      "sources": [
+        {
+          "title": "Budapester Zeitung",
+          "feedURL": "https://www.budapester.hu/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Hungary Today",
+          "feedURL": "https://hungarytoday.hu/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Daily News Hungary",
+          "feedURL": "https://dailynewshungary.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Telex",
+          "feedURL": "https://telex.hu/rss",
+          "language": "hu",
+          "role": "interest"
+        },
+        {
+          "title": "HVG",
+          "feedURL": "https://hvg.hu/rss",
+          "language": "hu",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Hungary travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/hungary.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "si",
+      "group": "Europa",
+      "advisory": "210644",
+      "sources": [
+        {
+          "title": "RTV SLO English",
+          "feedURL": "https://www.rtvslo.si/feeds/01.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "RTV SLO",
+          "feedURL": "https://img.rtvslo.si/feeds/00.xml",
+          "language": "sl",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Slovenia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/slovenia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "sk",
+      "group": "Europa",
+      "advisory": "206360",
+      "sources": [
+        {
+          "title": "The Slovak Spectator",
+          "feedURL": "https://spectator.sme.sk/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "SME",
+          "feedURL": "https://www.sme.sk/rss-title",
+          "language": "sk",
+          "role": "interest"
+        },
+        {
+          "title": "Aktuality.sk",
+          "feedURL": "https://www.aktuality.sk/rss/",
+          "language": "sk",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Slovakia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/slovakia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "me",
+      "group": "Europa",
+      "advisory": "216330",
+      "sources": [
+        {
+          "title": "Vijesti",
+          "feedURL": "https://www.vijesti.me/rss",
+          "language": "sr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Montenegro travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/montenegro.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "al",
+      "group": "Europa",
+      "advisory": "216248",
+      "sources": [
+        {
+          "title": "Euronews Albania",
+          "feedURL": "https://euronews.al/en/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Tirana Times",
+          "feedURL": "https://www.tiranatimes.com/?feed=rss2",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Albania travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/albania.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "bg",
+      "group": "Europa",
+      "advisory": "211834",
+      "sources": [
+        {
+          "title": "Sofia Globe",
+          "feedURL": "https://sofiaglobe.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Dnevnik",
+          "feedURL": "https://www.dnevnik.bg/rss/",
+          "language": "bg",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Bulgaria travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/bulgaria.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ro",
+      "group": "Europa",
+      "advisory": "210822",
+      "sources": [
+        {
+          "title": "Digi24",
+          "feedURL": "https://www.digi24.ro/rss",
+          "language": "ro",
+          "role": "interest"
+        },
+        {
+          "title": "HotNews",
+          "feedURL": "https://www.hotnews.ro/rss",
+          "language": "ro",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Romania travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/romania.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "mt",
+      "group": "Europa",
+      "advisory": "211188",
+      "sources": [
+        {
+          "title": "Times of Malta",
+          "feedURL": "https://timesofmalta.com/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Shift",
+          "feedURL": "https://theshiftnews.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Newsbook",
+          "feedURL": "https://newsbook.com.mt/en/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Malta travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/malta.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "cy",
+      "group": "Europa",
+      "advisory": "210258",
+      "sources": [
+        {
+          "title": "Cyprus Mail",
+          "feedURL": "https://cyprus-mail.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "in-cyprus",
+          "feedURL": "https://in-cyprus.philenews.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Philenews",
+          "feedURL": "https://www.philenews.com/feed/",
+          "language": "el",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Cyprus travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/cyprus.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "tr",
+      "group": "Europa",
+      "advisory": "201962",
+      "sources": [
+        {
+          "title": "Daily Sabah",
+          "feedURL": "https://www.dailysabah.com/rssFeed/turkey",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Turkish Minute",
+          "feedURL": "https://www.turkishminute.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "bianet English",
+          "feedURL": "https://bianet.org/english/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "BBC Türkçe",
+          "feedURL": "https://feeds.bbci.co.uk/turkce/rss.xml",
+          "language": "tr",
+          "role": "interest"
+        },
+        {
+          "title": "NTV",
+          "feedURL": "https://www.ntv.com.tr/gundem.rss",
+          "language": "tr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Turkey travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/turkey.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ee",
+      "group": "Europa",
+      "advisory": "200754",
+      "sources": [
+        {
+          "title": "ERR News",
+          "feedURL": "https://news.err.ee/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "ERR",
+          "feedURL": "https://www.err.ee/rss",
+          "language": "et",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Estonia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/estonia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "lv",
+      "group": "Europa",
+      "advisory": "200674",
+      "sources": [
+        {
+          "title": "LSM English",
+          "feedURL": "https://eng.lsm.lv/rss/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "LSM",
+          "feedURL": "https://www.lsm.lv/rss/",
+          "language": "lv",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Latvia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/latvia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "lt",
+      "group": "Europa",
+      "advisory": "200620",
+      "sources": [
+        {
+          "title": "LRT English",
+          "feedURL": "https://www.lrt.lt/en/news-in-english?rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "15min",
+          "feedURL": "https://www.15min.lt/rss",
+          "language": "lt",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Lithuania travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/lithuania.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "rs",
+      "group": "Europa",
+      "advisory": "207502",
+      "sources": [
+        {
+          "title": "Serbian Monitor",
+          "feedURL": "https://www.serbianmonitor.com/en/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "N1 Srbija",
+          "feedURL": "https://n1info.rs/feed/",
+          "language": "sr",
+          "role": "interest"
+        },
+        {
+          "title": "RTS",
+          "feedURL": "https://www.rts.rs/page/stories/sr/rss.html",
+          "language": "sr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Serbia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/serbia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ba",
+      "group": "Europa",
+      "advisory": "207694",
+      "sources": [
+        {
+          "title": "Sarajevo Times",
+          "feedURL": "https://sarajevotimes.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Klix",
+          "feedURL": "https://www.klix.ba/rss",
+          "language": "bs",
+          "role": "interest"
+        },
+        {
+          "title": "N1 BiH",
+          "feedURL": "https://n1info.ba/feed/",
+          "language": "bs",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Bosnia and Herzegovina travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "mk",
+      "group": "Europa",
+      "advisory": "207612",
+      "sources": [
+        {
+          "title": "Meta.mk English",
+          "feedURL": "https://meta.mk/en/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Republika English",
+          "feedURL": "https://english.republika.mk/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Meta.mk",
+          "feedURL": "https://meta.mk/feed/",
+          "language": "mk",
+          "role": "interest"
+        },
+        {
+          "title": "Sloboden Pečat",
+          "feedURL": "https://www.slobodenpecat.mk/feed/",
+          "language": "mk",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – North Macedonia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/north-macedonia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "xk",
+      "group": "Europa",
+      "advisory": "207442",
+      "sources": [
+        {
+          "title": "Prishtina Insight",
+          "feedURL": "https://prishtinainsight.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Koha",
+          "feedURL": "https://www.koha.net/rss",
+          "language": "sq",
+          "role": "interest"
+        },
+        {
+          "title": "Kallxo",
+          "feedURL": "https://kallxo.com/feed/",
+          "language": "sq",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Kosovo travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/kosovo.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "lu",
+      "group": "Europa",
+      "advisory": "211256",
+      "sources": [
+        {
+          "title": "Luxemburger Wort",
+          "feedURL": "https://www.wort.lu/de/rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Luxembourg Times",
+          "feedURL": "https://www.luxtimes.lu/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "RTL Today",
+          "feedURL": "https://today.rtl.lu/rss/headlines",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Luxembourg travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/luxembourg.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ad",
+      "group": "Europa",
+      "advisory": "224898",
+      "sources": [
+        {
+          "title": "Bondia",
+          "feedURL": "https://www.bondia.ad/rss.xml",
+          "language": "ca",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – andorra travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/andorra.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "de",
+      "group": "Europa",
+      "sources": [
+        {
+          "title": "tagesschau",
+          "feedURL": "https://www.tagesschau.de/index~rss2.xml",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "The Local Germany",
+          "feedURL": "https://www.thelocal.de/feeds/rss.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "DW – Germany",
+          "feedURL": "https://rss.dw.com/rdf/rss-en-ger",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Germany travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/germany.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "eg",
+      "group": "Afrika",
+      "advisory": "212622",
+      "sources": [
+        {
+          "title": "Egypt Independent",
+          "feedURL": "https://www.egyptindependent.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Mada Masr",
+          "feedURL": "https://www.madamasr.com/en/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Daily News Egypt",
+          "feedURL": "https://www.dailynewsegypt.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Egypt travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/egypt.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ma",
+      "group": "Afrika",
+      "advisory": "224080",
+      "sources": [
+        {
+          "title": "Hespress English",
+          "feedURL": "https://en.hespress.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Hespress FR",
+          "feedURL": "https://fr.hespress.com/feed",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Morocco travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/morocco.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "tn",
+      "group": "Afrika",
+      "advisory": "219024",
+      "sources": [
+        {
+          "title": "Kapitalis",
+          "feedURL": "https://kapitalis.com/tunisie/feed/",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "La Presse",
+          "feedURL": "https://lapresse.tn/feed/",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Tunisia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/tunisia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "za",
+      "group": "Afrika",
+      "advisory": "208400",
+      "sources": [
+        {
+          "title": "Daily Maverick",
+          "feedURL": "https://www.dailymaverick.co.za/dmrss/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "IOL",
+          "feedURL": "https://iol.co.za/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – South Africa travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/south-africa.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "na",
+      "group": "Afrika",
+      "advisory": "208314",
+      "sources": [
+        {
+          "title": "The Namibian",
+          "feedURL": "https://www.namibian.com.na/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "New Era",
+          "feedURL": "https://neweralive.na/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Namibia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/namibia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "bw",
+      "group": "Afrika",
+      "advisory": "219522",
+      "sources": [
+        {
+          "title": "Weekend Post",
+          "feedURL": "https://www.weekendpost.co.bw/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Botswana travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/botswana.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ke",
+      "group": "Afrika",
+      "advisory": "208058",
+      "sources": [
+        {
+          "title": "Capital FM Kenya",
+          "feedURL": "https://www.capitalfm.co.ke/news/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Nation",
+          "feedURL": "https://nation.africa/kenya/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Kenyans.co.ke",
+          "feedURL": "https://www.kenyans.co.ke/feeds/news",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Kenya travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/kenya.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "tz",
+      "group": "Afrika",
+      "advisory": "208662",
+      "sources": [
+        {
+          "title": "The Citizen",
+          "feedURL": "https://www.thecitizen.co.tz/tanzania/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Daily News Tanzania",
+          "feedURL": "https://dailynews.co.tz/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Chanzo",
+          "feedURL": "https://thechanzo.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Tanzania travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/tanzania.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "mu",
+      "group": "Afrika",
+      "advisory": "206994",
+      "sources": [
+        {
+          "title": "News Moris",
+          "feedURL": "https://newsmoris.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Mauritius Times",
+          "feedURL": "https://www.mauritiustimes.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Defimedia",
+          "feedURL": "https://defimedia.info/rss.xml",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Mauritius travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/mauritius.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "cv",
+      "group": "Afrika",
+      "advisory": "208824",
+      "sources": [
+        {
+          "title": "Expresso das Ilhas",
+          "feedURL": "https://expressodasilhas.cv/rss",
+          "language": "pt",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Cape Verde travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/cape-verde.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "re",
+      "group": "Afrika",
+      "sources": [
+        {
+          "title": "Clicanoo",
+          "feedURL": "https://www.clicanoo.re/rss",
+          "language": "fr",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "mg",
+      "group": "Afrika",
+      "advisory": "207960",
+      "sources": [
+        {
+          "title": "Midi Madagasikara",
+          "feedURL": "https://midi-madagasikara.mg/feed/",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "Newsmada",
+          "feedURL": "https://www.newsmada.com/feed/",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Madagascar travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/madagascar.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ug",
+      "group": "Afrika",
+      "advisory": "208752",
+      "sources": [
+        {
+          "title": "Daily Monitor",
+          "feedURL": "https://www.monitor.co.ug/uganda/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Uganda travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/uganda.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "rw",
+      "group": "Afrika",
+      "advisory": "212026",
+      "sources": [
+        {
+          "title": "KT Press",
+          "feedURL": "https://www.ktpress.rw/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Rwanda travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/rwanda.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "gh",
+      "group": "Afrika",
+      "advisory": "203372",
+      "sources": [
+        {
+          "title": "MyJoyOnline",
+          "feedURL": "https://www.myjoyonline.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Ghana travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/ghana.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "sn",
+      "group": "Afrika",
+      "advisory": "208190",
+      "sources": [
+        {
+          "title": "APS",
+          "feedURL": "https://aps.sn/feed/",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "Seneweb",
+          "feedURL": "https://www.seneweb.com/feed",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Senegal travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/senegal.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "zw",
+      "group": "Afrika",
+      "advisory": "208948",
+      "sources": [
+        {
+          "title": "NewsDay",
+          "feedURL": "https://www.newsday.co.zw/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Zimbabwe travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/zimbabwe.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "zm",
+      "group": "Afrika",
+      "advisory": "208606",
+      "sources": [
+        {
+          "title": "Lusaka Times",
+          "feedURL": "https://www.lusakatimes.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Zambia Monitor",
+          "feedURL": "https://www.zambiamonitor.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Zambia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/zambia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "mz",
+      "group": "Afrika",
+      "advisory": "221782",
+      "sources": [
+        {
+          "title": "Club of Mozambique",
+          "feedURL": "https://clubofmozambique.com/feed/",
+          "language": "pt",
+          "role": "interest"
+        },
+        {
+          "title": "O País",
+          "feedURL": "https://opais.co.mz/feed/",
+          "language": "pt",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Mozambique travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/mozambique.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ae",
+      "group": "Naher Osten",
+      "advisory": "202332",
+      "sources": [
+        {
+          "title": "The National",
+          "feedURL": "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Gulf News",
+          "feedURL": "https://gulfnews.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – United Arab Emirates travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "il",
+      "group": "Naher Osten",
+      "advisory": "203814",
+      "sources": [
+        {
+          "title": "Haaretz",
+          "feedURL": "https://www.haaretz.com/srv/haaretz-latest-headlines",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Ynetnews",
+          "feedURL": "https://www.ynetnews.com/Integration/StoryRss3082.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Jerusalem Post",
+          "feedURL": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Israel travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/israel.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "jo",
+      "group": "Naher Osten",
+      "advisory": "218008",
+      "sources": [
+        {
+          "title": "Roya News English",
+          "feedURL": "https://en.royanews.tv/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Jordan News",
+          "feedURL": "https://www.jordannews.jo/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Jordan travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/jordan.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "om",
+      "group": "Naher Osten",
+      "advisory": "204160",
+      "sources": [
+        {
+          "title": "Oman Observer",
+          "feedURL": "https://www.omanobserver.om/rssFeed/0",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Oman travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/oman.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "group": "Naher Osten",
+      "advisory": "202280",
+      "sources": [
+        {
+          "title": "Doha News",
+          "feedURL": "https://dohanews.co/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Qatar travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/qatar.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "sa",
+      "group": "Naher Osten",
+      "advisory": "202298",
+      "sources": [
+        {
+          "title": "Saudi Gazette",
+          "feedURL": "https://saudigazette.com.sa/rssFeed/74",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Saudi Arabia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/saudi-arabia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "bh",
+      "group": "Naher Osten",
+      "advisory": "204112",
+      "sources": [
+        {
+          "title": "News of Bahrain",
+          "feedURL": "https://www.newsofbahrain.com/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Bahrain travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/bahrain.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "th",
+      "group": "Asien",
+      "advisory": "201558",
+      "sources": [
+        {
+          "title": "Wochenblitz",
+          "feedURL": "https://www.wochenblitz.com/feed",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Der Farang",
+          "feedURL": "https://der-farang.com/de/rss",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Bangkok Post",
+          "feedURL": "https://www.bangkokpost.com/rss/data/most-recent.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Khaosod English",
+          "feedURL": "https://www.khaosodenglish.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Thaiger",
+          "feedURL": "https://thethaiger.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Thailand travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/thailand.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "vn",
+      "group": "Asien",
+      "advisory": "217274",
+      "sources": [
+        {
+          "title": "VnExpress International",
+          "feedURL": "https://e.vnexpress.net/rss/news.rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Thanh Niên",
+          "feedURL": "https://thanhnien.vn/rss/home.rss",
+          "language": "vi",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Vietnam travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/vietnam.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "id",
+      "group": "Asien",
+      "advisory": "212396",
+      "sources": [
+        {
+          "title": "Antara English",
+          "feedURL": "https://en.antaranews.com/rss/news.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Antara",
+          "feedURL": "https://www.antaranews.com/rss/terkini.xml",
+          "language": "id",
+          "role": "interest"
+        },
+        {
+          "title": "CNN Indonesia",
+          "feedURL": "https://www.cnnindonesia.com/nasional/rss",
+          "language": "id",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Indonesia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/indonesia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "my",
+      "group": "Asien",
+      "advisory": "223616",
+      "sources": [
+        {
+          "title": "Malay Mail",
+          "feedURL": "https://www.malaymail.com/feed/rss/malaysia",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Free Malaysia Today",
+          "feedURL": "https://www.freemalaysiatoday.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Malaysia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/malaysia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "group": "Asien",
+      "advisory": "225412",
+      "sources": [
+        {
+          "title": "CNA Singapore",
+          "feedURL": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Straits Times",
+          "feedURL": "https://www.straitstimes.com/news/singapore/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Singapore travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/singapore.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ph",
+      "group": "Asien",
+      "advisory": "212492",
+      "sources": [
+        {
+          "title": "Rappler",
+          "feedURL": "https://www.rappler.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Inquirer",
+          "feedURL": "https://www.inquirer.net/fullfeed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Philstar",
+          "feedURL": "https://www.philstar.com/rss/headlines",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Philippines travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/philippines.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "jp",
+      "group": "Asien",
+      "advisory": "213032",
+      "sources": [
+        {
+          "title": "The Japan Times",
+          "feedURL": "https://www.japantimes.co.jp/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Japan Today",
+          "feedURL": "https://japantoday.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "NHK",
+          "feedURL": "https://www.nhk.or.jp/rss/news/cat0.xml",
+          "language": "ja",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Japan travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/japan.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "kr",
+      "group": "Asien",
+      "advisory": "216132",
+      "sources": [
+        {
+          "title": "Yonhap",
+          "feedURL": "https://en.yna.co.kr/RSS/news.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Korea Herald",
+          "feedURL": "https://www.koreaherald.com/rss/newsAll",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Korea Times",
+          "feedURL": "https://www.koreatimes.co.kr/www/rss/nation.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – South Korea travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/south-korea.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "cn",
+      "group": "Asien",
+      "advisory": "200466",
+      "sources": [
+        {
+          "title": "SCMP China",
+          "feedURL": "https://www.scmp.com/rss/4/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "CGTN",
+          "feedURL": "https://www.cgtn.com/subscribe/rss/section/china.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – China travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/china.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "hk",
+      "group": "Asien",
+      "advisory": "200854",
+      "sources": [
+        {
+          "title": "Hong Kong Free Press",
+          "feedURL": "https://hongkongfp.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "SCMP Hong Kong",
+          "feedURL": "https://www.scmp.com/rss/2/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "RTHK English",
+          "feedURL": "https://rthk.hk/rthk/news/rss/e_expressnews_elocal.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Hong Kong travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/hong-kong.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "tw",
+      "group": "Asien",
+      "advisory": "200896",
+      "sources": [
+        {
+          "title": "Taipei Times",
+          "feedURL": "https://www.taipeitimes.com/xml/index.rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Focus Taiwan",
+          "feedURL": "https://feeds.feedburner.com/rsscna/engnews/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Taiwan travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/taiwan.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "in",
+      "group": "Asien",
+      "advisory": "205998",
+      "sources": [
+        {
+          "title": "The Hindu",
+          "feedURL": "https://www.thehindu.com/news/national/feeder/default.rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Hindustan Times",
+          "feedURL": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Scroll.in",
+          "feedURL": "https://feeds.feedburner.com/ScrollinArticles.rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – India travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/india.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "lk",
+      "group": "Asien",
+      "advisory": "212254",
+      "sources": [
+        {
+          "title": "EconomyNext",
+          "feedURL": "https://economynext.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Daily News Sri Lanka",
+          "feedURL": "https://www.dailynews.lk/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Newswire",
+          "feedURL": "https://www.newswire.lk/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Sri Lanka travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/sri-lanka.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "mv",
+      "group": "Asien",
+      "advisory": "220382",
+      "sources": [
+        {
+          "title": "Sun Online",
+          "feedURL": "https://en.sun.mv/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Atoll Times",
+          "feedURL": "https://atolltimes.mv/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Corporate Maldives",
+          "feedURL": "https://corporatemaldives.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Maldives travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/maldives.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "np",
+      "group": "Asien",
+      "advisory": "221216",
+      "sources": [
+        {
+          "title": "Onlinekhabar English",
+          "feedURL": "https://english.onlinekhabar.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Nepali Times",
+          "feedURL": "https://nepalitimes.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Rising Nepal",
+          "feedURL": "https://risingnepaldaily.com/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Nepal travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/nepal.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "kh",
+      "group": "Asien",
+      "advisory": "220008",
+      "sources": [
+        {
+          "title": "CamboJA News",
+          "feedURL": "https://cambojanews.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Cambodia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/cambodia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "la",
+      "group": "Asien",
+      "advisory": "201048",
+      "sources": [
+        {
+          "title": "Laotian Times",
+          "feedURL": "https://laotiantimes.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Laos travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/laos.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ge",
+      "group": "Asien",
+      "advisory": "201918",
+      "sources": [
+        {
+          "title": "Civil.ge",
+          "feedURL": "https://civil.ge/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "OC Media",
+          "feedURL": "https://oc-media.org/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Georgia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/georgia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "az",
+      "group": "Asien",
+      "advisory": "201888",
+      "sources": [
+        {
+          "title": "Azernews",
+          "feedURL": "https://www.azernews.az/feed.php",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Trend",
+          "feedURL": "https://en.trend.az/feeds/index.rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Azerbaijan travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/azerbaijan.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "uz",
+      "group": "Asien",
+      "advisory": "206790",
+      "sources": [
+        {
+          "title": "Kun.uz English",
+          "feedURL": "https://kun.uz/en/news/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Gazeta.uz English",
+          "feedURL": "https://www.gazeta.uz/en/rss/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Daryo",
+          "feedURL": "https://daryo.uz/en/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Uzbekistan travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/uzbekistan.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "kz",
+      "group": "Asien",
+      "advisory": "206342",
+      "sources": [
+        {
+          "title": "The Astana Times",
+          "feedURL": "https://astanatimes.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Kazakhstan travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/kazakhstan.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "bt",
+      "group": "Asien",
+      "advisory": "226702",
+      "sources": [
+        {
+          "title": "The Bhutanese",
+          "feedURL": "https://thebhutanese.bt/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Bhutan travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/bhutan.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "us",
+      "group": "Nordamerika",
+      "advisory": "201382",
+      "sources": [
+        {
+          "title": "NPR – National",
+          "feedURL": "https://feeds.npr.org/1003/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "PBS News",
+          "feedURL": "https://www.pbs.org/newshour/feeds/rss/headlines",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "New York Times – U.S.",
+          "feedURL": "https://rss.nytimes.com/services/xml/rss/nyt/US.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Usa travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/usa.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ca",
+      "group": "Nordamerika",
+      "advisory": "204874",
+      "sources": [
+        {
+          "title": "CBC News – Canada",
+          "feedURL": "https://www.cbc.ca/webfeed/rss/rss-canada",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Globe and Mail – Canada",
+          "feedURL": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Global News",
+          "feedURL": "https://globalnews.ca/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Radio-Canada",
+          "feedURL": "https://ici.radio-canada.ca/rss/4159",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Canada travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/canada.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "mx",
+      "group": "Nordamerika",
+      "advisory": "213648",
+      "sources": [
+        {
+          "title": "Mexico News Daily",
+          "feedURL": "https://mexiconewsdaily.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Riviera Maya News",
+          "feedURL": "https://riviera-maya-news.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Yucatán Magazine",
+          "feedURL": "https://yucatanmagazine.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "La Jornada",
+          "feedURL": "https://www.jornada.com.mx/rss/edicion.xml?v=1",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "El Financiero",
+          "feedURL": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Mexico travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/mexico.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "cu",
+      "group": "Mittelamerika & Karibik",
+      "advisory": "212208",
+      "sources": [
+        {
+          "title": "Havana Times",
+          "feedURL": "https://havanatimes.org/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "CubaHeadlines",
+          "feedURL": "https://en.cibercuba.com/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "14ymedio",
+          "feedURL": "https://www.14ymedio.com/rss/",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "CiberCuba",
+          "feedURL": "https://www.cibercuba.com/rss.xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Cuba travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/cuba.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "group": "Mittelamerika & Karibik",
+      "advisory": "206146",
+      "sources": [
+        {
+          "title": "Dominican Today",
+          "feedURL": "https://dominicantoday.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Diario Libre",
+          "feedURL": "https://www.diariolibre.com/rss/portada.xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Dominican Republic travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/dominican-republic.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "cr",
+      "group": "Mittelamerika & Karibik",
+      "advisory": "224816",
+      "sources": [
+        {
+          "title": "Tico Times",
+          "feedURL": "https://ticotimes.net/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Q Costa Rica",
+          "feedURL": "https://qcostarica.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "La Nación",
+          "feedURL": "https://www.nacion.com/arc/outboundfeeds/rss/?outputType=xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Costa Rica travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/costa-rica.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "jm",
+      "group": "Mittelamerika & Karibik",
+      "advisory": "226490",
+      "sources": [
+        {
+          "title": "Jamaica Gleaner",
+          "feedURL": "https://jamaica-gleaner.com/feed/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Jamaica Observer",
+          "feedURL": "https://www.jamaicaobserver.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Jamaica travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/jamaica.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "pa",
+      "group": "Mittelamerika & Karibik",
+      "advisory": "206378",
+      "sources": [
+        {
+          "title": "Panamá América",
+          "feedURL": "https://www.panamaamerica.com.pa/rss.xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "Crítica",
+          "feedURL": "https://www.critica.com.pa/rss.xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Panama travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/panama.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "bb",
+      "group": "Mittelamerika & Karibik",
+      "advisory": "226424",
+      "sources": [
+        {
+          "title": "Barbados Today",
+          "feedURL": "https://barbadostoday.bb/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Barbados travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/barbados.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "bs",
+      "group": "Mittelamerika & Karibik",
+      "advisory": "220268",
+      "sources": [
+        {
+          "title": "The Tribune",
+          "feedURL": "https://www.tribune242.com/rss/headlines/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – the Bahamas travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/the-bahamas.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "bz",
+      "group": "Mittelamerika & Karibik",
+      "advisory": "220284",
+      "sources": [
+        {
+          "title": "Amandala",
+          "feedURL": "https://amandala.com.bz/news/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Breaking Belize News",
+          "feedURL": "https://www.breakingbelizenews.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "San Pedro Sun",
+          "feedURL": "https://www.sanpedrosun.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Belize travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/belize.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "gt",
+      "group": "Mittelamerika & Karibik",
+      "advisory": "221882",
+      "sources": [
+        {
+          "title": "Prensa Libre",
+          "feedURL": "https://www.prensalibre.com/feed/",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Guatemala travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/guatemala.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ni",
+      "group": "Mittelamerika & Karibik",
+      "advisory": "223316",
+      "sources": [
+        {
+          "title": "Confidencial",
+          "feedURL": "https://confidencial.digital/feed/",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Nicaragua travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/nicaragua.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "pr",
+      "group": "Mittelamerika & Karibik",
+      "sources": [
+        {
+          "title": "El Nuevo Día",
+          "feedURL": "https://www.elnuevodia.com/arc/outboundfeeds/rss/?outputType=xml",
+          "language": "es",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "lc",
+      "group": "Mittelamerika & Karibik",
+      "advisory": "226750",
+      "sources": [
+        {
+          "title": "St Lucia Times",
+          "feedURL": "https://stluciatimes.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – St Lucia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/st-lucia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "br",
+      "group": "Südamerika",
+      "advisory": "201092",
+      "sources": [
+        {
+          "title": "Agência Brasil English",
+          "feedURL": "https://agenciabrasil.ebc.com.br/en/rss/ultimasnoticias/feed.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Rio Times",
+          "feedURL": "https://www.riotimesonline.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Agência Brasil",
+          "feedURL": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+          "language": "pt",
+          "role": "interest"
+        },
+        {
+          "title": "G1",
+          "feedURL": "https://g1.globo.com/rss/g1/",
+          "language": "pt",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Brazil travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/brazil.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ar",
+      "group": "Südamerika",
+      "advisory": "201326",
+      "sources": [
+        {
+          "title": "Argentinisches Tageblatt",
+          "feedURL": "https://www.tageblatt.com.ar/feed/",
+          "language": "de",
+          "role": "interest"
+        },
+        {
+          "title": "Buenos Aires Times",
+          "feedURL": "https://www.batimes.com.ar/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Buenos Aires Herald",
+          "feedURL": "https://buenosairesherald.com/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "La Nación",
+          "feedURL": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "Clarín",
+          "feedURL": "https://www.clarin.com/rss/lo-ultimo/",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Argentina travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/argentina.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "cl",
+      "group": "Südamerika",
+      "advisory": "201230",
+      "sources": [
+        {
+          "title": "Cooperativa",
+          "feedURL": "https://www.cooperativa.cl/noticias/site/tax/port/all/rss_3___1.xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "La Tercera",
+          "feedURL": "https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Chile travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/chile.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "pe",
+      "group": "Südamerika",
+      "advisory": "211938",
+      "sources": [
+        {
+          "title": "Peru Reports",
+          "feedURL": "https://perureports.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "RPP",
+          "feedURL": "https://rpp.pe/feed",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "El Comercio",
+          "feedURL": "https://elcomercio.pe/arcio/rss/",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Peru travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/peru.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "co",
+      "group": "Südamerika",
+      "advisory": "201516",
+      "sources": [
+        {
+          "title": "Colombia One",
+          "feedURL": "https://colombiaone.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The City Paper Bogotá",
+          "feedURL": "https://thecitypaperbogota.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "El Tiempo",
+          "feedURL": "https://www.eltiempo.com/rss/colombia.xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "Semana",
+          "feedURL": "https://www.semana.com/arc/outboundfeeds/rss/?outputType=xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Colombia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/colombia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ec",
+      "group": "Südamerika",
+      "advisory": "223232",
+      "sources": [
+        {
+          "title": "Cuenca High Life",
+          "feedURL": "https://cuencahighlife.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "El Universo",
+          "feedURL": "https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Ecuador travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/ecuador.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "uy",
+      "group": "Südamerika",
+      "advisory": "201138",
+      "sources": [
+        {
+          "title": "Montevideo Portal",
+          "feedURL": "https://www.montevideo.com.uy/anxml.aspx?59",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "la diaria",
+          "feedURL": "https://ladiaria.com.uy/feeds/articulos/",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Uruguay travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/uruguay.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "bo",
+      "group": "Südamerika",
+      "advisory": "213428",
+      "sources": [
+        {
+          "title": "Opinión",
+          "feedURL": "https://www.opinion.com.bo/rss/",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Bolivia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/bolivia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "py",
+      "group": "Südamerika",
+      "advisory": "224964",
+      "sources": [
+        {
+          "title": "ABC Color",
+          "feedURL": "https://www.abc.com.py/arc/outboundfeeds/rss/?outputType=xml",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Paraguay travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/paraguay.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "ve",
+      "group": "Südamerika",
+      "advisory": "224982",
+      "sources": [
+        {
+          "title": "Efecto Cocuyo",
+          "feedURL": "https://efectococuyo.com/feed/",
+          "language": "es",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Venezuela travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/venezuela.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "au",
+      "group": "Ozeanien",
+      "advisory": "213920",
+      "sources": [
+        {
+          "title": "ABC News",
+          "feedURL": "https://www.abc.net.au/news/feed/51120/rss.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "The Guardian – Australia",
+          "feedURL": "https://www.theguardian.com/australia-news/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "SBS News",
+          "feedURL": "https://www.sbs.com.au/news/topic/latest/feed",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Australia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/australia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "nz",
+      "group": "Ozeanien",
+      "advisory": "220146",
+      "sources": [
+        {
+          "title": "1News",
+          "feedURL": "https://www.1news.co.nz/arc/outboundfeeds/rss/?outputType=xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "RNZ",
+          "feedURL": "https://www.rnz.co.nz/rss/national.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Stuff",
+          "feedURL": "https://www.stuff.co.nz/rss",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – New Zealand travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/new-zealand.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "fj",
+      "group": "Ozeanien",
+      "advisory": "226626",
+      "sources": [
+        {
+          "title": "FBC News",
+          "feedURL": "https://www.fbcnews.com.fj/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "RNZ Pacific",
+          "feedURL": "https://www.rnz.co.nz/rss/pacific.xml",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "Islands Business",
+          "feedURL": "https://islandsbusiness.com/feed/",
+          "language": "en",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – Fiji travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/fiji.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "pf",
+      "group": "Ozeanien",
+      "sources": [
+        {
+          "title": "Tahiti Infos",
+          "feedURL": "https://www.tahiti-infos.com/xml/syndication.rss",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – French Polynesia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/french-polynesia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    },
+    {
+      "id": "nc",
+      "group": "Ozeanien",
+      "sources": [
+        {
+          "title": "Nouvelle-Calédonie la 1ère",
+          "feedURL": "https://la1ere.francetvinfo.fr/nouvellecaledonie/rss",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "Les Nouvelles Calédoniennes",
+          "feedURL": "https://www.lnc.nc/rss.xml",
+          "language": "fr",
+          "role": "interest"
+        },
+        {
+          "title": "GOV.UK – New Caledonia travel advice",
+          "feedURL": "https://www.gov.uk/foreign-travel-advice/new-caledonia.atom",
+          "language": "en",
+          "role": "interest"
+        }
+      ]
+    }
   ]
 }

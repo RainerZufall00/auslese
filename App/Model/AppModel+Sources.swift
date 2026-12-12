@@ -17,6 +17,9 @@ extension AppModel {
     /// Titel eines Themas für die Oberfläche.
     func categoryTitle(_ id: String) -> String {
         if id == Self.uncategorized { return String(localized: "Weitere Quellen") }
+        if id == Catalog.travelCategory {
+            return tripDestination.map { String(localized: "Reise: \($0.name())") } ?? String(localized: "Reise")
+        }
         if id == Catalog.regionalCategory {
             return selectedRegion.flatMap { region in catalog.regions.first { $0.id == region }?.title } ?? String(localized: "Lokales")
         }
@@ -38,6 +41,7 @@ extension AppModel {
     func categorySymbol(_ id: String) -> String {
         if id == Self.uncategorized { return "ellipsis.circle" }
         if id == Catalog.regionalCategory { return "mappin.and.ellipse" }
+        if id == Catalog.travelCategory { return "airplane" }
         return catalog.interests.first { $0.id == id }?.symbol ?? "square.grid.2x2"
     }
 

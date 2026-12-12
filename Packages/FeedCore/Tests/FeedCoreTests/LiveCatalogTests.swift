@@ -14,7 +14,7 @@ struct LiveCatalogTests {
 
     static var sources: [Catalog.CatalogSource] {
         let catalog = try! Catalog.load(from: catalogURL)
-        let regional = catalog.regions.flatMap(\.sources)
+        let regional = catalog.regions.flatMap(\.sources) + catalog.destinations.flatMap(\.sources)
         let all = catalog.sources(for: Set(catalog.interests.map(\.id))) + regional
         guard let path = ProcessInfo.processInfo.environment["LIVE_FEEDS"],
               let list = try? String(contentsOfFile: path, encoding: .utf8) else { return all }

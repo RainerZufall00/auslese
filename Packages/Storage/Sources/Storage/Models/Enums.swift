@@ -67,6 +67,8 @@ public enum InteractionType: String, Codable, Sendable, CaseIterable, DatabaseVa
 
 public enum BriefingSection: String, Codable, Sendable, CaseIterable, DatabaseValueConvertible {
     case topStories
+    /// „Vor Ort“ im Urlaubsmodus.
+    case travel
     case forYou
     case more
 }

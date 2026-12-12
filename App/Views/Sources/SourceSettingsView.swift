@@ -143,6 +143,9 @@ struct TopicPicker: View {
         Picker("Thema", selection: $selection) {
             Text(noneTitle).tag(String?.none)
             Text(model.categoryTitle(Catalog.regionalCategory)).tag(Optional(Catalog.regionalCategory))
+            if selection == Catalog.travelCategory {
+                Text(model.categoryTitle(Catalog.travelCategory)).tag(Optional(Catalog.travelCategory))
+            }
             ForEach(model.catalog.interestGroups, id: \.title) { group in
                 Section(group.title) {
                     ForEach(group.interests) { interest in

@@ -19,6 +19,24 @@
         }
       }
     },
+    "Afrika": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afrika"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Africa"
+          }
+        }
+      }
+    },
     "Allgäu": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -69,6 +87,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple"
+          }
+        }
+      }
+    },
+    "Asien": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asia"
           }
         }
       }
@@ -1747,6 +1783,24 @@
         }
       }
     },
+    "Mittelamerika & Karibik": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittelamerika & Karibik"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Central America & Caribbean"
+          }
+        }
+      }
+    },
     "Mittelhessen & Gießen": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -1909,6 +1963,24 @@
         }
       }
     },
+    "Naher Osten": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naher Osten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middle East"
+          }
+        }
+      }
+    },
     "Neuseeland": {
       "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
       "extractionState": "manual",
@@ -2013,6 +2085,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lower Austria"
+          }
+        }
+      }
+    },
+    "Nordamerika": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nordamerika"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "North America"
           }
         }
       }
@@ -2247,6 +2337,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eastern Hesse & Fulda"
+          }
+        }
+      }
+    },
+    "Ozeanien": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ozeanien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oceania"
           }
         }
       }
@@ -2823,6 +2931,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sydney"
+          }
+        }
+      }
+    },
+    "Südamerika": {
+      "comment": "Name aus catalog.json (Thema, Gruppe oder Region)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Südamerika"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "South America"
           }
         }
       }

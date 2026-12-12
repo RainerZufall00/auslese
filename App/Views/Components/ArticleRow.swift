@@ -26,6 +26,8 @@ struct ArticleRow: View {
     var openRelated: (Int64) -> Void = { _ in }
     /// Tageslage: Zusammenfassung statt Anriss.
     var summary: DailySummary?
+    /// Übersetzte Überschrift (Urlaubsmodus, siehe `TravelTranslation`).
+    var translatedTitle: String?
 
     var body: some View {
         Group {
@@ -53,7 +55,7 @@ struct ArticleRow: View {
     private var text: some View {
         VStack(alignment: .leading, spacing: 4) {
             meta
-            Text(article.title)
+            Text(translatedTitle ?? article.title)
                 .font(titleFont)
                 .foregroundStyle(.primary)
                 .lineLimit(style == .compact ? 2 : 4)

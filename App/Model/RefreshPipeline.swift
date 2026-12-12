@@ -309,7 +309,13 @@ nonisolated struct RefreshPipeline: Sendable {
         }
         var lastID = stored?.lastInteractionID ?? 0
         let (items, _) = try await database.profileInteractions(after: lastID, types: ProfileLearner.learningTypes)
+        // Was man im Urlaub über das Reiseziel liest, sagt nichts über die eigenen Interessen.
+        let travelSources = Set(try await database.sources().filter { $0.category == Catalog.travelCategory }.compactMap(\.id))
         for item in items {
+            if travelSources.contains(item.interaction.sourceID) {
+                lastID = item.interaction.id ?? lastID
+                continue
+            }
             if let weight = ProfileLearner.weight(for: item.interaction.type) {
                 vector = ProfileLearner.updated(vector, with: item.vector, weight: weight)
             }
@@ -353,10 +359,12 @@ nonisolated struct RefreshPipeline: Sendable {
         let language = TextLanguage()
         let appLanguage = FoundationModelSummarizer.Language.app.code
         let mainSources = configuration.mainSourceFeeds ?? []
+        let travelFeeds = configuration.trip?.feeds ?? []
         let candidates = items.compactMap { item -> BriefingCandidate? in
             guard let id = item.article.id, let sourceID = item.source.id else { return nil }
             let isMainSource = mainSources.contains(item.source.feedURL)
-            let canLead = item.source.role == .overview || isMainSource
+            let isTravel = travelFeeds.contains(item.source.feedURL)
+            let canLead = item.source.role == .overview || isMainSource || isTravel
             let detected = canLead ? language.code(of: item.article.embeddingText) : nil
             return BriefingCandidate(
                 articleID: id,
@@ -371,7 +379,8 @@ nonisolated struct RefreshPipeline: Sendable {
                 isPaywalled: item.article.isPaywalled && !item.source.allowsPaywalled,
                 publisher: item.source.publisher,
                 inAppLanguage: detected.map { $0 == appLanguage } ?? true,
-                isMainSource: isMainSource
+                isMainSource: isMainSource,
+                isTravel: isTravel
             )
         }
 
@@ -430,7 +439,8 @@ nonisolated struct RefreshPipeline: Sendable {
     /// Danach wird die Datenbank verschlankt (siehe `AppDatabase.trim`).
     @concurrent
     func runHygiene(now: Date = .now) async throws {
-        let stats = try await database.sourceStats(now: now)
+        // Reisequellen nicht: Nach der Reise fragt ihre eigene Karte (siehe `AppModel.finishTrip`).
+        let stats = try await database.sourceStats(now: now).filter { $0.source.category != Catalog.travelCategory }
         let recent = try await database.hygieneKeys(createdSince: now.addingTimeInterval(-90 * 86400))
         let suggestions = HygieneEvaluator.evaluate(stats, excluding: recent, now: now)
         try await database.insertHygieneSuggestions(suggestions)

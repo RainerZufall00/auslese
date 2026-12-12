@@ -43,10 +43,19 @@ extension AppModel {
         }
         let time = (briefing.generatedAt ?? .now).formatted(date: .omitted, time: .shortened)
         var parts = [String(localized: "Die Tageslage, Stand \(time).")]
-        for item in briefing.topStories {
-            let title = item.article.title.trimmingCharacters(in: .whitespacesAndNewlines)
-            parts.append(".!?".contains(title.last ?? ".") ? title : title + ".")
-            if let summary = item.article.summary { parts.append(summary) }
+        func read(_ items: [BriefingItem]) {
+            for item in items {
+                let title = (translatedTitles[item.id] ?? item.article.title).trimmingCharacters(in: .whitespacesAndNewlines)
+                parts.append(".!?".contains(title.last ?? ".") ? title : title + ".")
+                if let summary = item.article.summary { parts.append(summary) }
+            }
+        }
+        read(briefing.topStories)
+        // Im Urlaub: danach „Vor Ort“, aber nur Storys mit Zusammenfassung – fremdsprachige Überschriften liest Siri schlecht.
+        let travel = briefing.travel.filter { $0.article.summary != nil }
+        if !travel.isEmpty, let name = tripDestination?.name() {
+            parts.append(String(localized: "Vor Ort: \(name)."))
+            read(travel)
         }
         return parts.joined(separator: "\n\n")
     }

@@ -16,7 +16,8 @@ struct BriefingSelectorTests {
         expired: Bool = false,
         vector: [Float]? = nil,
         cluster: Int64? = nil,
-        clusterSources: Int = 1
+        clusterSources: Int = 1,
+        travel: Bool = false
     ) -> BriefingCandidate {
         nextID += 1
         let published = now.addingTimeInterval(-ageMinutes * 60)
@@ -29,7 +30,8 @@ struct BriefingSelectorTests {
             expiresAt: expired ? now.addingTimeInterval(-1) : published.addingTimeInterval(8 * 3600),
             vector: vector.map(VectorMath.normalized),
             clusterID: cluster,
-            clusterSourceCount: clusterSources
+            clusterSourceCount: clusterSources,
+            isTravel: travel
         )
     }
 
@@ -296,5 +298,77 @@ struct BriefingSelectorTests {
         let configuration = try JSONDecoder().decode(BriefingConfiguration.self, from: Data(old.utf8))
         #expect(configuration.forYouLimit == 20)
         #expect(configuration.diversityThreshold == BriefingConfiguration.default.diversityThreshold)
+    }
+
+    // MARK: Urlaubsmodus
+
+    private func trip(startingInDays days: Double, length: Double = 7) -> Trip {
+        let start = now.addingTimeInterval(days * 86400)
+        return Trip(destination: "es", start: start, end: start.addingTimeInterval(length * 86400), feeds: [], addedFeeds: [])
+    }
+
+    @Test mutating func travelArticlesStandOnlyUnderVorOrtDuringATrip() {
+        let home = (0..<3).map { candidate(source: 1, ageMinutes: Double($0)) }
+        let travel = (0..<8).map { candidate(source: 10 + Int64($0 % 4), ageMinutes: Double($0) + 0.5, travel: true) }
+        let configuration = BriefingConfiguration(trip: trip(startingInDays: -2))
+        let selection = BriefingSelector.select(home + travel, configuration: configuration, now: now)
+        let travelIDs = Set(travel.map(\.articleID))
+        #expect(selection.travel.count == configuration.travelLimit)
+        #expect(selection.travel.allSatisfy { travelIDs.contains($0.articleID) })
+        #expect(selection.forYou.allSatisfy { !travelIDs.contains($0.articleID) })
+        #expect(selection.topStories.allSatisfy { !travelIDs.contains($0.articleID) })
+        // Der Rest vom Reiseziel landet in „Weitere“.
+        #expect(selection.more.filter { travelIDs.contains($0.articleID) }.count == travel.count - configuration.travelLimit)
+        #expect(selection.travel.allSatisfy { if case .travel = $0.reason { true } else { false } })
+    }
+
+    @Test mutating func travelArticlesStayHiddenBeforeAndAfterTheTrip() {
+        let home = candidate(source: 1, ageMinutes: 5)
+        let travel = candidate(source: 2, ageMinutes: 1, travel: true)
+        for planned in [trip(startingInDays: 3), trip(startingInDays: -10)] {
+            let selection = BriefingSelector.select([home, travel], configuration: BriefingConfiguration(trip: planned), now: now)
+            #expect(selection.travel.isEmpty)
+            #expect(selection.forYou.map(\.articleID) == [home.articleID])
+            #expect(selection.more.isEmpty)
+        }
+        // Am Tag vor der Abreise schon.
+        let tomorrow = BriefingSelector.select([home, travel], configuration: BriefingConfiguration(trip: trip(startingInDays: 0.5)), now: now)
+        #expect(tomorrow.travel.map(\.articleID) == [travel.articleID])
+    }
+
+    @Test mutating func travelStoriesReportedByManySourcesComeFirst() {
+        let single = candidate(source: 10, ageMinutes: 1, travel: true)
+        let shared = [11, 12, 13].map { candidate(source: Int64($0), ageMinutes: 60, cluster: 7, clusterSources: 3, travel: true) }
+        let selection = BriefingSelector.select([single] + shared, configuration: BriefingConfiguration(trip: trip(startingInDays: -1)), now: now)
+        #expect(selection.travel.count == 2) // eine Karte pro Geschichte
+        #expect(selection.travel.first?.reason == .travel(3))
+        #expect(selection.travel.last?.articleID == single.articleID)
+        #expect(selection.more.isEmpty) // Geschwister der gezeigten Geschichte nicht noch einmal
+    }
+
+    @Test func tripCoversWholeDaysAndStartsTheDayBefore() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "Europe/Berlin"))
+        let first = try #require(calendar.date(from: DateComponents(year: 2027, month: 7, day: 10, hour: 15)))
+        let last = try #require(calendar.date(from: DateComponents(year: 2027, month: 7, day: 17, hour: 9)))
+        let trip = Trip(destination: "hr", firstDay: first, lastDay: last, feeds: [], addedFeeds: [], calendar: calendar)
+        let dayBefore = try #require(calendar.date(from: DateComponents(year: 2027, month: 7, day: 9, hour: 8)))
+        let twoDaysBefore = try #require(calendar.date(from: DateComponents(year: 2027, month: 7, day: 8, hour: 23)))
+        let lastEvening = try #require(calendar.date(from: DateComponents(year: 2027, month: 7, day: 17, hour: 23)))
+        let dayAfter = try #require(calendar.date(from: DateComponents(year: 2027, month: 7, day: 18, hour: 0, minute: 1)))
+        #expect(trip.isActive(at: dayBefore))
+        #expect(!trip.isActive(at: twoDaysBefore))
+        #expect(trip.isActive(at: lastEvening))
+        #expect(!trip.isActive(at: dayAfter))
+        #expect(trip.hasEnded(at: dayAfter))
+        #expect(calendar.component(.day, from: trip.lastDay) == 17)
+    }
+
+    @Test func tripSurvivesEncoding() throws {
+        let url = try #require(URL(string: "https://example.com/feed"))
+        let configuration = BriefingConfiguration(trip: Trip(destination: "gr", start: now, end: now.addingTimeInterval(86400), feeds: [url], addedFeeds: [url]))
+        let decoded = try JSONDecoder().decode(BriefingConfiguration.self, from: JSONEncoder().encode(configuration))
+        #expect(decoded == configuration)
+        #expect(BriefingReason(kind: "travel", value: "2") == .travel(2))
     }
 }

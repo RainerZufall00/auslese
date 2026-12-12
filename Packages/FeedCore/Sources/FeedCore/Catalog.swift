@@ -8,11 +8,14 @@ public struct Catalog: Codable, Sendable, Hashable {
     public var interests: [Interest]
     /// Lokale Quellen. Eine Stadt verweist über `parent` auf ihr Bundesland (bzw. Land).
     public var regions: [Region]
+    /// Reiseziele für den Urlaubsmodus.
+    public var destinations: [Destination]
 
-    public init(version: Int, interests: [Interest], regions: [Region] = []) {
+    public init(version: Int, interests: [Interest], regions: [Region] = [], destinations: [Destination] = []) {
         self.version = version
         self.interests = interests
         self.regions = regions
+        self.destinations = destinations
     }
 
     public init(from decoder: any Decoder) throws {
@@ -20,7 +23,58 @@ public struct Catalog: Codable, Sendable, Hashable {
         version = try container.decode(Int.self, forKey: .version)
         interests = try container.decode([Interest].self, forKey: .interests)
         regions = try container.decodeIfPresent([Region].self, forKey: .regions) ?? []
+        destinations = try container.decodeIfPresent([Destination].self, forKey: .destinations) ?? []
     }
+
+    /// Ein Reiseziel: Quellen auf Deutsch bzw. Englisch vor Ort, ein bis zwei Leitmedien in Landessprache und die
+    /// Reisehinweise von GOV.UK als Feed. Neue Feeds vorher mit `Tools/feedcheck` prüfen.
+    public struct Destination: Codable, Sendable, Hashable, Identifiable {
+        /// Ländercode nach ISO 3166-1, klein geschrieben (`xk` für Kosovo). Den Namen liefert `Locale`.
+        public var id: String
+        /// Erdteil bzw. Gegend („Europa“, „Naher Osten“ …), übersetzt über die Tabelle `Catalog`.
+        public var group: String
+        /// Kennung der Reise- und Sicherheitshinweise des Auswärtigen Amts.
+        public var advisory: String?
+        public var sources: [CatalogSource]
+
+        public init(id: String, group: String, advisory: String? = nil, sources: [CatalogSource]) {
+            self.id = id
+            self.group = group
+            self.advisory = advisory
+            self.sources = sources
+        }
+
+        public func name(in locale: Locale = .current) -> String {
+            locale.localizedString(forRegionCode: id.uppercased()) ?? id.uppercased()
+        }
+
+        /// Die Reise- und Sicherheitshinweise des Auswärtigen Amts (leitet auf die Seite des Landes weiter).
+        public var advisoryURL: URL? {
+            advisory.flatMap { URL(string: "https://www.auswaertiges-amt.de/de/service/laender/-/\($0)") }
+        }
+    }
+
+    /// Reiseziele gruppiert nach Erdteil, in Katalogreihenfolge, innerhalb einer Gruppe nach Namen.
+    public func destinationGroups(locale: Locale = .current) -> [(title: String, destinations: [Destination])] {
+        var result: [(title: String, destinations: [Destination])] = []
+        for destination in destinations {
+            if let index = result.firstIndex(where: { $0.title == destination.group }) {
+                result[index].destinations.append(destination)
+            } else {
+                result.append((destination.group, [destination]))
+            }
+        }
+        return result.map { group in
+            (group.title, group.destinations.sorted { $0.name(in: locale).localizedStandardCompare($1.name(in: locale)) == .orderedAscending })
+        }
+    }
+
+    public func destination(id: String) -> Destination? {
+        destinations.first { $0.id == id }
+    }
+
+    /// Thema für Quellen, die für eine Reise abonniert wurden – sie zählen nicht für Profil und Hygiene.
+    public static let travelCategory = "travel"
 
     public struct Region: Codable, Sendable, Hashable, Identifiable {
         public var id: String
@@ -93,6 +147,11 @@ public struct Catalog: Codable, Sendable, Hashable {
             var region = region
             region.title = translate(region.title)
             return region
+        }
+        catalog.destinations = destinations.map { destination in
+            var destination = destination
+            destination.group = translate(destination.group)
+            return destination
         }
         return catalog
     }

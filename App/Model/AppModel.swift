@@ -117,6 +117,10 @@ final class AppModel {
     var summaryDrafts: [Int64: String] = [:]
     @ObservationIgnored var dailyTask: Task<Void, Never>?
     @ObservationIgnored var needsAnotherDailyPass = false
+    /// Urlaubsmodus: übersetzte Überschriften unter „Vor Ort“, nach Artikel (nur im Speicher, siehe `AppModel+Trip`).
+    var translatedTitles: [Int64: String] = [:]
+    /// Sprachen, deren Übersetzung scheiterte oder abgelehnt wurde – bis zum nächsten Start nicht noch einmal fragen.
+    @ObservationIgnored var failedTranslationLanguages: Set<String> = []
     /// Während der Vorbereitung am Ladekabel darf das Modell auch im Hintergrund arbeiten.
     @ObservationIgnored var allowsBackgroundSummaries = false
 
@@ -313,6 +317,7 @@ final class AppModel {
     /// - Returns: Ob das neue Briefing gezeigt wird.
     @discardableResult
     func rebuildBriefing(holdingChanges: Bool = false) async -> Bool {
+        endFinishedTripIfQuiet()
         let holdChanges: RefreshPipeline.HoldPolicy? = holdingChanges
             ? { @MainActor [weak self] in self?.isInReadingSession ?? false }
             : nil

@@ -22,6 +22,9 @@ public struct BriefingCandidate: Sendable, Hashable {
     public var inAppLanguage: Bool
     /// Eine der gewählten Hauptquellen (siehe `BriefingConfiguration.mainSourceFeeds`).
     public var isMainSource: Bool
+    /// Von einer Quelle des Reiseziels (siehe `Trip.feeds`): steht während der Reise nur unter „Vor Ort“ und in
+    /// „Weitere“, sonst gar nicht im Briefing.
+    public var isTravel: Bool
 
     public init(
         articleID: Int64,
@@ -36,7 +39,8 @@ public struct BriefingCandidate: Sendable, Hashable {
         isPaywalled: Bool = false,
         publisher: String = "",
         inAppLanguage: Bool = true,
-        isMainSource: Bool = false
+        isMainSource: Bool = false,
+        isTravel: Bool = false
     ) {
         self.articleID = articleID
         self.sourceID = sourceID
@@ -51,6 +55,7 @@ public struct BriefingCandidate: Sendable, Hashable {
         self.publisher = publisher.isEmpty ? "quelle:\(sourceID)" : publisher
         self.inAppLanguage = inAppLanguage
         self.isMainSource = isMainSource
+        self.isTravel = isTravel
     }
 }
 
@@ -72,6 +77,10 @@ public struct BriefingConfiguration: Sendable, Hashable, Codable {
     public var mainSourceFeeds: Set<URL>?
     /// Tageslage: „Das Wichtigste“ mit je einer Zusammenfassung pro Story (nur mit Apple Intelligence).
     public var showsDailyBriefing: Bool
+    /// Urlaubsmodus: die geplante oder laufende Reise.
+    public var trip: Trip?
+    /// „Vor Ort“: so viele Storys vom Reiseziel.
+    public var travelLimit: Int
 
     public init(
         topStoriesLimit: Int = 5,
@@ -81,7 +90,9 @@ public struct BriefingConfiguration: Sendable, Hashable, Codable {
         diversityThreshold: Float = 0.8,
         hidePaywalled: Bool = true,
         mainSourceFeeds: Set<URL>? = nil,
-        showsDailyBriefing: Bool = true
+        showsDailyBriefing: Bool = true,
+        trip: Trip? = nil,
+        travelLimit: Int = 5
     ) {
         self.topStoriesLimit = topStoriesLimit
         self.forYouLimit = forYouLimit
@@ -91,6 +102,8 @@ public struct BriefingConfiguration: Sendable, Hashable, Codable {
         self.hidePaywalled = hidePaywalled
         self.mainSourceFeeds = mainSourceFeeds
         self.showsDailyBriefing = showsDailyBriefing
+        self.trip = trip
+        self.travelLimit = travelLimit
     }
 
     public init(from decoder: any Decoder) throws {
@@ -105,6 +118,8 @@ public struct BriefingConfiguration: Sendable, Hashable, Codable {
         hidePaywalled = try container.decodeIfPresent(Bool.self, forKey: .hidePaywalled) ?? defaults.hidePaywalled
         mainSourceFeeds = try container.decodeIfPresent(Set<URL>.self, forKey: .mainSourceFeeds)
         showsDailyBriefing = try container.decodeIfPresent(Bool.self, forKey: .showsDailyBriefing) ?? defaults.showsDailyBriefing
+        trip = try container.decodeIfPresent(Trip.self, forKey: .trip)
+        travelLimit = try container.decodeIfPresent(Int.self, forKey: .travelLimit) ?? defaults.travelLimit
     }
 
     public static let `default` = BriefingConfiguration()
@@ -126,6 +141,8 @@ public enum BriefingReason: Sendable, Hashable {
     case fresh
     /// Quelle im Modus „Nur Highlights“, dieser Artikel ist herausragend.
     case highlight
+    /// Vom Reiseziel, unter „Vor Ort“.
+    case travel(Int)
 
     public var kind: String {
         switch self {
@@ -136,12 +153,13 @@ public enum BriefingReason: Sendable, Hashable {
         case .frequentlyRead: "frequentlyRead"
         case .fresh: "fresh"
         case .highlight: "highlight"
+        case .travel: "travel"
         }
     }
 
     public var value: String? {
         switch self {
-        case .sourcesReporting(let count): String(count)
+        case .sourcesReporting(let count), .travel(let count): String(count)
         case .matchesInterest(let title): title
         default: nil
         }
@@ -156,6 +174,7 @@ public enum BriefingReason: Sendable, Hashable {
         case "frequentlyRead": self = .frequentlyRead
         case "fresh": self = .fresh
         case "highlight": self = .highlight
+        case "travel": self = .travel(value.flatMap(Int.init) ?? 1)
         default: return nil
         }
     }
@@ -175,17 +194,20 @@ public struct BriefingPick: Sendable, Hashable {
 
 public struct BriefingSelection: Sendable, Hashable {
     public var topStories: [BriefingPick]
+    /// „Vor Ort“ – nur während einer Reise.
+    public var travel: [BriefingPick]
     public var forYou: [BriefingPick]
     public var more: [BriefingPick]
 
-    public init(topStories: [BriefingPick] = [], forYou: [BriefingPick] = [], more: [BriefingPick] = []) {
+    public init(topStories: [BriefingPick] = [], travel: [BriefingPick] = [], forYou: [BriefingPick] = [], more: [BriefingPick] = []) {
         self.topStories = topStories
+        self.travel = travel
         self.forYou = forYou
         self.more = more
     }
 
     public func entries(generatedAt: Date) -> [BriefingEntry] {
-        let sections: [(BriefingSection, [BriefingPick])] = [(.topStories, topStories), (.forYou, forYou), (.more, more)]
+        let sections: [(BriefingSection, [BriefingPick])] = [(.topStories, topStories), (.travel, travel), (.forYou, forYou), (.more, more)]
         return sections
             .flatMap { section, picks in picks.map { (section, $0) } }
             .enumerated()
@@ -231,7 +253,9 @@ public enum BriefingSelector {
         context: Context = Context(),
         now: Date = .now
     ) -> BriefingSelection {
-        let alive = candidates.filter { $0.expiresAt > now && !(configuration.hidePaywalled && $0.isPaywalled) }
+        let isTraveling = configuration.trip?.isActive(at: now) ?? false
+        let shown = candidates.filter { $0.expiresAt > now && !(configuration.hidePaywalled && $0.isPaywalled) }
+        let alive = shown.filter { !$0.isTravel }
         let ranked = Ranker.rank(alive, signals: context.signals, now: now)
         var usedClusters: Set<Int64> = []
 
@@ -240,7 +264,7 @@ public enum BriefingSelector {
         // Worüber mehrere Quellen berichten, kommt bis zum Limit hinein; Einzelmeldungen nur, bis es
         // `minimumTopStories` sind. Sonst stünde oben, was zufällig zuletzt erschien.
         // Ausgeblendete Bezahlartikel zeigen wir nicht, berichtet haben ihre Verlage trotzdem.
-        let reports = Dictionary(grouping: candidates.filter { $0.expiresAt > now }, by: storyKey)
+        let reports = Dictionary(grouping: candidates.filter { $0.expiresAt > now && !$0.isTravel }, by: storyKey)
         let isLead = leadFilter(alive: alive)
         let overviewStories = Dictionary(grouping: alive.filter(isLead), by: storyKey)
             .map { key, members in importance(of: reports[key] ?? members, overview: members, now: now) }
@@ -307,7 +331,34 @@ public enum BriefingSelector {
             .filter { candidate in candidate.clusterID.map { !usedClusters.contains($0) } ?? true }
             .map { BriefingPick(articleID: $0.articleID, clusterSize: $0.clusterSourceCount) }
 
-        return BriefingSelection(topStories: topStories, forYou: forYou, more: more)
+        guard isTraveling else {
+            return BriefingSelection(topStories: topStories, forYou: forYou, more: more)
+        }
+        let travelCandidates = shown.filter(\.isTravel)
+        let travel = travelStories(travelCandidates, limit: configuration.travelLimit, now: now)
+        let travelTaken = Set(travel.map(\.articleID))
+        let travelClusters = Set(travelCandidates.filter { travelTaken.contains($0.articleID) }.compactMap(\.clusterID))
+        let travelMore = Ranker.rank(travelCandidates, signals: context.signals, now: now)
+            .map(\.candidate)
+            .filter { !travelTaken.contains($0.articleID) && $0.clusterID.map { !travelClusters.contains($0) } ?? true }
+            .map { BriefingPick(articleID: $0.articleID, clusterSize: $0.clusterSourceCount) }
+        return BriefingSelection(topStories: topStories, travel: travel, forYou: forYou, more: more + travelMore)
+    }
+
+    /// „Vor Ort“: die wichtigsten Geschichten vom Reiseziel – worüber mehrere Quellen dort berichten zuerst, sonst
+    /// die neuesten. Höchstens zwei je Verlag, damit die Mischung aus Lokalpresse und Reisehinweisen bleibt.
+    static func travelStories(_ candidates: [BriefingCandidate], limit: Int, now: Date) -> [BriefingPick] {
+        let stories = Dictionary(grouping: candidates, by: storyKey)
+            .map { _, members in importance(of: members, overview: members, now: now, equalWeights: true) }
+            .sorted { ($0.score, $0.latest, $0.overview[0].articleID) > ($1.score, $1.latest, $1.overview[0].articleID) }
+        var picks: [BriefingPick] = []
+        var countByPublisher: [String: Int] = [:]
+        for story in stories where picks.count < limit {
+            guard let lead = story.overview.first(where: { countByPublisher[$0.publisher, default: 0] < 2 }) else { continue }
+            countByPublisher[lead.publisher, default: 0] += 1
+            picks.append(BriefingPick(articleID: lead.articleID, reason: .travel(story.publishers), clusterSize: story.publishers))
+        }
+        return picks
     }
 
     /// Wer „Das Wichtigste“ anführen darf: die gewählten Hauptquellen, solange sie etwas Aktuelles haben, sonst alle
@@ -330,12 +381,13 @@ public enum BriefingSelector {
 
     /// Unabhängige Redaktionen, die gerade berichten: Abgelaufenes zählt nicht, zwei Feeds eines Verlags zählen einmal,
     /// Fachquellen nur wenig. Mit dem letzten Bericht verliert die Geschichte an Gewicht.
-    private static func importance(of reports: [BriefingCandidate], overview: [BriefingCandidate], now: Date) -> TopStory {
+    /// - Parameter equalWeights: Jeder Verlag zählt gleich (für „Vor Ort“, wo es keine Überblicksquellen gibt).
+    private static func importance(of reports: [BriefingCandidate], overview: [BriefingCandidate], now: Date, equalWeights: Bool = false) -> TopStory {
         var isOverview: [String: Bool] = [:]
         for report in reports {
             isOverview[report.publisher, default: false] = isOverview[report.publisher, default: false] || report.role == .overview
         }
-        let weight = isOverview.values.reduce(0) { $0 + ($1 ? 1 : specialistWeight) }
+        let weight = equalWeights ? Double(isOverview.count) : isOverview.values.reduce(0) { $0 + ($1 ? 1 : specialistWeight) }
         let latest = reports.map(\.publishedAt).max() ?? now
         let age = max(now.timeIntervalSince(latest), 0)
         return TopStory(

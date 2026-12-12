@@ -78,4 +78,21 @@ struct CatalogLocalizationTests {
         #expect(uk < bavaria)
         #expect(english.firstIndex(of: "us")! < bavaria)
     }
+
+    /// Urlaubsmodus: jedes Ziel einmal, mit Erdteil und mindestens einer Nachrichtenquelle außer den Reisehinweisen.
+    @Test func realCatalogHasDestinationsWithSources() throws {
+        let catalog = try Catalog.load(from: LiveCatalogTests.catalogURL)
+        #expect(catalog.destinations.count >= 100)
+        #expect(Set(catalog.destinations.map(\.id)).count == catalog.destinations.count)
+        for destination in catalog.destinations {
+            #expect(destination.id.count == 2 && destination.id == destination.id.lowercased())
+            #expect(destination.sources.contains { !$0.feedURL.absoluteString.contains("gov.uk") }, "\(destination.id)")
+            #expect(Set(destination.sources.map(\.feedURL)).count == destination.sources.count, "\(destination.id)")
+        }
+        let spain = try #require(catalog.destination(id: "es"))
+        #expect(spain.advisoryURL?.absoluteString == "https://www.auswaertiges-amt.de/de/service/laender/-/210534")
+        #expect(spain.name(in: Locale(identifier: "de_DE")) == "Spanien")
+        let english = catalog.localized(language: "en") { $0 == "Asien" ? "Asia" : $0 }
+        #expect(english.destinationGroups().contains { $0.title == "Asia" })
+    }
 }

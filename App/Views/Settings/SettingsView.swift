@@ -32,6 +32,20 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    NavigationLink {
+                        TripView()
+                    } label: {
+                        LabeledContent {
+                            Text(model.tripLabel)
+                        } label: {
+                            Label("Urlaubsmodus", systemImage: "airplane")
+                        }
+                    }
+                } footer: {
+                    Text("Unterwegs: Nachrichten vom Reiseziel unter „Vor Ort“ im Briefing.")
+                }
+
+                Section {
                     Stepper(value: $model.configuration.topStoriesLimit, in: 3...5) {
                         LabeledContent("Das Wichtigste", value: String(localized: "\(model.configuration.topStoriesLimit) Storys"))
                     }

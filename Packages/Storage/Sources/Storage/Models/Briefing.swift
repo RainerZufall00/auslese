@@ -55,17 +55,20 @@ public struct BriefingItem: Decodable, FetchableRecord, Sendable, Hashable, Iden
 public struct Briefing: Sendable, Hashable {
     public var generatedAt: Date?
     public var topStories: [BriefingItem]
+    /// „Vor Ort“ – nur während einer Reise.
+    public var travel: [BriefingItem]
     public var forYou: [BriefingItem]
     public var more: [BriefingItem]
 
-    public init(generatedAt: Date?, topStories: [BriefingItem], forYou: [BriefingItem], more: [BriefingItem]) {
+    public init(generatedAt: Date?, topStories: [BriefingItem], travel: [BriefingItem] = [], forYou: [BriefingItem], more: [BriefingItem]) {
         self.generatedAt = generatedAt
         self.topStories = topStories
+        self.travel = travel
         self.forYou = forYou
         self.more = more
     }
 
     public static let empty = Briefing(generatedAt: nil, topStories: [], forYou: [], more: [])
 
-    public var isEmpty: Bool { topStories.isEmpty && forYou.isEmpty && more.isEmpty }
+    public var isEmpty: Bool { topStories.isEmpty && travel.isEmpty && forYou.isEmpty && more.isEmpty }
 }

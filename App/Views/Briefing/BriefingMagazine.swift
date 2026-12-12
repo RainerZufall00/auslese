@@ -47,6 +47,23 @@ struct BriefingMagazine: View {
                         }
                     }
 
+                    if !briefing.travel.isEmpty {
+                        section {
+                            grid(briefing.travel, minWidth: 420) { card($0, style: .regular, showsReason: true, summarized: model.isDailyBriefingActive) }
+                            TravelNote(items: briefing.travel)
+                        } header: {
+                            BriefingSectionHeader.travel(destination: model.tripDestination?.name())
+                        }
+                        .modifier(TravelTranslation(items: briefing.travel))
+                    }
+
+                    if model.hasFinishedTrip {
+                        TripEndedRow()
+                            .padding(16)
+                            .frame(maxWidth: 520, alignment: .topLeading)
+                            .background(.background.secondary, in: cardShape)
+                    }
+
                     if !suggestions.isEmpty {
                         section {
                             grid(suggestions, minWidth: 360) { item in
@@ -188,7 +205,8 @@ struct BriefingMagazine: View {
             reason: showsReason ? item.reason : nil,
             related: showsReason ? related(item) : [],
             openRelated: open,
-            summary: summarized ? DailySummary.of(item, drafts: model.summaryDrafts) : nil
+            summary: summarized ? DailySummary.of(item, drafts: model.summaryDrafts) : nil,
+            translatedTitle: model.translatedTitles[item.id]
         )
         .padding(style == .compact ? 12 : 16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

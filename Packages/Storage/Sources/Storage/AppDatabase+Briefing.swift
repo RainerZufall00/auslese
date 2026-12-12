@@ -36,6 +36,7 @@ extension AppDatabase {
         return Briefing(
             generatedAt: items.first?.briefingEntry.generatedAt,
             topStories: bySection[.topStories] ?? [],
+            travel: bySection[.travel] ?? [],
             forYou: bySection[.forYou] ?? [],
             more: bySection[.more] ?? []
         )

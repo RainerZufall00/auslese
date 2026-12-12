@@ -52,8 +52,10 @@ extension AppModel {
     @discardableResult
     func summarizeBriefing(budget: Int, includesForYou: Bool) async -> Int {
         guard let briefing = try? await database.briefing() else { return 0 }
-        let items = briefing.topStories + (includesForYou ? briefing.forYou : [])
-        let shown = Set(briefing.topStories.map(\.id))
+        // „Vor Ort“ gleich nach der Tageslage: Am Reiseziel sind die Zusammenfassungen das Wichtigste – sie kommen in
+        // der Sprache der App, auch wenn die Lokalpresse in Landessprache schreibt.
+        let items = briefing.topStories + briefing.travel + (includesForYou ? briefing.forYou : [])
+        let shown = Set((briefing.topStories + briefing.travel).map(\.id))
         summaryDrafts = summaryDrafts.filter { shown.contains($0.key) }
         // Früher gescheiterte nicht von selbst wiederholen (wie im Reader).
         let pending = items.filter { $0.article.summary == nil && $0.article.summaryAttemptedAt == nil }.map(\.id)

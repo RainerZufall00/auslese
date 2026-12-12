@@ -19,6 +19,8 @@ extension BriefingReason {
         case .frequentlyRead: Text("Du liest \(sourceTitle) oft")
         case .fresh: Text("Gerade erschienen")
         case .highlight: Text("Herausragend bei \(sourceTitle)")
+        case .travel(let count) where count > 1: Text("\(count) Quellen berichten")
+        case .travel: Text("Vom Reiseziel")
         }
     }
 
@@ -32,6 +34,7 @@ extension BriefingReason {
         case .frequentlyRead: "heart"
         case .fresh: "clock"
         case .highlight: "star"
+        case .travel(let count): count > 1 ? "square.stack" : "airplane"
         }
     }
 }

@@ -160,8 +160,31 @@ struct BriefingView: View {
                     }
                 }
 
-                if !suggestions.isEmpty {
+                if !briefing.travel.isEmpty {
                     Section {
+                        if design == .vivid {
+                            rows(briefing.travel, style: .regular, showsReason: true, card: .vivid, summarized: model.isDailyBriefingActive)
+                                .listRowSeparator(.hidden)
+                                .listRowInsets(EdgeInsets(top: 14, leading: 28, bottom: 14, trailing: 28))
+                        } else {
+                            rows(briefing.travel, style: .regular, showsReason: true, summarized: model.isDailyBriefingActive)
+                        }
+                        TravelNote(items: briefing.travel)
+                            .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 4, leading: 28, bottom: 12, trailing: 28))
+                            .selectionDisabled()
+                    } header: {
+                        BriefingSectionHeader.travel(destination: model.tripDestination?.name())
+                    }
+                    .modifier(TravelTranslation(items: briefing.travel))
+                }
+
+                if !suggestions.isEmpty || model.hasFinishedTrip {
+                    Section {
+                        if model.hasFinishedTrip {
+                            TripEndedRow()
+                        }
                         ForEach(suggestions) { item in
                             HygieneSuggestionRow(item: item)
                         }
@@ -239,7 +262,8 @@ struct BriefingView: View {
                 reason: showsReason ? item.reason : nil,
                 related: showsReason ? related(to: item) : [],
                 openRelated: { selection = $0 },
-                summary: summarized ? DailySummary.of(item, drafts: model.summaryDrafts) : nil
+                summary: summarized ? DailySummary.of(item, drafts: model.summaryDrafts) : nil,
+                translatedTitle: model.translatedTitles[item.id]
             )
                 .tag(item.id)
                 .modifier(BriefingCardRow(card: card, isSelected: selection == item.id))
