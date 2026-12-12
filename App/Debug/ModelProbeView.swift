@@ -22,13 +22,14 @@ struct ModelProbeView: View {
                     probe.runWithAppInBackground()
                     message = "Startet in 8 Sekunden – jetzt die App verlassen und nach etwa einer Minute zurückkommen."
                 }
+                Button("5 Artikel parallel (3 gleichzeitig)", systemImage: "square.stack.3d.up") {
+                    Task { await probe.run(.parallel, count: 5, concurrency: 3) }
+                }
                 Button("BGProcessingTask einplanen", systemImage: "clock.arrow.circlepath") {
-                    do {
-                        try probe.scheduleProcessingTask()
-                        message = nil
-                    } catch {
-                        message = "Einplanen fehlgeschlagen: \(error.localizedDescription)"
-                    }
+                    schedule(requiresExternalPower: false)
+                }
+                Button("BGProcessingTask am Ladekabel einplanen", systemImage: "powerplug") {
+                    schedule(requiresExternalPower: true)
                 }
             } header: {
                 Text("Test")
@@ -36,10 +37,19 @@ struct ModelProbeView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     if let message { Text(message).foregroundStyle(.primary) }
                     if let scheduled = probe.processingTaskScheduledAt {
-                        Text("BGProcessingTask eingeplant am \(scheduled.formatted(date: .abbreviated, time: .shortened)). Das Ergebnis erscheint unten, sobald iOS ihn gestartet hat.")
-                            .foregroundStyle(.primary)
+                        let date = scheduled.formatted(date: .abbreviated, time: .shortened)
+                        Group {
+                            if probe.processingTaskRequiresPower {
+                                Text("BGProcessingTask (nur am Ladekabel) eingeplant am \(date). Das Ergebnis erscheint unten, sobald iOS ihn gestartet hat.")
+                            } else {
+                                Text("BGProcessingTask eingeplant am \(date). Das Ergebnis erscheint unten, sobald iOS ihn gestartet hat.")
+                            }
+                        }
+                        .foregroundStyle(.primary)
                     }
-                    Text("BGProcessingTask: Nach dem Einplanen die App schließen und das iPhone über Nacht gesperrt ans Ladekabel legen. Wann und ob der Task läuft, entscheidet iOS.")
+                    Text("Parallel: Vergleicht die Gesamtzeit mit „10 Artikel zusammenfassen“ – lohnt es, mehrere Zusammenfassungen gleichzeitig anzufragen?")
+                    Text("BGProcessingTask: Nach dem Einplanen die App schließen und das iPhone über Nacht gesperrt ans Ladekabel legen. Wann und ob der Task läuft, entscheidet iOS. Er versucht 20 Artikel und hört nach 3 Fehlschlägen in Folge auf.")
+                    Text("Kurzbefehl: In der App Kurzbefehle unter Automation → Tageszeit eine Automation mit der Aktion „KI-Test ausführen“ anlegen und „Sofort ausführen“ wählen. Am besten zu einer Zeit, zu der das iPhone gesperrt ist. Das Ergebnis erscheint unten.")
                     #if DEBUG
                     Text("Sofort auslösen (aus Xcode gestartet): App in den Hintergrund, in Xcode pausieren und in der Konsole eingeben:")
                     Text(verbatim: "e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWithIdentifier:@\"\(ModelProbe.taskIdentifier)\"]")
@@ -77,6 +87,9 @@ struct ModelProbeView: View {
             ForEach(probe.runs) { run in
                 Section {
                     Text(ModelProbe.statistics(for: run)).font(.subheadline.weight(.semibold))
+                    if let circumstances = run.circumstances {
+                        Text(circumstances).font(.footnote).foregroundStyle(.secondary)
+                    }
                     if let note = run.note {
                         Text(note).font(.footnote).foregroundStyle(.orange)
                     }
@@ -96,6 +109,17 @@ struct ModelProbeView: View {
             ToolbarItem(placement: .secondaryAction) {
                 Button("Ergebnisse löschen", systemImage: "trash", role: .destructive) { probe.clear() }
             }
+        }
+    }
+}
+
+extension ModelProbeView {
+    private func schedule(requiresExternalPower: Bool) {
+        do {
+            try probe.scheduleProcessingTask(requiresExternalPower: requiresExternalPower)
+            message = nil
+        } catch {
+            message = "Einplanen fehlgeschlagen: \(error.localizedDescription)"
         }
     }
 }

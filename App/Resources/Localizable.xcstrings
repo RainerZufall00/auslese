@@ -1385,18 +1385,146 @@
         }
       }
     },
-    "BGProcessingTask: Nach dem Einplanen die App schließen und das iPhone über Nacht gesperrt ans Ladekabel legen. Wann und ob der Task läuft, entscheidet iOS." : {
+    "5 Artikel parallel (3 gleichzeitig)" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BGProcessingTask: Nach dem Einplanen die App schließen und das iPhone über Nacht gesperrt ans Ladekabel legen. Wann und ob der Task läuft, entscheidet iOS."
+            "value" : "5 Artikel parallel (3 gleichzeitig)"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BGProcessingTask: After scheduling, close the app and leave the iPhone locked on the charger overnight. iOS decides whether and when the task runs."
+            "value" : "5 Articles in Parallel (3 at a Time)"
+          }
+        }
+      }
+    },
+    "BGProcessingTask am Ladekabel einplanen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BGProcessingTask am Ladekabel einplanen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schedule BGProcessingTask on Charger"
+          }
+        }
+      }
+    },
+    "BGProcessingTask (nur am Ladekabel) eingeplant am %@. Das Ergebnis erscheint unten, sobald iOS ihn gestartet hat." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BGProcessingTask (nur am Ladekabel) eingeplant am %@. Das Ergebnis erscheint unten, sobald iOS ihn gestartet hat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BGProcessingTask (charger only) scheduled for %@. The result appears below once iOS has started it."
+          }
+        }
+      }
+    },
+    "Parallel: Vergleicht die Gesamtzeit mit „10 Artikel zusammenfassen“ – lohnt es, mehrere Zusammenfassungen gleichzeitig anzufragen?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parallel: Vergleicht die Gesamtzeit mit „10 Artikel zusammenfassen“ – lohnt es, mehrere Zusammenfassungen gleichzeitig anzufragen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parallel: Compare the total time with “Summarize 10 articles” – is it worth requesting several summaries at once?"
+          }
+        }
+      }
+    },
+    "BGProcessingTask: Nach dem Einplanen die App schließen und das iPhone über Nacht gesperrt ans Ladekabel legen. Wann und ob der Task läuft, entscheidet iOS. Er versucht 20 Artikel und hört nach 3 Fehlschlägen in Folge auf." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BGProcessingTask: Nach dem Einplanen die App schließen und das iPhone über Nacht gesperrt ans Ladekabel legen. Wann und ob der Task läuft, entscheidet iOS. Er versucht 20 Artikel und hört nach 3 Fehlschlägen in Folge auf."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BGProcessingTask: After scheduling, close the app and leave the iPhone locked on the charger overnight. iOS decides whether and when the task runs. It tries 20 articles and stops after 3 failures in a row."
+          }
+        }
+      }
+    },
+    "Kurzbefehl: In der App Kurzbefehle unter Automation → Tageszeit eine Automation mit der Aktion „KI-Test ausführen“ anlegen und „Sofort ausführen“ wählen. Am besten zu einer Zeit, zu der das iPhone gesperrt ist. Das Ergebnis erscheint unten." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzbefehl: In der App Kurzbefehle unter Automation → Tageszeit eine Automation mit der Aktion „KI-Test ausführen“ anlegen und „Sofort ausführen“ wählen. Am besten zu einer Zeit, zu der das iPhone gesperrt ist. Das Ergebnis erscheint unten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shortcut: In the Shortcuts app, create an automation under Automation → Time of Day with the action “Run AI Test” and choose “Run Immediately”. Ideally at a time when the iPhone is locked. The result appears below."
+          }
+        }
+      }
+    },
+    "KI-Test ausführen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Test ausführen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run AI Test"
+          }
+        }
+      }
+    },
+    "Nur in TestFlight-Builds: fasst 5 Artikel im Hintergrund zusammen und misst, wie lange es dauert." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur in TestFlight-Builds: fasst 5 Artikel im Hintergrund zusammen und misst, wie lange es dauert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TestFlight builds only: summarizes 5 articles in the background and measures how long it takes."
+          }
+        }
+      }
+    },
+    "Nur in TestFlight-Builds verfügbar." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur in TestFlight-Builds verfügbar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only available in TestFlight builds."
           }
         }
       }

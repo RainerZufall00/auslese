@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 
 @main
@@ -15,6 +16,8 @@ struct AusleseApp: App {
         _model = State(initialValue: model)
         let probe = ModelProbe(database: model.database)
         probe.registerProcessingTask()
+        // Für die Kurzbefehl-Aktion des KI-Tests, die auch ohne sichtbares Fenster läuft.
+        AppDependencyManager.shared.add(dependency: probe)
         _probe = State(initialValue: probe)
     }
 

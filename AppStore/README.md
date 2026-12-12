@@ -89,4 +89,5 @@ Stehen auf Englisch in `review_information/notes.txt`: kein Login nötig, Ablauf
 ## Bekannte Punkte
 
 - **Hintergrundmodus `processing`:** Wird in App-Store-Builds nicht genutzt (nur vom KI-Test in Test-Builds). Fragt das Review nach, ist das die Erklärung. Alternativ den Modus erst mit der nächtlichen Vorbereitung (Phase 3) wieder aufnehmen.
+- **Kurzbefehl-Aktion „KI-Test ausführen“** (`ModelProbeIntent`): App Intents lassen sich nicht auf Test-Builds beschränken, die Aktion steht also auch im App-Store-Build in Kurzbefehle und antwortet dort nur „Nur in TestFlight-Builds verfügbar“. Vor dem nächsten Release entfernen oder durch die echte Aktion „Briefing vorbereiten“ ersetzen.
 - **Englisch:** Die App folgt der Gerätesprache (Deutsch oder Englisch, sonst Englisch). Für englische Nutzer stehen je Thema englische Quellen vorn und sind vorausgewählt. Unter „Nachrichten“ gibt es dafür BBC News, The Guardian, DW, The Local Germany und Al Jazeera als Überblicksquellen. „Kurz gesagt“ fasst in der Sprache der App zusammen. Der englische Prompt ist noch nicht auf einem echten Gerät gemessen – vor dem Release einmal mit Apple Intelligence auf Englisch ausprobieren.
