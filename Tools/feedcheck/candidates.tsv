@@ -1,2 +1,61 @@
 # Neue Kandidaten für Reiseziele, vor der Aufnahme in catalog.json prüfen.
 # Land	Sprache	Titel	Feed-URL
+my	en	The Star – Nation	https://www.thestar.com.my/rss/News/Nation
+my	en	The Star – News	https://www.thestar.com.my/rss/News
+my	en	New Straits Times	https://www.nst.com.my/feed
+my	en	New Straits Times – Nation	https://www.nst.com.my/news/nation/feed
+my	en	Malaysiakini	https://www.malaysiakini.com/rss/en/news.rss
+my	ms	Malaysiakini (Bahasa)	https://www.malaysiakini.com/rss/my/news.rss
+my	en	Bernama	https://www.bernama.com/en/rssfeed.php
+my	en	Bernama – General	https://www.bernama.com/en/rss/general.php
+my	en	The Edge Malaysia	https://theedgemalaysia.com/rss
+my	en	The Vibes	https://www.thevibes.com/rss
+my	en	The Vibes – News	https://www.thevibes.com/feed
+my	en	Malay Mail – Life	https://www.malaymail.com/feed/rss/life
+my	en	Malay Mail – Money	https://www.malaymail.com/feed/rss/money
+my	en	Free Malaysia Today – Nation	https://www.freemalaysiatoday.com/category/nation/feed/
+my	en	Free Malaysia Today – Leisure	https://www.freemalaysiatoday.com/category/leisure/feed/
+my	ms	Berita Harian	https://www.bharian.com.my/feed
+my	ms	Harian Metro	https://www.hmetro.com.my/feed
+my	ms	Sinar Harian	https://www.sinarharian.com.my/rssFeed/211
+my	ms	Utusan Malaysia	https://www.utusan.com.my/feed/
+my	en	TheSmartLocal Malaysia	https://thesmartlocal.my/feed/
+my	en	Time Out Kuala Lumpur	https://www.timeout.com/kuala-lumpur/feed.xml
+my	en	SAYS	https://says.com/my/rss
+my	en	Lowyat.NET	https://www.lowyat.net/feed/
+my	en	CNA – Asia	https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511
+my	en	The Diplomat – Southeast Asia	https://thediplomat.com/regions/southeast-asia/feed/
+my	de	Südostasien (Zeitschrift)	https://www.suedostasien.net/feed/
+my	de	DW – Asien	https://rss.dw.com/rdf/rss-de-asien
+my	en	DW – Asia	https://rss.dw.com/rdf/rss-en-asia
+my	en	Penang Monthly	https://penangmonthly.com/feed/
+my	en	Borneo Post	https://www.theborneopost.com/feed/
+my	en	Daily Express Sabah	https://www.dailyexpress.com.my/rss.cfm
+my	en	Sarawak Tribune	https://www.sarawaktribune.com/feed/
+sg	en	Mothership	https://mothership.sg/feed/
+sg	en	The Independent Singapore	https://theindependent.sg/feed/
+sg	en	TODAY	https://www.todayonline.com/feed
+sg	en	TODAY – Singapore	https://www.todayonline.com/feed/singapore
+sg	en	CNA – Latest	https://www.channelnewsasia.com/rssfeeds/8395986
+sg	en	CNA – Latest (API)	https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml
+sg	en	The Straits Times – Asia	https://www.straitstimes.com/news/asia/rss.xml
+sg	en	The Straits Times – Life	https://www.straitstimes.com/news/life/rss.xml
+sg	en	The Business Times	https://www.businesstimes.com.sg/rss/top-stories
+sg	en	The Business Times – Singapore	https://www.businesstimes.com.sg/rss/singapore
+sg	en	Rice Media	https://www.ricemedia.co/feed/
+sg	en	TheSmartLocal	https://thesmartlocal.com/feed/
+sg	en	Honeycombers Singapore	https://thehoneycombers.com/singapore/feed/
+sg	en	Time Out Singapore	https://www.timeout.com/singapore/feed.xml
+sg	en	Mustsharenews	https://mustsharenews.com/feed/
+sg	en	Eatbook	https://eatbook.sg/feed/
+sg	en	Vulcan Post	https://vulcanpost.com/feed/
+sg	en	Tech in Asia	https://www.techinasia.com/feed
+sg	en	AsiaOne	https://www.asiaone.com/rss.xml
+sg	en	AsiaOne – Singapore	https://www.asiaone.com/singapore/rss.xml
+sg	zh	联合早报 Lianhe Zaobao	https://www.zaobao.com.sg/rss/realtime/singapore
+sg	zh	联合早报 – 新加坡	https://www.zaobao.com.sg/realtime/singapore/rss
+sg	ms	Berita Harian Singapura	https://www.beritaharian.sg/rss
+sg	en	Gov.sg	https://www.gov.sg/rss
+sg	en	Singapore Police Force	https://www.police.gov.sg/rss
+sg	en	NEA (Wetter/Umwelt)	https://www.nea.gov.sg/rss
+sg	en	Channel NewsAsia – Singapore (alt)	https://www.channelnewsasia.com/rssfeeds/8396082
