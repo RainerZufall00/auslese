@@ -9,7 +9,7 @@ nonisolated struct DailyBriefingIntent: AppIntent {
     static var title: LocalizedStringResource { "Tageslage vorlesen" }
 
     static var description: IntentDescription {
-        IntentDescription("Die wichtigsten Storys aus Auslese mit ihren Zusammenfassungen – als Text für Siri oder einen Kurzbefehl.")
+        IntentDescription("Die wichtigsten Storys aus Auslese mit ihren Zusammenfassungen, als Text zum Vorlesen oder für einen Kurzbefehl.")
     }
 
     @MainActor

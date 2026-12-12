@@ -5549,18 +5549,18 @@
         }
       }
     },
-    "Die wichtigsten Storys aus Auslese mit ihren Zusammenfassungen – als Text für Siri oder einen Kurzbefehl." : {
+    "Die wichtigsten Storys aus Auslese mit ihren Zusammenfassungen, als Text zum Vorlesen oder für einen Kurzbefehl." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die wichtigsten Storys aus Auslese mit ihren Zusammenfassungen – als Text für Siri oder einen Kurzbefehl."
+            "value" : "Die wichtigsten Storys aus Auslese mit ihren Zusammenfassungen, als Text zum Vorlesen oder für einen Kurzbefehl."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The top stories from Auslese with their summaries – as text for Siri or a shortcut."
+            "value" : "The top stories from Auslese with their summaries, as text to read aloud or use in a shortcut."
           }
         }
       }
