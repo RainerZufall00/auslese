@@ -1,5 +1,6 @@
 import CloudBackup
 import FeedCore
+import Intelligence
 import Foundation
 import Storage
 
