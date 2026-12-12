@@ -86,6 +86,9 @@ final class ModelProbe {
         var outcome: String
     }
 
+    /// Die Instanz der laufenden App – für `ModelProbeIntent`, der ohne View-Umgebung startet.
+    static weak var current: ModelProbe?
+
     static let taskIdentifier = (Bundle.main.bundleIdentifier ?? "app.auslese.Auslese") + ".modelprobe"
     private static let storageKey = "debug.modelProbe.runs"
     private static let scheduledKey = "debug.modelProbe.scheduledAt"

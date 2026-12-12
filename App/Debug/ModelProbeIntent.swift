@@ -12,11 +12,9 @@ nonisolated struct ModelProbeIntent: AppIntent {
         IntentDescription("Nur in TestFlight-Builds: fasst 5 Artikel im Hintergrund zusammen und misst, wie lange es dauert.")
     }
 
-    @Dependency private var probe: ModelProbe
-
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        guard await TestBuild.isActive() else {
+        guard await TestBuild.isActive(), let probe = ModelProbe.current else {
             return .result(dialog: "Nur in TestFlight-Builds verfügbar.")
         }
         await probe.run(.shortcut, count: 5)
