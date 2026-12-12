@@ -92,15 +92,21 @@ extension AppModel {
         let target = FoundationModelSummarizer.Language.app.code
         guard let language = pendingTranslations(in: items, target: target).first?.language else { return }
         let batch = pendingTranslations(in: items, target: target).filter { $0.language == language }
-        let requests = batch.map { TranslationSession.Request(sourceText: $0.item.article.title, clientIdentifier: String($0.item.id)) }
         do {
-            for response in try await session.translations(from: requests) {
-                if let id = response.clientIdentifier.flatMap(Int64.init) {
-                    translatedTitles[id] = response.targetText
-                }
+            let titles = batch.map { (id: String($0.item.id), text: $0.item.article.title) }
+            for (id, text) in try await Self.translate(titles, session: session) {
+                if let id = Int64(id) { translatedTitles[id] = text }
             }
         } catch {
             failedTranslationLanguages.insert(language)
+        }
+    }
+
+    /// Außerhalb des Main Actors: Die Anfragen entstehen dort, wo die Sitzung sie auch verarbeitet.
+    nonisolated private static func translate(_ titles: [(id: String, text: String)], session: TranslationSession) async throws -> [(id: String, text: String)] {
+        let requests = titles.map { TranslationSession.Request(sourceText: $0.text, clientIdentifier: $0.id) }
+        return try await session.translations(from: requests).compactMap { response in
+            response.clientIdentifier.map { (id: $0, text: response.targetText) }
         }
     }
 
