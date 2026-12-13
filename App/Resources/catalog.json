@@ -4928,6 +4928,33 @@
       "id": "es",
       "group": "Europa",
       "advisory": "210534",
+      "places": [
+        "gran canaria",
+        "spanien*",
+        "spanisch*",
+        "spain",
+        "spanish",
+        "madrid",
+        "barcelona",
+        "mallorca*",
+        "ibiza",
+        "kanaren",
+        "kanarisch*",
+        "canary",
+        "teneriffa",
+        "tenerife",
+        "fuerteventura",
+        "lanzarote",
+        "andalusien",
+        "andalusia*",
+        "valencia",
+        "sevilla",
+        "seville",
+        "málaga",
+        "malaga",
+        "balearen",
+        "balearic"
+      ],
       "sources": [
         {
           "title": "Mallorca Zeitung",
@@ -4977,6 +5004,28 @@
       "id": "it",
       "group": "Europa",
       "advisory": "211322",
+      "places": [
+        "italien*",
+        "italienisch*",
+        "italy",
+        "italian*",
+        "venedig",
+        "venice",
+        "mailand",
+        "milan",
+        "neapel",
+        "naples",
+        "sizilien",
+        "sicily",
+        "sardinien",
+        "sardinia",
+        "toskana",
+        "tuscany",
+        "gardasee",
+        "florenz",
+        "florence",
+        "südtirol"
+      ],
       "sources": [
         {
           "title": "The Local Italy",
@@ -5020,6 +5069,17 @@
       "id": "hr",
       "group": "Europa",
       "advisory": "210072",
+      "places": [
+        "kroatien*",
+        "kroatisch*",
+        "croatia*",
+        "zagreb",
+        "dubrovnik",
+        "istrien",
+        "istria",
+        "dalmatien",
+        "dalmatia*"
+      ],
       "sources": [
         {
           "title": "Croatia Week",
@@ -5057,6 +5117,22 @@
       "id": "gr",
       "group": "Europa",
       "advisory": "211534",
+      "places": [
+        "griechenland*",
+        "griechisch*",
+        "greece",
+        "greek",
+        "athen",
+        "athens",
+        "kreta",
+        "crete",
+        "rhodos",
+        "rhodes",
+        "korfu",
+        "corfu",
+        "santorini",
+        "mykonos"
+      ],
       "sources": [
         {
           "title": "Griechenland Zeitung",
@@ -5100,6 +5176,18 @@
       "id": "pt",
       "group": "Europa",
       "advisory": "210900",
+      "places": [
+        "portugal*",
+        "portugiesisch*",
+        "portuguese",
+        "lissabon",
+        "lisbon",
+        "porto",
+        "algarve",
+        "madeira",
+        "azoren",
+        "azores"
+      ],
       "sources": [
         {
           "title": "ESA – Entdecken Sie Algarve",
@@ -5143,6 +5231,21 @@
       "id": "fr",
       "group": "Europa",
       "advisory": "209524",
+      "places": [
+        "côte d'azur",
+        "frankreich*",
+        "französisch*",
+        "france",
+        "paris",
+        "marseille",
+        "korsika",
+        "corsica",
+        "bretagne",
+        "brittany",
+        "provence",
+        "elsass",
+        "alsace"
+      ],
       "sources": [
         {
           "title": "France 24 – France",
@@ -5186,6 +5289,18 @@
       "id": "at",
       "group": "Europa",
       "advisory": "210962",
+      "places": [
+        "österreich*",
+        "austria*",
+        "wien",
+        "vienna",
+        "salzburg*",
+        "tirol*",
+        "innsbruck",
+        "kärnten",
+        "carinthia",
+        "steiermark"
+      ],
       "sources": [
         {
           "title": "ORF News",
@@ -5229,6 +5344,20 @@
       "id": "ch",
       "group": "Europa",
       "advisory": "206208",
+      "places": [
+        "schweiz*",
+        "swiss",
+        "switzerland",
+        "zürich",
+        "zurich",
+        "genf",
+        "geneva",
+        "basel",
+        "luzern",
+        "lucerne",
+        "graubünden",
+        "wallis"
+      ],
       "sources": [
         {
           "title": "SRF – Schweiz",
@@ -5266,6 +5395,15 @@
       "id": "nl",
       "group": "Europa",
       "advisory": "211084",
+      "places": [
+        "niederlande*",
+        "niederländisch*",
+        "netherlands",
+        "dutch",
+        "holland*",
+        "amsterdam",
+        "rotterdam"
+      ],
       "sources": [
         {
           "title": "DutchNews.nl",
@@ -5291,6 +5429,18 @@
       "id": "be",
       "group": "Europa",
       "advisory": "200382",
+      "places": [
+        "belgien*",
+        "belgisch*",
+        "belgium",
+        "belgian*",
+        "brüssel",
+        "brussels",
+        "antwerpen",
+        "antwerp",
+        "brügge",
+        "bruges"
+      ],
       "sources": [
         {
           "title": "VRT NWS",
@@ -5322,6 +5472,14 @@
       "id": "dk",
       "group": "Europa",
       "advisory": "211724",
+      "places": [
+        "dänemark*",
+        "dänisch*",
+        "denmark",
+        "danish",
+        "kopenhagen",
+        "copenhagen"
+      ],
       "sources": [
         {
           "title": "The Local Denmark",
@@ -5353,6 +5511,15 @@
       "id": "se",
       "group": "Europa",
       "advisory": "210708",
+      "places": [
+        "schweden*",
+        "schwedisch*",
+        "sweden",
+        "swedish",
+        "stockholm",
+        "göteborg",
+        "gothenburg"
+      ],
       "sources": [
         {
           "title": "The Local Sweden",
@@ -5384,6 +5551,13 @@
       "id": "no",
       "group": "Europa",
       "advisory": "205878",
+      "places": [
+        "norwegen*",
+        "norwegisch*",
+        "norway",
+        "norwegian*",
+        "oslo"
+      ],
       "sources": [
         {
           "title": "The Local Norway",
@@ -5415,6 +5589,15 @@
       "id": "fi",
       "group": "Europa",
       "advisory": "211624",
+      "places": [
+        "finnland*",
+        "finnisch*",
+        "finland",
+        "finnish",
+        "helsinki",
+        "lappland",
+        "lapland"
+      ],
       "sources": [
         {
           "title": "Yle News",
@@ -5440,6 +5623,12 @@
       "id": "is",
       "group": "Europa",
       "advisory": "223400",
+      "places": [
+        "isländ*",
+        "iceland*",
+        "reykjavik",
+        "reykjavík"
+      ],
       "sources": [
         {
           "title": "Iceland Review",
@@ -5477,6 +5666,13 @@
       "id": "ie",
       "group": "Europa",
       "advisory": "211460",
+      "places": [
+        "irland*",
+        "irisch*",
+        "ireland",
+        "irish",
+        "dublin"
+      ],
       "sources": [
         {
           "title": "Irish Examiner",
@@ -5507,6 +5703,20 @@
     {
       "id": "gb",
       "group": "Europa",
+      "places": [
+        "vereinigtes königreich",
+        "united kingdom",
+        "großbritannien*",
+        "britisch*",
+        "british",
+        "britain",
+        "london",
+        "england",
+        "schottland",
+        "scotland",
+        "wales",
+        "edinburgh"
+      ],
       "sources": [
         {
           "title": "BBC News – UK",
@@ -5532,6 +5742,20 @@
       "id": "pl",
       "group": "Europa",
       "advisory": "199124",
+      "places": [
+        "polen",
+        "polens",
+        "polnisch*",
+        "poland",
+        "warschau",
+        "warsaw",
+        "krakau",
+        "krakow",
+        "kraków",
+        "danzig",
+        "gdansk",
+        "gdańsk"
+      ],
       "sources": [
         {
           "title": "Notes from Poland",
@@ -5563,6 +5787,15 @@
       "id": "cz",
       "group": "Europa",
       "advisory": "210456",
+      "places": [
+        "tschechien*",
+        "tschechisch*",
+        "czech*",
+        "prag",
+        "prague",
+        "brünn",
+        "brno"
+      ],
       "sources": [
         {
           "title": "Radio Prag",
@@ -5600,6 +5833,15 @@
       "id": "hu",
       "group": "Europa",
       "advisory": "210332",
+      "places": [
+        "ungarn*",
+        "ungarisch*",
+        "hungary",
+        "hungarian*",
+        "budapest",
+        "balaton",
+        "plattensee"
+      ],
       "sources": [
         {
           "title": "Budapester Zeitung",
@@ -5643,6 +5885,12 @@
       "id": "si",
       "group": "Europa",
       "advisory": "210644",
+      "places": [
+        "slowenien*",
+        "slowenisch*",
+        "slovenia*",
+        "ljubljana"
+      ],
       "sources": [
         {
           "title": "RTV SLO English",
@@ -5668,6 +5916,12 @@
       "id": "sk",
       "group": "Europa",
       "advisory": "206360",
+      "places": [
+        "slowakei",
+        "slowakisch*",
+        "slovakia*",
+        "bratislava"
+      ],
       "sources": [
         {
           "title": "The Slovak Spectator",
@@ -5699,6 +5953,9 @@
       "id": "me",
       "group": "Europa",
       "advisory": "216330",
+      "places": [
+        "montenegr*"
+      ],
       "sources": [
         {
           "title": "Vijesti",
@@ -5718,6 +5975,12 @@
       "id": "al",
       "group": "Europa",
       "advisory": "216248",
+      "places": [
+        "albanien*",
+        "albanisch*",
+        "albania*",
+        "tirana"
+      ],
       "sources": [
         {
           "title": "Euronews Albania",
@@ -5743,6 +6006,13 @@
       "id": "bg",
       "group": "Europa",
       "advisory": "211834",
+      "places": [
+        "bulgarien*",
+        "bulgarisch*",
+        "bulgaria*",
+        "varna",
+        "goldstrand"
+      ],
       "sources": [
         {
           "title": "Sofia Globe",
@@ -5768,6 +6038,15 @@
       "id": "ro",
       "group": "Europa",
       "advisory": "210822",
+      "places": [
+        "rumänien*",
+        "rumänisch*",
+        "romania*",
+        "bukarest",
+        "bucharest",
+        "siebenbürgen",
+        "transylvania"
+      ],
       "sources": [
         {
           "title": "Digi24",
@@ -5793,6 +6072,12 @@
       "id": "mt",
       "group": "Europa",
       "advisory": "211188",
+      "places": [
+        "malta*",
+        "maltesisch*",
+        "maltese",
+        "valletta"
+      ],
       "sources": [
         {
           "title": "Times of Malta",
@@ -5824,6 +6109,12 @@
       "id": "cy",
       "group": "Europa",
       "advisory": "210258",
+      "places": [
+        "zypern*",
+        "zypriot*",
+        "cyprus",
+        "cypriot*"
+      ],
       "sources": [
         {
           "title": "Cyprus Mail",
@@ -5855,6 +6146,19 @@
       "id": "tr",
       "group": "Europa",
       "advisory": "201962",
+      "places": [
+        "türkei",
+        "türkisch*",
+        "turkish",
+        "türkiye",
+        "istanbul",
+        "ankara",
+        "antalya",
+        "izmir",
+        "bodrum",
+        "kappadokien",
+        "cappadocia"
+      ],
       "sources": [
         {
           "title": "Daily Sabah",
@@ -5898,6 +6202,12 @@
       "id": "ee",
       "group": "Europa",
       "advisory": "200754",
+      "places": [
+        "estland*",
+        "estnisch*",
+        "estonia*",
+        "tallinn"
+      ],
       "sources": [
         {
           "title": "ERR News",
@@ -5923,6 +6233,12 @@
       "id": "lv",
       "group": "Europa",
       "advisory": "200674",
+      "places": [
+        "lettland*",
+        "lettisch*",
+        "latvia*",
+        "riga"
+      ],
       "sources": [
         {
           "title": "LSM English",
@@ -5948,6 +6264,12 @@
       "id": "lt",
       "group": "Europa",
       "advisory": "200620",
+      "places": [
+        "litauen*",
+        "litauisch*",
+        "lithuania*",
+        "vilnius"
+      ],
       "sources": [
         {
           "title": "LRT English",
@@ -5973,6 +6295,13 @@
       "id": "rs",
       "group": "Europa",
       "advisory": "207502",
+      "places": [
+        "serbien*",
+        "serbisch*",
+        "serbia*",
+        "belgrad",
+        "belgrade"
+      ],
       "sources": [
         {
           "title": "Serbian Monitor",
@@ -6004,6 +6333,13 @@
       "id": "ba",
       "group": "Europa",
       "advisory": "207694",
+      "places": [
+        "bosnien*",
+        "bosnisch*",
+        "bosnia*",
+        "sarajevo",
+        "mostar"
+      ],
       "sources": [
         {
           "title": "Sarajevo Times",
@@ -6035,6 +6371,12 @@
       "id": "mk",
       "group": "Europa",
       "advisory": "207612",
+      "places": [
+        "north macedonia*",
+        "nordmazedonien*",
+        "skopje",
+        "ohrid"
+      ],
       "sources": [
         {
           "title": "Meta.mk English",
@@ -6072,6 +6414,10 @@
       "id": "xk",
       "group": "Europa",
       "advisory": "207442",
+      "places": [
+        "kosovo*",
+        "pristina"
+      ],
       "sources": [
         {
           "title": "Prishtina Insight",
@@ -6103,6 +6449,10 @@
       "id": "lu",
       "group": "Europa",
       "advisory": "211256",
+      "places": [
+        "luxemburg*",
+        "luxembourg*"
+      ],
       "sources": [
         {
           "title": "Luxemburger Wort",
@@ -6134,6 +6484,9 @@
       "id": "ad",
       "group": "Europa",
       "advisory": "224898",
+      "places": [
+        "andorra*"
+      ],
       "sources": [
         {
           "title": "Bondia",
@@ -6152,6 +6505,15 @@
     {
       "id": "de",
       "group": "Europa",
+      "places": [
+        "deutschland*",
+        "germany",
+        "german*",
+        "berlin",
+        "münchen",
+        "munich",
+        "hamburg"
+      ],
       "sources": [
         {
           "title": "tagesschau",
@@ -6183,6 +6545,15 @@
       "id": "eg",
       "group": "Afrika",
       "advisory": "212622",
+      "places": [
+        "ägypten*",
+        "ägyptisch*",
+        "egypt*",
+        "kairo",
+        "cairo",
+        "hurghada",
+        "luxor"
+      ],
       "sources": [
         {
           "title": "Egypt Independent",
@@ -6214,6 +6585,16 @@
       "id": "ma",
       "group": "Afrika",
       "advisory": "224080",
+      "places": [
+        "marokko*",
+        "marokkanisch*",
+        "morocc*",
+        "rabat",
+        "marrakesch",
+        "marrakech",
+        "casablanca",
+        "agadir"
+      ],
       "sources": [
         {
           "title": "Hespress English",
@@ -6239,6 +6620,13 @@
       "id": "tn",
       "group": "Afrika",
       "advisory": "219024",
+      "places": [
+        "tunesien*",
+        "tunesisch*",
+        "tunisia*",
+        "tunis",
+        "djerba"
+      ],
       "sources": [
         {
           "title": "Kapitalis",
@@ -6264,6 +6652,14 @@
       "id": "za",
       "group": "Afrika",
       "advisory": "208400",
+      "places": [
+        "south africa*",
+        "cape town",
+        "südafrika*",
+        "kapstadt",
+        "johannesburg",
+        "durban"
+      ],
       "sources": [
         {
           "title": "Daily Maverick",
@@ -6289,6 +6685,11 @@
       "id": "na",
       "group": "Afrika",
       "advisory": "208314",
+      "places": [
+        "namibia*",
+        "windhuk",
+        "windhoek"
+      ],
       "sources": [
         {
           "title": "The Namibian",
@@ -6314,6 +6715,12 @@
       "id": "bw",
       "group": "Afrika",
       "advisory": "219522",
+      "places": [
+        "botsuana",
+        "botswana*",
+        "gaborone",
+        "okavango"
+      ],
       "sources": [
         {
           "title": "Weekend Post",
@@ -6333,6 +6740,12 @@
       "id": "ke",
       "group": "Afrika",
       "advisory": "208058",
+      "places": [
+        "kenia*",
+        "kenya*",
+        "nairobi",
+        "mombasa"
+      ],
       "sources": [
         {
           "title": "Capital FM Kenya",
@@ -6364,6 +6777,17 @@
       "id": "tz",
       "group": "Afrika",
       "advisory": "208662",
+      "places": [
+        "dar es salaam",
+        "tansania*",
+        "tanzania*",
+        "sansibar",
+        "zanzibar",
+        "daressalam",
+        "kilimandscharo",
+        "kilimanjaro",
+        "serengeti"
+      ],
       "sources": [
         {
           "title": "The Citizen",
@@ -6395,6 +6819,9 @@
       "id": "mu",
       "group": "Afrika",
       "advisory": "206994",
+      "places": [
+        "mauritius"
+      ],
       "sources": [
         {
           "title": "News Moris",
@@ -6426,6 +6853,12 @@
       "id": "cv",
       "group": "Afrika",
       "advisory": "208824",
+      "places": [
+        "cabo verde",
+        "cape verde",
+        "kap verde",
+        "kapverd*"
+      ],
       "sources": [
         {
           "title": "Expresso das Ilhas",
@@ -6444,6 +6877,10 @@
     {
       "id": "re",
       "group": "Afrika",
+      "places": [
+        "réunion island",
+        "la réunion"
+      ],
       "sources": [
         {
           "title": "Clicanoo",
@@ -6457,6 +6894,10 @@
       "id": "mg",
       "group": "Afrika",
       "advisory": "207960",
+      "places": [
+        "madagaskar*",
+        "madagascar*"
+      ],
       "sources": [
         {
           "title": "Midi Madagasikara",
@@ -6482,6 +6923,10 @@
       "id": "ug",
       "group": "Afrika",
       "advisory": "208752",
+      "places": [
+        "uganda*",
+        "kampala"
+      ],
       "sources": [
         {
           "title": "Daily Monitor",
@@ -6501,6 +6946,11 @@
       "id": "rw",
       "group": "Afrika",
       "advisory": "212026",
+      "places": [
+        "ruanda*",
+        "rwanda*",
+        "kigali"
+      ],
       "sources": [
         {
           "title": "KT Press",
@@ -6520,6 +6970,10 @@
       "id": "gh",
       "group": "Afrika",
       "advisory": "203372",
+      "places": [
+        "ghana*",
+        "accra"
+      ],
       "sources": [
         {
           "title": "MyJoyOnline",
@@ -6539,6 +6993,10 @@
       "id": "sn",
       "group": "Afrika",
       "advisory": "208190",
+      "places": [
+        "senegal*",
+        "dakar"
+      ],
       "sources": [
         {
           "title": "APS",
@@ -6564,6 +7022,13 @@
       "id": "zw",
       "group": "Afrika",
       "advisory": "208948",
+      "places": [
+        "victoria falls",
+        "simbabwe*",
+        "zimbabwe*",
+        "harare",
+        "victoriafälle"
+      ],
       "sources": [
         {
           "title": "NewsDay",
@@ -6583,6 +7048,11 @@
       "id": "zm",
       "group": "Afrika",
       "advisory": "208606",
+      "places": [
+        "sambia*",
+        "zambia*",
+        "lusaka"
+      ],
       "sources": [
         {
           "title": "Lusaka Times",
@@ -6608,6 +7078,11 @@
       "id": "mz",
       "group": "Afrika",
       "advisory": "221782",
+      "places": [
+        "mosambik*",
+        "mozambi*",
+        "maputo"
+      ],
       "sources": [
         {
           "title": "Club of Mozambique",
@@ -6633,6 +7108,13 @@
       "id": "ae",
       "group": "Naher Osten",
       "advisory": "202332",
+      "places": [
+        "abu dhabi",
+        "emirate*",
+        "vae",
+        "uae",
+        "dubai"
+      ],
       "sources": [
         {
           "title": "The National",
@@ -6658,6 +7140,11 @@
       "id": "il",
       "group": "Naher Osten",
       "advisory": "203814",
+      "places": [
+        "tel aviv",
+        "israel*",
+        "jerusalem"
+      ],
       "sources": [
         {
           "title": "Haaretz",
@@ -6689,6 +7176,13 @@
       "id": "jo",
       "group": "Naher Osten",
       "advisory": "218008",
+      "places": [
+        "jordanien*",
+        "jordanisch*",
+        "amman",
+        "akaba",
+        "aqaba"
+      ],
       "sources": [
         {
           "title": "Roya News English",
@@ -6714,6 +7208,11 @@
       "id": "om",
       "group": "Naher Osten",
       "advisory": "204160",
+      "places": [
+        "oman*",
+        "maskat",
+        "muscat"
+      ],
       "sources": [
         {
           "title": "Oman Observer",
@@ -6733,6 +7232,11 @@
       "id": "qa",
       "group": "Naher Osten",
       "advisory": "202280",
+      "places": [
+        "katar*",
+        "qatar*",
+        "doha"
+      ],
       "sources": [
         {
           "title": "Doha News",
@@ -6752,6 +7256,16 @@
       "id": "sa",
       "group": "Naher Osten",
       "advisory": "202298",
+      "places": [
+        "saudi arabia*",
+        "saudi-arabien*",
+        "saudisch*",
+        "saudi",
+        "riad",
+        "riyadh",
+        "dschidda",
+        "jeddah"
+      ],
       "sources": [
         {
           "title": "Saudi Gazette",
@@ -6771,6 +7285,9 @@
       "id": "bh",
       "group": "Naher Osten",
       "advisory": "204112",
+      "places": [
+        "bahrain*"
+      ],
       "sources": [
         {
           "title": "News of Bahrain",
@@ -6790,6 +7307,17 @@
       "id": "th",
       "group": "Asien",
       "advisory": "201558",
+      "places": [
+        "chiang mai",
+        "koh samui",
+        "thailand*",
+        "thailändisch*",
+        "thai",
+        "bangkok",
+        "phuket",
+        "pattaya",
+        "krabi"
+      ],
       "sources": [
         {
           "title": "Wochenblitz",
@@ -6833,6 +7361,14 @@
       "id": "vn",
       "group": "Asien",
       "advisory": "217274",
+      "places": [
+        "ho chi minh city",
+        "da nang",
+        "vietnam*",
+        "hanoi",
+        "ho-chi-minh-stadt",
+        "saigon"
+      ],
       "sources": [
         {
           "title": "VnExpress International",
@@ -6858,6 +7394,15 @@
       "id": "id",
       "group": "Asien",
       "advisory": "212396",
+      "places": [
+        "indonesien*",
+        "indonesisch*",
+        "indonesia*",
+        "jakarta",
+        "bali",
+        "lombok",
+        "sumatra"
+      ],
       "sources": [
         {
           "title": "Antara English",
@@ -6889,6 +7434,18 @@
       "id": "my",
       "group": "Asien",
       "advisory": "223616",
+      "places": [
+        "kuala lumpur",
+        "malaysia*",
+        "malaysisch*",
+        "penang",
+        "langkawi",
+        "sabah",
+        "sarawak",
+        "malakka",
+        "malacca",
+        "johor"
+      ],
       "sources": [
         {
           "title": "Malay Mail",
@@ -6962,6 +7519,10 @@
       "id": "sg",
       "group": "Asien",
       "advisory": "225412",
+      "places": [
+        "singapur*",
+        "singapore*"
+      ],
       "sources": [
         {
           "title": "CNA Singapore",
@@ -7023,6 +7584,15 @@
       "id": "ph",
       "group": "Asien",
       "advisory": "212492",
+      "places": [
+        "philippinen*",
+        "philippinisch*",
+        "philippine*",
+        "manila",
+        "cebu",
+        "boracay",
+        "palawan"
+      ],
       "sources": [
         {
           "title": "Rappler",
@@ -7054,6 +7624,14 @@
       "id": "jp",
       "group": "Asien",
       "advisory": "213032",
+      "places": [
+        "japan*",
+        "tokio",
+        "tokyo",
+        "osaka",
+        "kyoto",
+        "okinawa"
+      ],
       "sources": [
         {
           "title": "The Japan Times",
@@ -7085,6 +7663,13 @@
       "id": "kr",
       "group": "Asien",
       "advisory": "216132",
+      "places": [
+        "south korea*",
+        "südkorea*",
+        "südkoreanisch*",
+        "seoul",
+        "busan"
+      ],
       "sources": [
         {
           "title": "Yonhap",
@@ -7116,6 +7701,15 @@
       "id": "cn",
       "group": "Asien",
       "advisory": "200466",
+      "places": [
+        "china",
+        "chinas",
+        "chinesisch*",
+        "chinese",
+        "peking",
+        "beijing",
+        "shanghai"
+      ],
       "sources": [
         {
           "title": "SCMP China",
@@ -7141,6 +7735,10 @@
       "id": "hk",
       "group": "Asien",
       "advisory": "200854",
+      "places": [
+        "hong kong",
+        "hongkong*"
+      ],
       "sources": [
         {
           "title": "Hong Kong Free Press",
@@ -7172,6 +7770,11 @@
       "id": "tw",
       "group": "Asien",
       "advisory": "200896",
+      "places": [
+        "taiwan*",
+        "taipeh",
+        "taipei"
+      ],
       "sources": [
         {
           "title": "Taipei Times",
@@ -7197,6 +7800,21 @@
       "id": "in",
       "group": "Asien",
       "advisory": "205998",
+      "places": [
+        "new delhi",
+        "indien",
+        "indiens",
+        "indisch*",
+        "india",
+        "indian",
+        "neu-delhi",
+        "mumbai",
+        "goa",
+        "kerala",
+        "rajasthan",
+        "bangalore",
+        "bengaluru"
+      ],
       "sources": [
         {
           "title": "The Hindu",
@@ -7228,6 +7846,10 @@
       "id": "lk",
       "group": "Asien",
       "advisory": "212254",
+      "places": [
+        "sri lanka*",
+        "colombo"
+      ],
       "sources": [
         {
           "title": "EconomyNext",
@@ -7259,6 +7881,10 @@
       "id": "mv",
       "group": "Asien",
       "advisory": "220382",
+      "places": [
+        "malediven",
+        "maldives*"
+      ],
       "sources": [
         {
           "title": "Sun Online",
@@ -7290,6 +7916,10 @@
       "id": "np",
       "group": "Asien",
       "advisory": "221216",
+      "places": [
+        "nepal*",
+        "kathmandu"
+      ],
       "sources": [
         {
           "title": "Onlinekhabar English",
@@ -7321,6 +7951,13 @@
       "id": "kh",
       "group": "Asien",
       "advisory": "220008",
+      "places": [
+        "phnom penh",
+        "siem reap",
+        "kambodscha*",
+        "cambodia*",
+        "angkor"
+      ],
       "sources": [
         {
           "title": "CamboJA News",
@@ -7340,6 +7977,12 @@
       "id": "la",
       "group": "Asien",
       "advisory": "201048",
+      "places": [
+        "luang prabang",
+        "laos",
+        "laotisch*",
+        "vientiane"
+      ],
       "sources": [
         {
           "title": "Laotian Times",
@@ -7359,6 +8002,13 @@
       "id": "ge",
       "group": "Asien",
       "advisory": "201918",
+      "places": [
+        "georgien*",
+        "georgisch*",
+        "tiflis",
+        "tbilisi",
+        "batumi"
+      ],
       "sources": [
         {
           "title": "Civil.ge",
@@ -7384,6 +8034,11 @@
       "id": "az",
       "group": "Asien",
       "advisory": "201888",
+      "places": [
+        "aserbaidschan*",
+        "azerbaijan*",
+        "baku"
+      ],
       "sources": [
         {
           "title": "Azernews",
@@ -7409,6 +8064,13 @@
       "id": "uz",
       "group": "Asien",
       "advisory": "206790",
+      "places": [
+        "usbekistan*",
+        "uzbekistan*",
+        "taschkent",
+        "tashkent",
+        "samarkand"
+      ],
       "sources": [
         {
           "title": "Kun.uz English",
@@ -7440,6 +8102,12 @@
       "id": "kz",
       "group": "Asien",
       "advisory": "206342",
+      "places": [
+        "kasachstan*",
+        "kazakhstan*",
+        "astana",
+        "almaty"
+      ],
       "sources": [
         {
           "title": "The Astana Times",
@@ -7459,6 +8127,10 @@
       "id": "bt",
       "group": "Asien",
       "advisory": "226702",
+      "places": [
+        "bhutan*",
+        "thimphu"
+      ],
       "sources": [
         {
           "title": "The Bhutanese",
@@ -7478,6 +8150,19 @@
       "id": "us",
       "group": "Nordamerika",
       "advisory": "201382",
+      "places": [
+        "vereinigte staaten",
+        "united states",
+        "las vegas",
+        "new york",
+        "usa",
+        "kalifornien",
+        "california",
+        "florida",
+        "texas",
+        "washington",
+        "hawaii"
+      ],
       "sources": [
         {
           "title": "NPR – National",
@@ -7509,6 +8194,19 @@
       "id": "ca",
       "group": "Nordamerika",
       "advisory": "204874",
+      "places": [
+        "kanada*",
+        "kanadisch*",
+        "canada*",
+        "canadian*",
+        "toronto",
+        "vancouver",
+        "montreal",
+        "montréal",
+        "ottawa",
+        "quebec",
+        "québec"
+      ],
       "sources": [
         {
           "title": "CBC News – Canada",
@@ -7546,6 +8244,16 @@
       "id": "mx",
       "group": "Nordamerika",
       "advisory": "213648",
+      "places": [
+        "mexiko*",
+        "mexikanisch*",
+        "mexico*",
+        "mexican*",
+        "cancún",
+        "cancun",
+        "yucatán",
+        "yucatan"
+      ],
       "sources": [
         {
           "title": "Mexico News Daily",
@@ -7589,6 +8297,13 @@
       "id": "cu",
       "group": "Mittelamerika & Karibik",
       "advisory": "212208",
+      "places": [
+        "kuba*",
+        "kubanisch*",
+        "cuba*",
+        "havanna",
+        "havana"
+      ],
       "sources": [
         {
           "title": "Havana Times",
@@ -7626,6 +8341,12 @@
       "id": "do",
       "group": "Mittelamerika & Karibik",
       "advisory": "206146",
+      "places": [
+        "dominikanische republik",
+        "dominican republic",
+        "santo domingo",
+        "punta cana"
+      ],
       "sources": [
         {
           "title": "Dominican Today",
@@ -7651,6 +8372,9 @@
       "id": "cr",
       "group": "Mittelamerika & Karibik",
       "advisory": "224816",
+      "places": [
+        "costa rica*"
+      ],
       "sources": [
         {
           "title": "Tico Times",
@@ -7682,6 +8406,11 @@
       "id": "jm",
       "group": "Mittelamerika & Karibik",
       "advisory": "226490",
+      "places": [
+        "jamaika*",
+        "jamaica*",
+        "kingston"
+      ],
       "sources": [
         {
           "title": "Jamaica Gleaner",
@@ -7707,6 +8436,9 @@
       "id": "pa",
       "group": "Mittelamerika & Karibik",
       "advisory": "206378",
+      "places": [
+        "panama*"
+      ],
       "sources": [
         {
           "title": "Panamá América",
@@ -7732,6 +8464,9 @@
       "id": "bb",
       "group": "Mittelamerika & Karibik",
       "advisory": "226424",
+      "places": [
+        "barbados"
+      ],
       "sources": [
         {
           "title": "Barbados Today",
@@ -7751,6 +8486,9 @@
       "id": "bs",
       "group": "Mittelamerika & Karibik",
       "advisory": "220268",
+      "places": [
+        "bahamas"
+      ],
       "sources": [
         {
           "title": "The Tribune",
@@ -7770,6 +8508,9 @@
       "id": "bz",
       "group": "Mittelamerika & Karibik",
       "advisory": "220284",
+      "places": [
+        "belize*"
+      ],
       "sources": [
         {
           "title": "Amandala",
@@ -7801,6 +8542,9 @@
       "id": "gt",
       "group": "Mittelamerika & Karibik",
       "advisory": "221882",
+      "places": [
+        "guatemal*"
+      ],
       "sources": [
         {
           "title": "Prensa Libre",
@@ -7820,6 +8564,9 @@
       "id": "ni",
       "group": "Mittelamerika & Karibik",
       "advisory": "223316",
+      "places": [
+        "nicaragua*"
+      ],
       "sources": [
         {
           "title": "Confidencial",
@@ -7838,6 +8585,9 @@
     {
       "id": "pr",
       "group": "Mittelamerika & Karibik",
+      "places": [
+        "puerto rico*"
+      ],
       "sources": [
         {
           "title": "El Nuevo Día",
@@ -7851,6 +8601,11 @@
       "id": "lc",
       "group": "Mittelamerika & Karibik",
       "advisory": "226750",
+      "places": [
+        "saint lucia",
+        "st. lucia",
+        "st lucia"
+      ],
       "sources": [
         {
           "title": "St Lucia Times",
@@ -7870,6 +8625,14 @@
       "id": "br",
       "group": "Südamerika",
       "advisory": "201092",
+      "places": [
+        "rio de janeiro",
+        "são paulo",
+        "sao paulo",
+        "brasilien*",
+        "brasilianisch*",
+        "brazil*"
+      ],
       "sources": [
         {
           "title": "Agência Brasil English",
@@ -7907,6 +8670,13 @@
       "id": "ar",
       "group": "Südamerika",
       "advisory": "201326",
+      "places": [
+        "buenos aires",
+        "argentinien*",
+        "argentinisch*",
+        "argentin*",
+        "patagoni*"
+      ],
       "sources": [
         {
           "title": "Argentinisches Tageblatt",
@@ -7950,6 +8720,13 @@
       "id": "cl",
       "group": "Südamerika",
       "advisory": "201230",
+      "places": [
+        "santiago de chile",
+        "chile",
+        "chiles",
+        "chilenisch*",
+        "chilean*"
+      ],
       "sources": [
         {
           "title": "Cooperativa",
@@ -7975,6 +8752,15 @@
       "id": "pe",
       "group": "Südamerika",
       "advisory": "211938",
+      "places": [
+        "machu picchu",
+        "peru",
+        "perus",
+        "peruanisch*",
+        "peruvian*",
+        "lima",
+        "cusco"
+      ],
       "sources": [
         {
           "title": "Peru Reports",
@@ -8006,6 +8792,16 @@
       "id": "co",
       "group": "Südamerika",
       "advisory": "201516",
+      "places": [
+        "kolumbien*",
+        "kolumbianisch*",
+        "colombia*",
+        "bogotá",
+        "bogota",
+        "cartagena",
+        "medellín",
+        "medellin"
+      ],
       "sources": [
         {
           "title": "Colombia One",
@@ -8043,6 +8839,12 @@
       "id": "ec",
       "group": "Südamerika",
       "advisory": "223232",
+      "places": [
+        "ecuador*",
+        "quito",
+        "galápagos",
+        "galapagos"
+      ],
       "sources": [
         {
           "title": "Cuenca High Life",
@@ -8068,6 +8870,10 @@
       "id": "uy",
       "group": "Südamerika",
       "advisory": "201138",
+      "places": [
+        "uruguay*",
+        "montevideo"
+      ],
       "sources": [
         {
           "title": "Montevideo Portal",
@@ -8093,6 +8899,12 @@
       "id": "bo",
       "group": "Südamerika",
       "advisory": "213428",
+      "places": [
+        "la paz",
+        "bolivien*",
+        "bolivianisch*",
+        "bolivia*"
+      ],
       "sources": [
         {
           "title": "Opinión",
@@ -8112,6 +8924,11 @@
       "id": "py",
       "group": "Südamerika",
       "advisory": "224964",
+      "places": [
+        "paraguay*",
+        "asunción",
+        "asuncion"
+      ],
       "sources": [
         {
           "title": "ABC Color",
@@ -8131,6 +8948,10 @@
       "id": "ve",
       "group": "Südamerika",
       "advisory": "224982",
+      "places": [
+        "venezuela*",
+        "caracas"
+      ],
       "sources": [
         {
           "title": "Efecto Cocuyo",
@@ -8150,6 +8971,15 @@
       "id": "au",
       "group": "Ozeanien",
       "advisory": "213920",
+      "places": [
+        "australien*",
+        "australisch*",
+        "australia*",
+        "sydney",
+        "melbourne",
+        "brisbane",
+        "queensland"
+      ],
       "sources": [
         {
           "title": "ABC News",
@@ -8181,6 +9011,13 @@
       "id": "nz",
       "group": "Ozeanien",
       "advisory": "220146",
+      "places": [
+        "new zealand*",
+        "neuseeland*",
+        "auckland",
+        "wellington",
+        "christchurch"
+      ],
       "sources": [
         {
           "title": "1News",
@@ -8212,6 +9049,10 @@
       "id": "fj",
       "group": "Ozeanien",
       "advisory": "226626",
+      "places": [
+        "fidschi*",
+        "fiji*"
+      ],
       "sources": [
         {
           "title": "FBC News",
@@ -8242,6 +9083,12 @@
     {
       "id": "pf",
       "group": "Ozeanien",
+      "places": [
+        "french polynesia",
+        "bora bora",
+        "französisch-polynesien",
+        "tahiti"
+      ],
       "sources": [
         {
           "title": "Tahiti Infos",
@@ -8260,6 +9107,12 @@
     {
       "id": "nc",
       "group": "Ozeanien",
+      "places": [
+        "new caledonia",
+        "neukaledonien",
+        "nouméa",
+        "noumea"
+      ],
       "sources": [
         {
           "title": "Nouvelle-Calédonie la 1ère",

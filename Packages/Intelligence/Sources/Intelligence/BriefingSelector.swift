@@ -31,6 +31,11 @@ public struct BriefingCandidate: Sendable, Hashable {
     public var editorialRank: Int?
     /// Welt, Sport oder Unterhaltung laut Rubrik – auf Reisen keine Nachricht von dort, also nicht in „Vor Ort“.
     public var isNotLocalNews: Bool
+    /// Sport oder Unterhaltung laut Rubrik.
+    public var isSoftNews: Bool
+    /// Eine Meldung aus den Quellen zu Hause über dieses Reiseziel (siehe `PlaceMatcher`) – zählt dann auch für
+    /// „Vor Ort“, damit eine kleine Meldung über einen Waldbrand dort nicht untergeht.
+    public var aboutDestination: String?
 
     public init(
         articleID: Int64,
@@ -48,7 +53,9 @@ public struct BriefingCandidate: Sendable, Hashable {
         isMainSource: Bool = false,
         travelDestination: String? = nil,
         editorialRank: Int? = nil,
-        isNotLocalNews: Bool = false
+        isNotLocalNews: Bool = false,
+        isSoftNews: Bool = false,
+        aboutDestination: String? = nil
     ) {
         self.articleID = articleID
         self.sourceID = sourceID
@@ -66,6 +73,8 @@ public struct BriefingCandidate: Sendable, Hashable {
         self.travelDestination = travelDestination
         self.editorialRank = editorialRank
         self.isNotLocalNews = isNotLocalNews
+        self.isSoftNews = isSoftNews
+        self.aboutDestination = aboutDestination
     }
 }
 
@@ -155,6 +164,8 @@ public enum BriefingReason: Sendable, Hashable {
     case travel(Int)
     /// „Oben bei tagesschau“ bzw. „Oben bei 3 Redaktionen“ – steht weit oben in redaktionell sortierten Feeds.
     case leading(Int)
+    /// Unter „Vor Ort“, aber aus den Quellen zu Hause: Sie berichten über das Reiseziel.
+    case aboutDestination
 
     public var kind: String {
         switch self {
@@ -167,6 +178,7 @@ public enum BriefingReason: Sendable, Hashable {
         case .highlight: "highlight"
         case .travel: "travel"
         case .leading: "leading"
+        case .aboutDestination: "aboutDestination"
         }
     }
 
@@ -189,6 +201,7 @@ public enum BriefingReason: Sendable, Hashable {
         case "highlight": self = .highlight
         case "travel": self = .travel(value.flatMap(Int.init) ?? 1)
         case "leading": self = .leading(value.flatMap(Int.init) ?? 1)
+        case "aboutDestination": self = .aboutDestination
         default: return nil
         }
     }
@@ -368,7 +381,9 @@ public enum BriefingSelector {
         }
         // „Vor Ort“ je Reiseziel in Reihenfolge der Reise; bei mehreren Zielen je Ziel weniger Storys. Alles Übrige
         // vom Reiseziel steht auf dessen eigener Seite im Briefing-Tab, nicht in „Weitere“.
-        let byDestination = Dictionary(grouping: shown.filter(\.isTravel)) { $0.travelDestination ?? "" }
+        // Dazu Meldungen aus den Quellen zu Hause über das Reiseziel – ohne Sport und Unterhaltung.
+        let local = shown.filter { $0.isTravel || ($0.aboutDestination != nil && !$0.isSoftNews) }
+        let byDestination = Dictionary(grouping: local) { $0.travelDestination ?? $0.aboutDestination ?? "" }
         let perDestination = trip.destinations.count > 1 ? min(configuration.travelLimit, Self.travelLimitPerDestination) : configuration.travelLimit
         let travel = trip.destinations.flatMap { destination in
             travelStories(byDestination[destination] ?? [], limit: perDestination, now: now)
@@ -385,7 +400,7 @@ public enum BriefingSelector {
     /// eine Quelle dort sie so, bleibt die Geschichte draußen, auch wenn andere sie anders einsortieren.
     static func travelStories(_ candidates: [BriefingCandidate], limit: Int, now: Date) -> [BriefingPick] {
         let stories = Dictionary(grouping: candidates, by: storyKey)
-            .values.filter { members in !members.contains(where: \.isNotLocalNews) }
+            .values.filter { members in !members.contains { $0.isTravel && $0.isNotLocalNews } }
             .map { members in importance(of: members, overview: members, now: now, equalWeights: true) }
             .sorted { ($0.editorial, $0.score, $0.latest, $0.overview[0].articleID) > ($1.editorial, $1.score, $1.latest, $1.overview[0].articleID) }
         var picks: [BriefingPick] = []
@@ -393,7 +408,8 @@ public enum BriefingSelector {
         for story in stories where picks.count < limit {
             guard let lead = story.overview.first(where: { countByPublisher[$0.publisher, default: 0] < 2 }) else { continue }
             countByPublisher[lead.publisher, default: 0] += 1
-            picks.append(BriefingPick(articleID: lead.articleID, reason: .travel(story.publishers), clusterSize: story.publishers))
+            let reason: BriefingReason = !lead.isTravel && story.publishers == 1 ? .aboutDestination : .travel(story.publishers)
+            picks.append(BriefingPick(articleID: lead.articleID, reason: reason, clusterSize: story.publishers))
         }
         return picks
     }

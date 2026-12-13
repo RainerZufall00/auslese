@@ -239,6 +239,12 @@ extension AppDatabase {
             }
         }
 
+        migrator.registerMigration("v12") { db in
+            try db.alter(table: "article") { t in
+                t.add(column: "isSoftNews", .boolean).notNull().defaults(to: false)
+            }
+        }
+
         return migrator
     }
 }

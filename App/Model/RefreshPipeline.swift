@@ -21,6 +21,8 @@ nonisolated struct RefreshPipeline: Sendable {
     /// Fragt Artikelseiten nach Bezahlschranken. Lädt nur einige KB, deshalb auch im Datensparmodus –
     /// sonst stünden dort lauter Bezahlartikel im Briefing.
     let paywallChecker: ArticleExtractor
+    /// Begriffe je Reiseziel (`Catalog.Destination.places`), um Meldungen darüber in den Quellen zu Hause zu finden.
+    let places: [String: [String]]
 
     /// Artikel älter als das hier können durch keine Velocity-Stufe mehr im Briefing landen.
     static let maximumLifetime = Velocity.evergreen.shifted(by: 2).lifetime
@@ -245,7 +247,8 @@ nonisolated struct RefreshPipeline: Sendable {
                     isSponsored: item.flags.isSponsored,
                     isPaywalled: item.flags.isPaywalled,
                     isNonArticle: item.flags.isNonArticle,
-                    isNotLocalNews: item.flags.isNotLocalNews
+                    isNotLocalNews: item.flags.isNotLocalNews,
+                    isSoftNews: item.flags.isSoftNews
                 )
             }
             articles += try await checkingPaywalls(of: new, source: source, now: now)
@@ -377,6 +380,14 @@ nonisolated struct RefreshPipeline: Sendable {
                 || trip?.destination(of: item.source.feedURL) != nil
             return canLead ? item.article : nil
         })
+        // Während der Reise: Meldungen der Quellen zu Hause über ein Reiseziel – außer über das eigene Land.
+        let homeRegion = Locale.current.region?.identifier.lowercased()
+        let matchers: [(id: String, matcher: PlaceMatcher)] = trip.map { trip in
+            guard trip.isActive(at: now) else { return [] }
+            return trip.destinations.filter { $0 != homeRegion }.compactMap { id in
+                places[id].flatMap(PlaceMatcher.init(terms:)).map { (id, $0) }
+            }
+        } ?? []
         let candidates = items.compactMap { item -> BriefingCandidate? in
             guard let id = item.article.id, let sourceID = item.source.id else { return nil }
             let isMainSource = mainSources.contains(item.source.feedURL)
@@ -398,7 +409,11 @@ nonisolated struct RefreshPipeline: Sendable {
                 isMainSource: isMainSource,
                 travelDestination: travelDestination,
                 editorialRank: item.source.isEditorial ? item.article.feedRank : nil,
-                isNotLocalNews: item.article.isNotLocalNews
+                isNotLocalNews: item.article.isNotLocalNews,
+                isSoftNews: item.article.isSoftNews,
+                aboutDestination: travelDestination == nil
+                    ? matchers.first { $0.matcher.matches(title: item.article.title, excerpt: item.article.excerpt) }?.id
+                    : nil
             )
         }
 

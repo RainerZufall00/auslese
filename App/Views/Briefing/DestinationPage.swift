@@ -9,6 +9,7 @@ struct DestinationPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.isMagazineLayout) private var isMagazineLayout
     let destination: Catalog.Destination
+    @Binding var page: BriefingPage
     @Binding var selection: Int64?
     @State private var briefing: Briefing?
     @State private var items: [ArticleItem] = []
@@ -16,6 +17,13 @@ struct DestinationPage: View {
 
     var body: some View {
         List(selection: $selection) {
+            if model.tripDestinations.count > 1 {
+                DestinationPicker(current: destination.id, page: $page)
+                    .listRowInsets(EdgeInsets())
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+                    .selectionDisabled()
+            }
             if !highlights.isEmpty {
                 Section {
                     ForEach(highlights) { item in
@@ -66,6 +74,7 @@ struct DestinationPage: View {
         .observing(model.database.observeBriefing) { briefing = $0 }
         .observing({ [feeds] in model.database.observeCurrentArticles(feeds: feeds) }, id: feeds) { items = $0 }
         .modifier(TravelTranslation(articles: articles))
+        .onAppear { model.lastTripDestination = destination.id }
         .sheet(isPresented: $isShowingDaily) {
             DailyBriefingView(scope: .destination(destination))
         }
@@ -107,58 +116,62 @@ struct DestinationPage: View {
     }
 }
 
-/// Oben im Briefing-Tab während der Reise: zwischen den Nachrichten von zu Hause und denen der Reiseziele wechseln.
-/// Bei einem Ziel als Segmente, bei mehreren als Menü – lange Ländernamen passen sonst nicht nebeneinander.
+/// Oben im Briefing-Tab während der Reise: „Zuhause“ oder „Reise“ (bei einem Ziel dessen Name). Zwischen mehreren
+/// Reisezielen wechselt man auf der Reiseseite selbst (`DestinationPicker`).
 struct TravelSwitcher: View {
     @Environment(AppModel.self) private var model
     @Binding var page: BriefingPage
 
     var body: some View {
         let destinations = model.tripDestinations
-        if destinations.count == 1 {
-            picker(destinations, icons: false)
-                .pickerStyle(.segmented)
-                .fixedSize()
-        } else {
-            Menu {
-                picker(destinations, icons: true)
-            } label: {
-                HStack(spacing: 4) {
-                    Text(title(destinations))
-                        .fontWeight(.semibold)
-                    Image(systemName: "chevron.down")
-                        .font(.caption.weight(.bold))
-                }
-                .foregroundStyle(.primary)
-            }
+        Picker("Nachrichten", selection: isAway) {
+            Text("Zuhause").tag(false)
+            Text(destinations.count == 1 ? destinations[0].name() : String(localized: "Reise")).tag(true)
         }
+        .pickerStyle(.segmented)
+        .fixedSize()
     }
 
-    private func picker(_ destinations: [Catalog.Destination], icons: Bool) -> some View {
-        Picker("Nachrichten", selection: $page) {
-            option(String(localized: "Zuhause"), systemImage: "house", icons: icons)
-                .tag(BriefingPage.briefing)
-            ForEach(destinations) { destination in
-                option(destination.name(), systemImage: "airplane", icons: icons)
-                    .tag(BriefingPage.destination(destination.id))
-            }
+    private var isAway: Binding<Bool> {
+        Binding {
+            if case .destination = page { true } else { false }
+        } set: { isAway in
+            guard isAway else { page = .briefing; return }
+            let destinations = model.tripDestinations
+            let last = destinations.first { $0.id == model.lastTripDestination }
+            if let destination = last ?? destinations.first { page = .destination(destination.id) }
         }
-    }
-
-    @ViewBuilder
-    private func option(_ title: String, systemImage: String, icons: Bool) -> some View {
-        if icons {
-            Label(title, systemImage: systemImage)
-        } else {
-            Text(title)
-        }
-    }
-
-    private func title(_ destinations: [Catalog.Destination]) -> String {
-        if case .destination(let id) = page, let destination = destinations.first(where: { $0.id == id }) {
-            return destination.name()
-        }
-        return String(localized: "Zuhause")
     }
 }
 
+/// Bei mehreren Reisezielen oben auf der Reiseseite: die Länder in Reihenfolge der Reise.
+struct DestinationPicker: View {
+    @Environment(AppModel.self) private var model
+    let current: String
+    @Binding var page: BriefingPage
+
+    var body: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                ForEach(model.tripDestinations) { destination in
+                    let isCurrent = destination.id == current
+                    Button {
+                        withAnimation { page = .destination(destination.id) }
+                    } label: {
+                        Text(destination.name())
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 7)
+                            .foregroundStyle(isCurrent ? Color.white : Color.primary)
+                            .background(Capsule().fill(isCurrent ? Color.accentColor : Color.secondary.opacity(0.15)))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isCurrent ? .isSelected : [])
+                }
+            }
+            .padding(.horizontal)
+            .padding(.vertical, 4)
+        }
+        .scrollIndicators(.hidden)
+    }
+}

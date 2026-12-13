@@ -152,3 +152,20 @@ struct PaywallMarkerTests {
         #expect(PaywallDetector.hasMarker(head + Data(repeating: 32, count: 512)))
     }
 }
+
+struct PlaceMatcherTests {
+    let malaysia = PlaceMatcher(terms: ["malaysia*", "malaysisch*", "kuala lumpur", "sabah"])!
+
+    @Test func findsTheCountryInTitleAndFirstSentence() {
+        #expect(malaysia.matches(title: "Waldbrände in Malaysias Norden", excerpt: nil))
+        #expect(malaysia.matches(title: "Hunderte fliehen vor den Flammen", excerpt: "In Sabah brennen seit Tagen Wälder. Die Regierung …"))
+        #expect(malaysia.matches(title: "Malaysia-Reise: Was Urlauber wissen müssen", excerpt: nil))
+        #expect(malaysia.matches(title: "Proteste in Kuala Lumpur", excerpt: nil))
+    }
+
+    @Test func ignoresOtherWordsAndLaterMentions() {
+        // „sabah“ nur als ganzes Wort; spätere Sätze erwähnen Länder oft nur nebenbei.
+        #expect(!malaysia.matches(title: "Sabahattin Ali zum Gedenken", excerpt: nil))
+        #expect(!malaysia.matches(title: "Trump reist nach Asien", excerpt: "Der Präsident besucht vier Länder. Stationen sind Japan und Malaysia."))
+    }
+}

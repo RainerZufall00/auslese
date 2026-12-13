@@ -80,7 +80,7 @@ struct BriefingPager: View {
                 .refreshable { await model.refreshByUser() }
         case .destination:
             if let destination {
-                DestinationPage(destination: destination, selection: $selection)
+                DestinationPage(destination: destination, page: $page, selection: $selection)
             }
         }
     }

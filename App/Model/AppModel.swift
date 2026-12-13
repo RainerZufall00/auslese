@@ -54,6 +54,10 @@ final class AppModel {
         }
     }
 
+    /// Das zuletzt angesehene Reiseziel – „Reise“ oben im Briefing-Tab öffnet es wieder.
+    var lastTripDestination: String?
+    @ObservationIgnored var placeMatchers: [String: PlaceMatcher] = [:]
+
     /// „Neu in Version …“ nach einem Update einmal zeigen (`WhatsNewView`).
     var isShowingWhatsNew = false
 
@@ -183,7 +187,8 @@ final class AppModel {
             embedder: ContextualEmbedder(),
             prefetchExtractor: ArticleExtractor(http: URLSessionHTTPClient(session: URLSessionHTTPClient.makeSession(respectsLowDataMode: true)),
                                                 cookies: readerCookies),
-            paywallChecker: extractor
+            paywallChecker: extractor,
+            places: Dictionary(catalog.destinations.map { ($0.id, $0.places ?? []) }, uniquingKeysWith: { first, _ in first })
         )
         self.hasCompletedOnboarding = defaults.bool(forKey: Keys.onboarding)
         self.isShowingWhatsNew = defaults.bool(forKey: Keys.onboarding) && defaults.string(forKey: Keys.whatsNew) != WhatsNew.version

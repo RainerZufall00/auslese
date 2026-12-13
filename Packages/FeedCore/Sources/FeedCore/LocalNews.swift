@@ -9,14 +9,23 @@ enum LocalNews {
     ///   - categories: Kategorien des Eintrags, klein geschrieben.
     ///   - path: Pfad der Artikel-URL, klein geschrieben.
     static func isNotLocal(categories: Set<String>, path: String) -> Bool {
+        matches(offLocalTerms, categories: categories, path: path)
+    }
+
+    /// Sport oder Unterhaltung – auch in den Quellen zu Hause keine wichtige Nachricht über ein Reiseziel.
+    static func isSoft(categories: Set<String>, path: String) -> Bool {
+        matches(sport.union(entertainment), categories: categories, path: path)
+    }
+
+    private static func matches(_ section: Set<String>, categories: Set<String>, path: String) -> Bool {
         // „Top World“, „Top Sports“ (Free Malaysia Today), „world-news“.
         let terms = categories.map { category in
             (category.hasPrefix("top ") ? String(category.dropFirst(4)) : category).replacingOccurrences(of: "-", with: " ")
         }
-        if terms.contains(where: offLocalTerms.contains) { return true }
+        if terms.contains(where: section.contains) { return true }
         // Nur die ersten Ebenen des Pfads: /world/…, /sports/…, /luar-negara/… – weiter hinten steht der Titel.
         return path.split(separator: "/").prefix(3).contains { segment in
-            offLocalTerms.contains(segment.replacingOccurrences(of: "-", with: " "))
+            section.contains(segment.replacingOccurrences(of: "-", with: " "))
         }
     }
 

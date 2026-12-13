@@ -16,8 +16,21 @@ extension AppModel {
     }
 
     /// Das Reiseziel, zu dem ein Briefing-Eintrag gehört.
+    /// Bei Meldungen aus den Quellen zu Hause dasselbe Ziel wie in `RefreshPipeline` (`PlaceMatcher`).
     func tripDestination(of item: BriefingItem) -> Catalog.Destination? {
-        trip?.destination(of: item.source.feedURL).flatMap(catalog.destination(id:))
+        if let id = trip?.destination(of: item.source.feedURL) { return catalog.destination(id: id) }
+        let homeRegion = Locale.current.region?.identifier.lowercased()
+        return tripDestinations.first { destination in
+            destination.id != homeRegion
+                && placeMatcher(for: destination)?.matches(title: item.article.title, excerpt: item.article.excerpt) == true
+        }
+    }
+
+    private func placeMatcher(for destination: Catalog.Destination) -> PlaceMatcher? {
+        if let matcher = placeMatchers[destination.id] { return matcher }
+        let matcher = PlaceMatcher(terms: destination.places ?? [])
+        placeMatchers[destination.id] = matcher
+        return matcher
     }
 
     /// „Malaysia und Singapur“ bzw. „Malaysia, Singapur und Thailand“.

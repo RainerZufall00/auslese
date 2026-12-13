@@ -177,6 +177,22 @@
         }
       }
     },
+    "Aus deinen Quellen zu Hause" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus deinen Quellen zu Hause"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From your sources at home"
+          }
+        }
+      }
+    },
     "Auswählen" : {
       "localizations" : {
         "de" : {

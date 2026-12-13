@@ -23,6 +23,7 @@ extension BriefingReason {
         case .travel: Text("Vom Reiseziel")
         case .leading(let count) where count > 1: Text("Oben bei \(count) Redaktionen")
         case .leading: Text("Oben bei \(sourceTitle)")
+        case .aboutDestination: Text("Aus deinen Quellen zu Hause")
         }
     }
 
@@ -38,6 +39,7 @@ extension BriefingReason {
         case .highlight: "star"
         case .travel(let count): count > 1 ? "square.stack" : "airplane"
         case .leading: "arrow.up.to.line"
+        case .aboutDestination: "house"
         }
     }
 }

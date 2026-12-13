@@ -13,12 +13,16 @@ public struct ContentFlags: Sendable, Hashable {
     /// Welt, Sport oder Unterhaltung laut Rubrik – in den Feeds von Reisezielen keine Nachricht von dort
     /// (siehe `LocalNews`). Kommt nicht in „Das Wichtigste vor Ort“.
     public var isNotLocalNews: Bool
+    /// Sport oder Unterhaltung laut Rubrik – auch aus den Quellen zu Hause nichts für „Das Wichtigste vor Ort“.
+    public var isSoftNews: Bool
 
-    public init(isSponsored: Bool = false, isPaywalled: Bool = false, isNonArticle: Bool = false, isNotLocalNews: Bool = false) {
+    public init(isSponsored: Bool = false, isPaywalled: Bool = false, isNonArticle: Bool = false, isNotLocalNews: Bool = false,
+                isSoftNews: Bool = false) {
         self.isSponsored = isSponsored
         self.isPaywalled = isPaywalled
         self.isNonArticle = isNonArticle
         self.isNotLocalNews = isNotLocalNews
+        self.isSoftNews = isSoftNews
     }
 
     /// - Parameter wordCount: Länge des Feed-Texts; ohne Angabe wird „kein Artikel“ nicht geprüft.
@@ -38,7 +42,8 @@ public struct ContentFlags: Sendable, Hashable {
         let isNonArticle = wordCount.map { nonArticle(title: title, path: path, wordCount: $0) } ?? false
 
         return ContentFlags(isSponsored: isSponsored, isPaywalled: isPaywalled, isNonArticle: isNonArticle,
-                            isNotLocalNews: LocalNews.isNotLocal(categories: categories, path: path))
+                            isNotLocalNews: LocalNews.isNotLocal(categories: categories, path: path),
+                            isSoftNews: LocalNews.isSoft(categories: categories, path: path))
     }
 
     // MARK: - Kein Artikel

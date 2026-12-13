@@ -35,12 +35,17 @@ public struct Catalog: Codable, Sendable, Hashable {
         public var group: String
         /// Kennung der Reise- und Sicherheitshinweise des Auswärtigen Amts.
         public var advisory: String?
+        /// Namen des Landes, Bewohner, Städte und Gegenden auf Deutsch und Englisch, klein geschrieben; `*` am Ende
+        /// heißt „Wortanfang“ (`malaysi*` für Malaysias, malaysisch, Malaysian). Damit findet `PlaceMatcher` Meldungen
+        /// über das Reiseziel in den Quellen zu Hause.
+        public var places: [String]?
         public var sources: [CatalogSource]
 
-        public init(id: String, group: String, advisory: String? = nil, sources: [CatalogSource]) {
+        public init(id: String, group: String, advisory: String? = nil, places: [String]? = nil, sources: [CatalogSource]) {
             self.id = id
             self.group = group
             self.advisory = advisory
+            self.places = places
             self.sources = sources
         }
 

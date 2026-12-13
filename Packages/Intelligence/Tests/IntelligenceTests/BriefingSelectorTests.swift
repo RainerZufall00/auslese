@@ -20,7 +20,9 @@ struct BriefingSelectorTests {
         travel: Bool = false,
         destination: String = "es",
         rank: Int? = nil,
-        notLocal: Bool = false
+        notLocal: Bool = false,
+        soft: Bool = false,
+        about: String? = nil
     ) -> BriefingCandidate {
         nextID += 1
         let published = now.addingTimeInterval(-ageMinutes * 60)
@@ -36,7 +38,9 @@ struct BriefingSelectorTests {
             clusterSourceCount: clusterSources,
             travelDestination: travel ? destination : nil,
             editorialRank: rank,
-            isNotLocalNews: notLocal
+            isNotLocalNews: notLocal,
+            isSoftNews: soft,
+            aboutDestination: about
         )
     }
 
@@ -411,6 +415,18 @@ struct BriefingSelectorTests {
         let local = candidate(source: 13, ageMinutes: 90, travel: true)
         let selection = BriefingSelector.select(football + [local], configuration: BriefingConfiguration(trip: trip(startingInDays: -1)), now: now)
         #expect(selection.travel.map(\.articleID) == [local.articleID])
+    }
+
+    @Test mutating func homeSourcesReportingAboutTheDestinationCountForVorOrt() {
+        // Die tagesschau meldet klein einen Waldbrand in Spanien (unter „Ausland“), der Sport dort bleibt draußen.
+        let wildfire = candidate(source: 1, role: .overview, ageMinutes: 30, notLocal: true, about: "es")
+        let football = candidate(source: 1, role: .overview, ageMinutes: 5, notLocal: true, soft: true, about: "es")
+        let local = candidate(source: 10, ageMinutes: 60, travel: true)
+        let selection = BriefingSelector.select([wildfire, football, local], configuration: BriefingConfiguration(trip: trip(startingInDays: -1)), now: now)
+        #expect(selection.travel.map(\.articleID) == [wildfire.articleID, local.articleID])
+        #expect(selection.travel.first?.reason == .aboutDestination)
+        // Zu Hause bleibt die Meldung, wo sie war.
+        #expect((selection.topStories + selection.forYou + selection.more).contains { $0.articleID == wildfire.articleID })
     }
 
     @Test mutating func severalDestinationsGetTheirOwnStoriesInTravelOrder() {
