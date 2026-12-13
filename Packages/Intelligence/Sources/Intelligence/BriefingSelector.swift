@@ -291,10 +291,10 @@ public enum BriefingSelector {
             }
         // Mit Redaktions-Rang zeigt jede Story den Bericht einer Redaktion, die sie führt – nicht den einer Quelle,
         // die nur nach Zeit sortiert (sonst stünde etwa die Süddeutsche oben, obwohl die tagesschau entschieden hat).
-        func shown(_ story: TopStory) -> [BriefingCandidate] {
+        func reportsToShow(_ story: TopStory) -> [BriefingCandidate] {
             isEditorial ? story.overview.filter { $0.editorialRank != nil } : story.overview
         }
-        let overviewPublisherCount = Set(overviewStories.flatMap { shown($0).map(\.publisher) }).count
+        let overviewPublisherCount = Set(overviewStories.flatMap { reportsToShow($0).map(\.publisher) }).count
         // Kein Verlag belegt alle Plätze.
         func perPublisher(_ slots: Int) -> Int {
             overviewPublisherCount == 0 ? 0 : Int((Double(slots) / Double(overviewPublisherCount)).rounded(.up))
@@ -308,7 +308,7 @@ public enum BriefingSelector {
             if !isShared, topStories.count >= minimumTopStories { continue }
             let slots = isShared ? configuration.topStoriesLimit : minimumTopStories
             // Hat ein Verlag schon seinen Platz, zeigt ein anderer die Geschichte – sie fällt deshalb nicht weg.
-            guard let lead = shown(story).first(where: { topCountByPublisher[$0.publisher, default: 0] < perPublisher(slots) }) else { continue }
+            guard let lead = reportsToShow(story).first(where: { topCountByPublisher[$0.publisher, default: 0] < perPublisher(slots) }) else { continue }
             topCountByPublisher[lead.publisher, default: 0] += 1
             if let clusterID = lead.clusterID { usedClusters.insert(clusterID) }
             let reason: BriefingReason = if story.leadingPublishers > 0 {
