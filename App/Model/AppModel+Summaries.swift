@@ -54,6 +54,16 @@ extension AppModel {
         if case .ready(let input) = summaryCheck(for: item, retrying: retrying) { input } else { nil }
     }
 
+    /// Apple Intelligence wäre da, die Quelle liefert hier aber zu wenig Text – meist nur einen Anriss oder einen
+    /// Bezahlartikel. Dann bietet der Reader an, ihr zu entfolgen. Echte Kurzmeldungen und fehlendes Netz zählen nicht.
+    func lacksTextForSummary(_ item: ArticleItem) -> Bool {
+        let article = item.article
+        guard summariesEnabled, summarizer.status.isAvailable, article.summary == nil, !article.isNonArticle,
+              article.fullTextFailure != .short, article.fullTextFailure != .offline
+        else { return false }
+        return summaryInput(for: item, retrying: true) == nil
+    }
+
     /// Ein früherer Versuch ist gescheitert, ein neuer wäre aber möglich – dann bietet der Reader einen Knopf an.
     func canRetrySummary(for item: ArticleItem) -> Bool {
         item.article.summary == nil && item.article.summaryAttemptedAt != nil && summaryInput(for: item, retrying: true) != nil

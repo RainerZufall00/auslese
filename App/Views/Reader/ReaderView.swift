@@ -7,6 +7,7 @@ import WebKit
 struct ReaderView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
+    @Environment(\.dismiss) private var dismiss
     @Environment(ModelProbe.self) private var probe
     @Environment(\.appDesign) private var design
     let articleID: Int64
@@ -36,6 +37,9 @@ struct ReaderView: View {
     @State private var isPreparing = true
     /// Die Artikelseite im Browser der App, um dort selbst einer Cookie-Abfrage zuzustimmen.
     @State private var consentPage: ConsentPage?
+    @State private var isConfirmingUnfollow = false
+    /// Der Quelle wurde aus dem Reader heraus entfolgt – ihr Artikel ist weg.
+    @State private var unfollowedSource: String?
 
     /// „Kurz gesagt“ während der Reader offen ist.
     private enum SummaryState: Equatable {
@@ -64,7 +68,9 @@ struct ReaderView: View {
 
     var body: some View {
         Group {
-            if usesTextFallback, let item {
+            if let unfollowedSource {
+                ContentUnavailableView("\(unfollowedSource) entfolgt", systemImage: "checkmark.circle")
+            } else if usesTextFallback, let item {
                 TextFallbackView(item: item)
             } else if let page {
                 WebView(page)
@@ -104,6 +110,11 @@ struct ReaderView: View {
         .sheet(item: $consentPage, onDismiss: retryAfterConsent) { page in
             InAppBrowser(url: page.url)
         }
+        .confirmationDialog("\(item?.source.title ?? "") entfolgen?", isPresented: $isConfirmingUnfollow, titleVisibility: .visible) {
+            Button("Entfolgen", role: .destructive) { unfollow() }
+        } message: {
+            Text("Die Artikel dieser Quelle werden entfernt. Gemerkte Artikel gehen dabei ebenfalls verloren.")
+        }
         .onAppear {
             work.startOnce {
                 do {
@@ -139,7 +150,8 @@ struct ReaderView: View {
         let page = WebPage(configuration: configuration, navigationDecider: ExternalLinkDecider(
             open: { openURL($0) },
             summarize: { retrySummary() },
-            consent: { if let url = self.item?.article.url { consentPage = ConsentPage(url: url) } }
+            consent: { if let url = self.item?.article.url { consentPage = ConsentPage(url: url) } },
+            unfollow: { isConfirmingUnfollow = true }
         ))
         self.page = page
         work.add {
@@ -180,6 +192,15 @@ struct ReaderView: View {
         }
     }
 
+    private func unfollow() {
+        guard let source = item?.source else { return }
+        work.add {
+            await model.unsubscribe(source)
+            unfollowedSource = source.title
+            dismiss()
+        }
+    }
+
     /// Nach dem Browser: Die Website ist für den Lesemodus freigegeben, der Volltext wird neu versucht.
     private func retryAfterConsent() {
         guard let url = item?.article.url else { return }
@@ -196,6 +217,8 @@ struct ReaderView: View {
         switch model.summaryCheck(for: item) {
         case .skipped(let reason):
             logSummary(item, reason)
+            // Statt nichts: anbieten, der Quelle zu entfolgen (siehe `summaryBlock`).
+            if !renderedWithSummary, model.lacksTextForSummary(item) { render(item) }
         case .ready:
             summaryState = .streaming(nil)
             if !renderedWithSummary { render(item) } // Platzhalter zeigen
@@ -283,6 +306,11 @@ struct ReaderView: View {
             if model.canRetrySummary(for: item) {
                 return .failed(message: String(localized: "Beim letzten Versuch ist keine Zusammenfassung entstanden."),
                                button: String(localized: "Zusammenfassung erstellen"))
+            }
+            if !isPreparing, model.lacksTextForSummary(item) {
+                return .failed(message: String(localized: "Keine Zusammenfassung möglich: \(item.source.title) liefert hier zu wenig Text."),
+                               button: String(localized: "\(item.source.title) entfolgen"),
+                               action: ArticleHTML.unfollowURL)
             }
             return .none
         }
@@ -410,6 +438,8 @@ private struct ExternalLinkDecider: WebPage.NavigationDeciding {
     let summarize: @MainActor () -> Void
     /// „Im Browser zustimmen“ (`ArticleHTML.consentURL`).
     let consent: @MainActor () -> Void
+    /// „Quelle entfolgen“ (`ArticleHTML.unfollowURL`).
+    let unfollow: @MainActor () -> Void
 
     func decidePolicy(for action: WebPage.NavigationAction, preferences: inout WebPage.NavigationPreferences) async -> WKNavigationActionPolicy {
         preferences.allowsContentJavaScript = false
@@ -418,6 +448,8 @@ private struct ExternalLinkDecider: WebPage.NavigationDeciding {
             await summarize()
         } else if url == ArticleHTML.consentURL {
             await consent()
+        } else if url == ArticleHTML.unfollowURL {
+            await unfollow()
         } else if url.scheme == "http" || url.scheme == "https" {
             open(url)
         }

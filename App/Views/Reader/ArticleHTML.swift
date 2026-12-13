@@ -10,13 +10,16 @@ enum ArticleHTML {
         case pending(String?)
         case text(String)
         /// Hat nicht geklappt – mit kurzem Grund und, wenn ein neuer Versuch lohnt, einem Knopf dafür.
-        case failed(message: String, button: String?)
+        /// `action`: wohin der Knopf führt – sonst ein neuer Versuch.
+        case failed(message: String, button: String?, action: URL = ArticleHTML.summarizeURL)
     }
 
     /// Der Knopf in „Kurz gesagt“ öffnet diese Adresse; der Reader fängt sie ab und startet einen neuen Versuch.
     static let summarizeURL = URL(string: "auslese-reader://summarize")!
     /// „Im Browser zustimmen“ unter dem Hinweis zur Cookie-Abfrage.
     static let consentURL = URL(string: "auslese-reader://consent")!
+    /// „Quelle entfolgen“, wenn sie zu wenig Text für „Kurz gesagt“ liefert.
+    static let unfollowURL = URL(string: "auslese-reader://unfollow")!
 
     static func render(_ article: Article, source: Source, siblings: [ArticleItem] = [], summary: Summary = .none, design: AppDesign = .calm) -> String {
         let date = article.publishedAt.formatted(date: .long, time: .shortened)
@@ -91,8 +94,8 @@ enum ArticleHTML {
         let isPending: Bool
         switch summary {
         case .none: return ""
-        case .failed(let message, let button):
-            let action = button.map { "<a class=\"summary-retry\" href=\"\(summarizeURL.absoluteString)\">\(escape($0))</a>" } ?? ""
+        case .failed(let message, let button, let target):
+            let action = button.map { "<a class=\"summary-retry\" href=\"\(target.absoluteString)\">\(escape($0))</a>" } ?? ""
             return """
                 <section id="summary" class="summary failed">
                   <p class="summary-label">\(escape(String(localized: "Kurz gesagt")))</p>

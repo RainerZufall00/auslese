@@ -1,6 +1,38 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "%@ entfolgen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ entfolgen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unfollow %@"
+          }
+        }
+      }
+    },
+    "%@ entfolgt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ entfolgt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unfollowed %@"
+          }
+        }
+      }
+    },
     "%@ im Browser öffnen" : {
       "localizations" : {
         "de" : {
@@ -381,6 +413,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As an automation in the Shortcuts app, for example when your alarm goes off: use the “Read Daily Rundown” action."
+          }
+        }
+      }
+    },
+    "Keine Zusammenfassung möglich: %@ liefert hier zu wenig Text." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Zusammenfassung möglich: %@ liefert hier zu wenig Text."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No summary possible: %@ provides too little text here."
           }
         }
       }
