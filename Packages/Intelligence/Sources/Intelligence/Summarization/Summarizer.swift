@@ -52,16 +52,3 @@ public enum SummaryFailure: Error, Sendable, Hashable {
         }
     }
 }
-
-/// Für Tests und Geräte ohne Apple Intelligence.
-public struct UnavailableSummarizer: Summarizer {
-    public let status: SummarizerStatus
-
-    public init(status: SummarizerStatus = .unavailable) {
-        self.status = status
-    }
-
-    public func stream(_ input: SummaryInput) -> AsyncThrowingStream<String, any Error> {
-        AsyncThrowingStream { $0.finish(throwing: SummaryFailure.assetsUnavailable) }
-    }
-}

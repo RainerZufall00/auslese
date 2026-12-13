@@ -27,7 +27,7 @@ extension AppDatabase {
 
     private static func fetchBriefing(_ db: Database) throws -> Briefing {
         let items = try BriefingEntry
-            // Mit Zusammenfassung: Die Tageslage zeigt sie direkt im Briefing.
+            // Mit Zusammenfassung: für „Kurz gefasst“, das Widget und „Tageslage vorlesen“.
             .including(required: BriefingEntry.article.select(Article.listColumns + [Column("summary")]).including(required: Article.source))
             .order(BriefingEntry.Columns.position)
             .asRequest(of: BriefingItem.self)

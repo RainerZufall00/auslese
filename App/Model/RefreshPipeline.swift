@@ -2,6 +2,7 @@ import FeedCore
 import Foundation
 import Intelligence
 import Storage
+import Synchronization
 import WidgetKit
 
 /// Der Ablauf nach dem Öffnen: Feeds holen → Neues speichern → Briefing (schnell) → Neues klassifizieren
@@ -41,6 +42,8 @@ nonisolated struct RefreshPipeline: Sendable {
     /// Einbetten und Clustern laufen nacheinander, auch wenn „Mehr davon“ mitten in einen Abruf fällt –
     /// sonst betten beide dieselben Artikel ein und legen für dieselbe Geschichte zwei Cluster an.
     private let classification = SerialRunner()
+    /// Erkannte Sprache je Artikel: Das Briefing wird je Abruf mehrmals neu berechnet, der Text ändert sich nicht.
+    private let languages = LanguageCache()
 
     /// - Parameters:
     ///   - holdChanges: siehe `HoldPolicy`; `nil` zeigt jedes neue Briefing sofort.
@@ -203,7 +206,7 @@ nonisolated struct RefreshPipeline: Sendable {
     func store(_ fetched: [FetchedArticle], now: Date = .now) async throws {
         var articles: [Article] = []
         var reestimated: [Source] = []
-        var positions: [(Int64, [FetchedArticle])] = []
+        var positions: [FeedPositions] = []
         for (sourceID, items) in Dictionary(grouping: fetched, by: \.sourceID) {
             guard let source = try await database.source(id: sourceID) else { continue }
 
@@ -244,18 +247,15 @@ nonisolated struct RefreshPipeline: Sendable {
                 )
             }
             articles += try await checkingPaywalls(of: new, source: source, now: now)
-            positions.append((sourceID, items))
-        }
-        try await database.insertNewArticles(articles)
-        // Erst nach dem Speichern: Auch neue Artikel bekommen ihre Position im Feed.
-        for (sourceID, items) in positions {
             let ordered = items.sorted { $0.position < $1.position }
-            try await database.updateFeedRanks(
+            positions.append(FeedPositions(
                 sourceID: sourceID,
-                ranks: ordered.map { (guid: $0.guid, url: $0.url, rank: $0.position) },
+                entries: ordered.map { (guid: $0.guid, url: $0.url, rank: $0.position) },
                 isEditorial: FeedOrder.isEditorial(dates: ordered.compactMap(\.publishedAt))
-            )
+            ))
         }
+        // Neue Artikel und Feed-Positionen in einem Schreibvorgang: Auch neue Artikel bekommen gleich ihre Position.
+        try await database.insertNewArticles(articles, positions: positions)
         // Hat sich die Einschätzung geändert, altern auch die bereits gespeicherten Artikel nach der neuen Stufe.
         for source in reestimated {
             try await recomputeExpiry(for: source, now: now)
@@ -367,16 +367,19 @@ nonisolated struct RefreshPipeline: Sendable {
         })
         let mean = VectorMath.mean(Array(raw.values))
         // Nur wer „Das Wichtigste“ anführen kann, braucht die Sprache (siehe `BriefingCandidate.inAppLanguage`).
-        let language = TextLanguage()
         let appLanguage = FoundationModelSummarizer.Language.app.code
         let mainSources = configuration.mainSourceFeeds ?? []
         let trip = configuration.trip
+        let detectedLanguages = languages.codes(for: items.compactMap { item in
+            let canLead = item.source.role == .overview || mainSources.contains(item.source.feedURL)
+                || trip?.destination(of: item.source.feedURL) != nil
+            return canLead ? item.article : nil
+        })
         let candidates = items.compactMap { item -> BriefingCandidate? in
             guard let id = item.article.id, let sourceID = item.source.id else { return nil }
             let isMainSource = mainSources.contains(item.source.feedURL)
             let travelDestination = trip?.destination(of: item.source.feedURL)
-            let canLead = item.source.role == .overview || isMainSource || travelDestination != nil
-            let detected = canLead ? language.code(of: item.article.embeddingText) : nil
+            let detected = detectedLanguages[id] ?? nil
             return BriefingCandidate(
                 articleID: id,
                 sourceID: sourceID,
@@ -457,6 +460,23 @@ nonisolated struct RefreshPipeline: Sendable {
         let suggestions = HygieneEvaluator.evaluate(stats, excluding: recent, now: now)
         try await database.insertHygieneSuggestions(suggestions)
         try await database.trim(now: now)
+    }
+}
+
+/// Merkt sich die erkannte Sprache je Artikel; behält nur die Artikel der letzten Anfrage.
+nonisolated private final class LanguageCache: Sendable {
+    private let cache = Mutex<[Int64: String?]>([:])
+
+    func codes(for articles: [Article]) -> [Int64: String?] {
+        let known = cache.withLock { $0 }
+        let recognizer = TextLanguage()
+        var result: [Int64: String?] = [:]
+        for article in articles {
+            guard let id = article.id else { continue }
+            result.updateValue(known[id] ?? recognizer.code(of: article.embeddingText), forKey: id)
+        }
+        cache.withLock { $0 = result }
+        return result
     }
 }
 

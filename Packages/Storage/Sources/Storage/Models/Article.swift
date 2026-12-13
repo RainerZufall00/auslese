@@ -155,7 +155,7 @@ extension Article {
     public static let listColumns: [Column] = [
         "id", "sourceID", "guid", "url", "title", "author", "excerpt", "imageURL", "wordCount", "publishedAt",
         "fetchedAt", "expiresAt", "readAt", "isSaved", "clusterID", "isSponsored", "isPaywalled", "fullTextFetchedAt",
-        "isNonArticle", "summaryAttemptedAt", "feedRank",
+        "isNonArticle", "summaryAttemptedAt",
     ].map { Column($0) }
 
     /// Dieselbe Seite, auch wenn sie in mehreren Feeds steckt (tagesschau und tagesschau Wirtschaft) –

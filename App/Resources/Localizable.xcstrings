@@ -2665,23 +2665,6 @@
         }
       }
     },
-    "Briefing starten" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Briefing starten"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start Briefing"
-          }
-        }
-      }
-    },
     "Browserdaten löschen" : {
       "localizations" : {
         "de" : {
@@ -3568,23 +3551,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Feed"
-          }
-        }
-      }
-    },
-    "Fehlende Quellen werden hinzugefügt, vorhandene übernehmen die gesicherten Einstellungen. Es wird nichts gelöscht." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fehlende Quellen werden hinzugefügt, vorhandene übernehmen die gesicherten Einstellungen. Es wird nichts gelöscht."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Missing sources are added, existing ones take on the backed-up settings. Nothing is deleted."
           }
         }
       }

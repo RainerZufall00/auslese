@@ -14,11 +14,26 @@ public struct FullTextResult: Sendable {
     }
 }
 
+/// Wo die Einträge eines Feeds beim letzten Abruf standen, und ob er redaktionell sortiert ist.
+public struct FeedPositions: Sendable {
+    public var sourceID: Int64
+    /// Position je GUID bzw. URL, oben zuerst.
+    public var entries: [(guid: String, url: URL?, rank: Int)]
+    public var isEditorial: Bool
+
+    public init(sourceID: Int64, entries: [(guid: String, url: URL?, rank: Int)], isEditorial: Bool) {
+        self.sourceID = sourceID
+        self.entries = entries
+        self.isEditorial = isEditorial
+    }
+}
+
 extension AppDatabase {
     /// Speichert nur Artikel, die pro Quelle weder über `guid` noch über `url` bekannt sind.
+    /// - Parameter positions: Danach, im selben Schreibvorgang, die Position jedes Eintrags im Feed (`Article.feedRank`).
     /// - Returns: Die tatsächlich neu gespeicherten Artikel.
     @discardableResult
-    public func insertNewArticles(_ articles: [Article]) async throws -> [Article] {
+    public func insertNewArticles(_ articles: [Article], positions: [FeedPositions] = []) async throws -> [Article] {
         try await writer.write { db in
             var inserted: [Article] = []
             for var article in articles {
@@ -47,8 +62,49 @@ extension AppDatabase {
                     try source.update(db)
                 }
             }
+            for feed in positions {
+                try Self.updateFeedRanks(feed, db)
+            }
             return inserted
         }
+    }
+
+    /// Artikel, die nicht mehr im Feed stehen, verlieren ihre Position. Geschrieben wird nur, was sich ändert –
+    /// jeder Schreibvorgang ließe sonst alle offenen Listen und das Briefing neu laden.
+    private static func updateFeedRanks(_ feed: FeedPositions, _ db: Database) throws {
+        var wanted: [Int64: Int] = [:]
+        for entry in feed.entries {
+            var sameIdentity = Article.Columns.guid == entry.guid
+            if let url = entry.url {
+                sameIdentity = sameIdentity || Article.Columns.url == url
+            }
+            for id in try Int64.fetchAll(db, Article.select(Article.Columns.id).filter(Article.Columns.sourceID == feed.sourceID).filter(sameIdentity)) {
+                wanted[id] = min(wanted[id] ?? entry.rank, entry.rank)
+            }
+        }
+        let current = try Row.fetchAll(db, Article
+            .select(Article.Columns.id, Article.Columns.feedRank)
+            .filter(Article.Columns.sourceID == feed.sourceID && Article.Columns.feedRank != nil))
+        var stale: [Int64] = []
+        for row in current {
+            let id: Int64 = row[0]
+            let rank: Int = row[1]
+            if let new = wanted[id] {
+                if new == rank { wanted[id] = nil }
+            } else {
+                stale.append(id)
+            }
+        }
+        if !stale.isEmpty {
+            try Article.filter(ids: stale).updateAll(db, Article.Columns.feedRank.set(to: nil))
+        }
+        for (id, rank) in wanted {
+            try Article.filter(id: id).updateAll(db, Article.Columns.feedRank.set(to: rank))
+        }
+        try Source
+            .filter(id: feed.sourceID)
+            .filter(Column("isEditorial") != feed.isEditorial)
+            .updateAll(db, Column("isEditorial").set(to: feed.isEditorial))
     }
 
     private static func isKnown(_ article: Article, _ db: Database) throws -> Bool {
@@ -60,30 +116,6 @@ extension AppDatabase {
             .filter(Article.Columns.sourceID == article.sourceID)
             .filter(sameIdentity)
             .isEmpty(db)
-    }
-
-    /// Merkt sich nach einem Abruf, wo jeder Artikel im Feed steht (`Article.feedRank`), und ob der Feed redaktionell
-    /// sortiert ist. Artikel, die nicht mehr im Feed stehen, verlieren ihre Position.
-    /// - Parameter ranks: Position je GUID bzw. URL, wie in `insertNewArticles` zugeordnet.
-    public func updateFeedRanks(sourceID: Int64, ranks: [(guid: String, url: URL?, rank: Int)], isEditorial: Bool) async throws {
-        try await writer.write { db in
-            try Article
-                .filter(Article.Columns.sourceID == sourceID && Article.Columns.feedRank != nil)
-                .updateAll(db, Article.Columns.feedRank.set(to: nil))
-            for entry in ranks {
-                var sameIdentity = Article.Columns.guid == entry.guid
-                if let url = entry.url {
-                    sameIdentity = sameIdentity || Article.Columns.url == url
-                }
-                try Article
-                    .filter(Article.Columns.sourceID == sourceID)
-                    .filter(sameIdentity)
-                    .updateAll(db, Article.Columns.feedRank.set(to: entry.rank))
-            }
-            try Source
-                .filter(id: sourceID)
-                .updateAll(db, Column("isEditorial").set(to: isEditorial))
-        }
     }
 
     /// Die Artikel, die `insertNewArticles` tatsächlich speichern würde.
@@ -163,7 +195,7 @@ extension AppDatabase {
                 .filter(Article.Columns.expiresAt > now)
                 .filter(Article.Columns.isSponsored == false)
                 .filter(Article.Columns.isNonArticle == false)
-                .select(Article.listColumns + [Article.Columns.embedding])
+                .select(Article.listColumns + [Article.Columns.embedding, Article.Columns.feedRank])
                 .including(required: Article.source)
                 .order(Article.Columns.publishedAt.desc)
                 .asRequest(of: ArticleItem.self)
