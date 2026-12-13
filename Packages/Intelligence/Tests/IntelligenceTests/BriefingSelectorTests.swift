@@ -19,7 +19,8 @@ struct BriefingSelectorTests {
         clusterSources: Int = 1,
         travel: Bool = false,
         destination: String = "es",
-        rank: Int? = nil
+        rank: Int? = nil,
+        notLocal: Bool = false
     ) -> BriefingCandidate {
         nextID += 1
         let published = now.addingTimeInterval(-ageMinutes * 60)
@@ -34,7 +35,8 @@ struct BriefingSelectorTests {
             clusterID: cluster,
             clusterSourceCount: clusterSources,
             travelDestination: travel ? destination : nil,
-            editorialRank: rank
+            editorialRank: rank,
+            isNotLocalNews: notLocal
         )
     }
 
@@ -400,6 +402,15 @@ struct BriefingSelectorTests {
         #expect(selection.travel.first?.reason == .travel(3))
         #expect(selection.travel.last?.articleID == single.articleID)
         #expect(selection.more.isEmpty)
+    }
+
+    @Test mutating func worldSportAndEntertainmentStayOutOfVorOrt() {
+        // Die Premier League bei Free Malaysia Today: mehrere Quellen dort berichten, eine sortiert sie unter Sport ein.
+        let football = [10, 11, 12].map { candidate(source: Int64($0), ageMinutes: 1, cluster: 3, clusterSources: 3, travel: true,
+                                                    notLocal: $0 == 10) }
+        let local = candidate(source: 13, ageMinutes: 90, travel: true)
+        let selection = BriefingSelector.select(football + [local], configuration: BriefingConfiguration(trip: trip(startingInDays: -1)), now: now)
+        #expect(selection.travel.map(\.articleID) == [local.articleID])
     }
 
     @Test mutating func severalDestinationsGetTheirOwnStoriesInTravelOrder() {

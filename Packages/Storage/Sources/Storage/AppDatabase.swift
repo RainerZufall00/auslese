@@ -233,6 +233,12 @@ extension AppDatabase {
             }
         }
 
+        migrator.registerMigration("v11") { db in
+            try db.alter(table: "article") { t in
+                t.add(column: "isNotLocalNews", .boolean).notNull().defaults(to: false)
+            }
+        }
+
         return migrator
     }
 }

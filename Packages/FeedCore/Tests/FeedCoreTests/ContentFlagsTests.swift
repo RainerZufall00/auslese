@@ -125,6 +125,25 @@ struct PaywallSamplingTests {
     }
 }
 
+struct LocalNewsTests {
+    @Test func worldSportAndEntertainmentAreNotLocal() {
+        // Free Malaysia Today, New Straits Times, Utusan Malaysia, Bangkok Post (Messung 13.12.2026).
+        #expect(ContentFlags.detect(title: "Man City’s appeal against charges to begin on Monday", categories: ["Top Sports", "Sports"]).isNotLocalNews)
+        #expect(ContentFlags.detect(title: "Survivors in shock", url: URL(string: "https://www.nst.com.my/world/world/2026/12/1")).isNotLocalNews)
+        #expect(ContentFlags.detect(title: "Harimau terlepas", categories: ["Luar Negara"]).isNotLocalNews)
+        #expect(ContentFlags.detect(title: "BTS concert", categories: ["Entertainment"]).isNotLocalNews)
+        #expect(ContentFlags.detect(title: "Putin says", url: URL(string: "https://www.bangkokpost.com/world/3155"))
+            .isNotLocalNews)
+    }
+
+    @Test func localNewsStays() {
+        #expect(!ContentFlags.detect(title: "Abang Johari to unveil new cabinet", categories: ["Nation", "Sarawak News"]).isNotLocalNews)
+        #expect(!ContentFlags.detect(title: "Crocodile sighting", url: URL(string: "https://www.malaymail.com/news/malaysia/2026/12/13/x")).isNotLocalNews)
+        // Erst ab der vierten Ebene steht der Titel – „world“ darin zählt nicht.
+        #expect(!ContentFlags.detect(title: "x", url: URL(string: "https://example.com/news/2026/12/world-heritage-site")).isNotLocalNews)
+    }
+}
+
 struct PaywallMarkerTests {
     @Test func theCheckStopsOnlyOnceTheValueHasArrived() {
         let head = Data(#"<script>{"isAccessibleForFree":false,"#.utf8)

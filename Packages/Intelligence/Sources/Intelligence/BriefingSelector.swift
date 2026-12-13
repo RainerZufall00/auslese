@@ -29,6 +29,8 @@ public struct BriefingCandidate: Sendable, Hashable {
     /// Position im redaktionell sortierten Feed der Quelle (0 = ganz oben, siehe `FeedOrder`); `nil` bei
     /// chronologischen Feeds oder wenn der Artikel nicht mehr im Feed steht.
     public var editorialRank: Int?
+    /// Welt, Sport oder Unterhaltung laut Rubrik – auf Reisen keine Nachricht von dort, also nicht in „Vor Ort“.
+    public var isNotLocalNews: Bool
 
     public init(
         articleID: Int64,
@@ -45,7 +47,8 @@ public struct BriefingCandidate: Sendable, Hashable {
         inAppLanguage: Bool = true,
         isMainSource: Bool = false,
         travelDestination: String? = nil,
-        editorialRank: Int? = nil
+        editorialRank: Int? = nil,
+        isNotLocalNews: Bool = false
     ) {
         self.articleID = articleID
         self.sourceID = sourceID
@@ -62,6 +65,7 @@ public struct BriefingCandidate: Sendable, Hashable {
         self.isMainSource = isMainSource
         self.travelDestination = travelDestination
         self.editorialRank = editorialRank
+        self.isNotLocalNews = isNotLocalNews
     }
 }
 
@@ -377,9 +381,12 @@ public enum BriefingSelector {
 
     /// „Vor Ort“: die wichtigsten Geschichten vom Reiseziel – worüber mehrere Quellen dort berichten zuerst, sonst
     /// die neuesten. Höchstens zwei je Verlag, damit die Mischung aus Lokalpresse und Reisehinweisen bleibt.
+    /// Welt, Sport und Unterhaltung aus der Lokalpresse (Premier League bei Free Malaysia Today) zählen nicht – berichtet
+    /// eine Quelle dort sie so, bleibt die Geschichte draußen, auch wenn andere sie anders einsortieren.
     static func travelStories(_ candidates: [BriefingCandidate], limit: Int, now: Date) -> [BriefingPick] {
         let stories = Dictionary(grouping: candidates, by: storyKey)
-            .map { _, members in importance(of: members, overview: members, now: now, equalWeights: true) }
+            .values.filter { members in !members.contains(where: \.isNotLocalNews) }
+            .map { members in importance(of: members, overview: members, now: now, equalWeights: true) }
             .sorted { ($0.editorial, $0.score, $0.latest, $0.overview[0].articleID) > ($1.editorial, $1.score, $1.latest, $1.overview[0].articleID) }
         var picks: [BriefingPick] = []
         var countByPublisher: [String: Int] = [:]

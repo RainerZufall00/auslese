@@ -244,7 +244,8 @@ nonisolated struct RefreshPipeline: Sendable {
                     expiresAt: VelocityEstimator.expiresAt(publishedAt: published, base: base, wordCount: item.wordCount, now: now),
                     isSponsored: item.flags.isSponsored,
                     isPaywalled: item.flags.isPaywalled,
-                    isNonArticle: item.flags.isNonArticle
+                    isNonArticle: item.flags.isNonArticle,
+                    isNotLocalNews: item.flags.isNotLocalNews
                 )
             }
             articles += try await checkingPaywalls(of: new, source: source, now: now)
@@ -396,7 +397,8 @@ nonisolated struct RefreshPipeline: Sendable {
                 inAppLanguage: detected.map { $0 == appLanguage } ?? true,
                 isMainSource: isMainSource,
                 travelDestination: travelDestination,
-                editorialRank: item.source.isEditorial ? item.article.feedRank : nil
+                editorialRank: item.source.isEditorial ? item.article.feedRank : nil,
+                isNotLocalNews: item.article.isNotLocalNews
             )
         }
 

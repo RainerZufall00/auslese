@@ -52,6 +52,8 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
     public var fullTextFailure: FullTextFailure?
     /// Kein eigener Artikel, sondern eine Sendung, ein Video oder eine Ticker-Übersicht – kommt nicht ins Briefing.
     public var isNonArticle: Bool
+    /// Welt, Sport oder Unterhaltung laut Rubrik des Feeds – zählt nicht für „Das Wichtigste vor Ort“.
+    public var isNotLocalNews: Bool
     /// „Kurz gesagt“ – vom On-Device-Modell erzeugt.
     public var summary: String?
     /// Wann eine Zusammenfassung versucht wurde – auch bei Misserfolg, damit es nicht ständig neu versucht wird.
@@ -84,6 +86,7 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
         fullContent: String? = nil,
         fullTextFetchedAt: Date? = nil,
         isNonArticle: Bool = false,
+        isNotLocalNews: Bool = false,
         summary: String? = nil,
         summaryAttemptedAt: Date? = nil,
         feedRank: Int? = nil
@@ -112,6 +115,7 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
         self.fullTextFetchedAt = fullTextFetchedAt
         self.fullTextFailure = nil
         self.isNonArticle = isNonArticle
+        self.isNotLocalNews = isNotLocalNews
         self.summary = summary
         self.summaryAttemptedAt = summaryAttemptedAt
         self.feedRank = feedRank
@@ -172,7 +176,7 @@ extension Article {
     public static let listColumns: [Column] = [
         "id", "sourceID", "guid", "url", "title", "author", "excerpt", "imageURL", "wordCount", "publishedAt",
         "fetchedAt", "expiresAt", "readAt", "isSaved", "clusterID", "isSponsored", "isPaywalled", "fullTextFetchedAt",
-        "isNonArticle", "summaryAttemptedAt",
+        "isNonArticle", "isNotLocalNews", "summaryAttemptedAt",
     ].map { Column($0) }
 
     /// Dieselbe Seite, auch wenn sie in mehreren Feeds steckt (tagesschau und tagesschau Wirtschaft) –
