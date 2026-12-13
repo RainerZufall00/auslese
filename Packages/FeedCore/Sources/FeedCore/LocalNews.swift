@@ -10,7 +10,9 @@ enum LocalNews {
     ///   - path: Pfad der Artikel-URL, klein geschrieben.
     static func isNotLocal(categories: Set<String>, path: String) -> Bool {
         // „Top World“, „Top Sports“ (Free Malaysia Today), „world-news“.
-        let terms = categories.map { $0.replacing(/^top /, with: "").replacingOccurrences(of: "-", with: " ") }
+        let terms = categories.map { category in
+            (category.hasPrefix("top ") ? String(category.dropFirst(4)) : category).replacingOccurrences(of: "-", with: " ")
+        }
         if terms.contains(where: offLocalTerms.contains) { return true }
         // Nur die ersten Ebenen des Pfads: /world/…, /sports/…, /luar-negara/… – weiter hinten steht der Titel.
         return path.split(separator: "/").prefix(3).contains { segment in
