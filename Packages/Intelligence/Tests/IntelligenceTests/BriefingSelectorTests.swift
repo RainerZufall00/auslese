@@ -331,6 +331,20 @@ struct BriefingSelectorTests {
         #expect(ids.last == onlyFirst.articleID)
     }
 
+    @Test mutating func topStoriesShowTheLeadingNewsroomNotATimeline() {
+        // Die tagesschau führt drei Geschichten; vier Quellen, die nur nach Zeit sortieren (etwa die Süddeutsche),
+        // berichten über alle drei – neuer. Oben stehen trotzdem die Berichte der tagesschau.
+        let leads = (0..<3).map { candidate(source: 1, role: .overview, ageMinutes: 90, cluster: Int64(10 + $0), clusterSources: 5, rank: $0) }
+        var timeline: [BriefingCandidate] = []
+        for source in 2...5 {
+            for story in 0..<3 {
+                timeline.append(candidate(source: Int64(source), role: .overview, ageMinutes: 10, cluster: Int64(10 + story), clusterSources: 5))
+            }
+        }
+        let selection = BriefingSelector.select(leads + timeline, now: now)
+        #expect(selection.topStories.map(\.articleID) == leads.map(\.articleID))
+    }
+
     @Test func feedOrderTellsEditorialFromChronological() {
         let base = Date(timeIntervalSince1970: 1_800_000_000)
         let chronological = (0..<20).map { base.addingTimeInterval(Double(-$0) * 1800) }
