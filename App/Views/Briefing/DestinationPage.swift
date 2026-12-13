@@ -18,7 +18,7 @@ struct DestinationPage: View {
     var body: some View {
         List(selection: $selection) {
             if model.tripDestinations.count > 1 {
-                DestinationPicker(current: destination.id, page: $page)
+                DestinationTabs(current: destination.id, page: $page)
                     .listRowInsets(EdgeInsets())
                     .listRowSeparator(.hidden)
                     .listRowBackground(Color.clear)
@@ -117,7 +117,7 @@ struct DestinationPage: View {
 }
 
 /// Oben im Briefing-Tab während der Reise: „Zuhause“ oder „Reise“ (bei einem Ziel dessen Name). Zwischen mehreren
-/// Reisezielen wechselt man auf der Reiseseite selbst (`DestinationPicker`).
+/// Reisezielen wechselt man auf der Reiseseite selbst (`DestinationTabs`).
 struct TravelSwitcher: View {
     @Environment(AppModel.self) private var model
     @Binding var page: BriefingPage
@@ -145,7 +145,7 @@ struct TravelSwitcher: View {
 }
 
 /// Bei mehreren Reisezielen oben auf der Reiseseite: die Länder in Reihenfolge der Reise.
-struct DestinationPicker: View {
+struct DestinationTabs: View {
     @Environment(AppModel.self) private var model
     let current: String
     @Binding var page: BriefingPage
