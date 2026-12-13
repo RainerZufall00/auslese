@@ -10,8 +10,8 @@ enum ArticleHTML {
         case pending(String?)
         case text(String)
         /// Hat nicht geklappt – mit kurzem Grund und, wenn ein neuer Versuch lohnt, einem Knopf dafür.
-        /// `action`: wohin der Knopf führt – sonst ein neuer Versuch.
-        case failed(message: String, button: String?, action: URL = ArticleHTML.summarizeURL)
+        /// `action`: wohin der Knopf führt – `nil` = neuer Versuch (`summarizeURL`).
+        case failed(message: String, button: String?, action: URL? = nil)
     }
 
     /// Der Knopf in „Kurz gesagt“ öffnet diese Adresse; der Reader fängt sie ab und startet einen neuen Versuch.
@@ -95,7 +95,7 @@ enum ArticleHTML {
         switch summary {
         case .none: return ""
         case .failed(let message, let button, let target):
-            let action = button.map { "<a class=\"summary-retry\" href=\"\(target.absoluteString)\">\(escape($0))</a>" } ?? ""
+            let action = button.map { "<a class=\"summary-retry\" href=\"\((target ?? summarizeURL).absoluteString)\">\(escape($0))</a>" } ?? ""
             return """
                 <section id="summary" class="summary failed">
                   <p class="summary-label">\(escape(String(localized: "Kurz gesagt")))</p>
