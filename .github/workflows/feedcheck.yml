@@ -10,7 +10,7 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,3 +21,5 @@ jobs:
         run: python check-feeds.py
       - working-directory: Tools/feedcheck
         run: python check-pages.py
+      - working-directory: Tools/feedcheck
+        run: python check-sections.py
