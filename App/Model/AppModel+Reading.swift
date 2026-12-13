@@ -22,12 +22,27 @@ extension AppModel {
     /// Lesemodus bei Bedarf: Liefert der Feed nur einen Anriss, wird der Volltext von der Artikelseite geholt.
     /// Das Ergebnis landet in der Datenbank; der Reader aktualisiert sich über die Beobachtung.
     func loadFullTextIfNeeded(_ article: Article) async {
-        guard let id = article.id, let url = article.url, article.fullTextFetchedAt == nil,
-              article.wordCount < RefreshPipeline.teaserWordCount
-        else { return }
+        guard let id = article.id, let url = article.url, article.needsFullText else { return }
         let feedText = [article.title, article.excerpt].compactMap { $0 }.joined(separator: " ")
-        let result = try? await extractor.extract(from: url, feedText: feedText)
-        try? await database.saveFullText(articleID: id, content: result?.contentHTML, isAccessibleForFree: result?.isAccessibleForFree)
+        do {
+            let result = try await extractor.extract(from: url, feedText: feedText)
+            try? await database.saveFullText(articleID: id, content: result.contentHTML, isAccessibleForFree: result.isAccessibleForFree,
+                                             failure: FullTextFailure(result: result))
+        } catch {
+            try? await database.saveFullText(articleID: id, content: nil, isAccessibleForFree: nil, failure: FullTextFailure(error: error))
+        }
+    }
+
+    /// Der Lesemodus darf für diese Website die Cookies aus dem Browser der App mitschicken (eigene Zustimmung oder
+    /// Anmeldung). Was dort bisher scheiterte, versucht er danach noch einmal.
+    func allowReaderCookies(for url: URL) async {
+        guard let site = ReaderCookies.site(of: url) else { return }
+        await allowReaderCookies(site: site)
+    }
+
+    func allowReaderCookies(site: String) async {
+        readerCookieSites.insert(site)
+        try? await database.resetFailedFullTexts(site: site)
     }
 
     /// - Returns: ID der Öffnen-Interaktion, um später die Verweildauer nachzutragen.

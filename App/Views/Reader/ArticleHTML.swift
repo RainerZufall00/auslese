@@ -15,6 +15,8 @@ enum ArticleHTML {
 
     /// Der Knopf in „Kurz gesagt“ öffnet diese Adresse; der Reader fängt sie ab und startet einen neuen Versuch.
     static let summarizeURL = URL(string: "auslese-reader://summarize")!
+    /// „Im Browser zustimmen“ unter dem Hinweis zur Cookie-Abfrage.
+    static let consentURL = URL(string: "auslese-reader://consent")!
 
     static func render(_ article: Article, source: Source, siblings: [ArticleItem] = [], summary: Summary = .none, design: AppDesign = .calm) -> String {
         let date = article.publishedAt.formatted(date: .long, time: .shortened)
@@ -26,12 +28,15 @@ enum ArticleHTML {
             if article.fullTextFetchedAt == nil {
                 String(localized: "Der Feed liefert nur einen Anriss – der vollständige Text wird geladen …")
             } else {
-                String(localized: "Der Feed liefert nur einen Anriss, und die Website lässt den Lesemodus nicht zu (sie blockiert ihn oder verlangt erst eine Cookie-Zustimmung). Den vollständigen Artikel öffnest du über „Original öffnen“.")
+                fullTextHint(article.fullTextFailure, source: source)
             }
         } else {
             nil
         }
-        let fallback = hint.map { "<p class=\"hint\">\(escape($0))</p>" } ?? ""
+        let consentButton = hint != nil && article.fullContent == nil && article.fullTextFailure == .consent
+            ? "<a class=\"summary-retry\" href=\"\(consentURL.absoluteString)\">\(escape(String(localized: "Im Browser zustimmen")))</a>"
+            : ""
+        let fallback = hint.map { "<p class=\"hint\">\(escape($0))</p>\(consentButton)" } ?? ""
         let related = siblings.isEmpty ? "" : """
             <section class="related">
               <h2>\(escape(String(localized: "Auch berichtet von")))</h2>
@@ -61,6 +66,24 @@ enum ArticleHTML {
         </body>
         </html>
         """
+    }
+
+    /// Warum der Lesemodus keinen Volltext hat – so genau, wie es der Abruf weiß.
+    static func fullTextHint(_ failure: FullTextFailure?, source: Source) -> String {
+        switch failure {
+        case .consent:
+            String(localized: "\(source.title) verlangt vor dem Lesen eine Cookie-Zustimmung. Stimme einmal selbst im Browser zu – danach nutzt der Lesemodus deine Auswahl für diese Website.")
+        case .blocked:
+            String(localized: "\(source.title) lässt den Lesemodus nicht zu. Den vollständigen Artikel öffnest du über „Original öffnen“.")
+        case .short:
+            String(localized: "Eine Kurzmeldung – mehr Text steht auch auf der Website nicht.")
+        case .unreadable:
+            String(localized: "Auf der Seite ließ sich kein Artikeltext finden – etwa bei Videos, Live-Tickern oder Bildergalerien. Den vollständigen Beitrag öffnest du über „Original öffnen“.")
+        case .offline:
+            String(localized: "Ohne Verbindung ließ sich der vollständige Text nicht laden. Beim nächsten Öffnen versucht es der Lesemodus noch einmal.")
+        case nil:
+            String(localized: "Der Feed liefert nur einen Anriss, und die Website lässt den Lesemodus nicht zu (sie blockiert ihn oder verlangt erst eine Cookie-Zustimmung). Den vollständigen Artikel öffnest du über „Original öffnen“.")
+        }
     }
 
     static func summaryBlock(_ summary: Summary) -> String {

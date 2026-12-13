@@ -102,12 +102,13 @@ nonisolated struct RefreshPipeline: Sendable {
                 group.addTask {
                     do {
                         let result = try await prefetchExtractor.extract(from: url, feedText: feedText)
-                        return FullTextResult(articleID: id, content: result.contentHTML, isAccessibleForFree: result.isAccessibleForFree)
+                        return FullTextResult(articleID: id, content: result.contentHTML, isAccessibleForFree: result.isAccessibleForFree,
+                                              failure: FullTextFailure(result: result))
                     } catch is URLError {
                         // Netz weg oder Datensparmodus: Der Artikel bleibt offen fürs nächste Mal.
                         return nil
                     } catch {
-                        return FullTextResult(articleID: id, content: nil, isAccessibleForFree: nil)
+                        return FullTextResult(articleID: id, content: nil, isAccessibleForFree: nil, failure: FullTextFailure(error: error))
                     }
                 }
             }

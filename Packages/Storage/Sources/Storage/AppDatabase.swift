@@ -227,6 +227,12 @@ extension AppDatabase {
             }
         }
 
+        migrator.registerMigration("v10") { db in
+            try db.alter(table: "article") { t in
+                t.add(column: "fullTextFailure", .text)
+            }
+        }
+
         return migrator
     }
 }

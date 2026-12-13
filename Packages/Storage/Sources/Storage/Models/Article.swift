@@ -1,6 +1,20 @@
 import Foundation
 import GRDB
 
+/// Warum der Lesemodus keinen Volltext fand – für einen genauen Hinweis im Reader.
+public enum FullTextFailure: String, Codable, Sendable, Hashable {
+    /// Die Seite sperrt automatische Abrufe (HTTP-Fehler wie 403).
+    case blocked
+    /// Die Seite leitet auf eine Cookie-Einwilligung um.
+    case consent
+    /// Kurzmeldung: Auch die Seite hat nicht mehr Text als der Feed.
+    case short
+    /// Seite geladen, aber kein Artikeltext darin (Video, Ticker, Galerie, Anriss hinter der Bezahlschranke).
+    case unreadable
+    /// Kein Netz – beim nächsten Öffnen wird es noch einmal versucht.
+    case offline
+}
+
 public struct Article: Codable, Sendable, Hashable, Identifiable {
     public var id: Int64?
     public var sourceID: Int64
@@ -34,6 +48,8 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
     public var fullContent: String?
     /// Wann der Lesemodus es versucht hat – auch bei Misserfolg, damit es nicht ständig neu versucht wird.
     public var fullTextFetchedAt: Date?
+    /// Warum der Lesemodus scheiterte; `nil` bei Erfolg (und bei Artikeln von vor Build 2612).
+    public var fullTextFailure: FullTextFailure?
     /// Kein eigener Artikel, sondern eine Sendung, ein Video oder eine Ticker-Übersicht – kommt nicht ins Briefing.
     public var isNonArticle: Bool
     /// „Kurz gesagt“ – vom On-Device-Modell erzeugt.
@@ -94,6 +110,7 @@ public struct Article: Codable, Sendable, Hashable, Identifiable {
         self.paywallCheckedAt = paywallCheckedAt
         self.fullContent = fullContent
         self.fullTextFetchedAt = fullTextFetchedAt
+        self.fullTextFailure = nil
         self.isNonArticle = isNonArticle
         self.summary = summary
         self.summaryAttemptedAt = summaryAttemptedAt

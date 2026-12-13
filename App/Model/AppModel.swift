@@ -102,6 +102,16 @@ final class AppModel {
     let readingSync: ReadingSync
     let syncEvents: AsyncStream<ReadingSync.Event>
 
+    /// Websites, für die der Lesemodus die Cookies aus dem Browser der App mitschickt – nach eigener Zustimmung
+    /// oder Anmeldung des Nutzers dort (siehe `ReaderCookies`). Bleibt auf dem Gerät, wie die Cookies selbst.
+    var readerCookieSites: Set<String> {
+        didSet {
+            defaults.set(readerCookieSites.sorted(), forKey: Keys.readerCookieSites)
+            readerCookies.update(readerCookieSites)
+        }
+    }
+    @ObservationIgnored let readerCookies: ReaderCookies
+
     /// Ruhige oder lebendige Gestaltung – zum Vergleichen umschaltbar.
     var design: AppDesign {
         didSet { defaults.set(design.rawValue, forKey: Keys.design) }
@@ -160,14 +170,19 @@ final class AppModel {
             stateURL: .applicationSupportDirectory.appending(path: "Sync/engine-state.json"),
             onEvent: { syncContinuation.yield($0) }
         )
+        let cookieSites = Set(defaults.stringArray(forKey: Keys.readerCookieSites) ?? [])
+        let readerCookies = ReaderCookies(sites: cookieSites)
+        self.readerCookieSites = cookieSites
+        self.readerCookies = readerCookies
         self.provider = LocalProvider(database: database, http: http)
         self.discovery = FeedDiscovery(http: http)
-        self.extractor = ArticleExtractor(http: http)
+        self.extractor = ArticleExtractor(http: http, cookies: readerCookies)
         self.pipeline = RefreshPipeline(
             database: database,
             provider: provider,
             embedder: ContextualEmbedder(),
-            prefetchExtractor: ArticleExtractor(http: URLSessionHTTPClient(session: URLSessionHTTPClient.makeSession(respectsLowDataMode: true))),
+            prefetchExtractor: ArticleExtractor(http: URLSessionHTTPClient(session: URLSessionHTTPClient.makeSession(respectsLowDataMode: true)),
+                                                cookies: readerCookies),
             paywallChecker: extractor
         )
         self.hasCompletedOnboarding = defaults.bool(forKey: Keys.onboarding)
@@ -225,6 +240,7 @@ final class AppModel {
         static let lastHygiene = "lastHygieneAt"
         static let configuration = "briefingConfiguration"
         static let paywallDefaultApplied = "paywallDefaultApplied"
+        static let readerCookieSites = "readerCookieSites"
     }
 
     /// `auslese://article/<id>` – vom Widget.

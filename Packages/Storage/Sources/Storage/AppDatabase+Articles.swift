@@ -6,11 +6,14 @@ public struct FullTextResult: Sendable {
     public var articleID: Int64
     public var content: String?
     public var isAccessibleForFree: Bool?
+    /// Warum es keinen Volltext gab; ohne Inhalt und ohne Grund gilt `.unreadable`.
+    public var failure: FullTextFailure?
 
-    public init(articleID: Int64, content: String?, isAccessibleForFree: Bool?) {
+    public init(articleID: Int64, content: String?, isAccessibleForFree: Bool?, failure: FullTextFailure? = nil) {
         self.articleID = articleID
         self.content = content
         self.isAccessibleForFree = isAccessibleForFree
+        self.failure = failure
     }
 }
 
@@ -260,8 +263,25 @@ extension AppDatabase {
     }
 
     /// Speichert das Ergebnis des Lesemodus. `isAccessibleForFree` überschreibt die Einschätzung aus dem Feed.
-    public func saveFullText(articleID: Int64, content: String?, isAccessibleForFree: Bool?, at date: Date = .now) async throws {
-        try await saveFullTexts([FullTextResult(articleID: articleID, content: content, isAccessibleForFree: isAccessibleForFree)], at: date)
+    public func saveFullText(articleID: Int64, content: String?, isAccessibleForFree: Bool?, failure: FullTextFailure? = nil, at date: Date = .now) async throws {
+        try await saveFullTexts([FullTextResult(articleID: articleID, content: content, isAccessibleForFree: isAccessibleForFree, failure: failure)], at: date)
+    }
+
+    /// Gibt gescheiterte Volltexte einer Website für einen neuen Versuch frei – etwa nachdem man dort selbst einer
+    /// Cookie-Abfrage zugestimmt oder sich angemeldet hat. Der Reader und der Vorab-Download holen sie dann neu.
+    /// - Parameter site: Domain wie `golem.de`; Subdomains zählen mit.
+    public func resetFailedFullTexts(site: String) async throws {
+        try await writer.write { db in
+            try db.execute(
+                sql: """
+                UPDATE article SET fullTextFetchedAt = NULL, fullTextFailure = NULL
+                WHERE fullContent IS NULL AND fullTextFetchedAt IS NOT NULL
+                  AND (url LIKE 'https://' || ? || '/%' OR url LIKE 'https://%.' || ? || '/%'
+                       OR url LIKE 'http://' || ? || '/%' OR url LIKE 'http://%.' || ? || '/%')
+                """,
+                arguments: [site, site, site, site]
+            )
+        }
     }
 
     /// Mehrere Ergebnisse in einem Rutsch – so laden sich die Listen nur einmal neu.
@@ -269,7 +289,10 @@ extension AppDatabase {
         guard !results.isEmpty else { return }
         try await writer.write { db in
             for result in results {
-                var assignments = [Article.Columns.fullTextFetchedAt.set(to: date)]
+                var assignments = [
+                    Article.Columns.fullTextFetchedAt.set(to: date),
+                    Column("fullTextFailure").set(to: result.content == nil ? (result.failure ?? .unreadable).rawValue : nil),
+                ]
                 if let content = result.content { assignments.append(Column("fullContent").set(to: content)) }
                 if let free = result.isAccessibleForFree {
                     assignments.append(Article.Columns.isPaywalled.set(to: !free))

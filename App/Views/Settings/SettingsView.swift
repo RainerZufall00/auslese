@@ -150,7 +150,7 @@ struct SettingsView: View {
                 } footer: {
                     Text(browserDataCleared
                         ? "Cookies, Logins und Cookie-Einstellungen des In-App-Browsers wurden gelöscht."
-                        : "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt keine Cookies.")
+                        : "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt sie nur für Websites, die du dafür freigegeben hast.")
                 }
 
                 if isTestBuild {

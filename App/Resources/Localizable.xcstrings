@@ -1,6 +1,54 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "%@ im Browser öffnen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ im Browser öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open %@ in Browser"
+          }
+        }
+      }
+    },
+    "%@ lässt den Lesemodus nicht zu. Den vollständigen Artikel öffnest du über „Original öffnen“." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ lässt den Lesemodus nicht zu. Den vollständigen Artikel öffnest du über „Original öffnen“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ doesn’t allow reader mode. Use “Open Original” to read the full article."
+          }
+        }
+      }
+    },
+    "%@ verlangt vor dem Lesen eine Cookie-Zustimmung. Stimme einmal selbst im Browser zu – danach nutzt der Lesemodus deine Auswahl für diese Website." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ verlangt vor dem Lesen eine Cookie-Zustimmung. Stimme einmal selbst im Browser zu – danach nutzt der Lesemodus deine Auswahl für diese Website."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ asks for cookie consent before you can read. Agree once yourself in the browser – reader mode then uses your choice for this website."
+          }
+        }
+      }
+    },
     "%@ · nach Zeit sortiert" : {
       "localizations" : {
         "de" : {
@@ -61,6 +109,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "From the day before you leave, you can switch between home and your destinations at the top of your briefing. The daily rundown then also shows “On Location”: headlines translated and summarized."
+          }
+        }
+      }
+    },
+    "Auf der Seite ließ sich kein Artikeltext finden – etwa bei Videos, Live-Tickern oder Bildergalerien. Den vollständigen Beitrag öffnest du über „Original öffnen“." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf der Seite ließ sich kein Artikeltext finden – etwa bei Videos, Live-Tickern oder Bildergalerien. Den vollständigen Beitrag öffnest du über „Original öffnen“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No article text could be found on the page – as with videos, live blogs or photo galleries. Use “Open Original” to see the full piece."
           }
         }
       }
@@ -241,6 +305,38 @@
         }
       }
     },
+    "Eigene Zustimmung und Anmeldung nutzen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Zustimmung und Anmeldung nutzen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use My Consent and Sign-In"
+          }
+        }
+      }
+    },
+    "Eine Kurzmeldung – mehr Text steht auch auf der Website nicht." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Kurzmeldung – mehr Text steht auch auf der Website nicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A short news item – the website has no more text either."
+          }
+        }
+      }
+    },
     "Hinreise" : {
       "localizations" : {
         "de" : {
@@ -253,6 +349,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Departure"
+          }
+        }
+      }
+    },
+    "Im Browser zustimmen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Browser zustimmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agree in Browser"
           }
         }
       }
@@ -285,6 +397,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In Brief"
+          }
+        }
+      }
+    },
+    "Lesemodus" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lesemodus"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reader Mode"
           }
         }
       }
@@ -493,6 +621,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Only stories from these sources appear at the top of your briefing. What counts is what their newsrooms lead with – feeds sorted by the newsroom show that, such as tagesschau, ZDFheute or BBC. For feeds sorted only by time, it counts how many publishers report. Sources with freely readable articles work best for the Daily Rundown; paywalled articles only give the teaser."
+          }
+        }
+      }
+    },
+    "Ohne Verbindung ließ sich der vollständige Text nicht laden. Beim nächsten Öffnen versucht es der Lesemodus noch einmal." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Verbindung ließ sich der vollständige Text nicht laden. Beim nächsten Öffnen versucht es der Lesemodus noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The full text couldn’t be loaded without a connection. Reader mode will try again the next time you open the article."
           }
         }
       }
@@ -877,6 +1021,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Travel mode – news from your destination"
+          }
+        }
+      }
+    },
+    "Verlangt %@ eine Cookie-Zustimmung, oder hast du dort ein Abo? Stimme im Browser selbst zu oder melde dich an – mit dem Schalter schickt der Lesemodus dann die Cookies dieser Website mit, nur an sie. Die App stimmt nie von selbst zu." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlangt %@ eine Cookie-Zustimmung, oder hast du dort ein Abo? Stimme im Browser selbst zu oder melde dich an – mit dem Schalter schickt der Lesemodus dann die Cookies dieser Website mit, nur an sie. Die App stimmt nie von selbst zu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does %@ ask for cookie consent, or do you have a subscription there? Agree or sign in yourself in the browser – with this switch, reader mode then sends this website’s cookies along, only to it. The app never agrees on its own."
           }
         }
       }
@@ -2963,18 +3123,18 @@
         }
       }
     },
-    "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt keine Cookies." : {
+    "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt sie nur für Websites, die du dafür freigegeben hast." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt keine Cookies."
+            "value" : "Der In-App-Browser merkt sich Cookies wie Safari – etwa deine Auswahl bei Cookie-Bannern oder Logins für Abos. Der Lesemodus nutzt sie nur für Websites, die du dafür freigegeben hast."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The in-app browser keeps cookies like Safari does – for example your cookie banner choices or subscription logins. Reader mode doesn’t use cookies."
+            "value" : "The in-app browser keeps cookies like Safari does – for example your cookie banner choices or subscription logins. Reader mode only uses them for websites you’ve allowed."
           }
         }
       }

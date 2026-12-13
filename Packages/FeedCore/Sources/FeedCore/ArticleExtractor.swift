@@ -9,6 +9,8 @@ public struct ExtractedArticle: Sendable, Hashable {
     public var wordCount: Int
     /// `false` = Bezahlartikel, `true` = frei, `nil` = unbekannt (siehe `PaywallDetector`).
     public var isAccessibleForFree: Bool?
+    /// Kein Volltext, weil auch die Seite nur diese paar Sätze hat (Kurzmeldung) – der Feed-Text ist schon alles.
+    public var isShortItem = false
 }
 
 public enum ArticleExtractionError: Error, Equatable {
@@ -18,7 +20,14 @@ public enum ArticleExtractionError: Error, Equatable {
     case scriptUnavailable
 }
 
-/// Lesemodus: holt die Artikelseite (ohne Cookies, ohne JavaScript der Seite) und extrahiert den Text
+/// Cookies, die der Nutzer selbst gesetzt hat (Zustimmung oder Login im Browser der App) – nur für Websites, die er dafür
+/// freigegeben hat. Sonst schickt der Lesemodus nie Cookies.
+public protocol ReaderCookieProvider: Sendable {
+    /// Der `Cookie`-Header für diese Seite, oder `nil`.
+    func cookieHeader(for url: URL) async -> String?
+}
+
+/// Lesemodus: holt die Artikelseite (ohne Cookies – außer für freigegebene Websites, ohne JavaScript der Seite) und extrahiert den Text
 /// mit Mozillas Readability – derselben Bibliothek wie der Lesemodus in Firefox.
 ///
 /// Readability braucht ein DOM. Statt einer WebView (die Skripte und Tracker der Seite ausführen würde)
@@ -32,15 +41,17 @@ public struct ArticleExtractor: Sendable {
     static let paywallCheckLimit = 200_000
 
     private let http: any HTTPClient
+    private let cookies: (any ReaderCookieProvider)?
 
-    public init(http: any HTTPClient = URLSessionHTTPClient()) {
+    public init(http: any HTTPClient = URLSessionHTTPClient(), cookies: (any ReaderCookieProvider)? = nil) {
         self.http = http
+        self.cookies = cookies
     }
 
     /// - Parameter feedText: Titel und Anriss aus dem Feed. Der extrahierte Text muss dazu passen –
     ///   sonst war es die falsche Seite (Übersicht, Einwilligung, Fehlerseite) und der Feed-Text bleibt.
     public func extract(from url: URL, feedText: String? = nil) async throws -> ExtractedArticle {
-        let response = try await http.send(pageRequest(for: url))
+        let response = try await http.send(await pageRequest(for: url))
         guard (200..<300).contains(response.statusCode) else {
             throw ArticleExtractionError.httpStatus(response.statusCode)
         }
@@ -55,13 +66,16 @@ public struct ArticleExtractor: Sendable {
     /// - Returns: `false` = Bezahlartikel, `true` = frei, `nil` = die Seite sagt nichts oder lässt uns nicht hinein.
     /// - Throws: Nur, wenn das Netz scheitert – dann lohnt ein zweiter Versuch.
     public func isAccessibleForFree(_ url: URL) async throws -> Bool? {
-        let response = try await http.sendPrefix(pageRequest(for: url), limit: Self.paywallCheckLimit, isEnough: PaywallDetector.hasMarker)
+        let response = try await http.sendPrefix(await pageRequest(for: url), limit: Self.paywallCheckLimit, isEnough: PaywallDetector.hasMarker)
         guard (200..<300).contains(response.statusCode), !Self.isConsentPage(response.url, requested: url) else { return nil }
         return PaywallDetector.isAccessibleForFree(html: Self.decode(response.data, contentType: response.header("Content-Type")))
     }
 
-    private func pageRequest(for url: URL) -> URLRequest {
+    private func pageRequest(for url: URL) async -> URLRequest {
         var request = URLRequest(url: url)
+        if let cookie = await cookies?.cookieHeader(for: url) {
+            request.setValue(cookie, forHTTPHeaderField: "Cookie")
+        }
         request.setValue("text/html,application/xhtml+xml;q=0.9,*/*;q=0.5", forHTTPHeaderField: "Accept")
         // Manche Verlage (z. B. ZEIT) sperren unbekannte Clients aus; die App bleibt über den Zusatz erkennbar.
         request.setValue(Self.userAgent, forHTTPHeaderField: "User-Agent")
@@ -91,6 +105,11 @@ public struct ArticleExtractor: Sendable {
         let wordCount = HTMLText.wordCount(of: text)
         // Hinter einer harten Paywall bleibt nur der Anriss (oft mit Druck- oder Abo-Hinweisen) – der Feed-Text ist besser.
         let isTeaserBehindPaywall = accessible == false && wordCount < minimumPaywalledWordCount
+        if wordCount < minimumWordCount, wordCount > 0, accessible != false, matchesFeedText(text, feedText: feedText) {
+            var short = ExtractedArticle(contentHTML: nil, wordCount: 0, isAccessibleForFree: accessible)
+            short.isShortItem = true
+            return short
+        }
         guard wordCount >= minimumWordCount,
               !isTeaserBehindPaywall,
               try linkDensity(of: content) <= maximumLinkDensity,

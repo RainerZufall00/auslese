@@ -7,6 +7,7 @@ struct SourceSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var source: Source
     @State private var isConfirmingUnfollow = false
+    @State private var isShowingBrowser = false
 
     init(source: Source) {
         _source = State(initialValue: source)
@@ -15,6 +16,11 @@ struct SourceSettingsView: View {
     /// Mit Abo sind Bezahlartikel ohnehin sichtbar.
     private var showsPaywalled: Binding<Bool> {
         Binding { source.allowsPaywalled } set: { source.showsPaywalled = $0 }
+    }
+
+    /// Die Website der Quelle, für die der Lesemodus Cookies mitschicken darf (siehe `ReaderCookies`).
+    private var readerSite: String? {
+        ReaderCookies.site(of: source.siteURL ?? source.feedURL)
     }
 
     var body: some View {
@@ -63,6 +69,25 @@ struct SourceSettingsView: View {
                 Text("Wie lange Artikel im Briefing bleiben, bevor sie still ins Archiv wandern. Automatisch geschätzt aus der Veröffentlichungsfrequenz; lange Texte leben länger.")
             }
 
+            if let site = readerSite {
+                Section {
+                    Toggle("Eigene Zustimmung und Anmeldung nutzen", isOn: Binding {
+                        model.readerCookieSites.contains(site)
+                    } set: { isOn in
+                        if isOn {
+                            Task { await model.allowReaderCookies(site: site) }
+                        } else {
+                            model.readerCookieSites.remove(site)
+                        }
+                    })
+                    Button("\(site) im Browser öffnen") { isShowingBrowser = true }
+                } header: {
+                    Text("Lesemodus")
+                } footer: {
+                    Text("Verlangt \(site) eine Cookie-Zustimmung, oder hast du dort ein Abo? Stimme im Browser selbst zu oder melde dich an – mit dem Schalter schickt der Lesemodus dann die Cookies dieser Website mit, nur an sie. Die App stimmt nie von selbst zu.")
+                }
+            }
+
             Section("Status") {
                 LabeledContent("Zustand") {
                     HStack(spacing: 4) {
@@ -103,6 +128,11 @@ struct SourceSettingsView: View {
 
             Section {
                 Button("Entfolgen", role: .destructive) { isConfirmingUnfollow = true }
+            }
+        }
+        .sheet(isPresented: $isShowingBrowser) {
+            if let site = readerSite {
+                InAppBrowser(url: source.siteURL ?? URL(string: "https://\(site)")!)
             }
         }
         .navigationTitle(source.title)

@@ -34,6 +34,8 @@ struct ReaderView: View {
     @State private var summaryLogged = false
     /// Solange der Reader startet (inkl. Volltext), wird noch nicht über „Kurz gesagt“ entschieden.
     @State private var isPreparing = true
+    /// Die Artikelseite im Browser der App, um dort selbst einer Cookie-Abfrage zuzustimmen.
+    @State private var consentPage: ConsentPage?
 
     /// „Kurz gesagt“ während der Reader offen ist.
     private enum SummaryState: Equatable {
@@ -52,6 +54,12 @@ struct ReaderView: View {
         var hasFullText: Bool
         var triedFullText: Bool
         var isPaywalled: Bool
+        var failure: FullTextFailure?
+    }
+
+    private struct ConsentPage: Identifiable {
+        let url: URL
+        var id: URL { url }
     }
 
     var body: some View {
@@ -93,6 +101,9 @@ struct ReaderView: View {
         .animation(.easeInOut(duration: 0.2), value: isLoadingFullText)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
+        .sheet(item: $consentPage, onDismiss: retryAfterConsent) { page in
+            InAppBrowser(url: page.url)
+        }
         .onAppear {
             work.startOnce {
                 do {
@@ -127,7 +138,8 @@ struct ReaderView: View {
         configuration.defaultNavigationPreferences.allowsContentJavaScript = false
         let page = WebPage(configuration: configuration, navigationDecider: ExternalLinkDecider(
             open: { openURL($0) },
-            summarize: { retrySummary() }
+            summarize: { retrySummary() },
+            consent: { if let url = self.item?.article.url { consentPage = ConsentPage(url: url) } }
         ))
         self.page = page
         work.add {
@@ -149,20 +161,33 @@ struct ReaderView: View {
         openInteractionID = await model.didOpen(item.article)
 
         // Lesemodus nur bei Bedarf (kurzer Feed-Text, noch nicht versucht) – meist hat der Vorab-Download ihn schon.
-        if item.article.fullTextFetchedAt == nil, item.article.wordCount < RefreshPipeline.teaserWordCount, item.article.url != nil {
-            isLoadingFullText = true
-            await model.loadFullTextIfNeeded(item.article)
-            isLoadingFullText = false
-            // Den neuen Stand direkt holen – die Beobachtung meldet ihn erst einen Moment später.
-            if let fresh = try? await model.database.article(id: articleID) {
-                self.item = fresh
-                if renderKey(for: fresh) != renderedKey { render(fresh) }
-            }
-        }
+        await loadFullText()
 
         // Erst danach zusammenfassen: Mit dem Volltext wird die Zusammenfassung besser.
         isPreparing = false
         summarizeIfReady()
+    }
+
+    private func loadFullText() async {
+        guard let article = item?.article, article.needsFullText else { return }
+        isLoadingFullText = true
+        await model.loadFullTextIfNeeded(article)
+        isLoadingFullText = false
+        // Den neuen Stand direkt holen – die Beobachtung meldet ihn erst einen Moment später.
+        if let fresh = try? await model.database.article(id: articleID) {
+            self.item = fresh
+            if renderKey(for: fresh) != renderedKey { render(fresh) }
+        }
+    }
+
+    /// Nach dem Browser: Die Website ist für den Lesemodus freigegeben, der Volltext wird neu versucht.
+    private func retryAfterConsent() {
+        guard let url = item?.article.url else { return }
+        work.add {
+            await model.allowReaderCookies(for: url)
+            if let fresh = try? await model.database.article(id: articleID) { item = fresh }
+            await loadFullText()
+        }
     }
 
     /// Startet „Kurz gesagt“, sobald der Artikel so weit ist – oder vermerkt einmal, warum nicht.
@@ -267,7 +292,8 @@ struct ReaderView: View {
         RenderKey(
             hasFullText: item.article.fullContent != nil,
             triedFullText: item.article.fullTextFetchedAt != nil,
-            isPaywalled: item.article.isPaywalled
+            isPaywalled: item.article.isPaywalled,
+            failure: item.article.fullTextFailure
         )
     }
 
@@ -382,12 +408,16 @@ private struct ExternalLinkDecider: WebPage.NavigationDeciding {
     let open: @MainActor (URL) -> Void
     /// Knopf in „Kurz gesagt“ (`ArticleHTML.summarizeURL`).
     let summarize: @MainActor () -> Void
+    /// „Im Browser zustimmen“ (`ArticleHTML.consentURL`).
+    let consent: @MainActor () -> Void
 
     func decidePolicy(for action: WebPage.NavigationAction, preferences: inout WebPage.NavigationPreferences) async -> WKNavigationActionPolicy {
         preferences.allowsContentJavaScript = false
         guard action.navigationType == .linkActivated, let url = action.request.url else { return .allow }
         if url == ArticleHTML.summarizeURL {
             await summarize()
+        } else if url == ArticleHTML.consentURL {
+            await consent()
         } else if url.scheme == "http" || url.scheme == "https" {
             open(url)
         }
