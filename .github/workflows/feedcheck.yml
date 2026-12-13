@@ -19,3 +19,5 @@ jobs:
       - run: pip install feedparser
       - working-directory: Tools/feedcheck
         run: python check-feeds.py
+      - working-directory: Tools/feedcheck
+        run: python check-pages.py

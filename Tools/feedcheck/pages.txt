@@ -1,0 +1,8 @@
+# Feeds, deren Artikelseiten check-pages.py untersucht.
+https://www.zdfheute.de/rss/zdf/nachrichten
+https://rss.golem.de/rss.php?feed=RSS2.0
+https://www.tagesschau.de/index~rss2.xml
+https://www.spiegel.de/index.rss
+https://www.n-tv.de/rss
+https://rss.sueddeutsche.de/rss/Topthemen
+https://newsfeed.zeit.de/index
