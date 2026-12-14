@@ -85,10 +85,9 @@ struct WhatsNewView: View {
                 footer
             }
             .toolbar {
-                if page < pages.count - 1 {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button("Überspringen") { dismiss() }
-                    }
+                // Immer da, damit die Leiste beim Blättern nicht springt.
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(page < pages.count - 1 ? "Überspringen" : "Schließen") { dismiss() }
                 }
             }
             .navigationDestination(for: Page.Action.self) { _ in
@@ -108,15 +107,6 @@ struct WhatsNewView: View {
                 }
             }
             .accessibilityHidden(true)
-
-            if pages[page].action == .planTrip {
-                NavigationLink(value: Page.Action.planTrip) {
-                    Text("Reise planen")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
-            }
 
             Button {
                 if page < pages.count - 1 {
@@ -201,6 +191,15 @@ private struct PageView: View {
                     Label(note, systemImage: "info.circle")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                }
+
+                // In der Seite statt in der Fußleiste, damit deren Höhe beim Blättern gleich bleibt.
+                if page.action == .planTrip {
+                    NavigationLink(value: Page.Action.planTrip) {
+                        Label("Reise planen", systemImage: "calendar.badge.plus")
+                    }
+                    .buttonStyle(.bordered)
+                    .padding(.top, 4)
                 }
             }
             .frame(maxWidth: 520, alignment: .leading)
