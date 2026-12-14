@@ -1,1 +1,5 @@
-Paywalled articles are now hidden reliably, even from sources that don’t mark them in their feed. “Top Stories” now does a better job of showing what really matters today. New articles appear faster. Auslese now also adapts to iPhone Duo.
+“Top Stories” now follows the newsrooms: at the top you’ll find what BBC, The Guardian, tagesschau and others lead with themselves – not just what many outlets happen to cover. With Apple Intelligence, “In Brief” sums these stories up in a few sentences and can read them aloud, via Siri or a Shortcuts automation after your alarm. If your iPhone charges overnight, it’s all ready in the morning.
+
+New: Travel Mode. Pick your destinations and dates – more than 100 countries, several per trip if you like. At the top of the briefing, switch between Home and Trip to see what matters locally, with translated headlines and official travel advice.
+
+Reader mode now tells you why an article doesn’t load in full. If a site asks for cookie consent or you have a subscription there, agree or sign in once yourself in the app’s browser – reader mode then works there too.
