@@ -7,7 +7,7 @@ enum WhatsNew {
     static let version = "1.2"
 }
 
-/// „Neu in Version 1.2“: einmal nach dem Update kurz durchklicken – Tageslage, Vorlesen, Urlaubsmodus.
+/// „Neu in Version 1.2“: einmal nach dem Update kurz durchklicken – Das Wichtigste, Vorlesen, Lesemodus, Urlaubsmodus.
 struct WhatsNewView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -18,10 +18,11 @@ struct WhatsNewView: View {
             Page(
                 symbol: "sparkles",
                 title: "Neu in Auslese \(WhatsNew.version)",
-                text: "Drei Neuerungen, kurz durchgeklickt.",
+                text: "Vier Neuerungen, kurz durchgeklickt.",
                 points: [
                     Point(symbol: "text.quote", text: "„Das Wichtigste“ – so, wie es die Redaktionen gewichten, auf Wunsch kurz zusammengefasst"),
                     Point(symbol: "waveform", text: "Vorlesen lassen, etwa nach dem Wecker"),
+                    Point(symbol: "doc.plaintext", text: "Lesemodus – sagt, woran es hakt, und liest auch mit deinem Abo"),
                     Point(symbol: "airplane", text: "Urlaubsmodus – Nachrichten vom Reiseziel"),
                 ]
             ),
@@ -30,7 +31,7 @@ struct WhatsNewView: View {
                 title: "Das Wichtigste, neu gewichtet",
                 text: "„Das Wichtigste“ folgt jetzt dem, was die Redaktionen deiner Hauptquellen oben führen. Ein Tipp auf „Kurz gefasst“ zeigt die Storys mit je drei, vier Sätzen – erstellt mit Apple Intelligence auf diesem Gerät, nichts verlässt es.",
                 points: [
-                    Point(symbol: "powerplug", text: "Liegt das iPhone nachts am Ladekabel, ist die Tageslage morgens schon fertig."),
+                    Point(symbol: "powerplug", text: "Liegt das iPhone nachts am Ladekabel, sind die Zusammenfassungen morgens schon fertig."),
                     Point(symbol: "newspaper", text: "Welche Quellen sie anführen, wählst du unter Einstellungen → Briefing → Hauptquellen."),
                     Point(symbol: "exclamationmark.bubble", text: "Automatisch erstellt – kann Fehler enthalten. Ein Tipp öffnet den ganzen Artikel."),
                 ],
@@ -46,12 +47,23 @@ struct WhatsNewView: View {
                 ]
             ),
             Page(
+                symbol: "doc.plaintext",
+                title: "Lesemodus",
+                text: "Lädt ein Artikel nicht vollständig, sagt der Reader jetzt, woran es liegt – Kurzmeldung, Cookie-Zustimmung, Bezahlartikel oder gesperrte Seite.",
+                points: [
+                    Point(symbol: "hand.raised", text: "Verlangt eine Seite eine Cookie-Zustimmung, stimmst du einmal selbst im Browser zu. Die App tut das nie von allein."),
+                    Point(symbol: "person.badge.key", text: "Mit einem Abo: im Browser anmelden, dann lädt der Lesemodus auch Bezahlartikel – Einstellungen → Quellen → Quelle → Lesemodus."),
+                    Point(symbol: "minus.circle", text: "Liefert eine Quelle zu wenig Text für eine Zusammenfassung, kannst du ihr direkt unter „Kurz gesagt“ entfolgen."),
+                ]
+            ),
+            Page(
                 symbol: "airplane",
                 title: "Urlaubsmodus",
                 text: "Wissen, was am Reiseziel los ist: Reiseziele und Zeitraum wählen – über 100 Länder, auch mehrere auf einer Reise.",
                 points: [
-                    Point(symbol: "arrow.left.arrow.right", text: "Oben im Briefing schaltest du zwischen Zuhause und dem Reiseziel um."),
-                    Point(symbol: "translate", text: "Überschriften werden übersetzt, die Tageslage fasst auch „Vor Ort“ zusammen."),
+                    Point(symbol: "arrow.left.arrow.right", text: "Oben im Briefing schaltest du zwischen Zuhause und Reise um – auf der Reise zwischen den Ländern."),
+                    Point(symbol: "mappin.and.ellipse", text: "„Das Wichtigste vor Ort“ zeigt die lokalen Themen ohne Sport und Weltgeschehen – und was deine Quellen zu Hause über das Reiseland melden."),
+                    Point(symbol: "translate", text: "Überschriften werden übersetzt, „Kurz gefasst“ gibt es auch vor Ort."),
                     Point(symbol: "exclamationmark.shield", text: "Mit den Reise- und Sicherheitshinweisen des Auswärtigen Amts."),
                 ],
                 action: .planTrip

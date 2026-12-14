@@ -8,6 +8,7 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var isConfirmingBrowserReset = false
+    @State private var isShowingWhatsNew = false
     @State private var isTestBuild = false
     @State private var isWorkingOnBackup = false
     @State private var browserDataCleared = false
@@ -156,6 +157,7 @@ struct SettingsView: View {
                 if isTestBuild {
                     Section("Entwicklung") {
                         NavigationLink("KI-Test", destination: ModelProbeView())
+                        Button("Neuerungen zeigen") { isShowingWhatsNew = true }
                     }
                 }
 
@@ -164,6 +166,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("Kein Konto, kein Server, kein Tracking. Alle Daten und Auswertungen bleiben auf diesem Gerät – außer dem, was du selbst verschlüsselt in deiner iCloud ablegst.")
                 }
+            }
+            .sheet(isPresented: $isShowingWhatsNew) {
+                WhatsNewView()
             }
             .confirmationDialog("Browserdaten löschen?", isPresented: $isConfirmingBrowserReset, titleVisibility: .visible) {
                 Button("Löschen", role: .destructive) {

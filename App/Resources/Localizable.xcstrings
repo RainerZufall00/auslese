@@ -337,22 +337,6 @@
         }
       }
     },
-    "Drei Neuerungen, kurz durchgeklickt." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drei Neuerungen, kurz durchgeklickt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Three new features in a quick tour."
-          }
-        }
-      }
-    },
     "Eigene Zustimmung und Anmeldung nutzen" : {
       "localizations" : {
         "de" : {
@@ -481,18 +465,66 @@
         }
       }
     },
-    "Liegt das iPhone nachts am Ladekabel, ist die Tageslage morgens schon fertig." : {
+    "Lesemodus – sagt, woran es hakt, und liest auch mit deinem Abo" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Liegt das iPhone nachts am Ladekabel, ist die Tageslage morgens schon fertig."
+            "value" : "Lesemodus – sagt, woran es hakt, und liest auch mit deinem Abo"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If your iPhone charges overnight, the daily rundown is ready in the morning."
+            "value" : "Reader mode – tells you what’s wrong and works with your subscription"
+          }
+        }
+      }
+    },
+    "Liefert eine Quelle zu wenig Text für eine Zusammenfassung, kannst du ihr direkt unter „Kurz gesagt“ entfolgen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liefert eine Quelle zu wenig Text für eine Zusammenfassung, kannst du ihr direkt unter „Kurz gesagt“ entfolgen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If a source provides too little text for a summary, you can unfollow it right under “In Short”."
+          }
+        }
+      }
+    },
+    "Liegt das iPhone nachts am Ladekabel, sind die Zusammenfassungen morgens schon fertig." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liegt das iPhone nachts am Ladekabel, sind die Zusammenfassungen morgens schon fertig."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If your iPhone charges overnight, the summaries are ready in the morning."
+          }
+        }
+      }
+    },
+    "Lädt ein Artikel nicht vollständig, sagt der Reader jetzt, woran es liegt – Kurzmeldung, Cookie-Zustimmung, Bezahlartikel oder gesperrte Seite." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lädt ein Artikel nicht vollständig, sagt der Reader jetzt, woran es liegt – Kurzmeldung, Cookie-Zustimmung, Bezahlartikel oder gesperrte Seite."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If an article doesn’t load in full, the reader now tells you why – a short item, a cookie consent, a paywall or a blocked site."
           }
         }
       }
@@ -529,6 +561,22 @@
         }
       }
     },
+    "Mit einem Abo: im Browser anmelden, dann lädt der Lesemodus auch Bezahlartikel – Einstellungen → Quellen → Quelle → Lesemodus." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit einem Abo: im Browser anmelden, dann lädt der Lesemodus auch Bezahlartikel – Einstellungen → Quellen → Quelle → Lesemodus."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Have a subscription? Sign in in the browser and reader mode loads paywalled articles too – Settings → Sources → source → Reader Mode."
+          }
+        }
+      }
+    },
     "Nachrichten" : {
       "localizations" : {
         "de" : {
@@ -557,6 +605,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "New in Auslese %@"
+          }
+        }
+      }
+    },
+    "Neuerungen zeigen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuerungen zeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show What’s New"
           }
         }
       }
@@ -657,18 +721,18 @@
         }
       }
     },
-    "Oben im Briefing schaltest du zwischen Zuhause und dem Reiseziel um." : {
+    "Oben im Briefing schaltest du zwischen Zuhause und Reise um – auf der Reise zwischen den Ländern." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oben im Briefing schaltest du zwischen Zuhause und dem Reiseziel um."
+            "value" : "Oben im Briefing schaltest du zwischen Zuhause und Reise um – auf der Reise zwischen den Ländern."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Switch between home and your destination at the top of your briefing."
+            "value" : "At the top of the briefing, switch between Home and Trip – and on the trip, between countries."
           }
         }
       }
@@ -1105,6 +1169,38 @@
         }
       }
     },
+    "Verlangt eine Seite eine Cookie-Zustimmung, stimmst du einmal selbst im Browser zu. Die App tut das nie von allein." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlangt eine Seite eine Cookie-Zustimmung, stimmst du einmal selbst im Browser zu. Die App tut das nie von allein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If a site asks for cookie consent, you agree once yourself in the browser. The app never does it on its own."
+          }
+        }
+      }
+    },
+    "Vier Neuerungen, kurz durchgeklickt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vier Neuerungen, kurz durchgeklickt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Four new things, briefly."
+          }
+        }
+      }
+    },
     "Vom Reiseziel" : {
       "localizations" : {
         "de" : {
@@ -1361,18 +1457,34 @@
         }
       }
     },
-    "Überschriften werden übersetzt, die Tageslage fasst auch „Vor Ort“ zusammen." : {
+    "Überschriften werden übersetzt, „Kurz gefasst“ gibt es auch vor Ort." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Überschriften werden übersetzt, die Tageslage fasst auch „Vor Ort“ zusammen."
+            "value" : "Überschriften werden übersetzt, „Kurz gefasst“ gibt es auch vor Ort."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Headlines are translated, and the daily rundown also summarizes “On Location”."
+            "value" : "Headlines are translated, and “In Brief” works there too."
+          }
+        }
+      }
+    },
+    "„Das Wichtigste vor Ort“ zeigt die lokalen Themen ohne Sport und Weltgeschehen – und was deine Quellen zu Hause über das Reiseland melden." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Das Wichtigste vor Ort“ zeigt die lokalen Themen ohne Sport und Weltgeschehen – und was deine Quellen zu Hause über das Reiseland melden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Top Stories There” shows local news without sports and world news – plus what your sources at home report about the country."
           }
         }
       }
