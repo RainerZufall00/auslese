@@ -1,5 +1,7 @@
-„Das Wichtigste“ folgt jetzt den Redaktionen: Oben steht, was tagesschau, ZDFheute, BBC und Co. selbst oben führen – nicht mehr nur das, worüber viele berichten. Mit Apple Intelligence fasst „Kurz gefasst“ diese Storys in wenigen Sätzen zusammen und liest sie auf Wunsch vor, etwa per Siri oder als Kurzbefehl nach dem Wecker. Liegt das iPhone nachts am Ladekabel, ist morgens alles fertig.
-
-Neu ist der Urlaubsmodus: Reiseziele und Zeitraum wählen – über 100 Länder, auch mehrere auf einer Reise. Oben im Briefing schaltest du zwischen Zuhause und Reise um und siehst, was vor Ort wichtig ist, mit übersetzten Überschriften und den Reisehinweisen des Auswärtigen Amts.
-
-Der Lesemodus sagt jetzt, warum ein Artikel nicht vollständig lädt. Verlangt eine Seite eine Cookie-Zustimmung oder hast du dort ein Abo, stimmst du einmal selbst im Browser der App zu oder meldest dich an – danach liest der Lesemodus mit.
+– „Das Wichtigste“ folgt jetzt den Redaktionen: Oben steht, was tagesschau, ZDFheute, BBC und Co. selbst oben führen.
+– „Kurz gefasst“ fasst diese Storys mit Apple Intelligence in wenigen Sätzen zusammen – liegt das iPhone nachts am Ladekabel, ist morgens alles fertig.
+– Vorlesen lassen, per Siri oder als Kurzbefehl nach dem Wecker.
+– Neu: Urlaubsmodus für über 100 Länder, auch mehrere auf einer Reise. Oben im Briefing schaltest du zwischen Zuhause und Reise um.
+– Vor Ort: das Wichtigste vom Reiseziel, übersetzte Überschriften und die Reisehinweise des Auswärtigen Amts.
+– Der Lesemodus sagt jetzt, warum ein Artikel nicht vollständig lädt.
+– Cookie-Zustimmung oder Abo: einmal selbst im Browser der App zustimmen oder anmelden, danach liest der Lesemodus mit.
