@@ -112,7 +112,7 @@ struct ReaderView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .sheet(item: $consentPage, onDismiss: retryAfterConsent) { page in
-            InAppBrowser(url: page.url)
+            InAppBrowser(url: page.url, remembersReader: false)
         }
         .confirmationDialog("\(item?.source.title ?? "") entfolgen?", isPresented: $isConfirmingUnfollow, titleVisibility: .visible) {
             Button("Entfolgen", role: .destructive) { unfollow() }
