@@ -18,6 +18,9 @@ final class AppModel {
     static let hygieneInterval: TimeInterval = 7 * 86400
 
     let database: AppDatabase
+    /// Die Datenbank ließ sich nicht öffnen, `database` ist nur ein leerer Ersatz im Speicher. Dann wird weder abgerufen
+    /// noch gesichert oder abgeglichen – ein leeres Backup würde das gute ersetzen. `RootView` zeigt den Grund.
+    let databaseError: String?
     let provider: LocalProvider
     let discovery: FeedDiscovery
     let catalog: Catalog
@@ -150,6 +153,7 @@ final class AppModel {
 
     init(
         database: AppDatabase,
+        databaseError: String? = nil,
         catalog: Catalog,
         http: any HTTPClient = URLSessionHTTPClient(),
         backupStore: any BackupStore = CloudKitBackupStore(containerIdentifier: AppModel.iCloudContainer),
@@ -157,6 +161,7 @@ final class AppModel {
         defaults: UserDefaults = .standard
     ) {
         self.database = database
+        self.databaseError = databaseError
         self.catalog = catalog
         self.defaults = defaults
         self.backupStore = backupStore
@@ -208,14 +213,11 @@ final class AppModel {
 
     static func live() -> AppModel {
         let url = URL.applicationSupportDirectory.appending(path: "Database/auslese.sqlite")
-        let database: AppDatabase
         do {
-            database = try AppDatabase.onDisk(at: url)
+            return AppModel(database: try AppDatabase.onDisk(at: url), catalog: loadCatalog())
         } catch {
-            assertionFailure("Datenbank konnte nicht geöffnet werden: \(error)")
-            database = try! AppDatabase.inMemory()
+            return AppModel(database: try! AppDatabase.inMemory(), databaseError: error.localizedDescription, catalog: loadCatalog())
         }
-        return AppModel(database: database, catalog: loadCatalog())
     }
 
     /// Der Katalog aus dem App-Bundle, übersetzt über die Tabelle `Catalog` (Themen, Gruppen, Regionen).
@@ -264,6 +266,7 @@ final class AppModel {
     /// - Parameter holdingChanges: Automatischer Abruf – liest der Nutzer gerade, wartet ein geändertes Briefing
     ///   auf einen Tipp. Eigene Aktionen (Quelle hinzufügen, Wiederherstellen …) zeigen es sofort.
     func refresh(inBackground: Bool = false, holdingChanges: Bool = false) async {
+        guard databaseError == nil else { return }
         if let running = refreshTask {
             needsAnotherRefresh = true
             if !holdingChanges { holdsChanges = false }
@@ -333,7 +336,7 @@ final class AppModel {
     /// Beim Öffnen: Feeds nur bei Bedarf holen, das Briefing aber immer neu berechnen, damit Abgelaufenes
     /// verschwindet. Liest der Nutzer gerade, wartet das neue Briefing auf `showWaitingBriefing()`.
     func refreshIfNeeded() async {
-        guard hasCompletedOnboarding, !isScreenshotDemo else { return }
+        guard hasCompletedOnboarding, !isScreenshotDemo, databaseError == nil else { return }
         if let lastRefreshAt, Date.now.timeIntervalSince(lastRefreshAt) < Self.refreshInterval {
             guard refreshTask == nil else { return }
             await rebuildBriefing(holdingChanges: true)

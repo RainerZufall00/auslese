@@ -6,7 +6,7 @@ import UIKit
 extension AppModel {
     /// Startet oder stoppt den Abgleich passend zur Einstellung.
     func applySyncSetting() async {
-        if isSyncEnabled, hasCompletedOnboarding {
+        if isSyncEnabled, hasCompletedOnboarding, databaseError == nil {
             // Stille Push-Benachrichtigungen, damit Änderungen der anderen Geräte gleich ankommen. Ohne Nachfrage.
             UIApplication.shared.registerForRemoteNotifications()
             await readingSync.start()
@@ -19,7 +19,7 @@ extension AppModel {
 
     /// Beim Öffnen der App: Änderungen der anderen Geräte holen.
     func syncIfEnabled() async {
-        guard isSyncEnabled, hasCompletedOnboarding else { return }
+        guard isSyncEnabled, hasCompletedOnboarding, databaseError == nil else { return }
         if await !readingSync.isRunning {
             await applySyncSetting()
         }

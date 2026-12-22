@@ -29,6 +29,7 @@ extension AppModel {
     }
 
     func backupNow() async {
+        guard databaseError == nil else { return }
         do {
             let payload = BackupPayload(
                 sources: try await database.sources(),

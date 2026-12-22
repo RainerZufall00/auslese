@@ -6538,6 +6538,38 @@
           }
         }
       }
+    },
+    "Deine Artikel sind gerade nicht erreichbar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Artikel sind gerade nicht erreichbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your articles aren’t available right now"
+          }
+        }
+      }
+    },
+    "Die Datenbank ließ sich nicht öffnen. Beende Auslese ganz und öffne die App noch einmal. Hilft das nicht, prüfe, ob auf dem Gerät Speicher frei ist. Lösche die App nicht – sonst gehen Quellen und gemerkte Artikel verloren." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datenbank ließ sich nicht öffnen. Beende Auslese ganz und öffne die App noch einmal. Hilft das nicht, prüfe, ob auf dem Gerät Speicher frei ist. Lösche die App nicht – sonst gehen Quellen und gemerkte Artikel verloren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The database couldn’t be opened. Quit Auslese completely and open the app again. If that doesn’t help, check whether the device has free storage. Don’t delete the app – you would lose your sources and saved articles."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
