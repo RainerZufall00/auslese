@@ -65,6 +65,42 @@ struct LocalProviderTests {
         #expect(stored.failingSince != nil)
     }
 
+    @Test func withoutConnectionNothingIsBlamedOnTheSources() async throws {
+        let news = try await provider.subscribe(to: URL(string: "https://news.example/feed")!, title: "News", role: .interest)
+        _ = try await provider.subscribe(to: URL(string: "https://blog.example/feed.atom")!, title: "Blog", role: .interest)
+        http.fail("https://news.example/feed", with: .notConnectedToInternet)
+        http.fail("https://blog.example/feed.atom", with: .dataNotAllowed)
+
+        await #expect(throws: URLError.self) { _ = try await provider.collect() }
+        let stored = try #require(try await db.source(id: news.id!))
+        #expect(stored.consecutiveFailures == 0)
+        #expect(stored.health == .healthy)
+        #expect(stored.lastFetchedAt == nil)
+    }
+
+    @Test func losingTheConnectionHalfwayKeepsWhatArrived() async throws {
+        let news = try await provider.subscribe(to: URL(string: "https://news.example/feed")!, title: "News", role: .interest)
+        _ = try await provider.subscribe(to: URL(string: "https://blog.example/feed.atom")!, title: "Blog", role: .interest)
+        http.fail("https://news.example/feed", with: .notConnectedToInternet)
+
+        #expect(try await provider.collect().count == 1)
+        #expect(try await db.source(id: news.id!)?.consecutiveFailures == 0)
+    }
+
+    @Test func aServerThatCannotBeReachedStillCountsAsAFailure() async throws {
+        let news = try await provider.subscribe(to: URL(string: "https://news.example/feed")!, title: "News", role: .interest)
+        http.fail("https://news.example/feed", with: .timedOut)
+        _ = try await provider.collect()
+        #expect(try await db.source(id: news.id!)?.consecutiveFailures == 1)
+    }
+
+    @Test func aCancelledRefreshIsNotAFailure() async throws {
+        let news = try await provider.subscribe(to: URL(string: "https://news.example/feed")!, title: "News", role: .interest)
+        http.fail("https://news.example/feed", with: .cancelled)
+        await #expect(throws: CancellationError.self) { _ = try await provider.collect() }
+        #expect(try await db.source(id: news.id!)?.consecutiveFailures == 0)
+    }
+
     @Test func refreshKeepsUserChangesMadeMeanwhile() async throws {
         var source = try await provider.subscribe(to: URL(string: "https://news.example/feed")!, title: "News", role: .interest)
         source.role = .overview

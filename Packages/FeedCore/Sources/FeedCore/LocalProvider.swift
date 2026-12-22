@@ -13,25 +13,35 @@ public struct LocalProvider: FeedProvider {
         self.maxConcurrentFetches = maxConcurrentFetches
     }
 
+    /// - Throws: den Verbindungsfehler, wenn das Gerät offline ist und keine einzige Quelle geantwortet hat.
     public func refresh(store: @escaping @Sendable ([FetchedArticle]) async throws -> Void) async throws {
         let sources = try await database.sources()
-        try await withThrowingTaskGroup(of: Void.self) { group in
+        try await withThrowingTaskGroup(of: URLError?.self) { group in
+            var offline: [URLError] = []
             var pending = sources[...]
             func startNext() {
                 guard let source = pending.popFirst() else { return }
                 group.addTask { try await refresh(source, store: store) }
             }
             for _ in 0..<maxConcurrentFetches { startNext() }
-            while try await group.next() != nil {
+            while let result = try await group.next() {
+                if let result { offline.append(result) }
                 startNext()
             }
+            if let error = offline.first, offline.count == sources.count { throw error }
         }
     }
 
+    /// Das Gerät selbst hat keine Verbindung (Flugmodus, mobile Daten aus) – daran ist keine Quelle schuld.
+    private static let offlineCodes: Set<URLError.Code> = [
+        .notConnectedToInternet, .dataNotAllowed, .internationalRoamingOff, .callIsActive,
+    ]
+
     /// Ruft eine Quelle ab, speichert ihre Artikel und schreibt erst dann ihren Status fort.
     /// Abruffehler einzelner Quellen brechen den Refresh nicht ab, Speicherfehler schon.
-    private func refresh(_ source: Source, store: @Sendable ([FetchedArticle]) async throws -> Void) async throws {
-        guard source.id != nil else { return }
+    /// - Returns: den Fehler, wenn das Gerät offline ist – die Quelle bleibt dann unverändert.
+    private func refresh(_ source: Source, store: @Sendable ([FetchedArticle]) async throws -> Void) async throws -> URLError? {
+        guard source.id != nil else { return nil }
         var updated = source
         var articles: [FetchedArticle] = []
         do {
@@ -42,11 +52,16 @@ public struct LocalProvider: FeedProvider {
             }
         } catch is CancellationError {
             throw CancellationError()
+        } catch let error as URLError where error.code == .cancelled {
+            throw CancellationError()
+        } catch let error as URLError where Self.offlineCodes.contains(error.code) {
+            return error
         } catch {
             SourceFetchState.applyFailure(error, to: &updated)
         }
         if !articles.isEmpty { try await store(articles) }
         try await database.updateFetchState(of: updated)
+        return nil
     }
 
     public func subscribe(to url: URL, title: String?, role: SourceRole) async throws -> Source {

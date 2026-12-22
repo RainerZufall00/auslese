@@ -313,6 +313,8 @@ final class AppModel {
                 return
             } catch {
                 refreshError = error.localizedDescription
+                // Auch ohne Netz räumt das Briefing Abgelaufenes aus.
+                await rebuildBriefing(holdingChanges: holdsChanges)
             }
             // Auch währenddessen kann ein weiterer Abruf angefragt werden – dann gilt er noch für diesen Durchlauf.
             if !needsAnotherRefresh {

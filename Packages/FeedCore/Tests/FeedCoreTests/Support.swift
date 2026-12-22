@@ -13,6 +13,7 @@ final class MockHTTPClient: HTTPClient {
     }
 
     private let stubs: Mutex<[URL: Stub]>
+    private let failures = Mutex<[URL: URLError.Code]>([:])
     private let log = Mutex<[URLRequest]>([])
 
     init(_ stubs: [String: Stub] = [:]) {
@@ -25,9 +26,14 @@ final class MockHTTPClient: HTTPClient {
         stubs.withLock { $0[URL(string: url)!] = stub }
     }
 
+    func fail(_ url: String, with code: URLError.Code) {
+        failures.withLock { $0[URL(string: url)!] = code }
+    }
+
     func send(_ request: URLRequest) async throws -> HTTPResponse {
         log.withLock { $0.append(request) }
         let url = request.url!
+        if let code = failures.withLock({ $0[url] }) { throw URLError(code) }
         guard let stub = stubs.withLock({ $0[url] }) else {
             return HTTPResponse(data: Data(), statusCode: 404, url: url)
         }
