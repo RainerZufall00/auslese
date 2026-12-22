@@ -6,6 +6,7 @@ struct HygieneSuggestionRow: View {
     @Environment(AppModel.self) private var model
     let item: HygieneSuggestionItem
     @State private var isWorking = false
+    @State private var isConfirming = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -19,7 +20,7 @@ struct HygieneSuggestionRow: View {
 
             HStack {
                 Button(acceptTitle, role: isDestructive ? .destructive : nil) {
-                    resolve(accept: true)
+                    accept()
                 }
                 .buttonStyle(.bordered)
                 Button(keepTitle) {
@@ -32,6 +33,11 @@ struct HygieneSuggestionRow: View {
         }
         .padding(.vertical, 6)
         .selectionDisabled()
+        .confirmationDialog("\(title) entfolgen?", isPresented: $isConfirming, titleVisibility: .visible) {
+            Button(acceptTitle, role: .destructive) { resolve(accept: true) }
+        } message: {
+            Text("Die Artikel dieser Quelle werden entfernt. Gemerkte Artikel gehen dabei ebenfalls verloren.")
+        }
     }
 
     private var title: String { item.source.title }
@@ -59,6 +65,15 @@ struct HygieneSuggestionRow: View {
 
     private var isDestructive: Bool {
         item.hygieneSuggestion.kind != .highlightsOnly
+    }
+
+    /// Mit der Quelle verschwinden auch ihre gemerkten Artikel – gibt es welche, wird vorher gefragt.
+    private func accept() {
+        guard isDestructive, let id = item.source.id else { return resolve(accept: true) }
+        Task {
+            let saved = try? await model.database.savedArticleCount(sourceIDs: [id])
+            if saved == 0 { resolve(accept: true) } else { isConfirming = true }
+        }
     }
 
     private func resolve(accept: Bool) {
