@@ -18,6 +18,11 @@ public enum ArticleExtractionError: Error, Equatable {
     /// Die Seite leitet auf eine Cookie-Einwilligung um. Die App stimmt nie selbst zu.
     case consentRequired
     case scriptUnavailable
+
+    /// Der Server ist nur gerade überlastet oder gestört (HTTP 429 und 5xx) – später klappt es wahrscheinlich.
+    public var isTemporary: Bool {
+        if case .httpStatus(let status) = self { status == 429 || status >= 500 } else { false }
+    }
 }
 
 /// Cookies, die der Nutzer selbst gesetzt hat (Zustimmung oder Login im Browser der App) – nur für Websites, die er dafür

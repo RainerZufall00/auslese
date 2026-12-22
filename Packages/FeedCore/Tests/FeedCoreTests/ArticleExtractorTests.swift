@@ -91,6 +91,12 @@ struct ArticleExtractorTests {
         }
     }
 
+    @Test func onlyOverloadedServersAreWorthAnotherTry() {
+        for status in [429, 500, 503] { #expect(ArticleExtractionError.httpStatus(status).isTemporary) }
+        for status in [401, 403, 404, 410, 451] { #expect(!ArticleExtractionError.httpStatus(status).isTemporary) }
+        #expect(!ArticleExtractionError.consentRequired.isTemporary)
+    }
+
     @Test func recognizesConsentRedirects() {
         let article = URL(string: "https://www.golem.de/news/f-droid-2609-213418.html")!
         #expect(ArticleExtractor.isConsentPage(URL(string: "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=x")!, requested: article))

@@ -11,6 +11,7 @@ extension FullTextFailure {
 
     nonisolated init(error: any Error) {
         switch error {
+        case let error as ArticleExtractionError where error.isTemporary: self = .offline
         case ArticleExtractionError.consentRequired: self = .consent
         case ArticleExtractionError.httpStatus: self = .blocked
         case is URLError: self = .offline

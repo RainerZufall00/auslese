@@ -11,7 +11,7 @@ public enum FullTextFailure: String, Codable, Sendable, Hashable {
     case short
     /// Seite geladen, aber kein Artikeltext darin (Video, Ticker, Galerie, Anriss hinter der Bezahlschranke).
     case unreadable
-    /// Kein Netz – beim nächsten Öffnen wird es noch einmal versucht.
+    /// Kein Netz oder der Server ist gerade gestört – beim nächsten Öffnen wird es noch einmal versucht.
     case offline
 }
 

@@ -753,18 +753,18 @@
         }
       }
     },
-    "Ohne Verbindung ließ sich der vollständige Text nicht laden. Beim nächsten Öffnen versucht es der Lesemodus noch einmal." : {
+    "Der vollständige Text ließ sich gerade nicht laden. Beim nächsten Öffnen versucht es der Lesemodus noch einmal." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ohne Verbindung ließ sich der vollständige Text nicht laden. Beim nächsten Öffnen versucht es der Lesemodus noch einmal."
+            "value" : "Der vollständige Text ließ sich gerade nicht laden. Beim nächsten Öffnen versucht es der Lesemodus noch einmal."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The full text couldn’t be loaded without a connection. Reader mode will try again the next time you open the article."
+            "value" : "The full text couldn’t be loaded right now. Reader mode will try again the next time you open the article."
           }
         }
       }

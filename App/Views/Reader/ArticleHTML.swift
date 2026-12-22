@@ -83,7 +83,7 @@ enum ArticleHTML {
         case .unreadable:
             String(localized: "Auf der Seite ließ sich kein Artikeltext finden – etwa bei Videos, Live-Tickern oder Bildergalerien. Den vollständigen Beitrag öffnest du über „Original öffnen“.")
         case .offline:
-            String(localized: "Ohne Verbindung ließ sich der vollständige Text nicht laden. Beim nächsten Öffnen versucht es der Lesemodus noch einmal.")
+            String(localized: "Der vollständige Text ließ sich gerade nicht laden. Beim nächsten Öffnen versucht es der Lesemodus noch einmal.")
         case nil:
             String(localized: "Der Feed liefert nur einen Anriss, und die Website lässt den Lesemodus nicht zu (sie blockiert ihn oder verlangt erst eine Cookie-Zustimmung). Den vollständigen Artikel öffnest du über „Original öffnen“.")
         }
