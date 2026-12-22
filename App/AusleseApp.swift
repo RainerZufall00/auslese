@@ -27,6 +27,7 @@ struct AusleseApp: App {
                 .environment(probe)
                 .onOpenURL { model.handle($0) }
                 .inAppBrowserHost()
+                .environment(\.appDesign, model.design) // außen, damit auch der Browser sie kennt
                 .task { await model.observeSyncEvents() }
         }
         .onChange(of: scenePhase) { _, phase in

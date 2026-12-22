@@ -1,3 +1,4 @@
+import FeedCore
 import SwiftUI
 import UIKit
 import WebKit
@@ -38,7 +39,12 @@ private struct InAppBrowserHost: ViewModifier {
 /// Mit einem Tipp geht es in den Standardbrowser des Systems.
 struct InAppBrowser: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.appDesign) private var design
     @State private var page: WebPage
+    /// Die aufgeräumte Fassung der Seite, solange der Lesemodus an ist. Das Original bleibt darunter geladen.
+    @State private var reader: WebPage?
+    @State private var isExtracting = false
+    @State private var foundNoArticle = false
     private let url: URL
     private let pageReference: PageReference
 
@@ -55,34 +61,78 @@ struct InAppBrowser: View {
 
     var body: some View {
         NavigationStack {
-            WebView(page)
-                .ignoresSafeArea(edges: .bottom)
-                .overlay(alignment: .top) {
-                    if page.isLoading {
-                        ProgressView(value: page.estimatedProgress)
-                            .progressViewStyle(.linear)
-                            .tint(.accentColor)
-                    }
+            ZStack {
+                WebView(page)
+                    .accessibilityHidden(reader != nil)
+                if let reader {
+                    WebView(reader)
+                        .task { await watch(reader) { self.reader = nil } }
                 }
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar { toolbar }
+            }
+            .ignoresSafeArea(edges: .bottom)
+            .overlay(alignment: .top) {
+                if page.isLoading {
+                    ProgressView(value: page.estimatedProgress)
+                        .progressViewStyle(.linear)
+                        .tint(.accentColor)
+                }
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { toolbar }
+            .alert("Kein Artikeltext gefunden", isPresented: $foundNoArticle) {
+                Button("OK") {}
+            } message: {
+                Text("Das passiert etwa bei Übersichten, Videos oder Bezahlartikeln ohne Abo.")
+            }
         }
         .onAppear {
             if page.url == nil { _ = page.load(URLRequest(url: url)) }
         }
         .task {
-            // Wurde der Web-Prozess beendet (Speicherdruck, Hintergrund), die Seite neu laden statt leer zu bleiben.
-            while !Task.isCancelled {
-                do {
-                    for try await _ in page.navigations {}
-                    try? await Task.sleep(for: .seconds(1))
-                } catch WebPage.NavigationError.webContentProcessTerminated {
-                    _ = page.load(URLRequest(url: currentURL))
-                } catch {
-                    try? await Task.sleep(for: .seconds(1))
-                }
+            await watch(page) { _ = page.load(URLRequest(url: currentURL)) }
+        }
+    }
+
+    /// Wurde der Web-Prozess beendet (Speicherdruck, Hintergrund), die Seite neu laden statt leer zu bleiben –
+    /// der Lesemodus kehrt dann zum Original zurück.
+    private func watch(_ page: WebPage, onTermination: () -> Void) async {
+        while !Task.isCancelled {
+            do {
+                for try await _ in page.navigations {}
+                try? await Task.sleep(for: .seconds(1))
+            } catch WebPage.NavigationError.webContentProcessTerminated {
+                onTermination()
+            } catch {
+                try? await Task.sleep(for: .seconds(1))
             }
         }
+    }
+
+    /// Lesemodus für die Seite, wie sie gerade dasteht – also auch nach eigener Cookie-Zustimmung oder Anmeldung.
+    private func showReader() async {
+        isExtracting = true
+        defer { isExtracting = false }
+        let url = currentURL
+        let script = "return [document.querySelector('meta[property=\"og:title\"]')?.content || document.title, document.documentElement.outerHTML];"
+        let parts = try? await page.callJavaScript(script, contentWorld: .defaultClient) as? [String]
+        var content: String?
+        if let html = parts?.last {
+            content = await Task.detached { try? ArticleExtractor.extract(html: html, url: url).contentHTML }.value
+        }
+        // Inzwischen weitergeblättert? Dann gehört der Text zur vorigen Seite.
+        guard currentURL == url else { return }
+        guard let title = parts?.first, let content else {
+            foundNoArticle = true
+            return
+        }
+        var configuration = WebPage.Configuration()
+        configuration.defaultNavigationPreferences.allowsContentJavaScript = false
+        let reader = WebPage(configuration: configuration, navigationDecider: ExternalLinkDecider(open: { link in
+            self.reader = nil
+            _ = page.load(URLRequest(url: link))
+        }))
+        _ = reader.load(html: ArticleHTML.render(webPage: url, title: title, contentHTML: content, design: design), baseURL: url)
+        self.reader = reader
     }
 
     private var currentURL: URL { page.url ?? url }
@@ -108,12 +158,20 @@ struct InAppBrowser: View {
                 .lineLimit(1)
             }
         }
+        ToolbarItem(placement: .primaryAction) {
+            Toggle("Lesemodus", systemImage: "doc.plaintext", isOn: Binding { reader != nil } set: { isOn in
+                if isOn { Task { await showReader() } } else { reader = nil }
+            })
+            .disabled(page.url == nil || isExtracting)
+        }
         ToolbarItemGroup(placement: .bottomBar) {
             Button("Zurück", systemImage: "chevron.backward") {
+                reader = nil
                 if let item = page.backForwardList.backList.last { _ = page.load(item) }
             }
             .disabled(page.backForwardList.backList.isEmpty)
             Button("Vor", systemImage: "chevron.forward") {
+                reader = nil
                 if let item = page.backForwardList.forwardList.first { _ = page.load(item) }
             }
             .disabled(page.backForwardList.forwardList.isEmpty)
@@ -121,7 +179,10 @@ struct InAppBrowser: View {
             if page.isLoading {
                 Button("Stopp", systemImage: "xmark") { page.stopLoading() }
             } else {
-                Button("Neu laden", systemImage: "arrow.clockwise") { _ = page.reload() }
+                Button("Neu laden", systemImage: "arrow.clockwise") {
+                    reader = nil
+                    _ = page.reload()
+                }
             }
             ShareLink(item: currentURL)
             Button("Im Standardbrowser öffnen", systemImage: "safari") {

@@ -21,7 +21,6 @@ struct RootView: View {
         .sheet(isPresented: whatsNew) {
             WhatsNewView()
         }
-        .environment(\.appDesign, model.design)
         .tint(model.design.accent)
         .fontDesign(model.design == .vivid ? .rounded : .default)
     }
