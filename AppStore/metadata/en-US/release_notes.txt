@@ -1,7 +1,7 @@
-– “Top Stories” now follows the newsrooms: at the top is what BBC, The Guardian, tagesschau and others lead with themselves.
-– “In Brief” sums these stories up in a few sentences with Apple Intelligence – if your iPhone charges overnight, it’s all ready in the morning.
-– Have them read aloud, via Siri or a Shortcuts automation after your alarm.
-– New: Travel Mode for more than 100 countries, several per trip if you like. Switch between Home and Trip at the top of the briefing.
-– On location: top stories from your destination, translated headlines and official travel advice.
-– Reader mode now tells you why an article doesn’t load in full.
-– Cookie consent or a subscription: agree or sign in once yourself in the app’s browser, and reader mode works there too.
+– New: a reader button in the in-app browser. One tap turns the open web page into clean text, another brings the original back.
+– It also helps with pages that automatic reader mode can’t load, for example because of a cookie prompt.
+– “Highlights only” now shows at most one article per source in For You.
+– Syncing between devices no longer removes saved articles you wanted to keep.
+– Sources are no longer marked as faulty when you’re offline.
+– Sources with an old http address load again.
+– Safer browsing: web pages can only open other apps when you tap a link yourself.
