@@ -28,6 +28,11 @@ struct FeedDiscoveryTests {
         #expect(FeedDiscovery.platformFeedURLs(for: URL(string: input)!) == [URL(string: expected)!])
     }
 
+    /// Früher stürzte die App hier ab: Der Host verliert seine Klammern und ergibt keine gültige Adresse mehr.
+    @Test func oddHostsDoNotCrash() {
+        #expect(FeedDiscovery.platformFeedURLs(for: URL(string: "https://[::1.2]/@a")!).isEmpty)
+    }
+
     @Test func findsAlternateLinksButSkipsComments() {
         let links = FeedDiscovery.alternateFeedLinks(in: Fixtures.html, baseURL: URL(string: "https://site.example/blog/")!)
         #expect(links == [URL(string: "https://site.example/feed/")!, URL(string: "https://site.example/atom.xml")!])

@@ -104,26 +104,26 @@ public struct FeedDiscovery: Sendable {
 
         // YouTube: /channel/<ID>. Für @handle hilft das <link rel="alternate"> im HTML.
         if host.hasSuffix("youtube.com"), components.count >= 2, components[0] == "channel" {
-            return [URL(string: "https://www.youtube.com/feeds/videos.xml?channel_id=\(components[1])")!]
+            return [URL(string: "https://www.youtube.com/feeds/videos.xml?channel_id=\(components[1])")].compactMap(\.self)
         }
         if host.hasSuffix("youtube.com"), components.first == "playlist",
            let list = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "list" })?.value {
-            return [URL(string: "https://www.youtube.com/feeds/videos.xml?playlist_id=\(list)")!]
+            return [URL(string: "https://www.youtube.com/feeds/videos.xml?playlist_id=\(list)")].compactMap(\.self)
         }
 
         // Reddit: /r/<sub> → /r/<sub>/.rss
         if host.hasSuffix("reddit.com"), components.count >= 2, components[0] == "r" {
-            return [URL(string: "https://www.reddit.com/r/\(components[1])/.rss")!]
+            return [URL(string: "https://www.reddit.com/r/\(components[1])/.rss")].compactMap(\.self)
         }
 
         // Bluesky: /profile/<handle> → /profile/<handle>/rss
         if host == "bsky.app", components.count >= 2, components[0] == "profile" {
-            return [URL(string: "https://bsky.app/profile/\(components[1])/rss")!]
+            return [URL(string: "https://bsky.app/profile/\(components[1])/rss")].compactMap(\.self)
         }
 
         // Mastodon (beliebige Instanz): /@user → /@user.rss
         if components.count == 1, components[0].hasPrefix("@"), components[0].count > 1, !components[0].hasSuffix(".rss") {
-            return [URL(string: "https://\(host)/\(components[0]).rss")!]
+            return [URL(string: "https://\(host)/\(components[0]).rss")].compactMap(\.self)
         }
 
         return []
