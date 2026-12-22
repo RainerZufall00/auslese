@@ -93,9 +93,14 @@ public struct ArticleExtractor: Sendable {
     static func isConsentPage(_ final: URL, requested: URL) -> Bool {
         guard final.path() != requested.path() || final.host() != requested.host() else { return false }
         let host = final.host()?.lowercased() ?? ""
-        let path = final.path().lowercased()
-        return host.hasPrefix("consent.") || ["zustimmung", "consent", "/cmp", "privacy-gate", "cookie"].contains { path.contains($0) }
+        // Nur ganze Pfadteile zählen: „/netzpolitik/cookie-banner-urteil.html“ ist ein Artikel.
+        let parts = final.path().lowercased().split(separator: "/").map { $0.split(separator: ".").first ?? $0 }
+        return host.hasPrefix("consent.") || parts.contains { $0.hasPrefix("cmp") || consentPathParts.contains($0) }
     }
+
+    private static let consentPathParts: Set<Substring> = [
+        "zustimmung", "einwilligung", "consent", "privacy-gate", "cookie", "cookies", "cookie-consent", "cookieconsent", "cookie-wall", "cookiewall",
+    ]
 
     /// Reine Extraktion aus vorhandenem HTML (für Tests und bereits geladene Seiten).
     public static func extract(html: String, url: URL, feedText: String? = nil) throws -> ExtractedArticle {

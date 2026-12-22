@@ -101,6 +101,11 @@ struct ArticleExtractorTests {
         let article = URL(string: "https://www.golem.de/news/f-droid-2609-213418.html")!
         #expect(ArticleExtractor.isConsentPage(URL(string: "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=x")!, requested: article))
         #expect(ArticleExtractor.isConsentPage(URL(string: "https://consent.youtube.com/ml?continue=x")!, requested: article))
+        #expect(ArticleExtractor.isConsentPage(URL(string: "https://news.example/cookie-consent.html")!, requested: article))
+        #expect(ArticleExtractor.isConsentPage(URL(string: "https://news.example/privacy-gate/accept")!, requested: article))
+        // Ein Artikel über Cookies ist keine Einwilligungsseite – auch nicht nach einer gewöhnlichen Weiterleitung.
+        #expect(!ArticleExtractor.isConsentPage(URL(string: "https://news.example/netzpolitik/cookie-banner-urteil-1234.html")!, requested: article))
+        #expect(!ArticleExtractor.isConsentPage(URL(string: "https://news.example/politik/zustimmung-zur-regierung-sinkt")!, requested: article))
         #expect(!ArticleExtractor.isConsentPage(article, requested: article))
         #expect(!ArticleExtractor.isConsentPage(URL(string: "https://www.golem.de/news/f-droid-neu.html")!, requested: article))
     }
