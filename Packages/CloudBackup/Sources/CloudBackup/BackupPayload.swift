@@ -150,7 +150,9 @@ extension AppDatabase {
 
         let hasProfile = try await interestProfile() != nil
         if let vector = payload.interestProfile, replacing || !hasProfile {
-            try await saveInterestProfile(InterestProfile(vector: vector, lastInteractionID: 0, updatedAt: now))
+            // Beim Ersetzen zählt nur, was ab jetzt gelesen wird – sonst überdeckt das alte Lesen das gesicherte Profil.
+            let lastID = replacing ? try await latestInteractionID() : 0
+            try await saveInterestProfile(InterestProfile(vector: vector, lastInteractionID: lastID, updatedAt: now))
         }
         return summary
     }

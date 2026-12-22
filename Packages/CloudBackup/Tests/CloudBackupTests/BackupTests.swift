@@ -74,6 +74,19 @@ struct BackupTests {
         #expect(try await db.interestProfile()?.vector == [1, 0])
     }
 
+    @Test func replacingDoesNotCountOldReadingAgain() async throws {
+        let db = try AppDatabase.inMemory()
+        let sourceID = try #require(try await db.insertSource(source("heise")).id)
+        let article = try #require(try await db.insertNewArticles([Article(
+            sourceID: sourceID, guid: "a", title: "Artikel", publishedAt: now, fetchedAt: now, expiresAt: now
+        )]).first?.id)
+        let read = try await db.log(Interaction(articleID: article, sourceID: sourceID, type: .readComplete))
+        let payload = BackupPayload(sources: [source("heise")], interests: [], region: nil, briefingConfiguration: nil, interestProfile: [1, 0])
+        try await db.restore(payload, replacing: true, now: now)
+        // Sonst rechnet das Profil alles hier Gelesene noch einmal ein und überdeckt das wiederhergestellte.
+        #expect(try await db.interestProfile()?.lastInteractionID == read.id)
+    }
+
     @Test func storeRequiresICloud() async throws {
         let payload = BackupPayload(sources: [], interests: [], region: nil, briefingConfiguration: nil, interestProfile: nil)
         let store = InMemoryBackupStore()

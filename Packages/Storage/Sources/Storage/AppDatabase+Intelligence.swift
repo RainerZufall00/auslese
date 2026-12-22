@@ -171,6 +171,11 @@ extension AppDatabase {
         }
     }
 
+    /// Die neueste Interaktion auf diesem Gerät (0 = noch keine).
+    public func latestInteractionID() async throws -> Int64 {
+        try await writer.read { db in try Int64.fetchOne(db, sql: "SELECT MAX(id) FROM interaction") ?? 0 }
+    }
+
     /// Interaktionen nach `id` mit Signalwert fürs Profil, deren Artikel bereits ein Embedding haben.
     /// Interaktionen auf noch nicht eingebettete Artikel bleiben liegen und werden später verarbeitet.
     public func profileInteractions(after id: Int64, types: [InteractionType]) async throws -> (items: [EmbeddedInteraction], pendingFrom: Int64?) {
