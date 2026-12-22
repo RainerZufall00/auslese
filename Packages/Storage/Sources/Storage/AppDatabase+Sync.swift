@@ -19,14 +19,19 @@ extension AppDatabase {
     }
 
     /// Für den ersten Abgleich: alle gemerkten und die seit `readSince` gelesenen Artikel.
-    public func captureAllSyncStates(readSince: Date) async throws -> [String] {
+    /// Wer hier gemerkt ist, ohne dass der Abgleich davon weiß (vor dem Einschalten gemerkt), gilt als jetzt gemerkt –
+    /// sonst würde ein Gerät, das den Artikel nur gelesen hat, das Merkzeichen entfernen.
+    public func captureAllSyncStates(readSince: Date, now: Date = .now) async throws -> [String] {
         try await writer.write { db in
             let items = try Article
                 .filter(Article.Columns.isSaved == true || Article.Columns.readAt >= readSince)
                 .including(required: Article.source)
                 .asRequest(of: ArticleItem.self)
                 .fetchAll(db)
-            return try items.map { try Self.capture($0, savedChangedAt: nil, db) }
+            return try items.map { item in
+                let known = try ArticleSyncState.fetchOne(db, key: ArticleSyncState.key(for: item.article))?.isSaved ?? false
+                return try Self.capture(item, savedChangedAt: item.article.isSaved && !known ? now : nil, db)
+            }
         }
     }
 
@@ -69,9 +74,14 @@ extension AppDatabase {
             let local = try ArticleSyncState.fetchOne(db, key: remote.key)
             var merged = local.map { remote.merged(with: $0) } ?? remote
             merged.systemFields = remote.systemFields
-            try merged.save(db)
 
             let matching = try Self.articles(matching: merged, db)
+            if !merged.isSaved, merged.savedChangedAt == nil, matching.contains(where: \.isSaved) {
+                // Niemand hat das Merkzeichen je entfernt: Dann darf auch der Abgleich es nicht.
+                merged.isSaved = true
+                merged.savedChangedAt = now
+            }
+            try merged.save(db)
             for var article in matching {
                 article.isSaved = merged.isSaved
                 article.readAt = merged.readAt ?? article.readAt

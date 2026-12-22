@@ -106,6 +106,56 @@ struct SyncStateTests {
         #expect(stored.article.isSaved)
     }
 
+    @Test func savedBeforeSyncingWinsOverADeviceThatOnlyReadIt() async throws {
+        // iPhone: nur gelesen, Abgleich zuerst eingeschaltet. iPad: schon vorher gemerkt.
+        let source = try await makeSource()
+        let id = try await db.insertNewArticles([article(source)])[0].id!
+        try await db.setSaved(true, articleID: id)
+        _ = try await db.captureAllSyncStates(readSince: now)
+        let needsUpload = try await db.applyRemoteSyncState(remote(readAt: now))
+        #expect(needsUpload)
+        let stored = try #require(try await db.article(id: id)).article
+        #expect(stored.isSaved)
+        #expect(stored.readAt == now)
+    }
+
+    @Test func savedWhileSyncWasOffSurvivesTurningItOn() async throws {
+        let source = try await makeSource()
+        let id = try await db.insertNewArticles([article(source)])[0].id!
+        try await db.markRead([id], at: now)
+        try await db.captureSyncStates(articleIDs: [id])
+        // Abgleich aus, gemerkt (frühere Versionen hielten das nicht fest), Abgleich wieder an.
+        try await db.setSaved(true, articleID: id)
+        _ = try await db.captureAllSyncStates(readSince: now)
+        try await db.applyRemoteSyncState(remote(readAt: now))
+        #expect(try await db.article(id: id)?.article.isSaved == true)
+    }
+
+    @Test func unsavedElsewhereStillWinsAfterTurningSyncOffAndOn() async throws {
+        let source = try await makeSource()
+        let id = try await db.insertNewArticles([article(source)])[0].id!
+        try await db.setSaved(true, articleID: id)
+        try await db.captureSyncStates(articleIDs: [id], savedChangedAt: now)
+        _ = try await db.captureAllSyncStates(readSince: now)
+        try await db.applyRemoteSyncState(remote(isSaved: false, savedChangedAt: now.addingTimeInterval(60)))
+        #expect(try await db.article(id: id)?.article.isSaved == false)
+    }
+
+    @Test func aReadStateNeverRemovesASaveThatWasNotCaptured() async throws {
+        let source = try await makeSource()
+        let id = try await db.insertNewArticles([article(source)])[0].id!
+        try await db.setSaved(true, articleID: id)
+        let needsUpload = try await db.applyRemoteSyncState(remote(readAt: now))
+        #expect(needsUpload)
+        #expect(try await db.article(id: id)?.article.isSaved == true)
+    }
+
+    @Test func mergeWithoutTimestampsKeepsTheSaveInBothDirections() {
+        let saved = remote(isSaved: true), read = remote(readAt: now)
+        #expect(saved.merged(with: read).isSaved)
+        #expect(read.merged(with: saved).isSaved)
+    }
+
     @Test func pruneRemovesOldReadStatesOnly() async throws {
         _ = try await makeSource()
         try await db.applyRemoteSyncState(remote(readAt: now.addingTimeInterval(-100 * 86400)))

@@ -70,10 +70,14 @@ public actor ReadingSync: CKSyncEngineDelegate {
         try? FileManager.default.removeItem(at: stateURL)
     }
 
-    /// Nach einer Änderung durch den Nutzer: den neuen Stand hochladen.
+    /// Nach einer Änderung durch den Nutzer: den neuen Stand festhalten und hochladen. Läuft der Abgleich gerade nicht
+    /// (aus, kein iCloud), bleibt der Stand mit seinem Zeitpunkt liegen, und der nächste Start gleicht alles neu ab.
     public func articlesChanged(_ ids: [Int64], savedChanged: Bool) async {
-        guard engine != nil else { return }
         let keys = try? await database.captureSyncStates(articleIDs: ids, savedChangedAt: savedChanged ? .now : nil)
+        guard engine != nil else {
+            try? FileManager.default.removeItem(at: stateURL)
+            return
+        }
         enqueue(keys ?? [])
     }
 

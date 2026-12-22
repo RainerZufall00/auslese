@@ -26,9 +26,10 @@ extension AppModel {
         await readingSync.syncNow()
     }
 
-    /// Nach Merken oder Lesen: den neuen Stand hochladen.
+    /// Nach Merken oder Lesen: den neuen Stand hochladen. Merken wird auch bei ausgeschaltetem Abgleich festgehalten,
+    /// damit beim Einschalten die neuere Änderung gewinnt.
     func syncArticles(_ ids: [Int64], savedChanged: Bool) {
-        guard isSyncEnabled else { return }
+        guard isSyncEnabled || savedChanged else { return }
         Task { await readingSync.articlesChanged(ids, savedChanged: savedChanged) }
     }
 

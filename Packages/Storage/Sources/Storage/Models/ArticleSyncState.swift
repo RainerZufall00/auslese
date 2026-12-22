@@ -64,13 +64,15 @@ public struct ArticleSyncState: Codable, Sendable, Hashable, Identifiable {
         key(url: article.url, guid: article.guid)
     }
 
-    /// Führt zwei Stände desselben Artikels zusammen: „Gemerkt“ nach der neueren Änderung, „gelesen“ zum frühesten
-    /// Zeitpunkt. Titel und Systemfelder kommen von `self`.
+    /// Führt zwei Stände desselben Artikels zusammen: „Gemerkt“ nach der neueren Änderung – ist keine neuer, gewinnt
+    /// „gemerkt“ –, „gelesen“ zum frühesten Zeitpunkt. Titel und Systemfelder kommen von `self`.
     public func merged(with other: ArticleSyncState) -> ArticleSyncState {
         var result = self
         if (other.savedChangedAt ?? .distantPast) > (savedChangedAt ?? .distantPast) {
             result.isSaved = other.isSaved
             result.savedChangedAt = other.savedChangedAt
+        } else if other.savedChangedAt == savedChangedAt {
+            result.isSaved = isSaved || other.isSaved
         }
         result.readAt = [readAt, other.readAt].compactMap { $0 }.min()
         return result
