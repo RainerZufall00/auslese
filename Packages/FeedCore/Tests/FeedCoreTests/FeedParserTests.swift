@@ -104,6 +104,17 @@ struct FeedParserTests {
 }
 
 struct HTMLTextTests {
+    @Test func feedContentCannotRedirectTheReader() {
+        #expect(HTMLText.withoutRedirects("<p>Text</p><META http-equiv=refresh content='0;url=https://boese.example'>")
+            == "<p>Text</p><x-META http-equiv=refresh content='0;url=https://boese.example'>")
+        // Auch verschachtelt oder mit ungewöhnlichem Trennzeichen bleibt kein gültiges Tag übrig.
+        for html in ["<me<metata http-equiv=refresh>", "<meta/http-equiv=refresh>", "<meta \u{0308} http-equiv=refresh>", "<base href=/>"] {
+            let result = HTMLText.withoutRedirects(html).lowercased()
+            #expect(!result.contains("<meta") && !result.contains("<base"), "\(html)")
+        }
+        #expect(HTMLText.withoutRedirects("<p>Metal &lt;meta&gt; bleibt</p>") == "<p>Metal &lt;meta&gt; bleibt</p>")
+    }
+
     @Test func splitsHTMLIntoParagraphs() {
         let html = "<h2>Überblick</h2><p>Erster <b>Absatz</b>.</p><p>Zweiter&nbsp;Absatz.<br>Neue Zeile</p><p> </p>"
         #expect(HTMLText.paragraphs(from: html) == ["Überblick", "Erster Absatz.", "Zweiter Absatz.", "Neue Zeile"])

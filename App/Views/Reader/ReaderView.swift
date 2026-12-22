@@ -431,7 +431,8 @@ private struct TextFallbackView: View {
     }
 }
 
-/// Der Reader lädt nur den eigenen HTML-Inhalt; angetippte Links öffnen sich im In-App-Browser.
+/// Der Reader lädt nur den eigenen HTML-Inhalt; angetippte Links öffnen sich im In-App-Browser. Formulare aus dem Feed
+/// werden nie abgeschickt – sie könnten auf eine nachgemachte Anmeldeseite führen.
 private struct ExternalLinkDecider: WebPage.NavigationDeciding {
     let open: @MainActor (URL) -> Void
     /// Knopf in „Kurz gesagt“ (`ArticleHTML.summarizeURL`).
@@ -443,6 +444,7 @@ private struct ExternalLinkDecider: WebPage.NavigationDeciding {
 
     func decidePolicy(for action: WebPage.NavigationAction, preferences: inout WebPage.NavigationPreferences) async -> WKNavigationActionPolicy {
         preferences.allowsContentJavaScript = false
+        if action.navigationType == .formSubmitted || action.navigationType == .formResubmitted { return .cancel }
         guard action.navigationType == .linkActivated, let url = action.request.url else { return .allow }
         if url == ArticleHTML.summarizeURL {
             await summarize()

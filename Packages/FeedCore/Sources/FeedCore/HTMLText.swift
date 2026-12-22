@@ -54,6 +54,12 @@ public enum HTMLText {
         return URL(string: source, relativeTo: baseURL)?.absoluteURL
     }
 
+    /// Entschärft `<meta>` und `<base>` aus Feed-Inhalten: Per `<meta http-equiv="refresh">` könnte ein Feed den Reader sonst
+    /// auf eine fremde Seite umleiten. Das Tag wird umbenannt statt entfernt, damit sich aus Resten kein neues ergibt.
+    public static func withoutRedirects(_ html: String) -> String {
+        html.replacing(/(?i)<(?=meta|base)/, with: "<x-")
+    }
+
     static func collapseWhitespace(_ text: String) -> String {
         text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }

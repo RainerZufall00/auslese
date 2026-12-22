@@ -1,3 +1,4 @@
+import FeedCore
 import Foundation
 import Storage
 
@@ -24,7 +25,7 @@ enum ArticleHTML {
     static func render(_ article: Article, source: Source, siblings: [ArticleItem] = [], summary: Summary = .none, design: AppDesign = .calm) -> String {
         let date = article.publishedAt.formatted(date: .long, time: .shortened)
         let byline = [article.author, date].compactMap { $0 }.map(escape).joined(separator: " · ")
-        let body = article.readableContent ?? article.excerpt.map { "<p>\(escape($0))</p>" } ?? ""
+        let body = article.readableContent.map(HTMLText.withoutRedirects) ?? article.excerpt.map { "<p>\(escape($0))</p>" } ?? ""
         let hint: String? = if article.isLocked(in: source) {
             String(localized: "Dieser Artikel liegt hinter einer Bezahlschranke. Mit einem Abo liest du ihn vollständig über „Original öffnen“.")
         } else if article.fullContent == nil && article.wordCount < 80 && article.url != nil {
@@ -53,7 +54,7 @@ enum ArticleHTML {
         <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: http: data:; media-src https:; style-src 'unsafe-inline'; frame-src https:">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: http: data:; media-src https:; style-src 'unsafe-inline'; frame-src https:; form-action 'none'; base-uri 'none'">
         <style>\(css)\(design == .vivid ? vividCSS : "")</style>
         </head>
         <body>
