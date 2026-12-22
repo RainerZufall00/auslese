@@ -7,6 +7,7 @@ struct FeedDiscoveryTests {
         ("heise.de", "https://heise.de"),
         ("  https://example.com/blog ", "https://example.com/blog"),
         ("feed://example.com/rss", "https://example.com/rss"),
+        ("http://example.com/rss", "https://example.com/rss"),
     ])
     func normalizesInput(input: String, expected: String) {
         #expect(FeedDiscovery.normalizedURL(from: input) == URL(string: expected))

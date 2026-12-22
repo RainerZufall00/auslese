@@ -21,6 +21,16 @@ public enum FeedDiscoveryError: Error, Equatable, LocalizedError {
     }
 }
 
+extension URL {
+    /// iOS blockiert unverschlüsselte Abrufe, eine http-Adresse könnte also nie laden – mit https klappt es fast immer.
+    var upgradedToHTTPS: URL {
+        guard scheme?.lowercased() == "http", var components = URLComponents(url: self, resolvingAgainstBaseURL: true) else { return self }
+        components.scheme = "https"
+        if components.port == 80 { components.port = nil }
+        return components.url ?? self
+    }
+}
+
 /// Findet zu einer beliebigen URL die passenden Feeds.
 public struct FeedDiscovery: Sendable {
     public static let commonPaths = ["/feed", "/rss", "/atom.xml", "/index.xml", "/feed.xml", "/rss.xml"]
@@ -94,7 +104,7 @@ public struct FeedDiscovery: Sendable {
               url.scheme == "http" || url.scheme == "https",
               let host = url.host(), host.contains(".")
         else { return nil }
-        return url
+        return url.upgradedToHTTPS
     }
 
     /// Feeds bekannter Plattformen, die sich ohne HTML-Suche ableiten lassen.

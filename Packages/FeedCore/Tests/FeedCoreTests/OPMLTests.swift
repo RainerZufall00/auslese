@@ -32,6 +32,20 @@ struct OPMLTests {
         #expect(try OPML.parse(Data(exported.utf8)) == original)
     }
 
+    /// iOS blockiert unverschlüsselte Abrufe – alte Abos mit http:// könnten sonst nie laden.
+    @Test func upgradesUnencryptedFeeds() throws {
+        let opml = """
+        <opml version="1.0"><body>
+          <outline text="Alt" xmlUrl="http://alt.example/feed"/>
+          <outline text="Doppelt" xmlUrl="https://alt.example/feed"/>
+          <outline text="Port" xmlUrl="http://heim.example:8080/feed"/>
+          <outline text="Port 80" xmlUrl="http://achtzig.example:80/feed"/>
+        </body></opml>
+        """
+        #expect(try OPML.parse(Data(opml.utf8)).map(\.feedURL.absoluteString)
+            == ["https://alt.example/feed", "https://heim.example:8080/feed", "https://achtzig.example/feed"])
+    }
+
     @Test func rejectsNonOPML() {
         #expect(throws: OPMLError.self) { try OPML.parse(Data("<rss></rss>".utf8)) }
         #expect(throws: OPMLError.self) { try OPML.parse(Data("kein xml".utf8)) }

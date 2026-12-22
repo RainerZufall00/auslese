@@ -91,7 +91,7 @@ private final class OutlineCollector: NSObject, XMLParserDelegate {
         if elementName.lowercased() == "opml" { sawOPML = true }
         guard elementName.lowercased() == "outline" else { return }
         let lowercased = Dictionary(attributes.map { ($0.key.lowercased(), $0.value) }, uniquingKeysWith: { first, _ in first })
-        guard let feed = lowercased["xmlurl"].flatMap(URL.init(string:)),
+        guard let feed = lowercased["xmlurl"].flatMap(URL.init(string:))?.upgradedToHTTPS,
               feed.scheme == "http" || feed.scheme == "https",
               seen.insert(feed).inserted
         else { return }
