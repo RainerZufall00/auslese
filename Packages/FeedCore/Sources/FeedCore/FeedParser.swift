@@ -95,9 +95,9 @@ public enum FeedParser {
         let url = alternateLink(entry.links, base: base)
         var content = entry.content?.text
         if entry.content?.attributes?.type == "text", let text = content {
-            content = "<p>\(text)</p>"
+            content = "<p>\(HTMLText.escape(text))</p>"
         }
-        let summary = entry.summary?.text ?? entry.media?.group?.description?.text
+        let summary = entry.summary?.text.map { entry.summary?.attributes?.type == "text" ? HTMLText.escape($0) : $0 } ?? entry.media?.group?.description?.text
         return makeItem(
             guid: entry.id,
             url: url,
@@ -113,7 +113,7 @@ public enum FeedParser {
     }
 
     private static func jsonItem(_ item: JSONFeedItem, base: URL) -> ParsedItem? {
-        let content = item.contentHtml ?? item.contentText.map { "<p>\($0)</p>" }
+        let content = item.contentHtml ?? item.contentText.map { "<p>\(HTMLText.escape($0))</p>" }
         return makeItem(
             guid: item.id,
             url: resolve(item.url ?? item.externalURL, against: base),

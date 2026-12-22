@@ -54,6 +54,11 @@ public enum HTMLText {
         return URL(string: source, relativeTo: baseURL)?.absoluteURL
     }
 
+    /// Reinen Text so maskieren, dass er in HTML genau so erscheint.
+    static func escape(_ text: String) -> String {
+        text.replacing("&", with: "&amp;").replacing("<", with: "&lt;").replacing(">", with: "&gt;")
+    }
+
     /// Entschärft `<meta>` und `<base>` aus Feed-Inhalten: Per `<meta http-equiv="refresh">` könnte ein Feed den Reader sonst
     /// auf eine fremde Seite umleiten. Das Tag wird umbenannt statt entfernt, damit sich aus Resten kein neues ergibt.
     public static func withoutRedirects(_ html: String) -> String {

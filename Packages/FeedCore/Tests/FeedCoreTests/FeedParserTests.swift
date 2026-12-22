@@ -50,6 +50,20 @@ struct FeedParserTests {
         #expect(item.wordCount == 2)
     }
 
+    @Test func plainTextIsNotReadAsHTML() throws {
+        let atom = Fixtures.atom
+            .replacingOccurrences(of: #"<content type="html">&lt;p&gt;Inhalt&lt;/p&gt;</content>"#, with: #"<content type="text">Nutze List&lt;String&gt; &amp;amp; mehr</content>"#)
+            .replacingOccurrences(of: "<summary>Zusammenfassung</summary>", with: "")
+        let entry = try #require(try FeedParser.parse(Data(atom.utf8), feedURL: feedURL).items.first)
+        #expect(entry.excerpt == "Nutze List<String> &amp; mehr")
+        #expect(entry.contentHTML == "<p>Nutze List&lt;String&gt; &amp;amp; mehr</p>")
+
+        let json = Fixtures.json.replacingOccurrences(of: #""content_html": "<p>Hallo Welt</p>""#, with: #""content_text": "Wenn a < b und b > c""#)
+        let item = try #require(try FeedParser.parse(Data(json.utf8), feedURL: feedURL).items.first)
+        #expect(item.excerpt == "Wenn a < b und b > c")
+        #expect(item.wordCount == 8)
+    }
+
     @Test func untitledItemsUseTheirText() throws {
         let feed = try FeedParser.parse(Data(Fixtures.untitled.utf8), feedURL: feedURL)
         #expect(feed.items.first?.title == "Ein Toot ohne Titel")
