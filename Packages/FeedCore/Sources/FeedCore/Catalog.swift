@@ -89,6 +89,8 @@ public struct Catalog: Codable, Sendable, Hashable {
         URL(string: "https://www.nzz.ch/recent.rss")!: URL(string: "https://www.nzz.ch/startseite.rss")!,
         URL(string: "https://www.handelsblatt.com/contentexport/feed/schlagzeilen")!:
             URL(string: "https://www.handelsblatt.com/contentexport/feed/top-themen")!,
+        // iOS blockiert http, die alte Adresse hat nie geladen.
+        URL(string: "http://feeds2.feedburner.com/itsnicethat/SlXC")!: URL(string: "https://feeds2.feedburner.com/itsnicethat/SlXC")!,
     ]
 
     public struct Region: Codable, Sendable, Hashable, Identifiable {

@@ -53,6 +53,17 @@ struct OPMLTests {
 }
 
 struct CatalogTests {
+    /// iOS blockiert http – so ein Feed im Katalog könnte nie laden.
+    @Test func shippedCatalogOnlyUsesEncryptedFeeds() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appending(path: "../../../../App/Resources/catalog.json").standardized
+        let catalog = try Catalog.load(from: url)
+        let feeds = (catalog.interests.flatMap(\.sources) + catalog.regions.flatMap(\.sources) + catalog.destinations.flatMap(\.sources))
+            .map(\.feedURL) + Array(Catalog.movedFeeds.values)
+        #expect(feeds.count > 100)
+        #expect(feeds.filter { $0.scheme != "https" } == [])
+    }
+
     @Test func decodesAndDeduplicatesSources() throws {
         let json = """
         {
