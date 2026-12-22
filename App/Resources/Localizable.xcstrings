@@ -4581,6 +4581,38 @@
         }
       }
     },
+    "Kein Artikeltext gefunden" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Artikeltext gefunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Article Text Found"
+          }
+        }
+      }
+    },
+    "Das passiert etwa bei Übersichten, Videos oder Bezahlartikeln ohne Abo." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das passiert etwa bei Übersichten, Videos oder Bezahlartikeln ohne Abo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This happens with overview pages, videos or paywalled articles without a subscription, for example."
+          }
+        }
+      }
+    },
     "Kein eigener Artikel" : {
       "localizations" : {
         "de" : {

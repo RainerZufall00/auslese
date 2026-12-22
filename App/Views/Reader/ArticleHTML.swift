@@ -47,8 +47,23 @@ enum ArticleHTML {
               <ul>\(siblings.map(relatedItem).joined())</ul>
             </section>
             """
+        return document(source: source.title, title: article.title, byline: byline, content: """
+            \(summaryBlock(summary))
+            <article>\(body)</article>
+            \(fallback)
+            \(related)
+            """, design: design)
+    }
 
-        return """
+    /// Eine Webseite aus dem Browser der App im Lesemodus. `contentHTML` kommt aus dem `ArticleExtractor`.
+    static func render(webPage url: URL, title: String, contentHTML: String, design: AppDesign) -> String {
+        document(source: url.host() ?? "", title: title, byline: "",
+                 content: "<article>\(HTMLText.withoutRedirects(contentHTML))</article>", design: design)
+    }
+
+    /// Das gemeinsame Gerüst. `content` ist fertiges HTML, alles andere reiner Text (`byline` schon maskiert).
+    private static func document(source: String, title: String, byline: String, content: String, design: AppDesign) -> String {
+        """
         <!doctype html>
         <html lang="\(Bundle.main.preferredLocalizations.first ?? "de")">
         <head>
@@ -59,14 +74,11 @@ enum ArticleHTML {
         </head>
         <body>
         <header>
-          <p class="source">\(escape(source.title))</p>
-          <h1>\(escape(article.title))</h1>
+          <p class="source">\(escape(source))</p>
+          <h1>\(escape(title))</h1>
           <p class="byline">\(byline)</p>
         </header>
-        \(summaryBlock(summary))
-        <article>\(body)</article>
-        \(fallback)
-        \(related)
+        \(content)
         </body>
         </html>
         """
