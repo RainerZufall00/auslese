@@ -351,7 +351,8 @@ public enum BriefingSelector {
             let candidate = scored.candidate
             guard !taken.contains(candidate.articleID) else { continue }
             if let clusterID = candidate.clusterID, usedClusters.contains(clusterID) { continue }
-            guard countBySource[candidate.sourceID, default: 0] < configuration.perSourceLimit else { continue }
+            let limit = candidate.mode == .highlights ? min(1, configuration.perSourceLimit) : configuration.perSourceLimit
+            guard countBySource[candidate.sourceID, default: 0] < limit else { continue }
             if candidate.mode == .highlights, scored.score < highlightsThreshold { continue }
             if let vector = candidate.vector,
                chosenVectors.contains(where: { VectorMath.dot($0, vector) >= configuration.diversityThreshold }) {

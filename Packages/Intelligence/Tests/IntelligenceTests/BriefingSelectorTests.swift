@@ -262,6 +262,14 @@ struct BriefingSelectorTests {
         #expect(!selection.forYou.contains { $0.articleID == highlightLate.articleID })
     }
 
+    @Test mutating func highlightsSourcesShowAtMostOneArticle() {
+        let highlights = (0..<4).map { candidate(source: 1, mode: .highlights, ageMinutes: Double($0)) }
+        let ordinary = (0..<36).map { candidate(source: Int64($0 + 10), ageMinutes: Double($0 + 10)) }
+        let selection = BriefingSelector.select(highlights + ordinary, now: now)
+        #expect(selection.forYou.filter { $0.reason == .highlight }.count == 1)
+        #expect(selection.more.count { pick in highlights.contains { $0.articleID == pick.articleID } } == 3)
+    }
+
     @Test mutating func frequentlyReadSourceIsExplained() {
         let loved = candidate(source: 1, ageMinutes: 30)
         let other = candidate(source: 2, ageMinutes: 30)
