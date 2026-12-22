@@ -14,7 +14,11 @@ struct ReaderView: View {
 
     @State private var item: ArticleItem?
     @State private var page: WebPage?
-    @State private var openedAt = Date.now
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var clock = ReadingClock()
+    @State private var isVisible = false
+    /// Schon als zu Ende gelesen vermerkt? Beim Tab-Wechsel verschwindet der Reader mehrmals.
+    @State private var countedAsRead = false
     @State private var openInteractionID: Int64?
     @State private var reachedEnd = false
     @State private var siblings: [ArticleItem] = []
@@ -115,7 +119,12 @@ struct ReaderView: View {
         } message: {
             Text("Die Artikel dieser Quelle werden entfernt. Gemerkte Artikel gehen dabei ebenfalls verloren.")
         }
+        .onChange(of: scenePhase) { _, phase in
+            clock.setRunning(isVisible && phase == .active)
+        }
         .onAppear {
+            isVisible = true
+            clock.setRunning(scenePhase == .active)
             work.startOnce {
                 do {
                     for try await item in model.database.observeArticle(id: articleID) {
@@ -135,11 +144,16 @@ struct ReaderView: View {
             }
         }
         .onDisappear {
+            isVisible = false
+            clock.setRunning(false)
             guard let article = item?.article else { return }
-            let dwell = Date.now.timeIntervalSince(openedAt)
+            let dwell = clock.elapsed()
             let interactionID = openInteractionID
             let reachedEnd = reachedEnd
-            Task { await model.didClose(article, openInteractionID: interactionID, dwell: dwell, reachedEnd: reachedEnd) }
+            let isReadComplete = !countedAsRead
+                && ReadingHeuristics.isReadComplete(dwellSeconds: dwell, wordCount: article.wordCount, reachedEnd: reachedEnd)
+            if isReadComplete { countedAsRead = true }
+            Task { await model.didClose(article, openInteractionID: interactionID, dwell: dwell, isReadComplete: isReadComplete) }
         }
     }
 
@@ -169,7 +183,6 @@ struct ReaderView: View {
         }
         siblings = await model.clusterSiblings(of: item.article)
         render(self.item ?? item)
-        openedAt = .now
         openInteractionID = await model.didOpen(item.article)
 
         // Lesemodus nur bei Bedarf (kurzer Feed-Text, noch nicht versucht) – meist hat der Vorab-Download ihn schon.

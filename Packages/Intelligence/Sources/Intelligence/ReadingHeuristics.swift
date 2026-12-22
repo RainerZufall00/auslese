@@ -1,5 +1,26 @@
 import Foundation
 
+/// Misst, wie lange ein Artikel wirklich zu sehen war – Sperrbildschirm und Hintergrund zählen nicht.
+public struct ReadingClock: Sendable {
+    private var total: TimeInterval = 0
+    private var runningSince: Date?
+
+    public init() {}
+
+    public mutating func setRunning(_ isRunning: Bool, at now: Date = .now) {
+        if isRunning {
+            runningSince = runningSince ?? now
+        } else {
+            total = elapsed(at: now)
+            runningSince = nil
+        }
+    }
+
+    public func elapsed(at now: Date = .now) -> TimeInterval {
+        total + (runningSince.map { max(0, now.timeIntervalSince($0)) } ?? 0)
+    }
+}
+
 public enum ReadingHeuristics {
     /// Durchschnittliche Lesegeschwindigkeit in Wörtern pro Minute.
     public static let wordsPerMinute = 200.0

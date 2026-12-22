@@ -50,6 +50,20 @@ struct VelocityEstimatorTests {
 }
 
 struct ReadingHeuristicsTests {
+    @Test func theClockOnlyRunsWhileTheArticleIsOnScreen() {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        var clock = ReadingClock()
+        #expect(clock.elapsed(at: start) == 0)
+        clock.setRunning(true, at: start)
+        clock.setRunning(true, at: start.addingTimeInterval(5))
+        clock.setRunning(false, at: start.addingTimeInterval(8))
+        // Über Nacht gesperrt.
+        clock.setRunning(false, at: start.addingTimeInterval(30_000))
+        #expect(clock.elapsed(at: start.addingTimeInterval(30_000)) == 8)
+        clock.setRunning(true, at: start.addingTimeInterval(30_000))
+        #expect(clock.elapsed(at: start.addingTimeInterval(30_004)) == 12)
+    }
+
     @Test func shortArticlesNeedMinimumDwell() {
         #expect(!ReadingHeuristics.isReadComplete(dwellSeconds: 10, wordCount: 50))
         #expect(ReadingHeuristics.isReadComplete(dwellSeconds: 20, wordCount: 50))

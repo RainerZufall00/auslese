@@ -56,12 +56,12 @@ extension AppModel {
         return try? await database.log(Interaction(articleID: id, sourceID: article.sourceID, type: .open)).id
     }
 
-    func didClose(_ article: Article, openInteractionID: Int64?, dwell: TimeInterval, reachedEnd: Bool) async {
+    func didClose(_ article: Article, openInteractionID: Int64?, dwell: TimeInterval, isReadComplete: Bool) async {
         guard let id = article.id else { return }
         if let openInteractionID {
             try? await database.updateDwell(interactionID: openInteractionID, seconds: dwell)
         }
-        if ReadingHeuristics.isReadComplete(dwellSeconds: dwell, wordCount: article.wordCount, reachedEnd: reachedEnd) {
+        if isReadComplete {
             _ = try? await database.log(Interaction(articleID: id, sourceID: article.sourceID, type: .readComplete, dwellSeconds: dwell))
         }
     }
