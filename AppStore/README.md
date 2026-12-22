@@ -52,7 +52,7 @@ Jede Ansicht wird auf Deutsch und Englisch aufgenommen (`-AppleLanguages`). Die 
 - [ ] **Review-Kontakt**: Name, E-Mail, Telefon in `review_information/`.
 - [ ] **Name prüfen**: Ist „Auslese – Dein RSS-Briefing“ im App Store frei? Beim Anlegen der App sagt App Store Connect Bescheid.
 - [ ] **CloudKit nach Production deployen**: Die Record-Typen `Backup` und `ArticleState` in der CloudKit Console von Development nach Production übernehmen. Sonst schlagen Backup und Abgleich in der App-Store-Version fehl.
-- [ ] **Version**: `MARKETING_VERSION` steht auf 1.2. Builds macht der Workflow TestFlight (Build-Nummer = UTC-Zeit), siehe `CLAUDE.md` → Bauen ohne Mac.
+- [ ] **Version**: `MARKETING_VERSION` steht auf 1.2.1. Builds macht der Workflow TestFlight (Build-Nummer = UTC-Zeit), siehe `CLAUDE.md` → Bauen ohne Mac.
 
 ### App Store Connect – Angaben
 
