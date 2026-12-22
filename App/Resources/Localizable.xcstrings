@@ -6106,23 +6106,6 @@
         }
       }
     },
-    "Wiederherstellen" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wiederherstellen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore"
-          }
-        }
-      }
-    },
     "Wiederholt nicht erreichbar" : {
       "localizations" : {
         "de" : {
