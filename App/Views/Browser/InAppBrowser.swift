@@ -142,9 +142,12 @@ private struct BrowserNavigationDecider: WebPage.NavigationDeciding {
 
     func decidePolicy(for action: WebPage.NavigationAction, preferences: inout WebPage.NavigationPreferences) async -> WKNavigationActionPolicy {
         guard let url = action.request.url else { return .allow }
-        // mailto:, tel:, App-Links … übernimmt das System.
+        // mailto:, tel:, App-Links … übernimmt das System – aber nur nach einem Tipp auf der Seite selbst. Von allein
+        // oder aus einem eingebetteten Rahmen (Werbung) darf keine Seite eine andere App öffnen.
         if let scheme = url.scheme, !["http", "https", "about", "data", "blob"].contains(scheme) {
-            await UIApplication.shared.open(url)
+            if action.navigationType == .linkActivated, action.target?.isMainFrame ?? true {
+                await UIApplication.shared.open(url)
+            }
             return .cancel
         }
         // Links, die ein neues Fenster wollen (target="_blank"), im selben Browser öffnen.
