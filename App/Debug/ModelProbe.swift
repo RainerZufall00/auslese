@@ -95,7 +95,17 @@ final class ModelProbe {
 
     private(set) var readerLog: [ReaderEntry] = []
 
+    @ObservationIgnored private lazy var testBuildCheck = Task { await TestBuild.isActive() }
+
+    /// Nur in Testversionen – im App Store sieht das Protokoll niemand, dann soll es auch nicht auf dem Gerät liegen.
     func logReader(source: String, title: String, outcome: String) {
+        Task {
+            guard await testBuildCheck.value else { return defaults.removeObject(forKey: Self.readerLogKey) }
+            appendToReaderLog(source: source, title: title, outcome: outcome)
+        }
+    }
+
+    private func appendToReaderLog(source: String, title: String, outcome: String) {
         let entry = ReaderEntry(date: .now, source: source, title: title, outcome: outcome)
         // Derselbe Artikel gerade eben: Eintrag ersetzen (z. B. „Zu wenig Text“ → „Erstellt in 4,2 s“).
         if let first = readerLog.first, first.source == source, first.title == title, Date.now.timeIntervalSince(first.date) < 120 {
