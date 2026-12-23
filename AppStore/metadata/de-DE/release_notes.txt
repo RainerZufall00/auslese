@@ -1,7 +1,3 @@
-– Neu: Reader-Knopf im Browser der App. Ein Tipp zeigt die geöffnete Webseite als aufgeräumten Text, ein zweiter bringt das Original zurück.
-– Das hilft auch bei Seiten, die der automatische Lesemodus nicht laden kann, etwa wegen einer Cookie-Abfrage.
-– „Nur Highlights“ zeigt höchstens einen Artikel je Quelle in „Für dich“.
-– Der Abgleich zwischen Geräten entfernt keine gemerkten Artikel mehr, die du behalten wolltest.
-– Ohne Netz gelten Quellen nicht mehr als fehlerhaft.
-– Quellen mit alter http-Adresse laden wieder.
-– Mehr Sicherheit: Webseiten öffnen andere Apps nur noch, wenn du selbst darauf tippst.
+– Der Lesemodus im Browser der App bleibt eingeschaltet: Einmal angetippt, öffnen auch die nächsten Artikel gleich als aufgeräumter Text – bis du ihn wieder ausschaltest.
+– Das Original blitzt dabei nicht mehr auf, bevor der Text erscheint.
+– Startseiten, Cookie-Abfragen und Anmeldungen bleiben im Original.
