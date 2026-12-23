@@ -90,7 +90,7 @@ public struct ArticleExtractor: Sendable {
     static let userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1 Auslese/1.0"
 
     /// Umleitung auf eine Einwilligungsseite (Golem: `/sonstiges/zustimmung/`, Google: `consent.…`).
-    static func isConsentPage(_ final: URL, requested: URL) -> Bool {
+    public static func isConsentPage(_ final: URL, requested: URL) -> Bool {
         guard final.path() != requested.path() || final.host() != requested.host() else { return false }
         let host = final.host()?.lowercased() ?? ""
         // Nur ganze Pfadteile zählen: „/netzpolitik/cookie-banner-urteil.html“ ist ein Artikel.

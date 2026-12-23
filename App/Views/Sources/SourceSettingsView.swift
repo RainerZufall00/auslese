@@ -132,7 +132,7 @@ struct SourceSettingsView: View {
         }
         .sheet(isPresented: $isShowingBrowser) {
             if let site = readerSite {
-                InAppBrowser(url: source.siteURL ?? URL(string: "https://\(site)")!)
+                InAppBrowser(url: source.siteURL ?? URL(string: "https://\(site)")!, remembersReader: false)
             }
         }
         .navigationTitle(source.title)
